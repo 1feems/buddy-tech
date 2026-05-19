@@ -160,6 +160,33 @@ Any agent can:
 
 ---
 
+## Templates
+
+### Voice + Tone — applies to all templates
+- **Reading level:** 10th grade. Plain English. No jargon without defining it first.
+- **Tone:** Smart friend explaining over coffee. Direct, warm, never academic.
+- **Concept structure:** Concept → Analogy → Code example → Why it matters (Solana/real-world connection)
+
+### Template inventory
+
+| # | Template | File | Status | Output destination |
+|---|---|---|---|---|
+| 1 | Session/Lesson Landing | `templates/lesson-landing.mdx` | Partial (LESSON-PLAN-TEMPLATE.md needs update) | `docs/.../session-N/index.mdx` |
+| 2 | Lesson Synthesis | `templates/lesson-synthesis.mdx` | Partial (LESSON-TEMPLATE.md needs update) | `docs/.../session-N/lesson.mdx` |
+| 3 | Exercise Page | `templates/exercise.mdx` | **Missing — needs writing** | `docs/.../session-N/exercise.mdx` |
+| 4 | Source Viewer | `templates/source-viewer.mdx` | Partial (LESSON-SUMMARY-TEMPLATE.md close but wrong) | `docs/sources/<name>.mdx` |
+| 5 | YouTube Script | `templates/youtube-script.md` | **Missing — needs writing** | `content/scripts/youtube/` |
+| 6 | Instagram | `templates/instagram.md` | **Missing — needs writing** | `content/scripts/instagram/` |
+| 7 | Article | `templates/article.md` | **Missing — needs writing** | `content/articles/` |
+
+### Per-session page structure (3 pages per lesson/session)
+Every session and lesson in every course gets exactly 3 pages:
+1. `index.mdx` — landing page using lesson-landing template
+2. `lesson.mdx` — synthesis using lesson-synthesis template. Requires transcript.
+3. `exercise.mdx` — exercises using exercise template. 3 outcome check questions. Written for non-technical reader.
+
+---
+
 ## Out of Scope (this spec)
 
 - Building `generate.mjs` — that's implementation
