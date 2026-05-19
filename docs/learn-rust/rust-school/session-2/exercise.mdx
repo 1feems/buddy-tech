@@ -1,0 +1,42 @@
+---
+title: "Session 2 — Exercises"
+description: "Practice with variables, loops, functions, and data types."
+---
+
+# Session 2 — Exercises
+
+> Watch the recording first, then come back here.
+
+## What you're building
+
+A small Rust program that uses variables, a loop, and a function together.
+
+---
+
+## Steps
+
+Follow these one at a time. Don't skip ahead.
+
+1. Create a new file called `main.rs` (or open the Rust playground at play.rust-lang.org).
+2. Declare a variable called `balance` with the value `1000`. Make it immutable (no `mut` yet).
+3. Try to change `balance` to `1500` and run it. Read the error the compiler gives you.
+4. Add `mut` to make it mutable. Change the value to `1500`. Run the program — no errors this time.
+5. Write a function called `print_balance` that takes a `u64` number and prints it with `println!`.
+6. Call that function inside a `for` loop that runs 3 times, printing the balance each time.
+
+## What success looks like
+
+Your terminal prints the balance 3 times:
+```
+Balance: 1500
+Balance: 1500
+Balance: 1500
+```
+
+---
+
+## Outcome Check
+
+- [ ] I understand why Rust variables are immutable by default and what `mut` does
+- [ ] I can write a function that takes a typed input and use it
+- [ ] I know the difference between `i32` and `u64` and when each one is used

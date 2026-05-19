@@ -1,0 +1,42 @@
+---
+title: "Session 3 — Exercises"
+description: "Ownership and borrowing practice — the most important exercises in the course."
+---
+
+# Session 3 — Exercises
+
+> These exercises mirror what you'll actually do in Solana programs. Take your time with them.
+
+## What you're building
+
+A Safe Data Transfer program — a small Rust program that passes data between functions using ownership and borrowing.
+
+---
+
+## Steps
+
+Follow these one at a time. Each step is designed to teach you something by seeing what breaks.
+
+1. Create `main.rs`. Declare a `String` called `report` with any text value — for example `"Session 3 report"`.
+2. Write a function `append_signature` that takes `&mut String` as input and adds `" — signed"` to the end using `.push_str()`.
+3. Call that function with `&mut report` and then print `report`. It should print your text + `" — signed"`.
+4. Now try creating two `&mut` references to `report` at the same time. Try to compile it and read the error message carefully.
+5. Write a second function that takes ownership of a `String` (not a reference — just `String` with no `&`). Call it. Then try to use the original variable after calling it. Read the error.
+
+## What success looks like
+
+- Step 3: terminal prints `"Session 3 report — signed"`
+- Step 4: compiler error about multiple mutable borrows — that's the right error, you're meant to see it
+- Step 5: compiler error about a "moved value" — also correct
+
+## Challenge (optional)
+
+Write a function that tries to return a `&str` pointing to a local variable created inside that function. Run it and read what the compiler says.
+
+---
+
+## Outcome Check
+
+- [ ] I can explain what ownership means in plain English without using any Rust keywords
+- [ ] I know the difference between `&String` (read-only borrow) and `&mut String` (mutable borrow)
+- [ ] I can explain why Rust only allows one `&mut` reference at a time and why that matters
