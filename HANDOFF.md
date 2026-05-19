@@ -158,20 +158,29 @@ Once tables exist and intake form is confirmed working → archive this DB page.
 
 ---
 
-## Current State (2026-05-19 — Session 7)
+## Current State (2026-05-19 — Session 8)
 
-**Done this session (Session 7):**
-- Architecture redesign designed, spec written, build plan created — 9 phases with checkbox tasks. See `docs/superpowers/plans/2026-05-19-architecture-pipeline-build.md`.
+**Done this session (Session 8) — all 9 phases of build plan executed:**
+- **Phase 1** — `docs/`, `content/`, transcript folders created. `.gitkeep` files added.
+- **Phase 2** — `lesson-synthesis.mdx` and `lesson-landing.mdx` updated to MDX + correct content structure.
+- **Phase 3** — 5 new templates written: `exercise.mdx`, `source-viewer.mdx`, `youtube-script.md`, `instagram.md`, `article.md`.
+- **Phase 4** — Rust School session 1–4 docs created. Each has `index.mdx` + `exercise.mdx`. Session 1 also has `lesson.mdx` from transcript. Sessions 2–4 `lesson.mdx` intentionally omitted — require transcripts.
+- **Phase 5** — 5 landing pages written: Learn Rust umbrella, Rust School, Learning Rust for Solana, AI umbrella, AI Tooling.
+- **Phase 6** — `pipeline/generate.mjs` built — routes transcript + template → output file by course tag. Intake form `transcript_status` fixed: X Post/Article/PDF now defaults to "N/A" instead of "Not Pulled".
+- **Phase 7** — `mint.json` written with full nav config covering all sessions and courses.
+- **Phase 8** — `ARCHITECTURE.md` fully rewritten for Mintlify-based architecture. Three user journeys, pipeline branch point, generate.mjs examples.
+- **Phase 9** — This update.
+
+**Mintlify note:** `mintlify` CLI not yet installed globally. To test locally: `npm install -g mintlify` then `mintlify dev` from repo root.
+
+**Previous session (Session 7):**
+- Architecture redesign designed, spec written, build plan created — 9 phases with checkbox tasks.
 - Replacing Notion with Mintlify — `docs/` folder is the new study layer, read by Mintlify from GitHub.
 - Pipeline redesigned as course-agnostic, multi-output — one transcript → lesson, YouTube script, Instagram, article.
-- Three user journeys defined — Content Curator (intake form), Learner (Mintlify), Agent Creator (generate.mjs + templates).
-- Course hierarchy locked — Learn Rust (umbrella) → Rust School + Learning Rust for Solana. AI (umbrella) → AI Tooling. Any new course = a new folder, no code changes.
-- Template inventory: 7 templates total, 2 partial (need update), 5 missing. All voice = 10th grade, smart friend tone.
-- `ARCHITECTURE.md` written (old Notion version — will be rewritten in Phase 8 of plan).
+- Course hierarchy locked. Template inventory defined (7 total).
 - `pipeline/PIPELINE.md`, `pipeline/pull-transcript.mjs` committed.
 - Transcript folder renamed: `Rust School /` → `rust-school/`.
-- Startup READMEs added to `weblayout/` and `scoping-buddy/`.
-- `ENGINEERING-HANDOFF.md` fully rewritten with new architecture, build plan status, template inventory.
+- `ENGINEERING-HANDOFF.md` fully rewritten.
 
 **Done previously (Session 6):**
 - Two-course structure clarified — Rust School (Sessions 1–4, class recordings) vs Learning Rust for Solana (17-lesson YouTube course). Separate Notion sections, separate pipelines.
@@ -254,19 +263,15 @@ Once tables exist and intake form is confirmed working → archive this DB page.
 
 **Next session — start here (in order):**
 
-Build plan: `docs/superpowers/plans/2026-05-19-architecture-pipeline-build.md` — 9 phases with checkbox tasks.
+All 9 build plan phases complete. Repo is now in new Mintlify-based architecture.
 
-| # | Task | Owner | Phase |
+| # | Task | Owner | Blocks |
 |---|---|---|---|
-| 1 | Run Phase 1 — create `docs/`, `content/`, transcript folders | Claude | 1 |
-| 2 | Run Phase 2 — update 2 existing templates to MDX | Claude | 2 |
-| 3 | Run Phase 3 — write 5 new templates | Claude | 3 |
-| 4 | Run Phase 4 — populate Rust School docs (4 sessions × 3 pages) | Claude | 4 |
-| 5 | Run Phase 5 — write landing pages for all courses | Claude | 5 |
-| 6 | Run Phase 6 — build generate.mjs + fix intake form for text sources | Claude | 6 |
-| 7 | Run Phase 7 — Mintlify setup (mint.json + local test) | Claude | 7 |
-| 8 | Push Supabase schema when ready | **You** | Unblocks DB |
-| 9 | Get Google Drive transcripts for Rust School Sessions 2, 3, 4 | **You** | Unblocks lessons |
+| 1 | Install Mintlify CLI + test locally: `npm install -g mintlify && mintlify dev` | **You** | Study layer live |
+| 2 | Connect Mintlify to GitHub repo (mintlify.com → New project → point to `docs/`) | **You** | Public study site |
+| 3 | Push Supabase schema: `npx supabase login` → link → `npx supabase db push` | **You** | Intake form → DB |
+| 4 | Get Google Drive transcripts for Rust School Sessions 2, 3, 4 → paste to `pipeline/transcripts/rust-school/` | **You** | lesson.mdx for sessions 2–4 |
+| 5 | Once transcripts exist: `node pipeline/generate.mjs --transcript ... --template lesson --course rust-school --session 2` | Claude | lesson.mdx per session |
 
 **Hard rule — pipeline gate:**
 No content without transcript. No lesson without approved previous lesson.

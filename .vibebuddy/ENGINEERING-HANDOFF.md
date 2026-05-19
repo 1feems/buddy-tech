@@ -2,22 +2,32 @@
 
 ## Summary
 
-Architecture redesign approved and planned (Session 7, 2026-05-19). Moving from Notion-based lessons to GitHub repo + Mintlify study site. Pipeline is now course-agnostic and multi-output. `docs/` folder is the new study layer — Mintlify reads from it. Two courses running: Rust School (4 sessions) and Learning Rust for Solana (17 lessons). Build plan written — 9 phases with checkbox tasks.
+Architecture redesign complete (Session 8, 2026-05-19). All 9 build plan phases executed. Repo is now in Mintlify-based architecture — `docs/` is the study layer, Mintlify reads from GitHub. Pipeline is course-agnostic and multi-output: one transcript → lesson, YouTube script, Instagram, article via `generate.mjs`. Rust School sessions 1–4 have landing + exercise pages. Session 1 also has lesson.mdx from transcript. Sessions 2–4 lesson.mdx awaits transcripts.
 
 ---
 
 ## Completed
 
+### Session 8 (2026-05-19) — All 9 build plan phases done
+
+- **Phase 1** — `docs/`, `content/`, `pipeline/transcripts/` folders + `.gitkeep` files
+- **Phase 2** — `templates/lesson-synthesis.mdx` + `templates/lesson-landing.mdx` updated to MDX
+- **Phase 3** — 5 new templates: `exercise.mdx`, `source-viewer.mdx`, `youtube-script.md`, `instagram.md`, `article.md`
+- **Phase 4** — Rust School sessions 1–4: `index.mdx` + `exercise.mdx` per session. Session 1 also has `lesson.mdx`.
+- **Phase 5** — Landing pages: `docs/learn-rust/index.mdx`, `docs/learn-rust/rust-school/index.mdx`, `docs/learn-rust/rust-solana/index.mdx`, `docs/ai/index.mdx`, `docs/ai/ai-tooling/index.mdx`
+- **Phase 6** — `pipeline/generate.mjs` built. Intake form `transcript_status` fixed for text sources (N/A not "Not Pulled").
+- **Phase 7** — `mint.json` written with full nav config.
+- **Phase 8** — `ARCHITECTURE.md` fully rewritten for new architecture.
+- **Phase 9** — HANDOFF.md + this file updated.
+
 ### Session 7 (2026-05-19)
 
 - Architecture redesign spec written — `docs/superpowers/specs/2026-05-19-architecture-pipeline-redesign.md`
 - Build plan written — `docs/superpowers/plans/2026-05-19-architecture-pipeline-build.md`
-- `ARCHITECTURE.md` created at root — old Notion-based version, will be rewritten in Phase 8 of plan
 - `pipeline/PIPELINE.md` written — 5 pipeline stages, two transcript paths, multi-output
 - `pipeline/pull-transcript.mjs` committed (was untracked)
 - `pipeline/transcripts/rust-school/` — renamed from `Rust School /` (trailing space removed)
-- `weblayout/README.md` + `scoping-buddy/README.md` — startup docs added (checklist item 8 done)
-- `docs/superpowers/` folder created for specs and plans
+- `weblayout/README.md` + `scoping-buddy/README.md` — startup docs added
 - Scoping-buddy description corrected — reads HANDOFF.md + ENGINEERING-HANDOFF.md, not Notion Kanban
 
 ### Session 6 (2026-05-19)
@@ -105,15 +115,15 @@ Full plan: `docs/superpowers/plans/2026-05-19-architecture-pipeline-build.md`
 
 | Phase | Task | Status |
 |---|---|---|
-| 1 | Create docs/ + content/ + pipeline/transcripts/ folders | ⬜ |
-| 2 | Update 2 existing templates (lesson-synthesis, lesson-landing) | ⬜ |
-| 3 | Write 5 new templates (exercise, source-viewer, YT script, Instagram, article) | ⬜ |
-| 4 | Populate Rust School docs (4 sessions × 3 pages from existing content) | ⬜ |
-| 5 | Write landing pages (learn-rust, rust-school, rust-solana, ai, ai-tooling) | ⬜ |
-| 6 | Build generate.mjs + fix intake form transcript_status for text sources | ⬜ |
-| 7 | Mintlify setup — mint.json + test locally | ⬜ |
-| 8 | Rewrite ARCHITECTURE.md | ⬜ |
-| 9 | Update HANDOFF.md + ENGINEERING-HANDOFF.md | ⬜ (this file) |
+| 1 | Create docs/ + content/ + pipeline/transcripts/ folders | ✅ |
+| 2 | Update 2 existing templates (lesson-synthesis, lesson-landing) | ✅ |
+| 3 | Write 5 new templates (exercise, source-viewer, YT script, Instagram, article) | ✅ |
+| 4 | Populate Rust School docs (4 sessions × 3 pages from existing content) | ✅ |
+| 5 | Write landing pages (learn-rust, rust-school, rust-solana, ai, ai-tooling) | ✅ |
+| 6 | Build generate.mjs + fix intake form transcript_status for text sources | ✅ |
+| 7 | Mintlify setup — mint.json + test locally | ✅ mint.json done. CLI install pending (user action). |
+| 8 | Rewrite ARCHITECTURE.md | ✅ |
+| 9 | Update HANDOFF.md + ENGINEERING-HANDOFF.md | ✅ |
 
 ---
 
@@ -121,13 +131,13 @@ Full plan: `docs/superpowers/plans/2026-05-19-architecture-pipeline-build.md`
 
 | # | Template | File | Status |
 |---|---|---|---|
-| 1 | Session Landing | `templates/lesson-landing.mdx` | Partial — update LESSON-PLAN-TEMPLATE.md |
-| 2 | Lesson Synthesis | `templates/lesson-synthesis.mdx` | Partial — update LESSON-TEMPLATE.md |
-| 3 | Exercise Page | `templates/exercise.mdx` | Missing |
-| 4 | Source Viewer | `templates/source-viewer.mdx` | Missing |
-| 5 | YouTube Script | `templates/youtube-script.md` | Missing |
-| 6 | Instagram | `templates/instagram.md` | Missing |
-| 7 | Article | `templates/article.md` | Missing |
+| 1 | Session Landing | `templates/lesson-landing.mdx` | ✅ |
+| 2 | Lesson Synthesis | `templates/lesson-synthesis.mdx` | ✅ |
+| 3 | Exercise Page | `templates/exercise.mdx` | ✅ |
+| 4 | Source Viewer | `templates/source-viewer.mdx` | ✅ |
+| 5 | YouTube Script | `templates/youtube-script.md` | ✅ |
+| 6 | Instagram | `templates/instagram.md` | ✅ |
+| 7 | Article | `templates/article.md` | ✅ |
 
 **Voice (all templates):** 10th grade reading level. Smart friend over coffee. No jargon without defining it. Concept → Analogy → Code → Why it matters for Solana.
 
@@ -138,10 +148,10 @@ Full plan: `docs/superpowers/plans/2026-05-19-architecture-pipeline-build.md`
 ### Rust School
 | Session | Transcript | Docs pages | Status |
 |---|---|---|---|
-| Session 1 — Intro to Rust | ✅ `session-1-transcript.txt` | ⬜ To build in Phase 4 | Ready to build |
-| Session 2 — Rust Basics | ⬜ Pending | ⬜ Stub only | Blocked on transcript |
-| Session 3 — Ownership | ⬜ Pending | ⬜ Stub only | Blocked on transcript |
-| Session 4 — Collections | ⬜ Pending | ⬜ Stub only | Blocked on transcript |
+| Session 1 — Intro to Rust | ✅ `session-1-transcript.txt` | ✅ index + lesson + exercise | Done |
+| Session 2 — Rust Basics | ⬜ Pending | ✅ index + exercise | lesson.mdx blocked on transcript |
+| Session 3 — Ownership | ⬜ Pending | ✅ index + exercise | lesson.mdx blocked on transcript |
+| Session 4 — Collections | ⬜ Pending | ✅ index + exercise | lesson.mdx blocked on transcript |
 
 ### Learning Rust for Solana
 | Lesson | Source | Status |
@@ -164,11 +174,11 @@ Full plan: `docs/superpowers/plans/2026-05-19-architecture-pipeline-build.md`
 | File | Purpose |
 |---|---|
 | `HANDOFF.md` | Session state + next steps — read first every session |
-| `ARCHITECTURE.md` | Repo structure (needs rewrite — Phase 8 of plan) |
+| `ARCHITECTURE.md` | Repo structure — fully rewritten for Mintlify architecture |
 | `docs/superpowers/specs/2026-05-19-architecture-pipeline-redesign.md` | Approved design spec |
-| `docs/superpowers/plans/2026-05-19-architecture-pipeline-build.md` | Build plan with checkbox tasks |
+| `docs/superpowers/plans/2026-05-19-architecture-pipeline-build.md` | Build plan (all phases complete) |
 | `pipeline/pull-transcript.mjs` | YouTube → .txt transcript puller |
-| `pipeline/generate.mjs` | transcript + template → output file (TO BUILD) |
+| `pipeline/generate.mjs` | transcript + template → output file ✅ |
 | `pipeline/transcripts/rust-school/` | Rust School raw transcripts |
 | `pipeline/synthesis/` | Synthesis docs |
 | `templates/` | Content templates (7 needed, 2 exist and need updating) |
@@ -192,8 +202,11 @@ node scoping-buddy/server.mjs
 node pipeline/pull-transcript.mjs <youtube-url>
 # Requires: brew install yt-dlp
 
-# Generate content from transcript (Phase 6 — not built yet)
-node pipeline/generate.mjs --input <transcript-file> --template <type> --course <course>
+# Generate content from transcript
+node pipeline/generate.mjs --transcript <path> --template <lesson|youtube-script|instagram|article> --course <rust-school|rust-solana|ai-tooling> [--session <n>] [--title <title>]
+
+# Mintlify preview (install first: npm install -g mintlify)
+mintlify dev
 ```
 
 **Supabase:**
