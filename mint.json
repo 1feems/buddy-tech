@@ -48,6 +48,7 @@
               "group": "Session 2 — Rust Basics",
               "pages": [
                 "docs/learn-rust/rust-school/session-2/index",
+                "docs/learn-rust/rust-school/session-2/lesson",
                 "docs/learn-rust/rust-school/session-2/exercise"
               ]
             },
@@ -55,6 +56,7 @@
               "group": "Session 3 — Ownership & Borrowing",
               "pages": [
                 "docs/learn-rust/rust-school/session-3/index",
+                "docs/learn-rust/rust-school/session-3/lesson",
                 "docs/learn-rust/rust-school/session-3/exercise"
               ]
             },
@@ -62,6 +64,7 @@
               "group": "Session 4 — Collections & Enums",
               "pages": [
                 "docs/learn-rust/rust-school/session-4/index",
+                "docs/learn-rust/rust-school/session-4/lesson",
                 "docs/learn-rust/rust-school/session-4/exercise"
               ]
             }

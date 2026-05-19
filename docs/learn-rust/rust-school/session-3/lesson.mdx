@@ -1,0 +1,121 @@
+---
+title: "Session 3 — Ownership, Borrowing & Memory"
+description: "How Rust manages memory without a garbage collector — written in plain English."
+---
+
+# Session 3 — Ownership, Borrowing & Memory
+
+> **Before you start:** Watch the recording first. This page is your notes from it.
+>
+> **Recording:** https://drive.google.com/file/d/1SgKLgvU9qtFQhkBqTyWHgEG9IR34K-sJ/view?usp=sharing
+
+---
+
+## What this session covered
+
+- Ownership — every value has exactly one owner, and when the owner goes away, the value goes away too
+- Borrowing — lending data to a function without giving it up permanently (`&` and `&mut`)
+- Lifetimes — how long a reference is allowed to exist
+- Stack vs Heap — where data actually lives in memory, and why it matters
+
+---
+
+## Ownership
+
+**What it is:**
+> 📼 Add from recording
+
+**Think of it like:**
+> 📼 Add from recording
+
+**In Rust it looks like:**
+```rust
+let report = String::from("Session 3 report");
+let moved = report;  // ownership transferred to `moved`
+
+// println!("{}", report); // ← compiler error: value was moved
+println!("{}", moved);     // this works
+```
+
+**Why this matters for Solana:**
+Solana programs pass accounts between functions constantly. Ownership rules determine who is responsible for cleaning up data — and prevent bugs where two parts of a program accidentally write to the same account at the same time.
+
+---
+
+## Borrowing
+
+**What it is:**
+> 📼 Add from recording
+
+**Think of it like:**
+> 📼 Add from recording
+
+**In Rust it looks like:**
+```rust
+fn append_signature(report: &mut String) {
+    report.push_str(" — signed");
+}
+
+let mut report = String::from("Session 3 report");
+append_signature(&mut report);  // lend it — we get it back after
+println!("{}", report);          // prints: Session 3 report — signed
+```
+
+**Why this matters for Solana:**
+Solana accounts are passed by reference into instruction handlers. The program borrows them, reads or writes, and hands them back. Understanding `&mut` is understanding how Solana modifies account data.
+
+---
+
+## Stack vs Heap
+
+**What it is:**
+> 📼 Add from recording
+
+**Think of it like:**
+> 📼 Add from recording
+
+**In Rust it looks like:**
+```rust
+let x = 5;                        // stack — fixed size, fast
+let s = String::from("hello");    // heap — can grow, owned pointer on stack
+```
+
+**Why this matters for Solana:**
+Solana programs run in a constrained environment with limited stack space. Knowing what lives on the stack vs the heap helps you understand why Solana programs are careful about allocating large data structures.
+
+---
+
+## How These Connect
+
+Ownership says who is responsible for data. Borrowing lets you use data without taking responsibility for it. Stack vs Heap explains where data actually lives. Together, these three ideas are how Rust gives you low-level control without letting you make the class of mistakes — dangling pointers, double frees, data races — that break programs in C and C++.
+
+---
+
+## Homework — Safe Data Transfer Program
+
+This is the hands-on work from Session 3. Build it step by step.
+
+**Goal:** Pass data between functions using ownership and borrowing. See what the compiler says when you break the rules.
+
+1. Declare a `String` called `report` with any text value.
+2. Write a function `append_signature` that takes `&mut String` and adds `" — signed"` using `.push_str()`.
+3. Call it with `&mut report`, then print `report`. Should print your text + `" — signed"`.
+4. Try creating two `&mut` references at the same time. Read the compiler error.
+5. Write a function that takes ownership of a `String` (not a reference). Call it. Then try to use the original variable. Read the error.
+
+---
+
+## Challenge Exercises
+
+These are harder. Try them after the homework.
+
+- **Mutable borrow in-place:** Write `fn append_signature(report: &mut String)` that adds `" — signed"` to the end. What happens if you try to call it twice on the same string without releasing the borrow in between?
+- **Two mutable references:** Try creating two `&mut` references to the same `String` at the same time. What error do you get? Why does Rust stop you?
+- **Pass by value:** Refactor one of your functions to take ownership (`String` instead of `&mut String`). What breaks? What do you have to change?
+- **Dangling reference:** Write a function that creates a `String` inside it and tries to return a `&str` pointing to that local value. What does the compiler say?
+
+---
+
+## Summary
+
+> Ownership is Rust's core idea — every value has one owner, you can lend it out temporarily with `&` and `&mut`, and when the owner is done, Rust cleans it up automatically. No garbage collector needed.

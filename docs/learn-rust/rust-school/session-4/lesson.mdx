@@ -1,0 +1,159 @@
+---
+title: "Session 4 — Collections, Enums & Error Handling"
+description: "How Rust stores lists, models different states, and handles things that go wrong — written in plain English."
+---
+
+# Session 4 — Collections, Enums & Error Handling
+
+> **Before you start:** Watch the recording first. This page is your notes from it.
+>
+> **Recording:** https://drive.google.com/file/d/1lEWFvHlaUxhzTcLFQje7kCbM6dkQ6KeN/view?usp=sharing
+
+---
+
+## What this session covered
+
+- `String` vs `&str` — when to own a string and when to borrow one
+- `Vec<T>` — a list that can grow and shrink
+- `HashMap` — a lookup table: give it a key, get back a value
+- Enums — a type that can be one of several named states
+- `Option` — a value that might or might not be there
+- `Result` — a value that either worked or failed, with a reason why
+
+---
+
+## `String` vs `&str`
+
+**What it is:**
+> 📼 Add from recording
+
+**Think of it like:**
+> 📼 Add from recording
+
+**In Rust it looks like:**
+```rust
+let borrowed: &str = "hello";          // fixed text, borrowed — lives in the program binary
+let owned: String = String::from("hello");  // owned, can grow and change
+let also_owned = "hello".to_string();   // same thing, different syntax
+```
+
+**Why this matters for Solana:**
+Account labels, instruction names, and error messages in Solana programs often use `&str` for fixed text and `String` when text needs to be built at runtime. Knowing which one to reach for saves a lot of compiler errors.
+
+---
+
+## `Vec<T>` — Lists
+
+**What it is:**
+> 📼 Add from recording
+
+**Think of it like:**
+> 📼 Add from recording
+
+**In Rust it looks like:**
+```rust
+let mut wallets: Vec<String> = Vec::new();
+wallets.push(String::from("Alice"));
+wallets.push(String::from("Bob"));
+
+for wallet in &wallets {
+    println!("{}", wallet);
+}
+```
+
+**Why this matters for Solana:**
+Solana programs often process multiple accounts in one instruction. Those accounts arrive as a list — typically a `Vec` or a slice. Iterating over a `Vec` is how you handle each one.
+
+---
+
+## `HashMap` — Lookup Tables
+
+**What it is:**
+> 📼 Add from recording
+
+**Think of it like:**
+> 📼 Add from recording
+
+**In Rust it looks like:**
+```rust
+use std::collections::HashMap;
+
+let mut balances: HashMap<String, u64> = HashMap::new();
+balances.insert(String::from("Alice"), 5000);
+balances.insert(String::from("Bob"), 3000);
+
+let alice = balances.get("Alice");  // returns Option<&u64>
+```
+
+**Why this matters for Solana:**
+Tracking balances, mapping addresses to data, looking up instruction handlers by name — all of these are HashMap patterns. You'll see them in Solana programs and in the tooling around them.
+
+---
+
+## Enums
+
+**What it is:**
+> 📼 Add from recording
+
+**Think of it like:**
+> 📼 Add from recording
+
+**In Rust it looks like:**
+```rust
+#[derive(Debug)]
+enum TransactionStatus {
+    Confirmed,
+    Pending,
+    Failed,
+}
+
+let status = TransactionStatus::Confirmed;
+match status {
+    TransactionStatus::Confirmed => println!("Went through."),
+    TransactionStatus::Pending   => println!("Still waiting."),
+    TransactionStatus::Failed    => println!("Something went wrong."),
+}
+```
+
+**Why this matters for Solana:**
+Solana programs use enums to represent instruction types — a single enum value tells the program which action to take. `match` on that enum is how programs route logic.
+
+---
+
+## `Option` and `Result`
+
+**What it is:**
+> 📼 Add from recording
+
+**Think of it like:**
+> 📼 Add from recording
+
+**In Rust it looks like:**
+```rust
+// Option — value might not be there
+let balance = balances.get("Carol");  // returns Option<&u64>
+match balance {
+    Some(amount) => println!("Balance: {}", amount),
+    None         => println!("Wallet not found"),
+}
+
+// Result — might succeed or fail
+fn parse_amount(input: &str) -> Result<u64, String> {
+    input.parse::<u64>().map_err(|e| e.to_string())
+}
+```
+
+**Why this matters for Solana:**
+Every Solana instruction handler returns a `Result`. If something goes wrong — wrong account, wrong amount, missing data — you return an error. `Option` and `Result` are how Rust programs handle failure without crashing.
+
+---
+
+## How These Connect
+
+`Vec` and `HashMap` store groups of data. Enums name the states that data can be in. `Option` and `Result` handle the cases where data might be missing or something might go wrong. Together, these tools let you write programs that model the real world — multiple wallets, different transaction states, operations that can fail — without writing code that crashes when something unexpected happens.
+
+---
+
+## Summary
+
+> Rust doesn't have `null` — it has `Option`. It doesn't have exceptions — it has `Result`. These aren't just different syntax; they force you to decide what happens when something goes wrong before your program ever runs.

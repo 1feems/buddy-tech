@@ -1,0 +1,113 @@
+---
+title: "Session 2 — Rust Basics"
+description: "Variables, loops, functions, and data types — written in plain English."
+---
+
+# Session 2 — Rust Basics
+
+> **Before you start:** Watch the recording first. This page is your notes from it.
+>
+> **Recording:** https://drive.google.com/file/d/1jWbTlXqF8Z_VzeLJGISgqRaxj_aFt4dx/view?usp=sharing
+
+---
+
+## What this session covered
+
+- Variables and `mut` — what they are and why Rust makes them immutable by default
+- Loops — `loop`, `while`, and `for`, and when to use each
+- Functions — how to write one, how to pass data in, how to get data back
+- Data types — `i32`, `u64`, `bool`, `String`, `&str` — what each one is for
+
+---
+
+## Variables and `mut`
+
+**What it is:**
+> 📼 Add from recording
+
+**Think of it like:**
+> 📼 Add from recording
+
+**In Rust it looks like:**
+```rust
+let balance = 1000;        // immutable — can't change this
+let mut balance = 1000;    // mutable — now we can change it
+balance = 1500;
+```
+
+**Why this matters for Solana:**
+Solana accounts hold data. Understanding what can and can't change — and being explicit about it — is exactly how Solana programs protect account state.
+
+---
+
+## Loops
+
+**What it is:**
+> 📼 Add from recording
+
+**Think of it like:**
+> 📼 Add from recording
+
+**In Rust it looks like:**
+```rust
+for i in 0..3 {
+    println!("Round {}", i);
+}
+```
+
+**Why this matters for Solana:**
+Solana programs often iterate over a list of accounts or instructions. Knowing how to loop safely — and when to stop — matters for every instruction handler.
+
+---
+
+## Functions
+
+**What it is:**
+> 📼 Add from recording
+
+**Think of it like:**
+> 📼 Add from recording
+
+**In Rust it looks like:**
+```rust
+fn print_balance(amount: u64) {
+    println!("Balance: {}", amount);
+}
+```
+
+**Why this matters for Solana:**
+Every Solana instruction is handled by a function. Getting comfortable writing typed functions now means reading program code later will feel familiar.
+
+---
+
+## Data Types
+
+**What it is:**
+> 📼 Add from recording
+
+**Think of it like:**
+> 📼 Add from recording
+
+**In Rust it looks like:**
+```rust
+let count: i32 = -5;          // signed integer — can be negative
+let lamports: u64 = 1000000;  // unsigned — always positive (SOL amounts)
+let is_active: bool = true;
+let name: &str = "Alice";     // borrowed text — fixed, doesn't own the data
+let label: String = String::from("Alice");  // owned text — can grow and change
+```
+
+**Why this matters for Solana:**
+SOL amounts are stored as `u64` (lamports — millionths of a SOL). Using the wrong type — like `i32` — could allow negative balances. The type tells Rust what's allowed before your program even runs.
+
+---
+
+## How These Connect
+
+Variables hold data. Types tell Rust what kind of data is allowed. Functions move that data around and do something with it. Loops let you repeat that process. These four things are the skeleton of every Rust program — and every Solana instruction handler uses all of them.
+
+---
+
+## Summary
+
+> Types are Rust's way of making promises — a `u64` can never go negative, a `bool` can only be true or false — and the compiler enforces those promises before anything runs.
