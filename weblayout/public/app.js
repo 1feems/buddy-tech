@@ -57,7 +57,7 @@ function collectRows() {
       what_is_it:    row.querySelector("[data-field='whatIsIt']").value.trim() || null,
       content_tags:  Array.from(row.querySelectorAll("[data-field='content']:checked")).map(el => el.value),
       notes:         row.querySelector("[data-field='notes']").value.trim() || null,
-      transcript_status: "Not Pulled",
+      transcript_status: row.querySelector("[data-field='type']").value === "YouTube Video" ? "Not Pulled" : "N/A",
     });
   });
   return rows;
