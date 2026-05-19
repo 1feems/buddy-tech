@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sources — Buddy Tech</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f7f7f5; color: #1a1a1a; padding: 40px 24px; }
+    h1 { font-size: 28px; font-weight: 700; margin-bottom: 6px; }
+    .subtitle { font-size: 14px; color: #888; margin-bottom: 28px; }
+    .table-wrap { overflow-x: auto; border-radius: 8px; border: 1px solid #e3e3e0; background: #fff; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    thead { background: #f1f1ef; }
+    thead th { padding: 10px 14px; text-align: left; font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: #666; border-bottom: 1px solid #e3e3e0; white-space: nowrap; }
+    tbody tr { border-bottom: 1px solid #f0f0ee; transition: background 0.1s; }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: #fafaf8; }
+    td { padding: 10px 14px; vertical-align: top; }
+    td.url a { color: #2383e2; text-decoration: none; font-size: 12px; word-break: break-all; }
+    td.url a:hover { text-decoration: underline; }
+    td.title { font-weight: 500; min-width: 200px; }
+    td.lesson { white-space: nowrap; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 500; }
+    .badge.not-pulled { background: #f4f4f4; color: #888; }
+    .badge.pulled { background: #e3f5e1; color: #2d7a2d; }
+    .badge.failed { background: #fde8e8; color: #c0392b; }
+    .badge.course-rust { background: #fdebd0; color: #a04000; }
+    .badge.course-ai { background: #e8e4f5; color: #5b2fa0; }
+    .empty { color: #bbb; font-style: italic; }
+    .counter { font-size: 13px; color: #888; margin-bottom: 12px; }
+  </style>
+</head>
+<body>
+
+  <h1>📚 Sources</h1>
+  <p class="subtitle">Local preview — review before pushing to Notion or committing to git.</p>
+
+  <p class="counter" id="counter"></p>
+
+  <div class="table-wrap">
+    <table id="sources-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Title</th>
+          <th>URL</th>
+          <th>Type</th>
+          <th>Course</th>
+          <th>Lesson</th>
+          <th>What is it</th>
+          <th>Notes</th>
+          <th>Transcript</th>
+        </tr>
+      </thead>
+      <tbody id="tbody">
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    const sources = [
+      // ── paste new rows here ──────────────────────────────────────────
+      // { title, url, type, course, lesson, what_is_it, notes, transcript_status }
+    ];
+
+    const tbody = document.getElementById('tbody');
+    const counter = document.getElementById('counter');
+
+    function badge(text, type) {
+      const cls = type === 'transcript'
+        ? (text === 'Pulled' ? 'pulled' : text === 'Failed' ? 'failed' : 'not-pulled')
+        : text && text.includes('Rust') ? 'course-rust' : 'course-ai';
+      return `<span class="badge ${cls}">${text || '—'}</span>`;
+    }
+
+    if (sources.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="9" style="text-align:center;padding:32px;color:#aaa;">No sources yet — add rows to the sources array above.</td></tr>`;
+      counter.textContent = '0 sources';
+    } else {
+      sources.forEach((s, i) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td style="color:#aaa;font-size:12px;">${i + 1}</td>
+          <td class="title">${s.title || '<span class="empty">untitled</span>'}</td>
+          <td class="url">${s.url ? `<a href="${s.url}" target="_blank">${s.url}</a>` : '<span class="empty">—</span>'}</td>
+          <td>${s.type || '—'}</td>
+          <td>${badge(s.course, 'course')}</td>
+          <td class="lesson">${s.lesson || '<span class="empty">—</span>'}</td>
+          <td style="max-width:220px;">${s.what_is_it || '<span class="empty">—</span>'}</td>
+          <td style="max-width:180px;">${s.notes || '<span class="empty">—</span>'}</td>
+          <td>${badge(s.transcript_status, 'transcript')}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+      counter.textContent = `${sources.length} source${sources.length !== 1 ? 's' : ''}`;
+    }
+  </script>
+
+</body>
+</html>

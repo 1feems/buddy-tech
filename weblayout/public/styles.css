@@ -275,3 +275,72 @@ td select:focus {
   color: var(--muted);
 }
 .submit-hint strong { color: var(--ink); }
+
+/* Review panel */
+.review-panel { margin-top: 20px; }
+.review-panel.hidden { display: none; }
+.review-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.review-header h2 { margin: 0; font-size: 18px; }
+.submit-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+/* Sources section */
+.sources-section {
+  margin-top: 40px;
+}
+
+.sources-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.sources-header h2 {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.source-count {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--muted);
+  margin-left: 6px;
+}
+
+.empty-row {
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  padding: 24px !important;
+  font-style: italic;
+}
+
+.num { color: var(--muted); font-size: 12px; width: 32px; }
+.src-title { font-weight: 500; min-width: 160px; }
+.src-url a { color: #2383e2; text-decoration: none; font-size: 12px; word-break: break-all; }
+.src-url a:hover { text-decoration: underline; }
+.src-what { max-width: 220px; font-size: 13px; color: var(--muted); }
+.empty { color: #bbb; font-style: italic; }
+
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.badge.not-pulled { background: #f4f4f4; color: #888; }
+.badge.pulled { background: #e3f5e1; color: #2d7a2d; }
+.badge.failed { background: #fde8e8; color: #c0392b; }

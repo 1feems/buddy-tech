@@ -1,7 +1,6 @@
-const SUPABASE_URL = "https://sjpocroqycxdcwunuxch.supabase.co";
-const SUPABASE_KEY = "sb_publishable_wQiZcW0nuUFXNqdXKokVdA_FDmCiW0W";
+const API_URL = "http://127.0.0.1:4322/api/sources";
 
-const RUST_LESSONS = ["Lesson 1","Lesson 2","Lesson 3","Lesson 4","Lesson 5","Lesson 6","Lesson 7","Lesson 8","Lesson 9","Lesson 10","Lesson 11","Lesson 12","Lesson 13","Lesson 14","Lesson 15","Lesson 16","General"];
+const RUST_LESSONS = ["Lesson 1","Lesson 2","Lesson 3","Lesson 4","Lesson 5","Lesson 6","Lesson 7","Lesson 8","Lesson 9","Lesson 10","Lesson 11","Lesson 12","Lesson 13","Lesson 14","Lesson 15","Lesson 16","Lesson 17","General"];
 const TYPES        = ["YouTube Video","Article","X Post","PDF"];
 const COURSES      = ["Rust + Solana","AI Tooling"];
 const CONTENT_OPTS = ["Lesson Plan","Explainer","Exercise","Term Library"];
@@ -64,40 +63,54 @@ function collectRows() {
   return rows;
 }
 
+function showReview() {
+  const rows = collectRows();
+  const msgEl = document.getElementById("copyMsg");
+  if (!rows.length) { setMsg(msgEl, "Add at least one URL first.", "error"); return; }
+
+  document.getElementById("reviewCount").textContent = `${rows.length} row${rows.length !== 1 ? "s" : ""}`;
+  document.getElementById("reviewBody").innerHTML = rows.map((s, i) => `
+    <tr>
+      <td class="num">${i + 1}</td>
+      <td class="src-title">${s.title || '<span class="empty">—</span>'}</td>
+      <td class="src-url">${s.url ? `<a href="${s.url}" target="_blank">${s.url.replace(/https?:\/\/(www\.)?/, "")}</a>` : "—"}</td>
+      <td>${s.course || "—"}</td>
+      <td>${s.lesson || "—"}</td>
+      <td class="src-what">${s.what_is_it || '<span class="empty">—</span>'}</td>
+      <td>${s.notes || '<span class="empty">—</span>'}</td>
+    </tr>`).join("");
+
+  document.querySelector(".table-wrap").style.display = "none";
+  document.querySelector(".footer-bar").style.display = "none";
+  document.getElementById("reviewPanel").classList.remove("hidden");
+}
+
 async function submit() {
   const rows = collectRows();
   const msgEl = document.getElementById("copyMsg");
-
-  if (!rows.length) {
-    setMsg(msgEl, "Add at least one URL first.", "error");
-    return;
-  }
-
   setMsg(msgEl, `Saving ${rows.length} link${rows.length === 1 ? "" : "s"}…`, "");
-
   try {
-    const res = await fetch(`${SUPABASE_URL}/rest/v1/sources`, {
+    const res = await fetch(API_URL, {
       method: "POST",
-      headers: {
-        "apikey": SUPABASE_KEY,
-        "Authorization": `Bearer ${SUPABASE_KEY}`,
-        "Content-Type": "application/json",
-        "Prefer": "return=minimal",
-      },
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify(rows),
     });
-
-    if (!res.ok) {
-      const err = await res.text();
-      setMsg(msgEl, `Error ${res.status}: ${err}`, "error");
-      return;
-    }
-
-    setMsg(msgEl, `✓ ${rows.length} link${rows.length === 1 ? "" : "s"} saved to Supabase.`, "");
+    if (!res.ok) { setMsg(msgEl, `Error ${res.status}`, "error"); return; }
+    setMsg(msgEl, `✓ ${rows.length} link${rows.length === 1 ? "" : "s"} saved.`, "");
     clearSubmittedRows();
+    document.querySelector(".table-wrap").style.display = "";
+    document.querySelector(".footer-bar").style.display = "";
+    document.getElementById("reviewPanel").classList.add("hidden");
+    loadSources();
   } catch (e) {
     setMsg(msgEl, `Network error: ${e.message}`, "error");
   }
+}
+
+function editBack() {
+  document.querySelector(".table-wrap").style.display = "";
+  document.querySelector(".footer-bar").style.display = "";
+  document.getElementById("reviewPanel").classList.add("hidden");
 }
 
 function setMsg(el, text, cls) {
@@ -117,6 +130,32 @@ function clearSubmittedRows() {
   for (let i = 0; i < 3; i++) addRow();
 }
 
+// Auto-fetch YouTube title on URL paste
+document.getElementById("tableBody").addEventListener("change", async e => {
+  const input = e.target.closest("[data-field='url']");
+  if (!input) return;
+  const url = input.value.trim();
+  if (!url.includes("youtube.com") && !url.includes("youtu.be")) return;
+  const row = input.closest("tr");
+  const titleInput = row.querySelector("[data-field='title']");
+  const typeSelect = row.querySelector("[data-field='type']");
+  if (titleInput.value.trim()) return; // don't overwrite if already filled
+  titleInput.placeholder = "fetching…";
+  try {
+    const res = await fetch(`/api/youtube-meta?url=${encodeURIComponent(url)}`);
+    const data = await res.json();
+    if (data.title) {
+      titleInput.value = data.title;
+      if (typeSelect) typeSelect.value = "YouTube Video";
+      const whatInput = row.querySelector("[data-field='whatIsIt']");
+      if (whatInput && !whatInput.value.trim() && data.description) {
+        whatInput.value = data.description.slice(0, 120);
+      }
+    }
+  } catch {}
+  titleInput.placeholder = "optional";
+});
+
 // Events
 document.getElementById("tableBody").addEventListener("click", e => {
   const btn = e.target.closest("[data-del]");
@@ -126,7 +165,38 @@ document.getElementById("tableBody").addEventListener("click", e => {
 });
 
 ["addRowBtn","addRowBtn2"].forEach(id => document.getElementById(id).addEventListener("click", addRow));
-["copyBtn","copyBtn2"].forEach(id => document.getElementById(id).addEventListener("click", submit));
+document.getElementById("reviewBtn").addEventListener("click", showReview);
+document.getElementById("submitBtn").addEventListener("click", submit);
+document.getElementById("editBtn").addEventListener("click", editBack);
+
+// Sources table
+async function loadSources() {
+  try {
+    const res = await fetch("/api/sources");
+    const { sources } = await res.json();
+    const tbody = document.getElementById("sourcesBody");
+    const count = document.getElementById("sourceCount");
+    if (!sources.length) {
+      tbody.innerHTML = `<tr><td colspan="7" class="empty-row">No sources yet.</td></tr>`;
+      count.textContent = "";
+      return;
+    }
+    count.textContent = `(${sources.length})`;
+    tbody.innerHTML = sources.map((s, i) => `
+      <tr>
+        <td class="num">${i + 1}</td>
+        <td class="src-title">${s.title || '<span class="empty">—</span>'}</td>
+        <td class="src-url">${s.url ? `<a href="${s.url}" target="_blank">${s.url.replace(/https?:\/\/(www\.)?/, "")}</a>` : "—"}</td>
+        <td>${s.course || "—"}</td>
+        <td>${s.lesson || "—"}</td>
+        <td class="src-what">${s.what_is_it || '<span class="empty">—</span>'}</td>
+        <td><span class="badge ${s.transcript_status === "Pulled" ? "pulled" : s.transcript_status === "Failed" ? "failed" : "not-pulled"}">${s.transcript_status || "Not Pulled"}</span></td>
+      </tr>`).join("");
+  } catch {}
+}
+
+document.getElementById("refreshBtn").addEventListener("click", loadSources);
 
 // Start with 5 rows
 for (let i = 0; i < 5; i++) addRow();
+loadSources();

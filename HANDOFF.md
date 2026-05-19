@@ -17,7 +17,13 @@
 
 > **Data layer is Supabase, not Notion.** Notion Sources DB is being retired. See Supabase Schema section.
 
-**Key rule:** Lessons 1–16 are **theme buckets**, not a sequence. Drop content into whichever theme it fits. Study in any order.
+**Two parallel courses running simultaneously:**
+- 🏫 **Rust School** — community class, Sessions 1–4, Google Drive recordings. Pages live under Rust School in Notion.
+- 🦀 **Learning Rust for Solana** — structured 17-lesson YouTube-based course. Pages live under Learning Rust for Solana in Notion.
+
+Sources feed both. Transcripts unlock content for both. They are separate — do not mix them up.
+
+**Key rule:** Lessons 1–17 are **theme buckets**, not a strict sequence. Drop content into whichever lesson it fits.
 
 **Two subjects:**
 - 🦀 Rust + Solana — lectures, tutorials, fundamentals
@@ -53,13 +59,33 @@ Buddy Tech
 │   ├── PRD — Product Requirements
 │   ├── Design Doc — System Architecture
 │   ├── Architecture — Roles & Workflow
-│   └── Session Recaps
+│   ├── Session Recaps
+│   └── 🗄️ _archive              Stale pages moved here
 ├── 🦀 Learning Rust for Solana
-│   ├── Phase 1 — Rust Fundamentals
-│   │   └── Lesson 1 — Setup + Variables  (shell, content pending)
-│   ├── Production Board         Kanban — 16 theme slots
-│   ├── YouTube Link Portal      All 16 video links
-│   └── Rust + Solana — Sources  Source DB
+│   ├── 📝 Source Template       Generic — applies to any course
+│   ├── 📚 Class Template        Generic — applies to any course
+│   ├── Phase 1 — Rust Fundamentals (Lessons 1–8)
+│   ├── Lesson 1 — Setup + Variables  (shell, content pending)
+│   ├── Production Board         Kanban — 17 lesson slots
+│   ├── YouTube Link Portal      Lesson YouTube links (pending from user)
+│   ├── Rust + Solana — Sources  Source DB
+│   └── 🏫 Rust School
+│       ├── Session 1 — Introduction to Rust  ✅ pages built, transcript ✅
+│       │   ├── Source — Session 1
+│       │   ├── Class — Session 1
+│       │   └── Learning Notes — Session 1
+│       ├── Session 2 — Rust Basics            ⬜ transcript pending
+│       │   ├── Source — Session 2
+│       │   ├── Class — Session 2
+│       │   └── Learning Notes — Session 2
+│       ├── Session 3 — Ownership, Borrowing & Lifetimes  ⬜ transcript pending
+│       │   ├── Source — Session 3
+│       │   ├── Class — Session 3
+│       │   └── Learning Notes — Session 3
+│       └── Session 4 — Collections & Types    ⬜ transcript pending
+│           ├── Source — Session 4
+│           ├── Class — Session 4
+│           └── Learning Notes — Session 4
 └── 🤖 AI Tooling
     ├── ✍️ Articles
     ├── 🎬 Scripts & Output
@@ -74,7 +100,7 @@ All three pages served by the same server: `node weblayout/server.mjs` (port 432
 
 | Tool | Path | URL |
 |---|---|---|
-| Intake Form | `weblayout/public/index.html` | `http://127.0.0.1:4322/index.html` |
+| Intake Form + Sources Preview | `weblayout/public/index.html` | `http://127.0.0.1:4322` — paste URL → auto-fills title/type/description → Review → Submit to CSV |
 | Architecture Diagram | `weblayout/public/architecture.html` | `http://127.0.0.1:4322/architecture.html` |
 | PM View — Roles + Flow | `weblayout/public/roles.html` | `http://127.0.0.1:4322/roles.html` |
 | Architecture Data | `weblayout/public/architecture.json` | Edit JSON → refresh diagram |
@@ -132,9 +158,38 @@ Once tables exist and intake form is confirmed working → archive this DB page.
 
 ---
 
-## Current State (2026-05-19 — Session 4)
+## Current State (2026-05-19 — Session 6)
 
 **Done this session:**
+- Two-course structure clarified — Rust School (Sessions 1–4, class recordings) vs Learning Rust for Solana (17-lesson YouTube course). Separate Notion sections, separate pipelines.
+- Rust School landing page rebuilt — welcome text + sessions table with topic + link per session.
+- Sessions 2, 3, 4 landing pages created in Notion — each with Source, Class, Learning Notes sub-pages. Recording links pre-filled. Content pending transcripts.
+- Templates moved up — 📝 Source Template + 📚 Class Template now live under Learning Rust for Solana (not Rust School). Generic, apply to any course.
+- Lesson order corrected by Rust engineer review — 17 lessons. Ownership moved to Lesson 4 (from 7). Traits added as Lesson 7 (new). Notion progress checklist updated.
+- Stale Notion task pages archived — 3 old task pages moved to 🗄️ _archive under Buddy Tech.
+- Intake form upgraded — YouTube URL auto-fills title, type, and what-is-it via server-side oEmbed + page scrape. Review step added before submit.
+- `sources.html` created — local sources preview page at `http://127.0.0.1:4322/sources.html`.
+- `GET /api/sources` + `/api/youtube-meta` endpoints added to weblayout server.
+- YouTube links for Rust + Solana lessons pending — user will submit Lessons 1 and 2 sources next session via intake form.
+
+**Done previously (Session 5):**
+- `sources.csv` — clean slate, 2 rows (Solana general + Rust school class). Old `youtube-sources.csv` archived.
+- GitHub repo live — private: https://github.com/1feems/buddy-tech. Push at session end.
+- Items 10 + 12 deferred — `supabase db push` and Notion Sources DB retirement parked.
+- Full repo cleanup — `weblayou/` archived, stray files archived, `rust.rtf` moved to `rust/`.
+- `pipeline/` folder — `transcripts/` + `synthesis/` + `SYNTHESIS-TEMPLATE.md`. Tool-agnostic assets.
+- `templates/` folder — `LESSON-TEMPLATE.md`, `LEARNING-GUIDE-TEMPLATE.md`, `PROMPT.md` moved from root.
+- `lessons/rust-school/` folder — local markdown docs for sessions 1–4 written.
+- AI Development Governance added to `CLAUDE.md` + `ENGINEERING-HANDOFF.md`.
+- Intake form fixed — POSTs to local `/api/sources` → writes to `sources.csv`. No Supabase needed until db push.
+- `rust school lessons.rtf` found at root — converted, moved to `rust/`. Outline saved to `pipeline/transcripts/`.
+- Session 1 Notion pages created — parent + 3 sub-pages (Source, Class, Learning Notes) under 🏫 Rust School.
+- Session 1 transcript pasted (Loom) — saved to `pipeline/transcripts/Rust School/session-1-transcript.txt`.
+- Source + Class pages rebuilt using correct templates — LESSON-SUMMARY-TEMPLATE (Source) + LESSON-PLAN-TEMPLATE (Class).
+- Templates saved to `templates/LESSON-SUMMARY-TEMPLATE.md` + `templates/LESSON-PLAN-TEMPLATE.md`. RTF originals archived.
+- Pipeline rule established — **no content without transcript**. INTAKE → STORED → PROCESSED → ORGANIZED → STUDIED.
+
+**Done previously (Session 4):**
 - `kanban-local.md` — local Kanban mirror built. Fetch Notion once per session start, push at end.
 - `COURSE.md` + `OUTLINE.md` merged — OUTLINE.md archived. COURSE.md is canonical (16 lessons, code examples).
 - `CONTEXT.md` folded into HANDOFF.md — archived. HANDOFF.md is now the single source of truth.
@@ -174,7 +229,7 @@ Once tables exist and intake form is confirmed working → archive this DB page.
 - [x] **3. Consolidate YouTube source tracking** — done 2026-05-19. Table removed. Points to `youtube-sources.csv`.
 - [x] **4. Kill duplicate workflow-status** — done 2026-05-18. `scoping-buddy/workflow-status.md` archived.
 - [x] **5. Archive root architecture.html** — done 2026-05-18. Weblayout version is canonical.
-- [ ] **6. Rename rust.rtf** — still at root. Add one-line provenance note at top (which video series). Low priority.
+- [x] **6. Move rust.rtf** — done 2026-05-19. Moved to `rust/rust.rtf` with source PDFs.
 - [x] **7. Create Supabase migration** — done 2026-05-18. `supabase/migrations/20260519000000_init.sql` exists.
 - [ ] **8. Add startup docs** — one-line README in `weblayout/` and `scoping-buddy/` with start command + port. Quick win next session.
 - [x] **9. Initialize git repo** — done 2026-05-19. Initial commit 693ddfd. `.gitignore` in place.
@@ -188,25 +243,25 @@ Once tables exist and intake form is confirmed working → archive this DB page.
 
 | # | Task | Owner | Blocks |
 |---|---|---|---|
-| 1 | ⚡ `npx supabase login` → `link --project-ref sjpocroqycxdcwunuxch` → `db push` | **You** (needs browser) | Everything below |
-| 2 | Verify tables in Supabase dashboard (`sources` + `content` visible) | You + Claude | Confirms item 1 worked |
-| 3 | Test intake form — drop 1 URL, hit Submit, confirm row appears in Supabase | You + Claude | Confirms end-to-end intake |
-| 4 | Checklist item 8 — one-liner README in `weblayout/` and `scoping-buddy/` | Claude | Quick win, 5 min |
-| 5 | Add missing YouTube URLs for Lessons 3, 5, 6 to `youtube-sources.csv` | **You** | Enables Hermes to pull those transcripts |
-| 6 | Pull Lesson 1 transcript (video: `BpPEoZW5IiY`) | Claude | Lesson 1 content |
-| 7 | Write Lesson 1 content → push to Notion | Claude | First lesson live |
-| 8 | Retire Notion Sources DB (checklist item 12) | Claude | Clean workspace |
+| 1 | Start weblayout server: `node weblayout/server.mjs` | **You** | Intake form |
+| 2 | Submit YouTube links for Lessons 1 + 2 via intake form at `http://127.0.0.1:4322` | **You** | Lesson content |
+| 3 | Claude maps sources to lessons + flags Rust School overlap | **Claude** | Lesson pages |
+| 4 | Get Google Drive transcripts for Rust School Sessions 2, 3, 4 — paste into `pipeline/transcripts/Rust School/` | **You** | Sessions 2–4 content |
+| 5 | Read Class — Session 1 in Notion | **You** | Session 1 approval |
+| 6 | Do the install exercise — `rustup`, `cargo new`, `cargo run` | **You** | Session 1 approval |
 
-**What's blocked and why:**
+**Hard rule — pipeline gate:**
+No content without transcript. No lesson without approved previous lesson.
+Pipeline = INTAKE → STORED → PROCESSED → ORGANIZED → STUDIED.
 
-| Item | Blocked by | Who unblocks |
-|---|---|---|
-| Hermes pipeline | Supabase tables don't exist | You — run `supabase db push` |
-| Intake form live | Supabase tables don't exist | You — run `supabase db push` |
-| All lesson content | Hermes hasn't pulled transcripts | Supabase tables first |
-| Notion Sources DB retirement | Supabase intake not confirmed | Items 1–3 above |
+**Session 1 Notion pages:**
+- Parent: https://www.notion.so/3654d68c3567814dab38fc31743b3760
+- Source: https://www.notion.so/3654d68c356781ea99cbf889f1b9636f
+- Class: https://www.notion.so/3654d68c356781f89215f601b8d68aa8
+- Learning Notes: https://www.notion.so/3654d68c356781f59970f0153c5720a9
 
 **Parked (don't touch yet):**
+- `supabase db push` + Notion Sources DB retirement — deferred, not blocking lesson work
 - Instagram caption template
 - YouTube weekly summary template
 - Voice tutor (Phase 4)
@@ -223,8 +278,13 @@ Once tables exist and intake form is confirmed working → archive this DB page.
 
 ---
 
-## YouTube Sources (Phase 1)
+## Sources (Phase 1)
 
-Local reference: `youtube-sources.csv` — do not duplicate here.
-Lessons 1, 2, 4, 7, 8 have URLs. Lessons 3, 5, 6 URLs still missing.
-Once Supabase tables are built, URLs move to `sources` table.
+Local reference: `sources.csv` — do not duplicate here.
+Two sources coming from user:
+1. Solana general — Rust context (link TBD)
+2. Rust school class — personal class link (link TBD)
+
+These two sources feed all 16 lessons. Lesson mapping happens when content is generated from transcripts.
+Columns match Supabase `sources` table schema exactly.
+Once Supabase tables are built, this CSV feeds directly into the DB.

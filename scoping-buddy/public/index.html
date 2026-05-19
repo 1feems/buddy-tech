@@ -7,77 +7,31 @@
     <link rel="stylesheet" href="./styles.css">
   </head>
   <body>
-    <main class="shell">
-      <section class="workspace">
-        <header class="header">
-          <div>
-            <p class="kicker">Tool-independent work brake</p>
-            <h1>Scoping Buddy</h1>
-          </div>
-          <div class="project-switcher">
-            <label for="projectSelect">Project</label>
-            <select id="projectSelect"></select>
-          </div>
-        </header>
+    <main id="stage" aria-label="Scoping Buddy desktop timer">
+      <section class="buddy" aria-label="Current scoped timer">
+        <article class="paper" id="scopeCard" aria-label="Current scope">
+          <p class="empty">Activate Scoping Buddy in chat.</p>
+        </article>
 
-        <section class="panel">
-          <div class="panel-heading">
-            <h2>Start Session</h2>
-            <span id="projectRoot"></span>
-          </div>
+        <section class="timer-shell" aria-label="Session timer">
+          <div class="timer-slot" aria-hidden="true"></div>
+          <div class="brand-plate">scope-o-matic</div>
 
-          <label for="intent">What do you want to work on right now?</label>
-          <textarea id="intent" rows="4" placeholder="Example: I want to generate Lesson 1 without drifting into building the whole app."></textarea>
-
-          <div class="context-row">
-            <label for="contextFile">Context trigger</label>
-            <select id="contextFile">
-              <option value="">No context file</option>
-            </select>
-            <button id="loadContext" type="button">Read context</button>
-          </div>
-
-          <div class="context-preview" id="contextPreview">Pick a handoff or notes file if this session should continue from prior work.</div>
-
-          <div class="actions">
-            <button class="primary" id="scopeButton" type="button">Scope this session</button>
-            <button id="saveButton" type="button" disabled>Save card</button>
-            <button id="copyButton" type="button" disabled>Copy prompt</button>
-          </div>
-        </section>
-
-        <section class="grid">
-          <article class="panel result-panel">
-            <div class="panel-heading">
-              <h2>Work Card</h2>
-              <span id="saveStatus">Not saved yet</span>
+          <div class="timer-face" id="timerFace" role="button" tabindex="0" aria-label="Start or pause timer">
+            <div class="analog-clock">
+              <span class="clock-hand hour-hand"></span>
+              <span class="clock-hand minute-hand"></span>
+              <span class="clock-hand second-hand"></span>
+              <span class="clock-center"></span>
             </div>
-            <div class="scope-card" id="scopeCard">
-              <p class="empty">Write what you want to do, then scope it. The output becomes the shared card for Codex, Claude, Hermes, or you.</p>
-            </div>
-          </article>
 
-          <article class="panel">
-            <div class="panel-heading">
-              <h2>Timebox</h2>
+            <div class="timer-readout">
               <span id="timerState">Idle</span>
+              <strong id="timerDisplay">00:00</strong>
             </div>
-            <div class="timer" id="timerDisplay">00:00</div>
-            <div class="progress"><div id="timerProgress"></div></div>
-            <div class="timer-actions">
-              <button id="startTimer" type="button" disabled>Start</button>
-              <button id="pauseTimer" type="button" disabled>Pause</button>
-              <button id="resetTimer" type="button" disabled>Reset</button>
-            </div>
-          </article>
+          </div>
 
-          <article class="panel">
-            <div class="panel-heading">
-              <h2>Existing Cards</h2>
-              <button class="small" id="refreshCards" type="button">Refresh</button>
-            </div>
-            <ul class="card-list" id="cardList"></ul>
-          </article>
+          <div class="progress" aria-hidden="true"><div id="timerProgress"></div></div>
         </section>
       </section>
     </main>

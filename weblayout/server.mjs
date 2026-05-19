@@ -5,7 +5,28 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const QUEUE_FILE = path.join(__dirname, "queue.json");
+const SOURCES_CSV = path.join(__dirname, "../sources.csv");
 const port = Number(process.env.PORT || 4322);
+
+const CSV_HEADERS = ["url","title","type","course","lesson","what_is_it","notes","transcript_status"];
+
+function csvEscape(val) {
+  if (val == null) return "";
+  const s = String(val);
+  return s.includes(",") || s.includes('"') || s.includes("\n")
+    ? `"${s.replace(/"/g, '""')}"` : s;
+}
+
+async function appendSources(rows) {
+  let existing = "";
+  try { existing = await fs.readFile(SOURCES_CSV, "utf8"); } catch { /* new file */ }
+  const hasHeader = existing.startsWith("url,");
+  const lines = rows.map(r =>
+    CSV_HEADERS.map(h => csvEscape(h === "transcript_status" ? "Not Pulled" : r[h === "what_is_it" ? "what_is_it" : h])).join(",")
+  );
+  const append = (hasHeader ? "" : CSV_HEADERS.join(",") + "\n") + lines.join("\n") + "\n";
+  await fs.appendFile(SOURCES_CSV, append, "utf8");
+}
 
 const contentTypes = {
   ".html": "text/html; charset=utf-8",
@@ -80,6 +101,52 @@ async function handleApi(req, res, url) {
   if (req.method === "DELETE" && url.pathname === "/api/queue") {
     await saveQueue([]);
     return sendJson(res, { cleared: true });
+  }
+
+  if (req.method === "GET" && url.pathname === "/api/youtube-meta") {
+    const videoUrl = url.searchParams.get("url");
+    if (!videoUrl) return sendJson(res, { error: "url is required" }, 400);
+    try {
+      const [oEmbedRes, pageRes] = await Promise.all([
+        fetch(`https://www.youtube.com/oembed?url=${encodeURIComponent(videoUrl)}&format=json`),
+        fetch(videoUrl, { headers: { "User-Agent": "Mozilla/5.0" } }),
+      ]);
+      if (!oEmbedRes.ok) return sendJson(res, { error: "Not a valid YouTube URL" }, 404);
+      const data = await oEmbedRes.json();
+      let description = "";
+      if (pageRes.ok) {
+        const html = await pageRes.text();
+        const match = html.match(/<meta name="description" content="([^"]+)"/);
+        if (match) description = match[1].replace(/&#(\d+);/g, (_, n) => String.fromCharCode(n)).trim();
+      }
+      return sendJson(res, { title: data.title, author: data.author_name, description });
+    } catch (e) {
+      return sendJson(res, { error: e.message }, 500);
+    }
+  }
+
+  if (req.method === "GET" && url.pathname === "/api/sources") {
+    try {
+      const csv = await fs.readFile(SOURCES_CSV, "utf8");
+      const lines = csv.trim().split("\n").filter(Boolean);
+      if (lines.length < 2) return sendJson(res, { sources: [] });
+      const headers = lines[0].split(",");
+      const sources = lines.slice(1).map(line => {
+        const vals = line.match(/(".*?"|[^,]+|(?<=,)(?=,)|^(?=,)|(?<=,)$)/g) || [];
+        const obj = {};
+        headers.forEach((h, i) => { obj[h] = (vals[i] || "").replace(/^"|"$/g, "").trim(); });
+        return obj;
+      });
+      return sendJson(res, { sources });
+    } catch { return sendJson(res, { sources: [] }); }
+  }
+
+  if (req.method === "POST" && url.pathname === "/api/sources") {
+    const body = await readBody(req);
+    const rows = Array.isArray(body) ? body : [body];
+    if (!rows.length || !rows[0].url) return sendJson(res, { error: "url is required" }, 400);
+    await appendSources(rows);
+    return sendJson(res, { saved: rows.length });
   }
 
   return sendJson(res, { error: "Not found" }, 404);

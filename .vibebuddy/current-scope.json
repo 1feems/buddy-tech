@@ -1,0 +1,24 @@
+{
+  "scope": {
+    "title": "Build content for my Solana lesson 2",
+    "status": "Scoped",
+    "timebox": 45,
+    "goal": "Build content for my Solana lesson 2",
+    "actions": [
+      "Read the handoff for the current lesson pipeline and constraints.",
+      "Find the source material already available for this lesson.",
+      "Draft the smallest Lesson 2 content block from that source."
+    ],
+    "doneEnough": "Draft the smallest Lesson 2 content block from that source.",
+    "outOfScope": [
+      "Do not generate later lessons.",
+      "Do not redesign the template.",
+      "Do not build the web app yet."
+    ],
+    "context": [
+      "HANDOFF.md"
+    ]
+  },
+  "markdown": "# Card: Build content for my Solana lesson 2\n\nStatus: Scoped\nTimebox: 45 min\nUpdated: 2026-05-19T10:19:48.031Z\n\n## Goal\nBuild content for my Solana lesson 2\n\n## Do\n- Read the handoff for the current lesson pipeline and constraints.\n- Find the source material already available for this lesson.\n- Draft the smallest Lesson 2 content block from that source.\n\n## Done Enough\nDraft the smallest Lesson 2 content block from that source.\n\n## Out Of Scope\n- Do not generate later lessons.\n- Do not redesign the template.\n- Do not build the web app yet.\n\n## Context\n- HANDOFF.md\n\n## Session Prompt\nBefore helping, read this card. Confirm the scope and timebox with me. Work only the items in \"Do\". If I drift, point back to \"Out Of Scope\".\n\n## Notes\n- Created by Scoping Buddy.\n",
+  "updatedAt": "2026-05-19T10:19:48.032Z"
+}

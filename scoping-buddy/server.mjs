@@ -40,7 +40,8 @@ function pathsFor(project) {
   return {
     buddyRoot,
     cardsDir: path.join(buddyRoot, "cards"),
-    sessionsDir: path.join(buddyRoot, "sessions")
+    sessionsDir: path.join(buddyRoot, "sessions"),
+    currentScopeFile: path.join(buddyRoot, "current-scope.json")
   };
 }
 
@@ -144,14 +145,28 @@ function estimateTimebox(intent) {
   return 25;
 }
 
-function inferActions(intent, contextText) {
+function inferActions(intent, contextText, timebox = 25) {
   const lower = `${intent}\n${contextText}`.toLowerCase();
+  const short = timebox <= 25;
+  const roomy = timebox >= 60;
+  if (lower.includes("lesson 2") || lower.includes("lesson-02") || lower.includes("solana lesson")) {
+    const actions = [
+      "Read the handoff for the current lesson pipeline and constraints.",
+      "Find the source material already available for this lesson.",
+      "Draft the smallest Lesson 2 content block from that source.",
+      "Write the next missing input or question if the source material is not enough."
+    ];
+    if (short) return actions.slice(0, 2).concat("Stop with a short note naming the exact next content step.");
+    if (roomy) return actions.concat("Save the drafted block and update the session note.");
+    return actions.slice(0, 3);
+  }
   if (lower.includes("lesson-01") || lower.includes("lesson 1")) {
-    return [
+    const actions = [
       "Read the lesson template and the Lesson 1 course spec.",
       "Pull only the source material needed for Lesson 1.",
       "Draft LESSON-01.md and stop for review."
     ];
+    return short ? actions.slice(0, 2) : actions;
   }
   if (/\b(agent|flow|workflow)\b/.test(lower)) {
     return [
@@ -182,18 +197,18 @@ function inferOutOfScope(intent, contextText) {
   return base;
 }
 
-function makeScope({ intent, contextFile, contextText }) {
+function makeScope({ intent, timebox, contextFile, contextText }) {
   const cleanIntent = intent.trim();
   const title = cleanIntent.length > 72 ? `${cleanIntent.slice(0, 69)}...` : cleanIntent;
-  const timebox = estimateTimebox(cleanIntent);
-  const actions = inferActions(cleanIntent, contextText);
+  const scopedTimebox = Number.isFinite(Number(timebox)) && Number(timebox) > 0 ? Number(timebox) : estimateTimebox(cleanIntent);
+  const actions = inferActions(cleanIntent, contextText, scopedTimebox);
   const outOfScope = inferOutOfScope(cleanIntent, contextText);
   const doneEnough = actions.at(-1) || "The scoped outcome exists and the next step is written down.";
 
   return {
     title,
     status: "Scoped",
-    timebox,
+    timebox: scopedTimebox,
     goal: cleanIntent,
     actions,
     doneEnough,
@@ -242,7 +257,7 @@ function parseCard(fileName, text) {
 async function handleApi(req, res, url) {
   const project = await getProject(url.searchParams.get("project") || "buddy");
   await ensureBuddyFiles(project);
-  const { cardsDir, sessionsDir } = pathsFor(project);
+  const { cardsDir, sessionsDir, currentScopeFile } = pathsFor(project);
 
   if (req.method === "GET" && url.pathname === "/api/projects") {
     return sendJson(res, { projects: await loadProjects() });
@@ -279,6 +294,27 @@ async function handleApi(req, res, url) {
     const body = await readBody(req);
     const scope = makeScope(body);
     return sendJson(res, { scope, markdown: cardMarkdown(scope) });
+  }
+
+  if (req.method === "GET" && url.pathname === "/api/current-scope") {
+    try {
+      return sendJson(res, JSON.parse(await fs.readFile(currentScopeFile, "utf8")));
+    } catch {
+      return sendJson(res, { scope: null, markdown: "" });
+    }
+  }
+
+  if (req.method === "POST" && url.pathname === "/api/current-scope") {
+    const body = await readBody(req);
+    const scope = body.scope || makeScope(body);
+    const markdown = body.markdown || cardMarkdown(scope);
+    const payload = {
+      scope,
+      markdown,
+      updatedAt: new Date().toISOString()
+    };
+    await fs.writeFile(currentScopeFile, JSON.stringify(payload, null, 2), "utf8");
+    return sendJson(res, payload);
   }
 
   if (req.method === "POST" && url.pathname === "/api/cards") {
