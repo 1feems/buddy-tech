@@ -158,20 +158,33 @@ Once tables exist and intake form is confirmed working → archive this DB page.
 
 ---
 
-## Current State (2026-05-19 — Session 8)
+## Current State (2026-05-20 — Session 9)
 
-**Done this session (Session 8) — all 9 phases of build plan executed:**
-- **Phase 1** — `docs/`, `content/`, transcript folders created. `.gitkeep` files added.
-- **Phase 2** — `lesson-synthesis.mdx` and `lesson-landing.mdx` updated to MDX + correct content structure.
-- **Phase 3** — 5 new templates written: `exercise.mdx`, `source-viewer.mdx`, `youtube-script.md`, `instagram.md`, `article.md`.
-- **Phase 4** — Rust School session 1–4 docs created. Each has `index.mdx` + `exercise.mdx`. Session 1 also has `lesson.mdx` from transcript. Sessions 2–4 `lesson.mdx` intentionally omitted — require transcripts.
-- **Phase 5** — 5 landing pages written: Learn Rust umbrella, Rust School, Learning Rust for Solana, AI umbrella, AI Tooling.
-- **Phase 6** — `pipeline/generate.mjs` built — routes transcript + template → output file by course tag. Intake form `transcript_status` fixed: X Post/Article/PDF now defaults to "N/A" instead of "Not Pulled".
-- **Phase 7** — `mint.json` written with full nav config covering all sessions and courses.
-- **Phase 8** — `ARCHITECTURE.md` fully rewritten for Mintlify-based architecture. Three user journeys, pipeline branch point, generate.mjs examples.
-- **Phase 9** — This update.
+**Done this session (Session 9):**
+- Sessions 2–4 `lesson.mdx` pages written using lesson-synthesis template. Topics, code examples, Solana connections, and homework/challenge exercises filled in. Concept explanations marked `📼` — fill from recording once transcript is available.
+- `docs/index.mdx` — Mintlify home page created (was missing, site wouldn't render without it).
+- `mint.json` — updated to include home page + lesson pages for sessions 2–4.
+- `workflow-status.md` + `kanban-local.md` — updated from Session 4 state to current reality.
+- `step-completion-log.md` — all Sessions 7+8 architecture phases logged.
+- Mintlify site is live: **https://me-1a3586ed.mintlify.app**
+- Mintlify MCP configured in VS Code — restart Claude Code to connect automatically.
 
-**Mintlify note:** `mintlify` CLI not yet installed globally. To test locally: `npm install -g mintlify` then `mintlify dev` from repo root.
+**Identified gaps (next session work):**
+- `WORKFLOW.md` — no session workflow doc exists. Need to document: session start → scoping buddy → work → end-of-session push.
+- `roles.html` + `architecture.html` — still show old Notion-based architecture. Need updating.
+- User journey + pipeline docs need a home — add as Mintlify pages or update HTML tools.
+- Mintlify site `/mcp` routing issue — investigate and fix.
+
+**Previous session (Session 8) — all 9 build plan phases executed:**
+- **Phase 1** — `docs/`, `content/`, transcript folders created.
+- **Phase 2** — `lesson-synthesis.mdx` and `lesson-landing.mdx` updated to MDX.
+- **Phase 3** — 5 new templates written.
+- **Phase 4** — Rust School session 1–4 docs created (index + exercise per session; session 1 lesson from transcript).
+- **Phase 5** — 5 landing pages written.
+- **Phase 6** — `pipeline/generate.mjs` built. Intake form transcript_status fix.
+- **Phase 7** — `mint.json` nav config.
+- **Phase 8** — `ARCHITECTURE.md` fully rewritten.
+- **Phase 9** — Handoff docs updated.
 
 **Previous session (Session 7):**
 - Architecture redesign designed, spec written, build plan created — 9 phases with checkbox tasks.
@@ -263,15 +276,15 @@ Once tables exist and intake form is confirmed working → archive this DB page.
 
 **Next session — start here (in order):**
 
-All 9 build plan phases complete. Repo is now in new Mintlify-based architecture.
-
-| # | Task | Owner | Blocks |
-|---|---|---|---|
-| 1 | Install Mintlify CLI + test locally: `npm install -g mintlify && mintlify dev` | **You** | Study layer live |
-| 2 | Connect Mintlify to GitHub repo (mintlify.com → New project → point to `docs/`) | **You** | Public study site |
-| 3 | Push Supabase schema: `npx supabase login` → link → `npx supabase db push` | **You** | Intake form → DB |
-| 4 | Get Google Drive transcripts for Rust School Sessions 2, 3, 4 → paste to `pipeline/transcripts/rust-school/` | **You** | lesson.mdx for sessions 2–4 |
-| 5 | Once transcripts exist: `node pipeline/generate.mjs --transcript ... --template lesson --course rust-school --session 2` | Claude | lesson.mdx per session |
+| # | Task | Owner |
+|---|---|---|
+| 1 | Restart Claude Code — Mintlify MCP connects automatically | **You** |
+| 2 | Fix Mintlify site `/mcp` routing issue | Claude (needs MCP) |
+| 3 | Build `WORKFLOW.md` — session workflow + scoping buddy flow | Claude |
+| 4 | Update `roles.html` + `architecture.html` to new architecture | Claude |
+| 5 | Add user journey + pipeline as Mintlify pages | Claude |
+| 6 | `npx supabase db push` | **You** |
+| 7 | Paste Sessions 2–4 transcripts → fill `📼` placeholders in lesson pages | **You** → Claude |
 
 **Hard rule — pipeline gate:**
 No content without transcript. No lesson without approved previous lesson.
