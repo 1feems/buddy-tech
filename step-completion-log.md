@@ -94,6 +94,37 @@
 - **Artifact:** `/Users/feems/Desktop/buddy tech/.vibebuddy/PROJECT.md`
 - **Proof:** File present on disk; HANDOFF.md confirms it was updated with full context + Notion URLs
 
+### 0.18 — kanban-local.md created (session Kanban mirror)
+- **Completed:** 2026-05-19
+- **Artifact:** `/Users/feems/Desktop/buddy tech/kanban-local.md`
+- **Proof:** File present on disk; mirrors Project Build Board state with Session 4 queue, repo cleanup checklist, Phase 0/1 status, and end-of-session push checklist
+
+### 0.19 — COURSE.md + OUTLINE.md merged
+- **Completed:** 2026-05-19
+- **Artifact:** `/Users/feems/Desktop/buddy tech/COURSE.md` (canonical), `/Users/feems/Desktop/buddy tech/_archive/OUTLINE.md` (archived)
+- **Proof:** COURSE.md contains all 16 lessons with merged narrative + code examples from OUTLINE.md. OUTLINE.md removed from root.
+
+### 0.20 — CONTEXT.md merged into HANDOFF.md
+- **Completed:** 2026-05-19
+- **Artifact:** `/Users/feems/Desktop/buddy tech/HANDOFF.md` (now has Unblocked Now table inline), `/Users/feems/Desktop/buddy tech/_archive/CONTEXT.md` (archived)
+- **Proof:** CONTEXT.md removed from root. HANDOFF.md has "Unblocked right now" table in Next Session section.
+
+### 0.21 — YouTube URL table removed from HANDOFF.md
+- **Completed:** 2026-05-19
+- **Artifact:** `/Users/feems/Desktop/buddy tech/HANDOFF.md` — YouTube Sources section now points to `youtube-sources.csv`
+- **Proof:** HANDOFF.md YouTube Sources section is a 3-line pointer, not a full table.
+
+### 0.22 — git init at project root
+- **Completed:** 2026-05-19
+- **Artifact:** `/Users/feems/Desktop/buddy tech/.git/` — initial commit hash `693ddfd`
+- **Proof:** `git log` shows 40-file initial commit. `.gitignore` added (excludes _archive/, weblayou/, node_modules/, *.rtf, *.jpg, .DS_Store).
+
+### 0.23 — Intake form updated to POST to Supabase
+- **Completed:** 2026-05-19
+- **Artifact:** `/Users/feems/Desktop/buddy tech/weblayout/public/app.js` — Submit button now POSTs to `https://sjpocroqycxdcwunuxch.supabase.co/rest/v1/sources`
+- **Proof:** File on disk. POST uses anon key, sends all form fields mapped to `sources` schema (url, title, type, course, lesson, what_is_it, content_tags, notes, transcript_status: "Not Pulled"). Paste-to-Claude textarea removed.
+- **Note:** Tables must exist first. User runs: `npx supabase login && npx supabase link --project-ref sjpocroqycxdcwunuxch && npx supabase db push`
+
 ---
 
 ## Phase 1 — Lesson System Build

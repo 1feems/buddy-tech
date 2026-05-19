@@ -12,13 +12,13 @@ _Last synced: 2026-05-19_
 | # | Task | Status | Owner |
 |---|---|---|---|
 | S1 | Build kanban-local.md | ✅ Done | Claude |
-| S2 | `supabase db push` — create tables on remote DB | ⬜ Todo | Claude + You |
-| S3 | Checklist 1 — merge COURSE.md + OUTLINE.md | ⬜ Todo | Claude |
-| S4 | Checklist 2 — merge CONTEXT.md into HANDOFF.md | ⬜ Todo | Claude |
-| S5 | Checklist 3 — remove YouTube URL table from HANDOFF.md | ⬜ Todo | Claude |
-| S6 | Checklist 9 — git init + .gitignore | ⬜ Todo | Claude |
-| S7 | Checklist 11 — intake form → POST to Supabase | ⬜ Todo | Claude |
-| S8 | End-of-session push — update Notion Kanban + HANDOFF.md | ⬜ Todo | Claude |
+| S2 | `supabase db push` — create tables on remote DB | Blocked | You — needs `npx supabase login` first |
+| S3 | Checklist 1 — merge COURSE.md + OUTLINE.md | Done | Claude |
+| S4 | Checklist 2 — merge CONTEXT.md into HANDOFF.md | Done | Claude |
+| S5 | Checklist 3 — remove YouTube URL table from HANDOFF.md | Done | Claude |
+| S6 | Checklist 9 — git init + .gitignore | Done | Claude |
+| S7 | Checklist 11 — intake form -> POST to Supabase | Done | Claude |
+| S8 | End-of-session push — update Notion Kanban + docs + commit | Done | Claude |
 
 ---
 
@@ -26,18 +26,18 @@ _Last synced: 2026-05-19_
 
 | # | Task | Status | Notes |
 |---|---|---|---|
-| 1 | Merge COURSE.md + OUTLINE.md | ⬜ Todo | Highest drift risk — do first |
-| 2 | Merge CONTEXT.md into HANDOFF.md | ⬜ Todo | Both have Current State sections |
-| 3 | Remove YouTube URL table from HANDOFF.md | ⬜ Todo | Point to youtube-sources.csv instead |
+| 1 | Merge COURSE.md + OUTLINE.md | Done | OUTLINE.md archived |
+| 2 | Merge CONTEXT.md into HANDOFF.md | Done | CONTEXT.md archived |
+| 3 | Remove YouTube URL table from HANDOFF.md | Done | Points to youtube-sources.csv |
 | 4 | Kill duplicate workflow-status | ✅ Done | scoping-buddy/ copy archived |
 | 5 | Archive root architecture.html | ✅ Done | weblayout/public/ is canonical |
 | 6 | Rename rust.rtf + provenance note | ⬜ Parked | Keep at root for now |
 | 7 | Create Supabase migration file | ✅ Done | supabase/migrations/20260519000000_init.sql |
 | 8 | Add startup docs to weblayout/ + scoping-buddy/ | ⬜ Todo | One-liner README with start command |
-| 9 | git init at project root + .gitignore | ⬜ Todo | |
-| 10 | Build Supabase tables (supabase db push) | ⬜ Todo | Run from buddy tech folder |
-| 11 | Update intake form → POST to Supabase | ⬜ Todo | Replace paste-to-Claude with direct POST |
-| 12 | Retire Notion Sources DB | ⬜ Blocked | Blocked by 10 + 11 |
+| 9 | git init at project root + .gitignore | Done | Initial commit 693ddfd |
+| 10 | Build Supabase tables (supabase db push) | Blocked | User runs: npx supabase login + link + db push |
+| 11 | Update intake form -> POST to Supabase | Done | POSTs to sources table via REST API |
+| 12 | Retire Notion Sources DB | Blocked | Blocked by 10 |
 
 ---
 

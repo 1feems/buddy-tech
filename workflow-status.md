@@ -1,5 +1,5 @@
 # Workflow Status — Buddy Tech
-_Last updated: 2026-05-18_
+_Last updated: 2026-05-19_
 
 > Quick visual scan. For verified proof on each item, see `step-completion-log.md`.
 
@@ -28,8 +28,15 @@ Legend: ✅ Complete | 🔄 In Progress | ⬜ Not Started | 🚫 Blocked
 | 0.15 | AGENT-INSTRUCTIONS.md updated | ✅ |
 | 0.16 | PROJECT.md updated | ✅ |
 | 0.17 | All 16 lesson pages created | 🔄 1 of 16 |
+| 0.18 | kanban-local.md (session Kanban mirror) | ✅ |
+| 0.19 | COURSE.md + OUTLINE.md merged | ✅ |
+| 0.20 | CONTEXT.md folded into HANDOFF.md | ✅ |
+| 0.21 | YouTube URL table removed from HANDOFF.md | ✅ |
+| 0.22 | git init at project root | ✅ |
+| 0.23 | Intake form → POST to Supabase | ✅ |
 
-**Phase 0: 16/17 complete**
+**Phase 0: 21/23 complete (0.12 partial URLs, 0.17 partial lessons)**
+**Supabase tables (checklist item 10) still pending — requires user to run supabase db push**
 
 ---
 

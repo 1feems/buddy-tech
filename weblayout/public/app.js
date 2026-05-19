@@ -1,14 +1,12 @@
+const SUPABASE_URL = "https://sjpocroqycxdcwunuxch.supabase.co";
+const SUPABASE_KEY = "sb_publishable_wQiZcW0nuUFXNqdXKokVdA_FDmCiW0W";
+
 const RUST_LESSONS = ["Lesson 1","Lesson 2","Lesson 3","Lesson 4","Lesson 5","Lesson 6","Lesson 7","Lesson 8","Lesson 9","Lesson 10","Lesson 11","Lesson 12","Lesson 13","Lesson 14","Lesson 15","Lesson 16","General"];
 const TYPES        = ["YouTube Video","Article","X Post","PDF"];
 const COURSES      = ["Rust + Solana","AI Tooling"];
 const CONTENT_OPTS = ["Lesson Plan","Explainer","Exercise","Term Library"];
 
 let rowCount = 0;
-
-function options(arr, blank = true) {
-  const blankOpt = blank ? `<option value="">—</option>` : "";
-  return blankOpt + arr.map(v => `<option value="${v}">${v}</option>`).join("");
-}
 
 function makeRow(id) {
   return `
@@ -51,70 +49,72 @@ function collectRows() {
   document.getElementById("tableBody").querySelectorAll("tr").forEach(row => {
     const url = row.querySelector("[data-field='url']").value.trim();
     if (!url) return;
-    const course = row.querySelector("[data-field='course']").value;
     rows.push({
       url,
-      title:    row.querySelector("[data-field='title']").value.trim(),
-      type:     row.querySelector("[data-field='type']").value,
-      course,
-      lesson:   row.querySelector("[data-field='lesson']").value,
-      whatIsIt: row.querySelector("[data-field='whatIsIt']").value.trim(),
-      content:  Array.from(row.querySelectorAll("[data-field='content']:checked")).map(el => el.value),
-      notes:    row.querySelector("[data-field='notes']").value.trim(),
+      title:         row.querySelector("[data-field='title']").value.trim() || null,
+      type:          row.querySelector("[data-field='type']").value || null,
+      course:        row.querySelector("[data-field='course']").value || null,
+      lesson:        row.querySelector("[data-field='lesson']").value || null,
+      what_is_it:    row.querySelector("[data-field='whatIsIt']").value.trim() || null,
+      content_tags:  Array.from(row.querySelectorAll("[data-field='content']:checked")).map(el => el.value),
+      notes:         row.querySelector("[data-field='notes']").value.trim() || null,
+      transcript_status: "Not Pulled",
     });
   });
   return rows;
 }
 
-function submit() {
+async function submit() {
   const rows = collectRows();
   const msgEl = document.getElementById("copyMsg");
-  const output = document.getElementById("submitOutput");
-  const textarea = document.getElementById("outputText");
 
   if (!rows.length) {
-    msgEl.textContent = "Add at least one URL first.";
-    msgEl.className = "copy-msg error";
-    setTimeout(() => (msgEl.textContent = ""), 2500);
+    setMsg(msgEl, "Add at least one URL first.", "error");
     return;
   }
 
-  const payload = rows.map(r => ({
-    url:      r.url,
-    title:    r.title || "",
-    type:     r.type,
-    course:   r.course,
-    lesson:   r.lesson,
-    whatIsIt: r.whatIsIt,
-    content:  r.content,
-    notes:    r.notes,
-  }));
+  setMsg(msgEl, `Saving ${rows.length} link${rows.length === 1 ? "" : "s"}…`, "");
 
-  const text =
-`Process these links and add them to the right Notion source table using MCP:
+  try {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/sources`, {
+      method: "POST",
+      headers: {
+        "apikey": SUPABASE_KEY,
+        "Authorization": `Bearer ${SUPABASE_KEY}`,
+        "Content-Type": "application/json",
+        "Prefer": "return=minimal",
+      },
+      body: JSON.stringify(rows),
+    });
 
-${JSON.stringify(payload, null, 2)}
+    if (!res.ok) {
+      const err = await res.text();
+      setMsg(msgEl, `Error ${res.status}: ${err}`, "error");
+      return;
+    }
 
-Rules:
-- course "Rust + Solana" → Rust + Solana Sources (collection://7d74cab6-5b22-4792-9144-b35cc1ffd59a)
-- course "AI Tooling"    → AI Tooling Sources    (collection://573e2191-5445-41d1-a07f-213aad6fa6ee)
-- Set Status = "Unread" for all new rows
-- Use url as Title if title is blank
-- Map fields: url→URL, type→Type, whatIsIt→"What is it", content→Content, lesson→Lesson, topic→Topic, tool→Tool, notes→Notes`;
+    setMsg(msgEl, `✓ ${rows.length} link${rows.length === 1 ? "" : "s"} saved to Supabase.`, "");
+    clearSubmittedRows();
+  } catch (e) {
+    setMsg(msgEl, `Network error: ${e.message}`, "error");
+  }
+}
 
-  textarea.value = text;
-  output.classList.add("visible");
-  textarea.select();
+function setMsg(el, text, cls) {
+  el.textContent = text;
+  el.className = "copy-msg" + (cls ? " " + cls : "");
+  if (cls === "" && text.startsWith("✓")) {
+    setTimeout(() => (el.textContent = ""), 4000);
+  }
+  if (cls === "error") {
+    setTimeout(() => (el.textContent = ""), 5000);
+  }
+}
 
-  navigator.clipboard.writeText(text).then(() => {
-    msgEl.textContent = `${rows.length} link${rows.length === 1 ? "" : "s"} ready — copied and shown below.`;
-    msgEl.className = "copy-msg";
-  }).catch(() => {
-    msgEl.textContent = `${rows.length} link${rows.length === 1 ? "" : "s"} ready — select all and copy below.`;
-    msgEl.className = "copy-msg";
-  });
-
-  output.scrollIntoView({ behavior: "smooth", block: "nearest" });
+function clearSubmittedRows() {
+  document.getElementById("tableBody").innerHTML = "";
+  rowCount = 0;
+  for (let i = 0; i < 3; i++) addRow();
 }
 
 // Events
