@@ -1,0 +1,82 @@
+{
+  "$schema": "https://mintlify.com/schema.json",
+  "name": "Buddy Tech",
+  "logo": {
+    "light": "/logo/light.svg",
+    "dark": "/logo/dark.svg"
+  },
+  "favicon": "/favicon.svg",
+  "colors": {
+    "primary": "#7C3AED",
+    "light": "#A78BFA",
+    "dark": "#5B21B6"
+  },
+  "topbarLinks": [],
+  "topbarCtaButton": {
+    "name": "Add a source",
+    "url": "http://localhost:4322"
+  },
+  "navigation": [
+    {
+      "group": "Learn Rust",
+      "pages": [
+        "docs/learn-rust/index",
+        {
+          "group": "Rust School",
+          "pages": [
+            "docs/learn-rust/rust-school/index",
+            {
+              "group": "Session 1 — Why Rust",
+              "pages": [
+                "docs/learn-rust/rust-school/session-1/index",
+                "docs/learn-rust/rust-school/session-1/lesson",
+                "docs/learn-rust/rust-school/session-1/exercise"
+              ]
+            },
+            {
+              "group": "Session 2 — Rust Basics",
+              "pages": [
+                "docs/learn-rust/rust-school/session-2/index",
+                "docs/learn-rust/rust-school/session-2/exercise"
+              ]
+            },
+            {
+              "group": "Session 3 — Ownership & Borrowing",
+              "pages": [
+                "docs/learn-rust/rust-school/session-3/index",
+                "docs/learn-rust/rust-school/session-3/exercise"
+              ]
+            },
+            {
+              "group": "Session 4 — Collections & Enums",
+              "pages": [
+                "docs/learn-rust/rust-school/session-4/index",
+                "docs/learn-rust/rust-school/session-4/exercise"
+              ]
+            }
+          ]
+        },
+        {
+          "group": "Learning Rust for Solana",
+          "pages": [
+            "docs/learn-rust/rust-solana/index"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "AI",
+      "pages": [
+        "docs/ai/index",
+        {
+          "group": "AI Tooling",
+          "pages": [
+            "docs/ai/ai-tooling/index"
+          ]
+        }
+      ]
+    }
+  ],
+  "footerSocials": {},
+  "backgroundImage": "/images/background.png"
+}
