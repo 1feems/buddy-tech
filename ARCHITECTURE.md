@@ -21,10 +21,12 @@ buddy tech/
 │   ├── server.mjs          Express server — serves public/ + API endpoints
 │   └── README.md           Start command + port
 │
-├── scoping-buddy/          Session scoping tool (port 4321)
-│   ├── public/             UI
-│   ├── server.mjs          Server
-│   └── README.md           Start command + port
+├── scoping-buddy/          Pomodoro scoping tool (port 4321)
+│   │                       Reads HANDOFF.md + ENGINEERING-HANDOFF.md → generates scope card + timer
+│   │                       NOT connected to Notion — local file read only
+│   ├── public/             UI (scope-o-matic timer + card display)
+│   ├── server.mjs          Server — /api/context, /api/scope, /api/cards
+│   └── README.md           Start command + how it works
 │
 ├── pipeline/               Data processing — transcripts + synthesis
 │   ├── pull-transcript.mjs     Script: pull YouTube captions via yt-dlp
