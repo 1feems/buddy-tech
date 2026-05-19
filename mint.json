@@ -16,7 +16,18 @@
     "name": "Add a source",
     "url": "http://localhost:4322"
   },
+  "anchors": [
+    {
+      "name": "Intake Form",
+      "icon": "plus",
+      "url": "http://localhost:4322"
+    }
+  ],
   "navigation": [
+    {
+      "group": " ",
+      "pages": ["docs/index"]
+    },
     {
       "group": "Learn Rust",
       "pages": [
@@ -77,6 +88,5 @@
       ]
     }
   ],
-  "footerSocials": {},
-  "backgroundImage": "/images/background.png"
+  "footerSocials": {}
 }

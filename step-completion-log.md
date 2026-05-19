@@ -154,6 +154,60 @@
 
 ---
 
+## Architecture Redesign — Sessions 7 + 8 (2026-05-19 to 2026-05-20)
+
+### Design + Plan
+- **Completed:** 2026-05-19
+- **Artifact:** `docs/superpowers/specs/2026-05-19-architecture-pipeline-redesign.md`, `docs/superpowers/plans/2026-05-19-architecture-pipeline-build.md`
+- **Proof:** Both files on disk. 9-phase build plan with checkbox tasks.
+
+### Phase 1 — Folder structure
+- **Completed:** 2026-05-19
+- **Artifact:** `docs/`, `content/scripts/youtube/`, `content/scripts/instagram/`, `content/articles/`, `pipeline/transcripts/rust-school/`, `pipeline/transcripts/rust-solana/`, `pipeline/transcripts/ai-tooling/`, `docs/learn-rust/rust-school/`, `docs/learn-rust/rust-solana/`, `docs/ai/ai-tooling/`, `docs/sources/`
+- **Proof:** `git log` shows commit `7735d46` (templates) includes new folder structure. All dirs present on disk.
+
+### Phase 2 — Template updates
+- **Completed:** 2026-05-19
+- **Artifact:** `templates/lesson-synthesis.mdx`, `templates/lesson-landing.mdx`
+- **Proof:** Files on disk in MDX format with correct structure. Old `.md` versions removed.
+
+### Phase 3 — New templates
+- **Completed:** 2026-05-19
+- **Artifact:** `templates/exercise.mdx`, `templates/source-viewer.mdx`, `templates/youtube-script.md`, `templates/instagram.md`, `templates/article.md`
+- **Proof:** 5 files on disk. Commit `7735d46`.
+
+### Phase 4 — Rust School session docs
+- **Completed:** 2026-05-19 (as far as possible without Session 2–4 transcripts)
+- **Artifact:** `docs/learn-rust/rust-school/session-{1..4}/index.mdx`, `docs/learn-rust/rust-school/session-{1..4}/exercise.mdx`, `docs/learn-rust/rust-school/session-1/lesson.mdx`
+- **Proof:** 9 files. Commit `d98f039`. Sessions 2–4 `lesson.mdx` intentionally omitted — no transcript.
+
+### Phase 5 — Landing pages
+- **Completed:** 2026-05-19
+- **Artifact:** `docs/learn-rust/index.mdx`, `docs/learn-rust/rust-school/index.mdx`, `docs/learn-rust/rust-solana/index.mdx`, `docs/ai/index.mdx`, `docs/ai/ai-tooling/index.mdx`
+- **Proof:** 5 files. Commit `6711d22`.
+
+### Phase 6 — generate.mjs + intake form fix
+- **Completed:** 2026-05-19
+- **Artifact:** `pipeline/generate.mjs` — routes transcript + template → output file by course. `weblayout/public/app.js` — `transcript_status` now "N/A" for X Post/Article/PDF.
+- **Proof:** Commit `173ee80`. Script tested: generates lesson.mdx and youtube-script.md correctly.
+
+### Phase 7 — Mintlify config + home page
+- **Completed:** 2026-05-20
+- **Artifact:** `mint.json` (nav config), `docs/index.mdx` (home page)
+- **Proof:** Both files on disk. mint.json covers all sessions and courses. Mintlify CLI install is user action.
+
+### Phase 8 — ARCHITECTURE.md rewrite
+- **Completed:** 2026-05-19
+- **Artifact:** `ARCHITECTURE.md` at repo root
+- **Proof:** Commit `ca7283e`. Full folder map, three user journeys, pipeline branch point, generate.mjs examples.
+
+### Phase 9 — Handoff doc updates
+- **Completed:** 2026-05-20
+- **Artifact:** `HANDOFF.md`, `.vibebuddy/ENGINEERING-HANDOFF.md`, `workflow-status.md`, `kanban-local.md`
+- **Proof:** All files updated on disk. GitHub push confirmed.
+
+---
+
 ## Phase 1 — Lesson System Build
 
 ### 1.1 — Lesson 1 transcript pulled
