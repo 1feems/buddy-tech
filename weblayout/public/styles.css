@@ -276,6 +276,18 @@ td select:focus {
 }
 .submit-hint strong { color: var(--ink); }
 
+/* DB status */
+.db-status {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+}
+.db-status.live    { color: #166534; background: #e3f5e1; border-color: #bbddb8; }
+.db-status.offline { color: #92400e; background: #fef3c7; border-color: #fcd34d; }
+
 /* Review panel */
 .review-panel { margin-top: 20px; }
 .review-panel.hidden { display: none; }

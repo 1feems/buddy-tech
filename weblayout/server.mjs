@@ -4,10 +4,71 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const QUEUE_FILE = path.join(__dirname, "queue.json");
 const SOURCES_CSV = path.join(__dirname, "../sources.csv");
 const port = Number(process.env.PORT || 4322);
 
+// ── Supabase config ──────────────────────────────────────────────────────────
+const SB_URL  = "https://sjpocroqycxdcwunuxch.supabase.co";
+const SB_KEY  = "sb_publishable_wQiZcW0nuUFXNqdXKokVdA_FDmCiW0W";
+const SB_HEADERS = {
+  "apikey": SB_KEY,
+  "Authorization": `Bearer ${SB_KEY}`,
+  "Content-Type": "application/json",
+  "Prefer": "return=representation",
+};
+
+async function sbReady() {
+  try {
+    const r = await fetch(`${SB_URL}/rest/v1/sources?limit=1`, { headers: SB_HEADERS });
+    return r.ok;
+  } catch { return false; }
+}
+
+async function sbInsert(rows) {
+  const payload = rows.map(r => ({
+    url:               r.url,
+    title:             r.title             || null,
+    type:              r.type              || "YouTube Video",
+    course:            r.course            || null,
+    lesson:            r.lesson            || null,
+    what_is_it:        r.what_is_it        || null,
+    notes:             r.notes             || null,
+    transcript_status: "Not Pulled",
+  }));
+  const res = await fetch(`${SB_URL}/rest/v1/sources`, {
+    method: "POST",
+    headers: SB_HEADERS,
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok) throw new Error(await res.text());
+  return res.json();
+}
+
+async function sbSelect() {
+  const res = await fetch(`${SB_URL}/rest/v1/sources?order=added_at.desc`, { headers: SB_HEADERS });
+  if (!res.ok) throw new Error(await res.text());
+  return res.json();
+}
+
+async function sbDelete(id) {
+  const res = await fetch(`${SB_URL}/rest/v1/sources?id=eq.${id}`, {
+    method: "DELETE",
+    headers: SB_HEADERS,
+  });
+  if (!res.ok) throw new Error(await res.text());
+}
+
+async function sbUpdate(id, fields) {
+  const res = await fetch(`${SB_URL}/rest/v1/sources?id=eq.${id}`, {
+    method: "PATCH",
+    headers: SB_HEADERS,
+    body: JSON.stringify(fields),
+  });
+  if (!res.ok) throw new Error(await res.text());
+  return res.json();
+}
+
+// ── CSV fallback ─────────────────────────────────────────────────────────────
 const CSV_HEADERS = ["url","title","type","course","lesson","what_is_it","notes","transcript_status"];
 
 function csvEscape(val) {
@@ -17,36 +78,33 @@ function csvEscape(val) {
     ? `"${s.replace(/"/g, '""')}"` : s;
 }
 
-async function appendSources(rows) {
+async function csvAppend(rows) {
   let existing = "";
-  try { existing = await fs.readFile(SOURCES_CSV, "utf8"); } catch { /* new file */ }
+  try { existing = await fs.readFile(SOURCES_CSV, "utf8"); } catch {}
   const hasHeader = existing.startsWith("url,");
   const lines = rows.map(r =>
-    CSV_HEADERS.map(h => csvEscape(h === "transcript_status" ? "Not Pulled" : r[h === "what_is_it" ? "what_is_it" : h])).join(",")
+    CSV_HEADERS.map(h => csvEscape(h === "transcript_status" ? "Not Pulled" : r[h])).join(",")
   );
-  const append = (hasHeader ? "" : CSV_HEADERS.join(",") + "\n") + lines.join("\n") + "\n";
-  await fs.appendFile(SOURCES_CSV, append, "utf8");
+  const out = (hasHeader ? "" : CSV_HEADERS.join(",") + "\n") + lines.join("\n") + "\n";
+  await fs.appendFile(SOURCES_CSV, out, "utf8");
 }
 
-const contentTypes = {
-  ".html": "text/html; charset=utf-8",
-  ".css": "text/css; charset=utf-8",
-  ".js": "text/javascript; charset=utf-8",
-  ".json": "application/json; charset=utf-8",
-};
-
-async function loadQueue() {
+async function csvRead() {
   try {
-    return JSON.parse(await fs.readFile(QUEUE_FILE, "utf8"));
-  } catch {
-    return [];
-  }
+    const csv = await fs.readFile(SOURCES_CSV, "utf8");
+    const lines = csv.trim().split("\n").filter(Boolean);
+    if (lines.length < 2) return [];
+    const headers = lines[0].split(",");
+    return lines.slice(1).map((line, i) => {
+      const vals = line.match(/(".*?"|[^,]+|(?<=,)(?=,)|^(?=,)|(?<=,)$)/g) || [];
+      const obj = { id: `csv-${i}` };
+      headers.forEach((h, j) => { obj[h] = (vals[j] || "").replace(/^"|"$/g, "").trim(); });
+      return obj;
+    });
+  } catch { return []; }
 }
 
-async function saveQueue(queue) {
-  await fs.writeFile(QUEUE_FILE, JSON.stringify(queue, null, 2), "utf8");
-}
-
+// ── Shared helpers ───────────────────────────────────────────────────────────
 async function readBody(req) {
   const chunks = [];
   for await (const chunk of req) chunks.push(chunk);
@@ -61,48 +119,23 @@ function sendJson(res, data, status = 200) {
   res.end(JSON.stringify(data, null, 2));
 }
 
+const contentTypes = {
+  ".html": "text/html; charset=utf-8",
+  ".css":  "text/css; charset=utf-8",
+  ".js":   "text/javascript; charset=utf-8",
+  ".json": "application/json; charset=utf-8",
+};
+
+// ── API handlers ─────────────────────────────────────────────────────────────
 async function handleApi(req, res, url) {
-  if (req.method === "GET" && url.pathname === "/api/queue") {
-    const queue = await loadQueue();
-    return sendJson(res, { queue });
+
+  // Status — is Supabase live?
+  if (req.method === "GET" && url.pathname === "/api/status") {
+    const live = await sbReady();
+    return sendJson(res, { supabase: live, mode: live ? "supabase" : "csv" });
   }
 
-  if (req.method === "POST" && url.pathname === "/api/queue") {
-    const body = await readBody(req);
-    if (!body.url) return sendJson(res, { error: "url is required" }, 400);
-    const queue = await loadQueue();
-    const item = {
-      id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
-      addedAt: new Date().toISOString(),
-      url: body.url,
-      title: body.title || "",
-      type: body.type || "YouTube Video",
-      course: body.course || "Rust + Solana",
-      whatIsIt: body.whatIsIt || "",
-      content: body.content || [],
-      lesson: body.lesson || "",
-      topic: body.topic || "",
-      tool: body.tool || "",
-      notes: body.notes || "",
-    };
-    queue.push(item);
-    await saveQueue(queue);
-    return sendJson(res, { item, count: queue.length });
-  }
-
-  if (req.method === "DELETE" && url.pathname.startsWith("/api/queue/")) {
-    const id = url.pathname.slice("/api/queue/".length);
-    const queue = await loadQueue();
-    const filtered = queue.filter((item) => item.id !== id);
-    await saveQueue(filtered);
-    return sendJson(res, { count: filtered.length });
-  }
-
-  if (req.method === "DELETE" && url.pathname === "/api/queue") {
-    await saveQueue([]);
-    return sendJson(res, { cleared: true });
-  }
-
+  // YouTube metadata
   if (req.method === "GET" && url.pathname === "/api/youtube-meta") {
     const videoUrl = url.searchParams.get("url");
     if (!videoUrl) return sendJson(res, { error: "url is required" }, 400);
@@ -125,28 +158,64 @@ async function handleApi(req, res, url) {
     }
   }
 
+  // READ all sources
   if (req.method === "GET" && url.pathname === "/api/sources") {
     try {
-      const csv = await fs.readFile(SOURCES_CSV, "utf8");
-      const lines = csv.trim().split("\n").filter(Boolean);
-      if (lines.length < 2) return sendJson(res, { sources: [] });
-      const headers = lines[0].split(",");
-      const sources = lines.slice(1).map(line => {
-        const vals = line.match(/(".*?"|[^,]+|(?<=,)(?=,)|^(?=,)|(?<=,)$)/g) || [];
-        const obj = {};
-        headers.forEach((h, i) => { obj[h] = (vals[i] || "").replace(/^"|"$/g, "").trim(); });
-        return obj;
-      });
-      return sendJson(res, { sources });
-    } catch { return sendJson(res, { sources: [] }); }
+      if (await sbReady()) {
+        const sources = await sbSelect();
+        return sendJson(res, { sources, mode: "supabase" });
+      }
+    } catch {}
+    const sources = await csvRead();
+    return sendJson(res, { sources, mode: "csv" });
   }
 
+  // CREATE sources
   if (req.method === "POST" && url.pathname === "/api/sources") {
     const body = await readBody(req);
     const rows = Array.isArray(body) ? body : [body];
     if (!rows.length || !rows[0].url) return sendJson(res, { error: "url is required" }, 400);
-    await appendSources(rows);
-    return sendJson(res, { saved: rows.length });
+    try {
+      if (await sbReady()) {
+        const inserted = await sbInsert(rows);
+        await csvAppend(rows); // keep CSV in sync as backup
+        return sendJson(res, { saved: rows.length, mode: "supabase", records: inserted });
+      }
+    } catch (e) {
+      console.error("Supabase insert failed, falling back to CSV:", e.message);
+    }
+    await csvAppend(rows);
+    return sendJson(res, { saved: rows.length, mode: "csv" });
+  }
+
+  // DELETE a source by id
+  if (req.method === "DELETE" && url.pathname.startsWith("/api/sources/")) {
+    const id = url.pathname.slice("/api/sources/".length);
+    if (!id) return sendJson(res, { error: "id required" }, 400);
+    try {
+      if (await sbReady()) {
+        await sbDelete(id);
+        return sendJson(res, { deleted: id, mode: "supabase" });
+      }
+    } catch (e) {
+      return sendJson(res, { error: e.message }, 500);
+    }
+    return sendJson(res, { error: "Delete only supported when Supabase is live" }, 400);
+  }
+
+  // UPDATE a source by id
+  if (req.method === "PATCH" && url.pathname.startsWith("/api/sources/")) {
+    const id = url.pathname.slice("/api/sources/".length);
+    const fields = await readBody(req);
+    try {
+      if (await sbReady()) {
+        const updated = await sbUpdate(id, fields);
+        return sendJson(res, { updated, mode: "supabase" });
+      }
+    } catch (e) {
+      return sendJson(res, { error: e.message }, 500);
+    }
+    return sendJson(res, { error: "Update only supported when Supabase is live" }, 400);
   }
 
   return sendJson(res, { error: "Not found" }, 404);
@@ -156,37 +225,32 @@ async function serveStatic(req, res, url) {
   const requested = url.pathname === "/" ? "/index.html" : url.pathname;
   const filePath = path.join(__dirname, "public", requested);
   const resolved = path.resolve(filePath);
-
   if (!resolved.startsWith(path.join(__dirname, "public"))) {
-    res.writeHead(403);
-    res.end("Forbidden");
-    return;
+    res.writeHead(403); res.end("Forbidden"); return;
   }
-
   try {
     const data = await fs.readFile(resolved);
     const type = contentTypes[path.extname(resolved)] || "application/octet-stream";
     res.writeHead(200, { "content-type": type });
     res.end(data);
   } catch {
-    res.writeHead(404);
-    res.end("Not found");
+    res.writeHead(404); res.end("Not found");
   }
 }
 
 const server = createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host}`);
   try {
-    if (url.pathname.startsWith("/api/")) {
-      await handleApi(req, res, url);
-    } else {
-      await serveStatic(req, res, url);
-    }
+    if (url.pathname.startsWith("/api/")) await handleApi(req, res, url);
+    else await serveStatic(req, res, url);
   } catch (error) {
     sendJson(res, { error: error.message }, 500);
   }
 });
 
 server.listen(port, "127.0.0.1", () => {
-  console.log(`Link Intake running at http://127.0.0.1:${port}`);
+  console.log(`Buddy Tech running at http://127.0.0.1:${port}`);
+  sbReady().then(live =>
+    console.log(`Supabase: ${live ? "✓ connected" : "✗ not ready — using CSV fallback"}`)
+  );
 });

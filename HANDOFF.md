@@ -243,12 +243,12 @@ Once tables exist and intake form is confirmed working → archive this DB page.
 
 | # | Task | Owner | Blocks |
 |---|---|---|---|
-| 1 | Start weblayout server: `node weblayout/server.mjs` | **You** | Intake form |
-| 2 | Submit YouTube links for Lessons 1 + 2 via intake form at `http://127.0.0.1:4322` | **You** | Lesson content |
-| 3 | Claude maps sources to lessons + flags Rust School overlap | **Claude** | Lesson pages |
-| 4 | Get Google Drive transcripts for Rust School Sessions 2, 3, 4 — paste into `pipeline/transcripts/Rust School/` | **You** | Sessions 2–4 content |
-| 5 | Read Class — Session 1 in Notion | **You** | Session 1 approval |
-| 6 | Do the install exercise — `rustup`, `cargo new`, `cargo run` | **You** | Session 1 approval |
+| 1 | Push Supabase schema — run these 3 commands in terminal: `npx supabase login` → `npx supabase link --project-ref sjpocroqycxdcwunuxch` → `npx supabase db push` | **You** | Live DB, delete, CRUD |
+| 2 | Start weblayout server: `node weblayout/server.mjs` — status badge should turn green ● Supabase | **You** | Intake form |
+| 3 | Submit YouTube links for Lessons 1 + 2 via intake form at `http://127.0.0.1:4322` | **You** | Lesson content |
+| 4 | Claude maps sources to lessons | **Claude** | Lesson pages |
+| 5 | Get Google Drive transcripts for Rust School Sessions 2, 3, 4 — paste into `pipeline/transcripts/Rust School/` | **You** | Sessions 2–4 content |
+| 6 | Read Class — Session 1 in Notion | **You** | Session 1 approval |
 
 **Hard rule — pipeline gate:**
 No content without transcript. No lesson without approved previous lesson.

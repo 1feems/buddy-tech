@@ -169,21 +169,32 @@ document.getElementById("reviewBtn").addEventListener("click", showReview);
 document.getElementById("submitBtn").addEventListener("click", submit);
 document.getElementById("editBtn").addEventListener("click", editBack);
 
+// DB status indicator
+async function checkStatus() {
+  try {
+    const res = await fetch("/api/status");
+    const { supabase, mode } = await res.json();
+    const el = document.getElementById("dbStatus");
+    el.textContent = supabase ? "● Supabase" : "● CSV";
+    el.className = "db-status " + (supabase ? "live" : "offline");
+  } catch {}
+}
+
 // Sources table
 async function loadSources() {
   try {
     const res = await fetch("/api/sources");
-    const { sources } = await res.json();
+    const { sources, mode } = await res.json();
     const tbody = document.getElementById("sourcesBody");
     const count = document.getElementById("sourceCount");
     if (!sources.length) {
-      tbody.innerHTML = `<tr><td colspan="7" class="empty-row">No sources yet.</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="8" class="empty-row">No sources yet.</td></tr>`;
       count.textContent = "";
       return;
     }
     count.textContent = `(${sources.length})`;
     tbody.innerHTML = sources.map((s, i) => `
-      <tr>
+      <tr data-id="${s.id || ""}">
         <td class="num">${i + 1}</td>
         <td class="src-title">${s.title || '<span class="empty">—</span>'}</td>
         <td class="src-url">${s.url ? `<a href="${s.url}" target="_blank">${s.url.replace(/https?:\/\/(www\.)?/, "")}</a>` : "—"}</td>
@@ -191,12 +202,25 @@ async function loadSources() {
         <td>${s.lesson || "—"}</td>
         <td class="src-what">${s.what_is_it || '<span class="empty">—</span>'}</td>
         <td><span class="badge ${s.transcript_status === "Pulled" ? "pulled" : s.transcript_status === "Failed" ? "failed" : "not-pulled"}">${s.transcript_status || "Not Pulled"}</span></td>
+        <td>${s.id && !s.id.startsWith("csv-") ? `<button class="del-btn" data-del-id="${s.id}" title="Delete">×</button>` : ""}</td>
       </tr>`).join("");
   } catch {}
 }
+
+document.getElementById("sourcesBody").addEventListener("click", async e => {
+  const btn = e.target.closest("[data-del-id]");
+  if (!btn) return;
+  const id = btn.dataset.delId;
+  if (!confirm("Delete this source?")) return;
+  try {
+    await fetch(`/api/sources/${id}`, { method: "DELETE" });
+    loadSources();
+  } catch {}
+});
 
 document.getElementById("refreshBtn").addEventListener("click", loadSources);
 
 // Start with 5 rows
 for (let i = 0; i < 5; i++) addRow();
+checkStatus();
 loadSources();
