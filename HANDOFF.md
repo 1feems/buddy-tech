@@ -169,11 +169,17 @@ Once tables exist and intake form is confirmed working → archive this DB page.
 - Mintlify site is live: **https://me-1a3586ed.mintlify.app**
 - Mintlify MCP configured in VS Code — restart Claude Code to connect automatically.
 
+**Also done this session:**
+- `weblayout/public/youtube-links.html` — dedicated page for managing YouTube links for all 16 Learning Rust for Solana lessons + Rust School transcript paste interface.
+- `weblayout/lessons.json` — pre-populated with all 16 lesson titles and phases.
+- `weblayout/server.mjs` — 5 new endpoints: GET/PATCH `/api/lessons/:id`, POST `/api/lessons/:id/pull-transcript`, GET+POST `/api/rust-school/:n/transcript`.
+- Mintlify MCP configured in VS Code (restart Claude Code to connect).
+
 **Identified gaps (next session work):**
 - `WORKFLOW.md` — no session workflow doc exists. Need to document: session start → scoping buddy → work → end-of-session push.
 - `roles.html` + `architecture.html` — still show old Notion-based architecture. Need updating.
 - User journey + pipeline docs need a home — add as Mintlify pages or update HTML tools.
-- Mintlify site `/mcp` routing issue — investigate and fix.
+- Mintlify site `/mcp` routing issue — investigate and fix after MCP connects.
 
 **Previous session (Session 8) — all 9 build plan phases executed:**
 - **Phase 1** — `docs/`, `content/`, transcript folders created.
@@ -278,13 +284,15 @@ Once tables exist and intake form is confirmed working → archive this DB page.
 
 | # | Task | Owner |
 |---|---|---|
-| 1 | Restart Claude Code — Mintlify MCP connects automatically | **You** |
-| 2 | Fix Mintlify site `/mcp` routing issue | Claude (needs MCP) |
-| 3 | Build `WORKFLOW.md` — session workflow + scoping buddy flow | Claude |
-| 4 | Update `roles.html` + `architecture.html` to new architecture | Claude |
-| 5 | Add user journey + pipeline as Mintlify pages | Claude |
-| 6 | `npx supabase db push` | **You** |
-| 7 | Paste Sessions 2–4 transcripts → fill `📼` placeholders in lesson pages | **You** → Claude |
+| 1 | Restart Claude Code — Mintlify MCP connects automatically | **You** ← do this now |
+| 2 | Restart `node weblayout/server.mjs` to pick up new endpoints | **You** |
+| 3 | Open `http://127.0.0.1:4322/youtube-links.html` → add YouTube URLs for lessons | **You** |
+| 4 | Fix Mintlify site `/mcp` routing issue | Claude (needs MCP) |
+| 5 | Build `WORKFLOW.md` — session workflow + scoping buddy flow | Claude |
+| 6 | Update `roles.html` + `architecture.html` to new architecture | Claude |
+| 7 | Add user journey + pipeline as Mintlify pages | Claude |
+| 8 | `npx supabase db push` | **You** |
+| 9 | Paste Rust School Sessions 2–4 transcripts via youtube-links.html | **You** → Claude |
 
 **Hard rule — pipeline gate:**
 No content without transcript. No lesson without approved previous lesson.
