@@ -2,9 +2,15 @@ import { createServer } from "node:http";
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { execFile } from "node:child_process";
+import { promisify } from "node:util";
 
+const exec = promisify(execFile);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const SOURCES_CSV = path.join(__dirname, "../sources.csv");
+const SOURCES_CSV      = path.join(__dirname, "../sources.csv");
+const LESSONS_JSON     = path.join(__dirname, "lessons.json");
+const TRANSCRIPTS_RS   = path.join(__dirname, "../pipeline/transcripts/rust-school");
+const TRANSCRIPTS_SOL  = path.join(__dirname, "../pipeline/transcripts/rust-solana");
 const port = Number(process.env.PORT || 4322);
 
 // ── Supabase config ──────────────────────────────────────────────────────────
@@ -216,6 +222,91 @@ async function handleApi(req, res, url) {
       return sendJson(res, { error: e.message }, 500);
     }
     return sendJson(res, { error: "Update only supported when Supabase is live" }, 400);
+  }
+
+  // ── Lessons API ──────────────────────────────────────────────────────────────
+
+  // GET all lessons
+  if (req.method === "GET" && url.pathname === "/api/lessons") {
+    try {
+      const data = await fs.readFile(LESSONS_JSON, "utf8");
+      return sendJson(res, JSON.parse(data));
+    } catch (e) {
+      return sendJson(res, { error: e.message }, 500);
+    }
+  }
+
+  // PATCH a lesson URL
+  if (req.method === "PATCH" && url.pathname.match(/^\/api\/lessons\/\d+$/)) {
+    const id = Number(url.pathname.split("/").pop());
+    const { url: lessonUrl } = await readBody(req);
+    try {
+      const data = JSON.parse(await fs.readFile(LESSONS_JSON, "utf8"));
+      const lesson = data.find(l => l.id === id);
+      if (!lesson) return sendJson(res, { error: "Lesson not found" }, 404);
+      lesson.url = lessonUrl || "";
+      if (!lessonUrl) lesson.transcript_status = "Not Pulled";
+      await fs.writeFile(LESSONS_JSON, JSON.stringify(data, null, 2));
+      return sendJson(res, lesson);
+    } catch (e) {
+      return sendJson(res, { error: e.message }, 500);
+    }
+  }
+
+  // POST pull transcript for a lesson
+  if (req.method === "POST" && url.pathname.match(/^\/api\/lessons\/\d+\/pull-transcript$/)) {
+    const id = Number(url.pathname.split("/")[3]);
+    try {
+      const data = JSON.parse(await fs.readFile(LESSONS_JSON, "utf8"));
+      const lesson = data.find(l => l.id === id);
+      if (!lesson?.url) return sendJson(res, { error: "No URL set for this lesson" }, 400);
+      await fs.mkdir(TRANSCRIPTS_SOL, { recursive: true });
+      await exec("node", [
+        path.join(__dirname, "../pipeline/pull-transcript.mjs"),
+        lesson.url,
+        TRANSCRIPTS_SOL,
+      ]);
+      lesson.transcript_status = "Pulled";
+      await fs.writeFile(LESSONS_JSON, JSON.stringify(data, null, 2));
+      return sendJson(res, { ok: true, file: `pipeline/transcripts/rust-solana/` });
+    } catch (e) {
+      // mark as failed
+      try {
+        const data = JSON.parse(await fs.readFile(LESSONS_JSON, "utf8"));
+        const lesson = data.find(l => l.id === id);
+        if (lesson) { lesson.transcript_status = "Failed"; await fs.writeFile(LESSONS_JSON, JSON.stringify(data, null, 2)); }
+      } catch {}
+      return sendJson(res, { error: e.message }, 500);
+    }
+  }
+
+  // ── Rust School transcript API ────────────────────────────────────────────────
+
+  // GET status — does the transcript file exist?
+  if (req.method === "GET" && url.pathname.match(/^\/api\/rust-school\/\d+\/status$/)) {
+    const session = Number(url.pathname.split("/")[3]);
+    const file = path.join(TRANSCRIPTS_RS, `session-${session}-transcript.txt`);
+    try {
+      await fs.access(file);
+      return sendJson(res, { status: "Pulled", file });
+    } catch {
+      return sendJson(res, { status: "Not Pulled" });
+    }
+  }
+
+  // POST paste transcript text → save to file
+  if (req.method === "POST" && url.pathname.match(/^\/api\/rust-school\/\d+\/transcript$/)) {
+    const session = Number(url.pathname.split("/")[3]);
+    const { text } = await readBody(req);
+    if (!text?.trim()) return sendJson(res, { error: "text is required" }, 400);
+    const file = path.join(TRANSCRIPTS_RS, `session-${session}-transcript.txt`);
+    try {
+      await fs.mkdir(TRANSCRIPTS_RS, { recursive: true });
+      await fs.writeFile(file, text.trim(), "utf8");
+      return sendJson(res, { ok: true, file: `pipeline/transcripts/rust-school/session-${session}-transcript.txt` });
+    } catch (e) {
+      return sendJson(res, { error: e.message }, 500);
+    }
   }
 
   return sendJson(res, { error: "Not found" }, 404);
