@@ -70,12 +70,15 @@ Buddy Tech
 
 ## Local Tools
 
-| Tool | Path | Access |
+All three pages served by the same server: `node weblayout/server.mjs` (port 4322).
+
+| Tool | Path | URL |
 |---|---|---|
 | Intake Form | `weblayout/public/index.html` | `http://127.0.0.1:4322/index.html` |
 | Architecture Diagram | `weblayout/public/architecture.html` | `http://127.0.0.1:4322/architecture.html` |
-| Architecture Data | `weblayout/public/architecture.json` | Edit to update the diagram |
-| Server | `weblayout/server.mjs` | `node weblayout/server.mjs` |
+| PM View — Roles + Flow | `weblayout/public/roles.html` | `http://127.0.0.1:4322/roles.html` |
+| Architecture Data | `weblayout/public/architecture.json` | Edit JSON → refresh diagram |
+| Scoping Buddy | `scoping-buddy/public/index.html` | `http://127.0.0.1:4321/` — `node scoping-buddy/server.mjs` |
 
 ---
 
@@ -124,21 +127,24 @@ To create tables on the remote DB: `cd` into buddy tech and run `supabase db pus
 ## Notion Sources DB ⚠️ Retiring
 
 **ID:** 650738cadec547a1a905b631ce68d32d — being replaced by Supabase `sources` table.
-Still active until intake form is updated to POST to Supabase.
+Intake form already updated to POST to Supabase — blocked only on `supabase db push`.
+Once tables exist and intake form is confirmed working → archive this DB page.
 
 ---
 
 ## Current State (2026-05-19 — Session 4)
 
 **Done this session:**
-- `kanban-local.md` created — local Kanban mirror, no Notion fetch needed mid-session
-- `COURSE.md` + `OUTLINE.md` merged — OUTLINE.md archived, COURSE.md is now canonical with code examples
-- `CONTEXT.md` merged into HANDOFF.md — CONTEXT.md archived, HANDOFF.md is the single source of truth
-- YouTube URL table removed from HANDOFF.md — `youtube-sources.csv` is the local reference
-- Git repo initialized at project root — `.gitignore` added
-- Intake form updated → now POSTs directly to Supabase `sources` table (no more paste-to-Claude)
-- HANDOFF.md "Unblocked Now" table added inline (no more separate CONTEXT.md)
-- `supabase db push` blocked by interactive login — user to run 3 commands in terminal
+- `kanban-local.md` — local Kanban mirror built. Fetch Notion once per session start, push at end.
+- `COURSE.md` + `OUTLINE.md` merged — OUTLINE.md archived. COURSE.md is canonical (16 lessons, code examples).
+- `CONTEXT.md` folded into HANDOFF.md — archived. HANDOFF.md is now the single source of truth.
+- YouTube URL table removed from HANDOFF.md — pointer to `youtube-sources.csv` instead.
+- Git repo initialized — `.gitignore` added, initial commit 693ddfd (40 files).
+- Intake form → now POSTs to Supabase `sources` table. No more paste-to-Claude step.
+- `roles.html` built — combined PM view: status bar, data flow diagram, role cards, tools list.
+- Notion Quick Links updated — all 3 HTML tools listed with correct URLs + server commands.
+- Session 4 recap written to Notion Session Recaps page.
+- 3 Done Kanban cards added: COURSE merge, git init, intake form → Supabase.
 
 **Done previously (Session 3):**
 - Full repo audit completed — duplicates, dead code, naming issues, drift risks identified
@@ -162,42 +168,45 @@ Still active until intake form is updated to POST to Supabase.
 ---
 
 ## Repo Cleanup Checklist
-> Carry this forward until all items are checked. Do not start lesson work until at least items 1–3 are done.
 
-- [ ] **1. Merge COURSE.md + OUTLINE.md** — both describe the same 16 lessons with slightly different wording. Merge into one file. Archive the duplicate. Highest drift risk in the repo.
-- [ ] **2. Merge CONTEXT.md into HANDOFF.md** — both have a Current State section. CONTEXT.md is redundant. Fold its Unblocked Now table in here, then archive it.
-- [ ] **3. Consolidate YouTube source tracking** — remove URL table from this doc. URLs live in Supabase `sources` table once built. Until then, `youtube-sources.csv` is the local reference.
-- [x] **4. Kill duplicate workflow-status** — done. `scoping-buddy/workflow-status.md` archived.
-- [x] **5. Archive root architecture.html** — done. Weblayout version is canonical.
-- [ ] **6. Rename rust.rtf** — keep at root for now, add one-line provenance note at top identifying the video series. Move to `database/` only after schema.sql is written.
-- [x] **7. Create Supabase migration** — done. `supabase/migrations/20260519000000_init.sql` written. Run `supabase db push` from buddy tech folder to create tables on remote DB.
-- [ ] **8. Add startup docs to tools/** — one-line README in `weblayout/` and `scoping-buddy/` with the start command and port number.
-- [ ] **9. Initialize git repo** — `git init` at project root, add `.gitignore` (exclude `.DS_Store`, `weblayou/`, `_archive/`, `*.icloud`, `node_modules/`).
-- [ ] **10. Build Supabase tables** — create `sources` and `content` tables per schema above.
-- [ ] **11. Update intake form** — change Submit from generating a paste payload → POST directly to Supabase `sources` table.
-- [ ] **12. Retire Notion Sources DB** — once intake form POSTs to Supabase and Hermes reads from Supabase, archive the Notion Sources DB page.
+- [x] **1. Merge COURSE.md + OUTLINE.md** — done 2026-05-19. OUTLINE.md archived. COURSE.md canonical.
+- [x] **2. Merge CONTEXT.md into HANDOFF.md** — done 2026-05-19. CONTEXT.md archived.
+- [x] **3. Consolidate YouTube source tracking** — done 2026-05-19. Table removed. Points to `youtube-sources.csv`.
+- [x] **4. Kill duplicate workflow-status** — done 2026-05-18. `scoping-buddy/workflow-status.md` archived.
+- [x] **5. Archive root architecture.html** — done 2026-05-18. Weblayout version is canonical.
+- [ ] **6. Rename rust.rtf** — still at root. Add one-line provenance note at top (which video series). Low priority.
+- [x] **7. Create Supabase migration** — done 2026-05-18. `supabase/migrations/20260519000000_init.sql` exists.
+- [ ] **8. Add startup docs** — one-line README in `weblayout/` and `scoping-buddy/` with start command + port. Quick win next session.
+- [x] **9. Initialize git repo** — done 2026-05-19. Initial commit 693ddfd. `.gitignore` in place.
+- [ ] **10. Build Supabase tables** — ⚠️ BLOCKING. Run: `npx supabase login` → `npx supabase link --project-ref sjpocroqycxdcwunuxch` → `npx supabase db push`. Unblocks items 11, 12, Hermes, and all lesson work.
+- [x] **11. Update intake form** — done 2026-05-19. Submit POSTs to Supabase REST API. Paste-to-Claude removed.
+- [ ] **12. Retire Notion Sources DB** — blocked by item 10. Once tables exist + intake confirmed working → archive Notion Sources DB page (ID: 650738cadec547a1a905b631ce68d32d).
 
 ---
 
-**Next session — start here:**
-1. ⚡ `supabase db push` — run `npx supabase login`, `npx supabase link --project-ref sjpocroqycxdcwunuxch`, `npx supabase db push`. Verify tables appear in Supabase dashboard.
-2. Checklist item 8 — startup docs (one-liner READMEs in weblayout/ and scoping-buddy/)
-3. Checklist item 11 — update intake form to POST to Supabase (if tables confirmed built)
-4. Then: User drops URLs → Hermes processes → lesson work begins
+**Next session — start here (in order):**
 
-**Unblocked right now:**
+| # | Task | Owner | Blocks |
+|---|---|---|---|
+| 1 | ⚡ `npx supabase login` → `link --project-ref sjpocroqycxdcwunuxch` → `db push` | **You** (needs browser) | Everything below |
+| 2 | Verify tables in Supabase dashboard (`sources` + `content` visible) | You + Claude | Confirms item 1 worked |
+| 3 | Test intake form — drop 1 URL, hit Submit, confirm row appears in Supabase | You + Claude | Confirms end-to-end intake |
+| 4 | Checklist item 8 — one-liner README in `weblayout/` and `scoping-buddy/` | Claude | Quick win, 5 min |
+| 5 | Add missing YouTube URLs for Lessons 3, 5, 6 to `youtube-sources.csv` | **You** | Enables Hermes to pull those transcripts |
+| 6 | Pull Lesson 1 transcript (video: `BpPEoZW5IiY`) | Claude | Lesson 1 content |
+| 7 | Write Lesson 1 content → push to Notion | Claude | First lesson live |
+| 8 | Retire Notion Sources DB (checklist item 12) | Claude | Clean workspace |
 
-| Task | Owner | Est. Time |
+**What's blocked and why:**
+
+| Item | Blocked by | Who unblocks |
 |---|---|---|
-| Pull Lesson 1 transcript (video: BpPEoZW5IiY) | Claude | 5 min |
-| Write Lesson 1 content | Claude | 30 min |
-| Push Lesson 1 to Notion | Claude via MCP | 10 min |
-| Add missing YouTube URLs — Lessons 3, 5, 6 | You | 5 min |
-| Use Link Intake page to queue source links | You | ongoing |
-| Run `supabase db push` (needs browser login) | You | 5 min |
+| Hermes pipeline | Supabase tables don't exist | You — run `supabase db push` |
+| Intake form live | Supabase tables don't exist | You — run `supabase db push` |
+| All lesson content | Hermes hasn't pulled transcripts | Supabase tables first |
+| Notion Sources DB retirement | Supabase intake not confirmed | Items 1–3 above |
 
 **Parked (don't touch yet):**
-- Lesson content generation for Lesson 1–16 buckets — waiting on transcripts
 - Instagram caption template
 - YouTube weekly summary template
 - Voice tutor (Phase 4)
