@@ -231,7 +231,7 @@ Once tables exist and intake form is confirmed working → archive this DB page.
 - [x] **5. Archive root architecture.html** — done 2026-05-18. Weblayout version is canonical.
 - [x] **6. Move rust.rtf** — done 2026-05-19. Moved to `rust/rust.rtf` with source PDFs.
 - [x] **7. Create Supabase migration** — done 2026-05-18. `supabase/migrations/20260519000000_init.sql` exists.
-- [ ] **8. Add startup docs** — one-line README in `weblayout/` and `scoping-buddy/` with start command + port. Quick win next session.
+- [x] **8. Add startup docs** — done 2026-05-19. `weblayout/README.md` + `scoping-buddy/README.md` with start command + port.
 - [x] **9. Initialize git repo** — done 2026-05-19. Initial commit 693ddfd. `.gitignore` in place.
 - [ ] **10. Build Supabase tables** — ⚠️ BLOCKING. Run: `npx supabase login` → `npx supabase link --project-ref sjpocroqycxdcwunuxch` → `npx supabase db push`. Unblocks items 11, 12, Hermes, and all lesson work.
 - [x] **11. Update intake form** — done 2026-05-19. Submit POSTs to Supabase REST API. Paste-to-Claude removed.
@@ -247,7 +247,7 @@ Once tables exist and intake form is confirmed working → archive this DB page.
 | 2 | Start weblayout server: `node weblayout/server.mjs` — status badge should turn green ● Supabase | **You** | Intake form |
 | 3 | Submit YouTube links for Lessons 1 + 2 via intake form at `http://127.0.0.1:4322` | **You** | Lesson content |
 | 4 | Claude maps sources to lessons | **Claude** | Lesson pages |
-| 5 | Get Google Drive transcripts for Rust School Sessions 2, 3, 4 — paste into `pipeline/transcripts/Rust School/` | **You** | Sessions 2–4 content |
+| 5 | Get Google Drive transcripts for Rust School Sessions 2, 3, 4 — paste into `pipeline/transcripts/rust-school/` | **You** | Sessions 2–4 content |
 | 6 | Read Class — Session 1 in Notion | **You** | Session 1 approval |
 
 **Hard rule — pipeline gate:**

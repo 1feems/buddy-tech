@@ -125,6 +125,33 @@
 - **Proof:** File on disk. POST uses anon key, sends all form fields mapped to `sources` schema (url, title, type, course, lesson, what_is_it, content_tags, notes, transcript_status: "Not Pulled"). Paste-to-Claude textarea removed.
 - **Note:** Tables must exist first. User runs: `npx supabase login && npx supabase link --project-ref sjpocroqycxdcwunuxch && npx supabase db push`
 
+### Repo Cleanup — Session 7 (2026-05-19)
+
+#### Checklist 8 — Startup docs added to weblayout/ and scoping-buddy/
+- **Completed:** 2026-05-19
+- **Artifact:** `weblayout/README.md`, `scoping-buddy/README.md`
+- **Proof:** Both files on disk with start command + port + URL table
+
+#### Transcripts folder rename
+- **Completed:** 2026-05-19
+- **Artifact:** `pipeline/transcripts/rust-school/` (was `pipeline/transcripts/Rust School /` with trailing space)
+- **Proof:** Folder renamed via `mv`. HANDOFF.md path reference updated.
+
+#### Stale root RTFs archived
+- **Completed:** 2026-05-19
+- **Artifact:** `_archive/Full Lesson Plan Template .rtf`, `_archive/Lesson video summary tempalte.rtf`
+- **Proof:** Files moved to `_archive/`. Root is clean.
+
+#### ARCHITECTURE.md created
+- **Completed:** 2026-05-19
+- **Artifact:** `ARCHITECTURE.md` at repo root
+- **Proof:** File on disk — full folder map + layer table + start commands.
+
+#### pipeline/PIPELINE.md created
+- **Completed:** 2026-05-19
+- **Artifact:** `pipeline/PIPELINE.md`
+- **Proof:** File on disk — all 5 stages documented with owners, commands, data shape, blockers, and current state table.
+
 ---
 
 ## Phase 1 — Lesson System Build
