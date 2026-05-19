@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Link Intake — Buddy Tech</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="header">
+        <div>
+          <p class="kicker">Buddy Tech</p>
+          <h1>Link Intake</h1>
+        </div>
+        <div class="header-actions">
+          <button id="addRowBtn" type="button">+ Add Row</button>
+          <button class="primary" id="copyBtn" type="button">Submit ↗</button>
+        </div>
+      </header>
+
+      <div class="table-wrap">
+        <table id="linkTable">
+          <thead>
+            <tr>
+              <th class="col-url">URL</th>
+              <th class="col-title">Title <span class="opt">optional</span></th>
+              <th class="col-type">Type</th>
+              <th class="col-course">Course</th>
+              <th class="col-lesson">Lesson <span class="opt">optional</span></th>
+              <th class="col-what">What is it</th>
+              <th class="col-content">Content</th>
+              <th class="col-notes">Notes <span class="opt">optional</span></th>
+              <th class="col-del"></th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="submit-output" id="submitOutput">
+        <label>Paste this into Claude Code</label>
+        <textarea id="outputText" rows="6" readonly></textarea>
+        <p class="submit-hint">Select all → copy → paste into <strong>Claude Code chat</strong>. Claude will log every row to the right Notion table.</p>
+      </div>
+
+      <div class="footer-bar">
+        <button id="addRowBtn2" type="button">+ Add Row</button>
+        <span class="row-count" id="rowCount">3 rows</span>
+        <div class="footer-right">
+          <span class="copy-msg" id="copyMsg"></span>
+          <button class="primary" id="copyBtn2" type="button">Submit ↗</button>
+        </div>
+      </div>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,17 @@
+Lesson #,Lesson Title,Video Title,YouTube URL,Transcript Status,Notes
+1,Setup + Variables,Rust Programming Course for Beginners — Section 1,https://www.youtube.com/watch?v=BpPEoZW5IiY,Not Pulled,
+2,Data Types + Strings,Rust Data Types Explained,https://www.youtube.com/watch?v=ygL_xcavzQ4,Not Pulled,
+3,Functions,Rust Functions Tutorial,,Not Pulled,URL needed
+4,Conditionals + Loops,Rust Control Flow Tutorial,https://www.youtube.com/watch?v=0jI-AlWEwYI,Not Pulled,
+5,Structs,Rust Structs Explained,,Not Pulled,URL needed
+6,Enums + Match,Rust Enums and Pattern Matching,,Not Pulled,URL needed
+7,Ownership + Borrowing,Rust Ownership Explained Clearly,https://www.youtube.com/watch?v=VFIOSWy93H0,Not Pulled,
+8,Result + Error Handling,Rust Error Handling Tutorial,https://www.youtube.com/watch?v=Az3jBd4xdF4,Not Pulled,
+9,Solana Architecture,,,Not Pulled,URL needed
+10,Accounts,,,Not Pulled,URL needed
+11,Transactions + Instructions,,,Not Pulled,URL needed
+12,Wallets + Keypairs,,,Not Pulled,URL needed
+13,Anchor Framework,,,Not Pulled,URL needed
+14,PDAs,,,Not Pulled,URL needed
+15,SPL Tokens + USDC,,,Not Pulled,URL needed
+16,Escrow + Payments,,,Not Pulled,URL needed

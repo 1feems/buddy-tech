@@ -1,0 +1,328 @@
+{
+  "meta": {
+    "title": "Buddy Tech — System Architecture",
+    "subtitle": "Learning OS · Intake → Process → Organize → Study",
+    "version": "v0.4",
+    "date": "2026-05-18",
+    "note": "Read this before building, prompting, or assigning any task. Roles are not interchangeable."
+  },
+
+  "layers": [
+    {
+      "id": "human",
+      "label": "Human Layer",
+      "description": "The person learning. Sets direction, drops inputs, approves outputs.",
+      "roles": ["you"]
+    },
+    {
+      "id": "orchestration",
+      "label": "Orchestration Layer",
+      "description": "Runs the session, logs data to Notion, writes lessons, coordinates other roles.",
+      "roles": ["claude"]
+    },
+    {
+      "id": "processing",
+      "label": "Processing Layer",
+      "description": "Handles heavy media work cheaply — transcripts, summaries, build tasks.",
+      "roles": ["hermes", "codex"]
+    },
+    {
+      "id": "storage",
+      "label": "Storage Layer",
+      "description": "Where everything lives. Notion is the single source of truth for all organized data.",
+      "roles": ["notion"]
+    },
+    {
+      "id": "session",
+      "label": "Session Layer",
+      "description": "In-session tooling. Scopes the work block, runs the timer, prevents drift.",
+      "roles": ["vibebuddy"]
+    }
+  ],
+
+  "roles": {
+    "you": {
+      "label": "You",
+      "layer": "human",
+      "role_type": "Decision Maker · Learner",
+      "receives": [
+        "Lesson pages from Notion",
+        "Progress reports from Claude",
+        "Scoped session plan from VibeBuddy"
+      ],
+      "tasks": [
+        "Find links (YouTube videos, articles, PDFs, X posts)",
+        "Fill in the intake form with metadata (type, course, theme, notes)",
+        "Paste form output to Claude to trigger logging",
+        "Review and approve lesson content",
+        "Mark lessons done on the Production Board",
+        "Set direction — what to study next"
+      ],
+      "outputs": [
+        "Links queued in Sources DB",
+        "Lessons marked done",
+        "Direction for next session"
+      ],
+      "writes_to": ["Intake Form (local HTML)"],
+      "reads_from": ["Notion lesson pages", "Notion Kanban boards", "VibeBuddy session scope"]
+    },
+
+    "claude": {
+      "label": "✦ Claude (Claude Code)",
+      "layer": "orchestration",
+      "role_type": "PM · Lesson Creator · Notion Builder",
+      "receives": [
+        "Pasted intake form output from You",
+        "Raw transcript text from Hermes",
+        "Raw article summaries from Hermes",
+        "Task direction from You"
+      ],
+      "tasks": [
+        "Read intake form output and parse fields (URL, type, course, theme, notes)",
+        "Log each link as a row in the Sources database via Notion MCP",
+        "Send video URLs to Hermes and request transcript",
+        "Send article URLs to Hermes and request summary",
+        "Group processed content by theme (Lesson 1–16)",
+        "Write lesson pages in Notion using transcript as primary source",
+        "Maintain 10th grade reading level in all lesson content",
+        "Update CONTEXT.md and HANDOFF.md at session end",
+        "Manage Kanban cards — only move a card when step-completion-log.md has an artifact entry",
+        "Answer questions and explain concepts during study"
+      ],
+      "outputs": [
+        "Rows in Notion Sources database",
+        "Lesson pages in Notion (Rust for Solana / AI Tooling)",
+        "Updated HANDOFF.md and CONTEXT.md",
+        "Session recap pages in Notion"
+      ],
+      "writes_to": [
+        "Notion — Sources DB (via MCP)",
+        "Notion — Lesson pages (via MCP)",
+        "Notion — Session Recaps (via MCP)",
+        "Local: HANDOFF.md, CONTEXT.md, step-completion-log.md"
+      ],
+      "reads_from": [
+        "Intake Form output (pasted by You)",
+        "Notion — all databases and pages (via MCP)",
+        "Local: HANDOFF.md, CONTEXT.md, workflow-status.md, step-completion-log.md",
+        "Hermes transcript/summary output"
+      ],
+      "tools": ["Notion MCP", "Local filesystem"]
+    },
+
+    "hermes": {
+      "label": "Hermes",
+      "layer": "processing",
+      "role_type": "Source Processor",
+      "why": "Used instead of Claude to pull transcripts and summaries — keeps token cost low for heavy media work.",
+      "receives": [
+        "Video URL (YouTube or other) from Claude",
+        "Article URL from Claude",
+        "PDF file from Claude"
+      ],
+      "tasks": [
+        "Fetch YouTube transcript from a video URL",
+        "Read and summarize an article URL",
+        "Extract and summarize text from a PDF",
+        "Return raw output to Claude — no formatting, no lesson writing"
+      ],
+      "outputs": [
+        "Raw transcript text (video)",
+        "Plain-text article summary",
+        "Plain-text PDF extract"
+      ],
+      "writes_to": ["Returns text to Claude — does not write to Notion directly"],
+      "reads_from": ["Video URLs", "Article URLs", "PDF files"],
+      "does_not": [
+        "Write to Notion",
+        "Write lesson content",
+        "Make decisions about themes or structure"
+      ]
+    },
+
+    "codex": {
+      "label": "Codex",
+      "layer": "processing",
+      "role_type": "Platform Developer",
+      "why": "Handles all software build work — VibeBuddy, exercises, Solana programs. Claude does not build software.",
+      "receives": [
+        "Feature specs from You or Claude",
+        "Rust exercise briefs from Claude",
+        "Solana program requirements from Claude"
+      ],
+      "tasks": [
+        "Build and maintain VibeBuddy (session scope tool)",
+        "Write Rust coding exercises for each theme",
+        "Build Solana program scaffolds for Phase 2 themes",
+        "Maintain the intake form and local web server"
+      ],
+      "outputs": [
+        "VibeBuddy — working session tool",
+        "Rust exercises (one per theme)",
+        "Solana program stubs",
+        "Intake form updates"
+      ],
+      "writes_to": ["Local filesystem — weblayout/, VibeBuddy source"],
+      "reads_from": ["Feature specs", "Exercise briefs from Claude"],
+      "does_not": [
+        "Write lesson content",
+        "Log to Notion",
+        "Pull transcripts"
+      ]
+    },
+
+    "notion": {
+      "label": "Notion",
+      "layer": "storage",
+      "role_type": "Study Environment · Single Source of Truth",
+      "receives": [
+        "Source rows logged by Claude via MCP",
+        "Lesson pages written by Claude via MCP",
+        "Kanban card updates from Claude via MCP"
+      ],
+      "tasks": [
+        "Host the Sources database — master intake table",
+        "Host theme/lesson pages for Rust + Solana and AI Tooling",
+        "Run Kanban boards — Project Build Board and Production Board",
+        "Store Session Recaps and architecture docs"
+      ],
+      "outputs": [
+        "Organized source library (all links in one place)",
+        "Lesson pages — ready to study",
+        "Progress tracking — what's done, what's next"
+      ],
+      "databases": [
+        {
+          "name": "Sources",
+          "location": "Development",
+          "id": "650738cadec547a1a905b631ce68d32d",
+          "purpose": "Master intake — every link goes here first",
+          "columns": ["Title", "URL", "Type", "Course", "Lesson/Theme", "What is it", "Content", "Notes"]
+        },
+        {
+          "name": "Rust + Solana — Sources",
+          "location": "Learning Rust for Solana",
+          "purpose": "Processed Rust/Solana content by theme"
+        },
+        {
+          "name": "AI Tooling — Sources",
+          "location": "AI Tooling",
+          "purpose": "Processed AI tool content by theme"
+        },
+        {
+          "name": "Production Board",
+          "location": "Learning Rust for Solana",
+          "purpose": "16 theme buckets — lesson production tracking (Kanban)"
+        },
+        {
+          "name": "Project Build Board",
+          "location": "Development",
+          "purpose": "Platform build task Kanban"
+        },
+        {
+          "name": "Project Scope — Phases",
+          "location": "Development",
+          "purpose": "6-phase project roadmap (Kanban)"
+        }
+      ]
+    },
+
+    "vibebuddy": {
+      "label": "VibeBuddy",
+      "layer": "session",
+      "role_type": "Session Scope Manager",
+      "why": "Prevents context overload. You work one card at a time in a timed block — not 'everything at once'.",
+      "receives": [
+        "Session start signal from You",
+        "Kanban state from Notion (read-only)"
+      ],
+      "tasks": [
+        "Read the Production Board and Project Build Board from Notion",
+        "Identify the top-priority card for this session",
+        "Scope a 2-hour focus block with a single goal",
+        "Run a Pomodoro timer (25min work / 5min break)",
+        "Flag when the session block is complete"
+      ],
+      "outputs": [
+        "Session goal — one card, one outcome",
+        "Pomodoro timer running",
+        "Done signal when 2hr block ends"
+      ],
+      "writes_to": ["Nothing — read-only, session-scoped only"],
+      "reads_from": ["Notion Kanban boards"],
+      "does_not": [
+        "Write to Notion",
+        "Make content decisions",
+        "Pull transcripts or write lessons"
+      ]
+    }
+  },
+
+  "workflow": [
+    {
+      "step": 1,
+      "actor": "you",
+      "action": "Find a useful link (YouTube video, article, PDF, X post)"
+    },
+    {
+      "step": 2,
+      "actor": "you",
+      "action": "Fill in the intake form — URL, Type, Course, Theme, What is it, Content type, Notes",
+      "tool": "weblayout/public/index.html"
+    },
+    {
+      "step": 3,
+      "actor": "you",
+      "action": "Paste the form output to Claude"
+    },
+    {
+      "step": 4,
+      "actor": "claude",
+      "action": "Parse the form output and log a row to the Sources database",
+      "tool": "Notion MCP",
+      "writes_to": "Sources DB"
+    },
+    {
+      "step": 5,
+      "actor": "claude",
+      "action": "If source is a video or article — send URL to Hermes and request transcript or summary"
+    },
+    {
+      "step": 6,
+      "actor": "hermes",
+      "action": "Pull transcript (video) or summarize (article/PDF) and return raw text to Claude"
+    },
+    {
+      "step": 7,
+      "actor": "claude",
+      "action": "Group transcript/summary content into the correct theme bucket (Lesson 1–16)"
+    },
+    {
+      "step": 8,
+      "actor": "claude",
+      "action": "Write a lesson page in Notion using the transcript as the primary source — 10th grade reading level",
+      "tool": "Notion MCP",
+      "writes_to": "Lesson page in Rust for Solana or AI Tooling"
+    },
+    {
+      "step": 9,
+      "actor": "you",
+      "action": "Review the lesson page — approve or request changes"
+    },
+    {
+      "step": 10,
+      "actor": "you",
+      "action": "Mark lesson done on Production Board when satisfied"
+    }
+  ],
+
+  "rules": [
+    "Themes (Lesson 1–16) are buckets, not a sequence. Study in any order.",
+    "YouTube transcript is the primary source for every lesson. Do not write lesson content without one.",
+    "Hermes handles transcripts and summaries — Claude does not pull these directly (token cost).",
+    "Claude does not build software — that is Codex's job.",
+    "VibeBuddy is read-only — it scopes sessions but does not write anything.",
+    "Do not move a Kanban card without a matching artifact entry in step-completion-log.md.",
+    "All lesson content must be written at a 10th grade reading level — plain English, define all jargon."
+  ]
+}

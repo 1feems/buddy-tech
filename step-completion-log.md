@@ -1,0 +1,134 @@
+# Step Completion Log — Buddy Tech
+
+> **The gate.**
+> Nothing is marked done without:
+> 1. A real artifact — URL, file path, or command output
+> 2. A timestamp
+> 3. Verifiable proof — something that can be fetched or checked, not assumed
+>
+> If there's no artifact, the step is not complete. "I think I did this" is not evidence.
+
+---
+
+## Phase 0 — Infrastructure Setup
+
+### 0.1 — Notion workspace created
+- **Completed:** 2026-05-18
+- **Artifact:** https://www.notion.so/Buddy-Tech-3644d68c3567800c98a8c2948011eca4
+- **Proof:** `notion-fetch` returns page titled "Buddy Tech" with two child section pages (Development, Learning Rust for Solana)
+
+### 0.2 — Notion MCP connected (OAuth)
+- **Completed:** 2026-05-18
+- **Artifact:** All MCP notion-* tools operational in session
+- **Proof:** notion-fetch, notion-search, notion-create-pages, notion-update-data-source, notion-update-view all returned valid responses in this session — no auth errors
+
+### 0.3 — Project Build Board (Kanban database)
+- **Completed:** 2026-05-18
+- **Artifact:** https://www.notion.so/76e12bf441fa4414ab2066611d35656f
+- **Proof:** `notion-fetch` returns database schema with Task, Area, Status, Priority, Notes columns and 19 task cards confirmed via search
+
+### 0.4 — Kanban updated — 7 status columns + 6 new card fields
+- **Completed:** 2026-05-18 (this session)
+- **Artifact:** `notion-update-data-source` response on `collection://093f36ec-14d5-4b1c-a562-72139f7c92e2`
+- **Proof:** Schema response confirms Status options: Backlog, Scoped, Ready, In Progress, Testing, Blocked, Complete — plus new properties: Estimated Time (text), Actual Time (text), Owner (select: Claude/Codex/You/Hermes/Claude+You), Files (text), Dependencies (text), Definition of Done (text)
+
+### 0.5 — Production Board (lesson tracking Kanban)
+- **Completed:** 2026-05-18
+- **Artifact:** Inline database in Learning Rust for Solana page
+- **Proof:** `notion-fetch` of Learning Rust for Solana returns `<database>Production Board</database>` with data-source-url `collection://a398f938-5f8d-405c-99ab-079d86beaa0a`
+
+### 0.6 — Project Scope — Full PM View
+- **Completed:** 2026-05-18
+- **Artifact:** https://www.notion.so/3644d68c3567813b95a5c993a60cfaa1
+- **Proof:** `notion-fetch` returns full content — 6 phases, 8 roles, work breakdown tables, timeline, milestones, dependencies all written and readable
+
+### 0.7 — PRD — Product Requirements
+- **Completed:** 2026-05-18
+- **Artifact:** https://www.notion.so/3644d68c356781e48888e831a065f6e5
+- **Proof:** Page exists as child of Development section (confirmed in Development page fetch response)
+
+### 0.8 — Design Doc — System Architecture
+- **Completed:** 2026-05-18
+- **Artifact:** https://www.notion.so/3644d68c35678140a19ec21cefab3a7e
+- **Proof:** Page exists as child of Development section (confirmed in Development page fetch response)
+
+### 0.9 — Session Recaps page + Build Day 1 recap
+- **Completed:** 2026-05-18
+- **Artifact:** https://www.notion.so/3644d68c356781f6bde8c84c9f37487c
+- **Proof:** Page exists as child of Development; HANDOFF.md confirms Build Day 1 recap was written in same session
+
+### 0.10 — Architecture — Roles & Workflow page
+- **Completed:** 2026-05-18 (this session)
+- **Artifact:** https://www.notion.so/3644d68c35678146a36cff83dfd2c5b7
+- **Proof:** `notion-create-pages` returned this URL; page created under Development with Agents table, Who Owns What table, Build Workflow, Lesson Production Workflow, Handoff Protocol
+
+### 0.11 — YouTube Link Portal
+- **Completed:** 2026-05-18
+- **Artifact:** https://www.notion.so/3644d68c356781099fffcb89fd411c58
+- **Proof:** Page exists as child of Learning Rust for Solana (confirmed in section fetch response)
+
+### 0.12 — YouTube Sources database (5 of 8 Phase 1 links)
+- **Completed:** 2026-05-18
+- **Artifact:** https://www.notion.so/650738cadec547a1a905b631ce68d32d
+- **Proof:** Database exists; local backup at `youtube-sources.csv` shows Lessons 1, 2, 4, 7, 8 have URLs
+- **Known gap:** Lessons 3, 5, 6 URLs still MISSING — not complete until all 8 filled
+
+### 0.13 — Lesson 1 shell page
+- **Completed:** 2026-05-18
+- **Artifact:** https://www.notion.so/3644d68c356781c4a5cdf95419be40b7
+- **Proof:** `notion-fetch` returns page with At A Glance table, Confused On section, Review & Practice exercise, Outcome Check — content body says "coming soon"
+- **Note:** Shell only. This is NOT a content completion. Lesson content is Phase 1, step 1.3.
+
+### 0.14 — youtube-sources.csv (local backup)
+- **Completed:** 2026-05-18
+- **Artifact:** `/Users/feems/Desktop/buddy tech/youtube-sources.csv`
+- **Proof:** File present on disk
+
+### 0.15 — AGENT-INSTRUCTIONS.md updated
+- **Completed:** 2026-05-18
+- **Artifact:** `/Users/feems/Desktop/buddy tech/.vibebuddy/AGENT-INSTRUCTIONS.md`
+- **Proof:** File present on disk; HANDOFF.md confirms it was updated to reference Notion and topic-agnostic system
+
+### 0.16 — PROJECT.md updated
+- **Completed:** 2026-05-18
+- **Artifact:** `/Users/feems/Desktop/buddy tech/.vibebuddy/PROJECT.md`
+- **Proof:** File present on disk; HANDOFF.md confirms it was updated with full context + Notion URLs
+
+---
+
+## Phase 1 — Lesson System Build
+
+### 1.1 — Lesson 1 transcript pulled
+- **Status:** NOT DONE
+- **Required artifact:** Raw transcript output from `YouTubeTranscriptApi.get_transcript('BpPEoZW5IiY')`
+- **Required proof:** Transcript text saved to file or confirmed readable in session
+- **Gate:** Do not proceed to 1.2 without this
+
+### 1.2 — Lesson 1 content written
+- **Status:** NOT DONE
+- **Required artifact:** `LESSON-01.md` in `/buddy tech/` with full lesson body
+- **Required proof:** File exists on disk AND content follows LESSON-TEMPLATE.md structure — 10th grade level, analogy + code + Solana connection per concept
+- **Gate:** Do not proceed to 1.3 without this
+
+### 1.3 — Lesson 1 pushed to Notion
+- **Status:** NOT DONE
+- **Required artifact:** `notion-update-page` confirmation on https://www.notion.so/3644d68c356781c4a5cdf95419be40b7
+- **Required proof:** `notion-fetch` of Lesson 1 returns full lesson body — not "coming soon"
+- **Gate:** Do not proceed to 1.4 without this
+
+### 1.4 — Lesson 1 validated by learner
+- **Status:** NOT DONE
+- **Required artifact:** All 3 Outcome Checks checked in Notion OR explicit user confirmation in chat
+- **Required proof:** `notion-fetch` shows checkboxes checked, or user says "passed"
+- **Gate:** Do not proceed to 1.5 without this
+
+### 1.5 — Lessons 2–8 generated and pushed to Notion
+- **Status:** NOT DONE
+- **Required artifact:** LESSON-02.md through LESSON-08.md on disk + 7 Notion lesson pages with full content
+- **Required proof:** Each Notion page fetchable — full lesson body present (not "coming soon")
+- **Gate:** Do not proceed to 1.6 without this
+
+### 1.6 — Full study loop tested end-to-end
+- **Status:** NOT DONE
+- **Required artifact:** User completes Lesson 1 start-to-finish: read → exercise → pass all 3 Outcome Checks
+- **Required proof:** User confirms in chat + Lesson 1 Outcome Checks checked in Notion
