@@ -187,7 +187,8 @@ session-N/
 
 | # | Task | Owner |
 |---|---|---|
-| 1 | Open **https://me-1a3586ed.mintlify.app** — read Session 1 as a learner. Note anything that feels off, missing, or unclear. | **You** ← do this first |
+| 1 | Connect GitHub repo to Mintlify — dashboard.mintlify.com → Settings → GitHub → connect `1feems/buddy-tech` → main branch | **You** ← do this first |
+| 2 | Open **https://me-1a3586ed.mintlify.app** — confirm content is live | **You** |
 | 2 | Fill in Lesson Feedback section in `session-1/learning-guide.mdx` with anything the recording covered that the lesson page missed | **You** |
 | 3 | Tell Claude: "Update Session 1 lesson based on my feedback" — Claude patches lesson.mdx | Claude |
 | 4 | Repeat for sessions 2–4 at your own pace | **You** + Claude |
