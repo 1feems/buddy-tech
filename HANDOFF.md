@@ -158,7 +158,43 @@ Once tables exist and intake form is confirmed working → archive this DB page.
 
 ---
 
-## Current State (2026-05-20 — Session 10)
+## Current State (2026-05-20 — Session 11)
+
+**Done this session (Session 11):**
+- All 4 `lesson.mdx` pages fully rebuilt using updated template (Overview, Why This Matters, Core Concept, Mental Model, Key Concepts, Syntax Breakdown, Common Mistakes, Solana Relevance, Vocabulary, Connection to Future Lessons). Content sourced from cleaned transcripts.
+- `homework.mdx` created for sessions 2, 3, and 4 — step-by-step breakdown with starter code, debugging hints, Solana connection, and a code paste spot for Claude review.
+- `learning-guide.mdx` created for all 4 sessions — student fill-in page with contextual hints per section + **Lesson Feedback** section at the top for flagging AI content issues after watching the recording.
+- `mint.json` updated — exercise pages replaced with homework + learning-guide per session (4 pages per session: landing, lesson, homework, learning-guide). Session 1 has no homework (none was assigned).
+- Old `exercise.mdx` files archived to `_archive/session-pages/`.
+- Old `lesson-synthesis.mdx` template archived — replaced by `templates/Updated tempaltes/`.
+- Sessions Inventory Overview text added to all 4 session `index.mdx` landing pages.
+- All changes pushed to GitHub — commit `ae1e8df`.
+
+**Per-session page structure (current):**
+```
+session-N/
+├── index.mdx          landing page — overview from Sessions Inventory
+├── lesson.mdx         full lesson — rebuilt from updated template + transcript
+├── homework.mdx       step-by-step homework (sessions 2–4 only)
+└── learning-guide.mdx student fill-in with hints + lesson feedback section
+```
+
+**Lesson Feedback workflow:**
+- Student watches recording → reads lesson page → fills in Lesson Feedback section at top of learning-guide.mdx
+- Tells Claude: "Update Session [N] lesson based on my feedback" → Claude patches lesson.mdx
+
+**Next session — start here (in order):**
+
+| # | Task | Owner |
+|---|---|---|
+| 1 | Open **https://me-1a3586ed.mintlify.app** — read Session 1 as a learner. Note anything that feels off, missing, or unclear. | **You** ← do this first |
+| 2 | Fill in Lesson Feedback section in `session-1/learning-guide.mdx` with anything the recording covered that the lesson page missed | **You** |
+| 3 | Tell Claude: "Update Session 1 lesson based on my feedback" — Claude patches lesson.mdx | Claude |
+| 4 | Repeat for sessions 2–4 at your own pace | **You** + Claude |
+| 5 | `npx supabase db push` — still blocking Hermes and intake form | **You** |
+| 6 | Update `roles.html` + `architecture.html` to current architecture | Claude |
+
+**Previous current state (2026-05-20 — Session 10)
 
 **Done this session (Session 10):**
 - Rust School transcript cleanup completed for **Lesson 1–4**. Raw transcript/source files are preserved in `pipeline/transcripts/rust-school/Archive/`; cleaned course-only transcript files are in `pipeline/transcripts/rust-school/cleaned/`.

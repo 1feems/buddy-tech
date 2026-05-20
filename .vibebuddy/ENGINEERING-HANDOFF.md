@@ -8,6 +8,17 @@ Architecture redesign complete (Session 8, 2026-05-19). All 9 build plan phases 
 
 ## Completed
 
+### Session 11 (2026-05-20) — Full Rust School page rebuild + new page types
+
+- All 4 `lesson.mdx` pages rebuilt using updated template (sourced from cleaned transcripts). New structure: Overview, Why This Matters, Core Concept, Mental Model, Key Concepts, Syntax Breakdown, Common Mistakes, Solana Relevance, Vocabulary, Connection to Future Lessons.
+- `homework.mdx` created for sessions 2, 3, 4 — step-by-step with starter code, debugging hints, Solana connection, code paste spot for Claude review.
+- `learning-guide.mdx` created for all 4 sessions — student fill-in with contextual hints + Lesson Feedback section for flagging AI content issues post-recording.
+- `mint.json` updated — 4 pages per session (landing, lesson, homework, learning-guide). Exercise pages removed and archived.
+- Old `exercise.mdx` files archived to `_archive/session-pages/`. `lesson-synthesis.mdx` template archived.
+- Sessions Inventory Overview text now in all session `index.mdx` landing pages.
+- Pushed to GitHub — commit `ae1e8df`. Mintlify site live and auto-deploying from main.
+- **Next:** Learner reviews Rust School on Mintlify live site (https://me-1a3586ed.mintlify.app), flags any issues via Lesson Feedback section in learning-guide.mdx.
+
 ### Session 10 (2026-05-20) — Rust School transcript cleanup + inventory
 
 - Rust School raw transcript/source files preserved in `pipeline/transcripts/rust-school/Archive/`.
