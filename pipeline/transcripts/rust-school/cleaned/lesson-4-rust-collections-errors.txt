@@ -1,0 +1,256 @@
+Lesson 4: Rust Collections, Enums, Option, and Result
+
+Topics covered:
+- Pattern matching with `match`
+- Vectors
+- Strings and `&str`
+- HashMap
+- Generics
+- Option
+- Result
+- Recoverable and unrecoverable errors
+- Mini project: ledger/account manager
+
+Pattern Matching
+
+The lesson began with `match`, using enum variants as conditions.
+
+`match` can be used like a switch statement. It checks a value against multiple possible patterns and runs the matching branch.
+
+Question: Does `match` work like a switch statement? Can it have a default or fallback value?
+
+Answer: Yes. `match` can work like a switch statement, and a fallback can be written with `_`, which covers other possibilities.
+
+Example:
+
+```rust
+match color {
+    Race::Black => "blackberry",
+    Race::Spanish => "potato",
+    _ => "salad",
+}
+```
+
+Vectors
+
+Vectors are collection types similar to arrays. They allow multiple values to be stored in a single variable.
+
+Important rules:
+- A vector stores many values.
+- All values in a vector must have the same type.
+- Vectors can grow in size.
+
+Creating an empty vector:
+
+```rust
+let mut v: Vec<i32> = Vec::new();
+```
+
+The vector must be mutable if values will be added later.
+
+Adding values:
+
+```rust
+v.push(5);
+v.push(10);
+```
+
+Creating a vector with initial values:
+
+```rust
+let v = vec![2, 3, 5];
+```
+
+Vectors and Scope
+
+When a vector goes out of scope, it is dropped and becomes invalid.
+
+Accessing Vector Values
+
+Vector indexes start at zero:
+
+```rust
+let v = vec![2, 3, 5];
+let value = &v[2];
+```
+
+This accesses the value at index `2`, which is `5`.
+
+Trying to access an index outside the vector's bounds is invalid.
+
+Using `get` with Option
+
+The safer way to access vector values is with `.get()`, which returns an `Option`.
+
+```rust
+match v.get(2) {
+    Some(third) => println!("The third element is {}", third),
+    None => println!("The value does not exist"),
+}
+```
+
+This handles both cases:
+- `Some(value)` when the value exists
+- `None` when it does not
+
+Strings and `&str`
+
+Strings are a collection of bytes. Rust handles strings carefully because of ownership and memory safety.
+
+Two common string types:
+
+```rust
+let s = String::from("Europe");
+let literal = "Europe";
+```
+
+`String` is heap-allocated and can grow or shrink.
+
+`&str` is a string slice, often referencing string data stored elsewhere, such as in the compiled binary.
+
+Mutating a String
+
+```rust
+let mut y = String::from("hello");
+y.push_str(" there");
+```
+
+Accessing String Content
+
+Rust does not index strings directly by integer because strings are UTF-8 and characters can have different byte lengths.
+
+You can use ranges carefully:
+
+```rust
+let s = String::from("hello");
+let slice = &s[0..4];
+```
+
+You can iterate over characters:
+
+```rust
+for letter in s.chars() {
+    println!("{}", letter);
+}
+```
+
+You can also iterate over bytes:
+
+```rust
+for byte in s.bytes() {
+    println!("{}", byte);
+}
+```
+
+HashMap
+
+A `HashMap` is a collection of key-value pairs, similar to mappings in other languages.
+
+Example use case:
+- account name as the key
+- account balance as the value
+
+Importing HashMap:
+
+```rust
+use std::collections::HashMap;
+```
+
+Creating an empty mutable HashMap:
+
+```rust
+let mut accounts = HashMap::new();
+```
+
+Inserting values:
+
+```rust
+accounts.insert(String::from("Alice"), 12);
+```
+
+Using `entry`
+
+The `entry` API checks whether a key exists and can insert a default value if it does not.
+
+```rust
+accounts.entry(String::from("Alice")).or_insert(10);
+```
+
+Generics
+
+The instructor pointed out generic type syntax, such as:
+
+```rust
+Vec<T>
+HashMap<K, V>
+Result<T, E>
+Option<T>
+```
+
+Generics allow types to work with many possible inner data types.
+
+Result and Errors
+
+Rust distinguishes between recoverable and unrecoverable errors.
+
+Recoverable errors:
+- expected problems the program can handle
+- example: file not found
+- handled with `Result`
+
+Unrecoverable errors:
+- serious bugs or invalid states
+- example: indexing outside a vector's bounds
+- handled with `panic!`
+
+Rust does not use exceptions for this. It uses types such as `Result`.
+
+`Result` has two variants:
+
+```rust
+enum Result<T, E> {
+    Ok(T),
+    Err(E),
+}
+```
+
+Meaning:
+- `Ok(T)` means the operation succeeded and returned a value.
+- `Err(E)` means the operation failed and returned an error.
+
+Example: opening a file returns a `Result`.
+
+```rust
+use std::fs::File;
+
+let f = File::open("hello.txt");
+
+let f = match f {
+    Ok(file) => file,
+    Err(error) => panic!("Problem opening the file: {:?}", error),
+};
+```
+
+The instructor also compared this to blockchain transactions: a transaction may fail not because of a code bug, but because a wallet lacks funds. That kind of expected failure can be modeled with `Result`.
+
+Mini Project: Ledger / Account Manager
+
+The mini project modeled account balances and transaction activity.
+
+Concepts used:
+- `HashMap` for account names and balances
+- enums for transaction types such as deposit, withdraw, and transfer
+- vectors for transaction history
+- structs for grouping ledger state
+- `Result` for success or failure
+
+The instructor recommended using the project as a case study and practicing with the Rust API documentation.
+
+Homework / Practice
+
+- Practice creating vectors with `Vec::new()` and `vec![]`.
+- Use `.push()` and `.get()`.
+- Use `match` with `Option`.
+- Create a `HashMap` of accounts and balances.
+- Try `entry(...).or_insert(...)`.
+- Read Rust documentation for additional vector, string, HashMap, Option, and Result methods.

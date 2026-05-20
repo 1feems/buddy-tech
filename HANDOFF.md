@@ -70,19 +70,19 @@ Buddy Tech
 │   ├── YouTube Link Portal      Lesson YouTube links (pending from user)
 │   ├── Rust + Solana — Sources  Source DB
 │   └── 🏫 Rust School
-│       ├── Session 1 — Introduction to Rust  ✅ pages built, transcript ✅
+│       ├── Session/Lesson 1 — Introduction to Rust  ✅ pages built, cleaned transcript ✅
 │       │   ├── Source — Session 1
 │       │   ├── Class — Session 1
 │       │   └── Learning Notes — Session 1
-│       ├── Session 2 — Rust Basics            ⬜ transcript pending
+│       ├── Session/Lesson 2 — Rust Basics      ✅ cleaned transcript ✅
 │       │   ├── Source — Session 2
 │       │   ├── Class — Session 2
 │       │   └── Learning Notes — Session 2
-│       ├── Session 3 — Ownership, Borrowing & Lifetimes  ⬜ transcript pending
+│       ├── Session/Lesson 3 — Ownership, Borrowing & Lifetimes  ✅ cleaned transcript ✅
 │       │   ├── Source — Session 3
 │       │   ├── Class — Session 3
 │       │   └── Learning Notes — Session 3
-│       └── Session 4 — Collections & Types    ⬜ transcript pending
+│       └── Session/Lesson 4 — Collections & Types  ✅ cleaned transcript ✅
 │           ├── Source — Session 4
 │           ├── Class — Session 4
 │           └── Learning Notes — Session 4
@@ -158,10 +158,38 @@ Once tables exist and intake form is confirmed working → archive this DB page.
 
 ---
 
-## Current State (2026-05-20 — Session 9)
+## Current State (2026-05-20 — Session 10)
+
+**Done this session (Session 10):**
+- Rust School transcript cleanup completed for **Lesson 1–4**. Raw transcript/source files are preserved in `pipeline/transcripts/rust-school/Archive/`; cleaned course-only transcript files are in `pipeline/transcripts/rust-school/cleaned/`.
+- Cleaned transcripts created:
+  - `pipeline/transcripts/rust-school/cleaned/lesson-1-introduction-to-rust.txt`
+  - `pipeline/transcripts/rust-school/cleaned/lesson-2-rust-basics.txt`
+  - `pipeline/transcripts/rust-school/cleaned/lesson-3-ownership-borrowing-lifetimes.txt`
+  - `pipeline/transcripts/rust-school/cleaned/lesson-4-rust-collections-errors.txt`
+- Conversational filler, audio checks, waiting-room chatter, and sign-offs were removed conservatively. Course explanations, questions, homework, exercises, and relevant links were kept.
+- `pipeline/transcripts/rust-school/Sessions Inventory.txt` rebuilt into a clean lesson-page style format:
+  - Overview
+  - Topics Covered
+  - Key Concepts
+  - Homework
+  - Homework Explanation
+  - Exercises
+  - Key Takeaways
+  - Relevant Links
+  - Cleaned Transcript
+  - Notes
+- Plain-text template viewing folder created at `templates/tempaltestxt/`.
+- `.txt` copies of templates were added to `templates/tempaltestxt/`, including `Sessions-Inventory.txt`.
+- Existing template `.txt` companions were also created beside several original template files for easier viewing.
+
+**Important naming note:**
+- Rust School items are now treated locally as **Lesson 1–4** in the cleaned transcript/inventory workflow, even if older docs or Notion pages still say Session 1–4.
+
+**Previous current state (2026-05-20 — Session 9):**
 
 **Done this session (Session 9):**
-- Sessions 2–4 `lesson.mdx` pages written using lesson-synthesis template. Topics, code examples, Solana connections, and homework/challenge exercises filled in. Concept explanations marked `📼` — fill from recording once transcript is available.
+- Sessions 2–4 `lesson.mdx` pages written using lesson-synthesis template. Topics, code examples, Solana connections, and homework/challenge exercises filled in. Cleaned Lesson 2–4 transcripts now exist and can be used to replace any remaining `📼` placeholders.
 - `docs/index.mdx` — Mintlify home page created (was missing, site wouldn't render without it).
 - `mint.json` — updated to include home page + lesson pages for sessions 2–4.
 - `workflow-status.md` + `kanban-local.md` — updated from Session 4 state to current reality.
@@ -176,6 +204,7 @@ Once tables exist and intake form is confirmed working → archive this DB page.
 - Mintlify MCP configured in VS Code (restart Claude Code to connect).
 
 **Identified gaps (next session work):**
+- Use cleaned Rust School Lesson 1–4 transcripts to refresh any generated `lesson.mdx` pages that still contain recording-placeholder language.
 - `WORKFLOW.md` — no session workflow doc exists. Need to document: session start → scoping buddy → work → end-of-session push.
 - `roles.html` + `architecture.html` — still show old Notion-based architecture. Need updating.
 - User journey + pipeline docs need a home — add as Mintlify pages or update HTML tools.
@@ -292,7 +321,7 @@ Once tables exist and intake form is confirmed working → archive this DB page.
 | 6 | Update `roles.html` + `architecture.html` to new architecture | Claude |
 | 7 | Add user journey + pipeline as Mintlify pages | Claude |
 | 8 | `npx supabase db push` | **You** |
-| 9 | Paste Rust School Sessions 2–4 transcripts via youtube-links.html | **You** → Claude |
+| 9 | Use cleaned Rust School Lesson 1–4 transcripts to refresh any placeholder-heavy lesson pages | Claude |
 
 **Hard rule — pipeline gate:**
 No content without transcript. No lesson without approved previous lesson.

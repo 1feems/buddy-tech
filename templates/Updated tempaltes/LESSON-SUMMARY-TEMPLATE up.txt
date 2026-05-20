@@ -1,0 +1,109 @@
+# Lesson [NUMBER] — [TITLE]
+
+## Lesson Info
+- Topic:
+- Type:
+- Code Level:
+
+---
+
+# Overview
+What this lesson teaches and why it matters.
+
+---
+
+# Why This Matters
+What real engineering problem this concept solves.
+
+Include:
+- Rust relevance
+- systems relevance
+- Solana relevance
+
+---
+
+# Core Concept
+Teach the main concept in plain English.
+
+Explain:
+- what it is
+- how it works
+- why Rust works this way
+
+---
+
+# Mental Model
+Simple analogy or intuitive explanation.
+
+---
+
+# Key Concepts
+
+## [Concept 1]
+Explanation.
+
+## [Concept 2]
+Explanation.
+
+## [Concept 3]
+Explanation.
+
+---
+
+# Syntax Breakdown
+
+```rust
+// important syntax
+
+Explain:
+
+keywords
+structure
+meaning
+Step-by-Step Walkthrough
+
+Explain what happens during execution.
+
+Important Rules / Constraints
+Common Mistakes
+Rust + Solana Engineering Relevance
+
+Explain:
+
+where this appears in Solana
+why it matters for Anchor/programs
+what breaks if misunderstood
+Production Engineering Insight
+
+Explain:
+
+why Rust enforces this
+what bug/problem it prevents
+why systems engineers care
+Visual Memory Aid
+
+Optional:
+
+diagrams
+memory flow
+ownership flow
+stack vs heap sketches
+Mini Exercise
+
+Small coding task.
+
+Solana Reflection
+
+Short conceptual Solana question.
+
+Example:
+“How would this concept matter in a Solana program?”
+
+Key Takeaways
+Vocabulary
+Term	Meaning
+	
+	
+Connection to Future Lessons
+
+What this unlocks next.

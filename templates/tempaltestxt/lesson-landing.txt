@@ -1,0 +1,31 @@
+---
+title: "Session [N] — [Topic]"
+description: "[One sentence: what this session teaches]"
+---
+
+# Session [N] — [Topic]
+
+**Recording:** [Link to Loom / Google Drive / YouTube]
+
+---
+
+## What this session covers
+
+[2–3 sentences. Plain English. What will you learn and why does it matter?]
+
+## Topics
+
+- [Topic 1]
+- [Topic 2]
+- [Topic 3]
+
+## Goal
+
+[One sentence. What can you do when this session is done?]
+
+---
+
+## Pages
+
+- [Lesson notes →](./lesson) — key concepts explained in plain English
+- [Exercises →](./exercise) — practice tasks and outcome checks

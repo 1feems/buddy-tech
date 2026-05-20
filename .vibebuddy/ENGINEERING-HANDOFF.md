@@ -2,11 +2,34 @@
 
 ## Summary
 
-Architecture redesign complete (Session 8, 2026-05-19). All 9 build plan phases executed. Repo is now in Mintlify-based architecture — `docs/` is the study layer, Mintlify reads from GitHub. Pipeline is course-agnostic and multi-output: one transcript → lesson, YouTube script, Instagram, article via `generate.mjs`. Rust School sessions 1–4 have landing + exercise pages. Session 1 also has lesson.mdx from transcript. Sessions 2–4 lesson.mdx awaits transcripts.
+Architecture redesign complete (Session 8, 2026-05-19). All 9 build plan phases executed. Repo is now in Mintlify-based architecture — `docs/` is the study layer, Mintlify reads from GitHub. Pipeline is course-agnostic and multi-output: one transcript → lesson, YouTube script, Instagram, article via `generate.mjs`. Rust School Lesson 1–4 cleaned transcripts now exist locally, along with a cleaned `Sessions Inventory.txt` that uses Overview, Topics Covered, Key Concepts, Homework, Exercises, and Key Takeaways.
 
 ---
 
 ## Completed
+
+### Session 10 (2026-05-20) — Rust School transcript cleanup + inventory
+
+- Rust School raw transcript/source files preserved in `pipeline/transcripts/rust-school/Archive/`.
+- Cleaned course-only transcript files created:
+  - `pipeline/transcripts/rust-school/cleaned/lesson-1-introduction-to-rust.txt`
+  - `pipeline/transcripts/rust-school/cleaned/lesson-2-rust-basics.txt`
+  - `pipeline/transcripts/rust-school/cleaned/lesson-3-ownership-borrowing-lifetimes.txt`
+  - `pipeline/transcripts/rust-school/cleaned/lesson-4-rust-collections-errors.txt`
+- `pipeline/transcripts/rust-school/Sessions Inventory.txt` rebuilt in clean lesson-page format:
+  - Overview
+  - Topics Covered
+  - Key Concepts
+  - Homework
+  - Homework Explanation
+  - Exercises
+  - Key Takeaways
+  - Relevant Links
+  - Cleaned Transcript
+  - Notes
+- Plain-text viewing folder created at `templates/tempaltestxt/`.
+- `.txt` copies of templates added to `templates/tempaltestxt/`, including `Sessions-Inventory.txt`.
+- Naming convention note: Rust School is still historically "Sessions 1–4" in older docs/Notion, but local cleaned transcript/inventory work now labels them as **Lesson 1–4**.
 
 ### Session 8 (2026-05-19) — All 9 build plan phases done
 
@@ -148,10 +171,10 @@ Full plan: `docs/superpowers/plans/2026-05-19-architecture-pipeline-build.md`
 ### Rust School
 | Session | Transcript | Docs pages | Status |
 |---|---|---|---|
-| Session 1 — Intro to Rust | ✅ `session-1-transcript.txt` | ✅ index + lesson + exercise | Done |
-| Session 2 — Rust Basics | ⬜ Pending | ✅ index + exercise | lesson.mdx blocked on transcript |
-| Session 3 — Ownership | ⬜ Pending | ✅ index + exercise | lesson.mdx blocked on transcript |
-| Session 4 — Collections | ⬜ Pending | ✅ index + exercise | lesson.mdx blocked on transcript |
+| Lesson 1 — Intro to Rust | ✅ cleaned transcript | ✅ index + lesson + exercise | Done |
+| Lesson 2 — Rust Basics | ✅ cleaned transcript | ✅ index + exercise + draft lesson | Refresh placeholders from cleaned transcript |
+| Lesson 3 — Ownership | ✅ cleaned transcript | ✅ index + exercise + draft lesson | Refresh placeholders from cleaned transcript |
+| Lesson 4 — Collections | ✅ cleaned transcript | ✅ index + exercise + draft lesson | Refresh placeholders from cleaned transcript |
 
 ### Learning Rust for Solana
 | Lesson | Source | Status |
@@ -164,7 +187,7 @@ Full plan: `docs/superpowers/plans/2026-05-19-architecture-pipeline-build.md`
 ## Blockers
 
 - **Supabase tables not built** — run: `npx supabase login` → `npx supabase link --project-ref sjpocroqycxdcwunuxch` → `npx supabase db push`
-- **Rust School Sessions 2–4 transcripts** — manual paste needed from Google Drive recordings
+- **Rust School lesson pages** — cleaned Lesson 1–4 transcripts exist; use them to remove any remaining recording-placeholder language in generated lesson pages
 - **YouTube sources for Lessons 1–17** — user submits via intake form
 
 ---
@@ -180,8 +203,12 @@ Full plan: `docs/superpowers/plans/2026-05-19-architecture-pipeline-build.md`
 | `pipeline/pull-transcript.mjs` | YouTube → .txt transcript puller |
 | `pipeline/generate.mjs` | transcript + template → output file ✅ |
 | `pipeline/transcripts/rust-school/` | Rust School raw transcripts |
+| `pipeline/transcripts/rust-school/Archive/` | Preserved raw RTF/TXT transcript sources for Rust School Lesson 1–4 |
+| `pipeline/transcripts/rust-school/cleaned/` | Cleaned course-only transcript text files for Rust School Lesson 1–4 |
+| `pipeline/transcripts/rust-school/Sessions Inventory.txt` | Clean lesson inventory with overview, topics, concepts, homework, exercises, takeaways, links |
 | `pipeline/synthesis/` | Synthesis docs |
 | `templates/` | Content templates (7 needed, 2 exist and need updating) |
+| `templates/tempaltestxt/` | Plain `.txt` copies of templates and `Sessions-Inventory.txt` for easy viewing |
 | `weblayout/server.mjs` | Local web server — intake form + sources preview |
 | `sources.csv` | Local source queue (interim until Supabase tables exist) |
 | `supabase/migrations/20260519000000_init.sql` | DB schema |

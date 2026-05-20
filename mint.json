@@ -41,7 +41,7 @@
               "pages": [
                 "docs/learn-rust/rust-school/session-1/index",
                 "docs/learn-rust/rust-school/session-1/lesson",
-                "docs/learn-rust/rust-school/session-1/exercise"
+                "docs/learn-rust/rust-school/session-1/learning-guide"
               ]
             },
             {
@@ -49,7 +49,8 @@
               "pages": [
                 "docs/learn-rust/rust-school/session-2/index",
                 "docs/learn-rust/rust-school/session-2/lesson",
-                "docs/learn-rust/rust-school/session-2/exercise"
+                "docs/learn-rust/rust-school/session-2/homework",
+                "docs/learn-rust/rust-school/session-2/learning-guide"
               ]
             },
             {
@@ -57,7 +58,8 @@
               "pages": [
                 "docs/learn-rust/rust-school/session-3/index",
                 "docs/learn-rust/rust-school/session-3/lesson",
-                "docs/learn-rust/rust-school/session-3/exercise"
+                "docs/learn-rust/rust-school/session-3/homework",
+                "docs/learn-rust/rust-school/session-3/learning-guide"
               ]
             },
             {
@@ -65,7 +67,8 @@
               "pages": [
                 "docs/learn-rust/rust-school/session-4/index",
                 "docs/learn-rust/rust-school/session-4/lesson",
-                "docs/learn-rust/rust-school/session-4/exercise"
+                "docs/learn-rust/rust-school/session-4/homework",
+                "docs/learn-rust/rust-school/session-4/learning-guide"
               ]
             }
           ]
