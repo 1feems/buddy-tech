@@ -1,0 +1,94 @@
+---
+title: "[Session Name] — Learning Recap"
+description: "Personal video recap of what I learned and what I built in this session."
+format: Short video — 60 to 90 seconds. Instagram Reel / YouTube Short / TikTok.
+tone: Personal, first person, conversational. Not a tutorial — a learning journal entry.
+---
+
+# Learning Recap Video — [Session Name]
+
+**Session:** [Session N] — [Title]
+**What I built:** [One sentence — the mini project or exercise from this session]
+**Recording it for:** Instagram / YouTube Shorts / TikTok / LinkedIn
+
+---
+
+## Hook (0:00–0:08)
+
+One line. Personal and specific — what just happened for you.
+
+Not: "Today I learned about structs."
+But: "I just wrote my first custom data type in Rust and it actually clicked."
+
+Write: [Your hook]
+
+---
+
+## What I Learned (0:08–0:35)
+
+Explain the main concept in plain English. First person. One concept only — the most important thing from this session.
+
+Rules:
+- No jargon without defining it immediately after
+- Use the analogy that clicked for you — the one from your learning guide
+- Max 3 sentences
+- A non-technical person watching should understand what you're saying
+
+Write:
+[Concept name in plain English]: [Your explanation using your own analogy]
+
+Why it matters: [One sentence — why does this concept exist in Rust?]
+
+---
+
+## What I Built (0:35–1:00)
+
+Show or describe the mini project. Keep it concrete.
+
+What to cover:
+- What the program does when it runs
+- One interesting thing about how it works
+- What you had to figure out to make it work
+
+If showing code on screen: show the most interesting 5–10 lines only — not the full file.
+
+Write:
+[Description of what you built and the most interesting moment while building it]
+
+---
+
+## The Solana Connection (1:00–1:15)
+
+One sentence connecting what you learned to why it matters for building on Solana.
+
+Not: "This is useful for Solana."
+But: "Every account on Solana is literally a Rust struct — so this is the exact thing I'll be writing when I build on-chain."
+
+Write: [Your Solana connection]
+
+---
+
+## Close (1:15–1:30)
+
+One of these — pick what fits:
+- What you are doing next: "Next session I'm learning [X]."
+- A question for viewers: "If you're learning Rust too — what clicked for you?"
+- An honest moment: "This took me [X] to understand. Here's what finally made it make sense."
+
+Write: [Your close]
+
+---
+
+## Caption
+
+3–5 sentences. Conversational. Expand on the hook. Written like a message to a friend who codes.
+
+End with a question or an honest statement that invites a reply.
+
+Write: [Caption]
+
+---
+
+## Hashtags
+
+[10–15. Mix of personal learning (#learninginpublic #buildinpublic), technical (#rustlang #rust #solana), and community (#web3 #blockchaindev #rustprogramming)]

@@ -1,0 +1,22 @@
+Lesson 1: Introduction to Rust
+
+0:02 Welcome to Rust School. The goal of the program is to take beginners from not understanding Rust to being able to build something real.
+
+The course is designed for beginners. Even if you have never touched Rust before, you are in the right place.
+
+The instructor explained their background in developer communities, dApps, smart contracts, Move, Solidity, and how that led them to Rust.
+
+When first trying Rust, the compiler can feel strict. The important mindset shift is that Rust is not blocking you randomly; it is preventing unsafe or buggy code.
+
+Question: Why is everyone suddenly talking about Rust?
+
+Rust is popular mainly because:
+- It is extremely fast, with C++-level performance.
+- It avoids many random crashes that other languages can suffer from.
+- It handles concurrency well, which means multiple things can run at the same time safely.
+
+Rust can be thought of as a strict reviewer that double-checks everything before shipping. The strictness can feel frustrating, but in production it protects you from disaster.
+
+Real-world code often works locally, then breaks after deployment when users interact with it. Concurrency makes this harder because multiple things happen at once.
+
+The core problem is not only writing code. The problem is writing code that stays correct under real-world conditions.

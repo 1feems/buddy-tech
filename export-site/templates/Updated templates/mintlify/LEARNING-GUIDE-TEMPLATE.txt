@@ -1,0 +1,179 @@
+# Learning Guide — Session [NUMBER]: [TITLE]
+
+> Complete this after the lesson, exercise, and homework.
+> Write in your own words — not the lesson's words.
+> If you cannot explain something without looking, go back and re-read it first.
+
+---
+
+# What I Learned
+
+In one sentence, what did this session teach me?
+
+> Hint: What is the one thing you would tell someone who missed this session? Not a list — one sentence.
+
+---
+
+# Explain It In Plain English
+
+## [Replace with Concept 1 name from this session]
+
+[Your explanation — no notes, your own words]
+
+> Hint: [Add a specific prompt here when populating — e.g. "What is a struct and how is it different from a single variable?"]
+
+## [Replace with Concept 2 name from this session]
+
+[Your explanation — no notes, your own words]
+
+> Hint: [Add a specific prompt here when populating — e.g. "What does an impl block do and why do methods live there?"]
+
+## [Replace with Concept 3 name from this session — add or remove concepts to match the session]
+
+[Your explanation]
+
+> Hint: [Specific prompt for this concept]
+
+---
+
+# Mental Model That Clicked
+
+Which analogy from this session worked best for you? Write it back from memory without looking.
+
+> Hint: If the lesson analogy did not click, write your own. The goal is an image you can recall instantly — not the correct answer.
+
+---
+
+# The Code I Wrote
+
+Paste a piece of code from the exercise or homework — something that used this session's main concept.
+
+```rust
+// your code here
+```
+
+**What does this code actually do?**
+
+[One sentence in plain English — what does your code do?]
+
+**Step-by-Step Execution**
+
+Walk through what happens when this code runs. One numbered step per line.
+
+1.
+2.
+3.
+
+> Hint: Trace it the same way the lesson walkthrough did. What is in memory after each line? What does the terminal show?
+
+---
+
+# What Confused Me
+
+What was difficult or unclear?
+
+> Hint: Be honest. Common sticking points this session: [add session-specific sticking points when populating — e.g. "the difference between &self and &mut self", "why the whole struct must be mut"]
+
+---
+
+# How I Solved It
+
+How did you work through the confusion?
+
+---
+
+# Rust + Solana Connection
+
+How does what you learned this session appear in a Solana program?
+
+> Hint: Name something specific — a struct, a function, a pattern. Not "it is used in Solana." Where exactly? [Add session-specific Solana example when populating — e.g. "The #[account] struct in Anchor is a Rust struct. What fields would a PaymentAccount need?"]
+
+---
+
+# Production Thinking
+
+What bug or class of problems does this session's concept prevent?
+
+> Hint: Think about what would go wrong if Rust did not enforce this rule. [Add session-specific prompt when populating — e.g. "What would happen if two parts of a program could modify the same struct at the same time?"]
+
+---
+
+# What This Unlocks
+
+What can you now read or write that you could not before this session?
+
+> Hint: Be specific. Can you now read a function signature you couldn't before? Can you write something you couldn't? Name it.
+
+---
+
+# Can I Teach This?
+
+Explain the main concept from this session to someone who just finished the previous session.
+
+> Hint: They know everything up to Session [N-1]. Explain: what the new concept is, why it exists, and one example of it in code.
+
+---
+
+# Active Recall Check
+
+Replace the generic items below with session-specific checks when populating. Each item should only be checkable if the student genuinely understood this session — not statements that apply to any lesson.
+
+- [ ] [Session-specific check — e.g. "I can define a struct with named fields from memory"]
+- [ ] [Session-specific check — e.g. "I can write an impl block with &self and &mut self methods"]
+- [ ] [Session-specific check — e.g. "I understand why the whole instance must be mut to change a field"]
+- [ ] I completed the exercise and homework and they ran correctly
+- [ ] I understand where this session's concepts appear in a Solana program
+
+**Score:** [ ] / 5
+
+If you scored 3 or below — do not move to the next session. Re-read the lesson, redo the exercise.
+
+---
+
+# My Question
+
+What is still unclear after this session?
+
+> Hint: There is always at least one thing. If you think there isn't, look harder. Write it down — bring it to the next session or ask Claude.
+
+---
+
+# 60-Second Recap
+
+Explain the key ideas from this session out loud or in writing as if you are telling a friend what you learned. No notes. No bullet points. Conversational.
+
+> Hint: Cover: what the main concept is, why it exists, one example in code, and why it matters for Solana. If you can do this in 60 seconds without notes, you are ready to move on.
+
+---
+
+# Rust School Recap
+
+*Fill this in to submit your lesson recap.*
+
+**What I Learned**
+
+Write 3–5 sentences on the main thing this session taught you. Not a list of topics — explain it like you'd say it out loud.
+
+**Code Snippets**
+
+Paste one or two pieces of code you wrote or worked through. Something that made the concept click.
+
+```rust
+// your code
+```
+
+**Screenshots of Your Work**
+
+Drop any screenshots here — terminal output, Rust Playground results, anything that shows you ran the code.
+
+**Challenges I Faced**
+
+What was hard? What broke? What took longer than expected?
+
+**Small Insights or Takeaways**
+
+What's the one thing from this session you'll remember? Something that surprised you, or finally made sense.
+
+---
+
+# Personal Notes

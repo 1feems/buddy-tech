@@ -1,0 +1,98 @@
+<h2>Current Architecture — What's Working vs What's Not</h2>
+<p class="subtitle">Engineering analysis before we redesign</p>
+
+<div class="section">
+  <div class="split" style="gap:2rem;align-items:flex-start">
+
+    <div>
+      <h3 style="color:#22c55e">✓ What's solid</h3>
+      <ul style="line-height:2">
+        <li><strong>Supabase</strong> as the data layer — sources + content tables, queryable, reliable</li>
+        <li><strong>Intake form</strong> → Supabase POST — no manual paste step</li>
+        <li><strong>pull-transcript.mjs</strong> — YouTube captions via yt-dlp, clean output</li>
+        <li><strong>Template system</strong> — structured output per content type</li>
+        <li><strong>Pipeline stages</strong> are clear: INTAKE → STORED → PROCESSED → ORGANIZED → STUDIED</li>
+      </ul>
+    </div>
+
+    <div>
+      <h3 style="color:#ef4444">✗ What's broken / will break</h3>
+      <ul style="line-height:2">
+        <li><strong>Notion as study layer</strong> — requires MCP + API, not version-controlled, slow to update</li>
+        <li><strong>Pipeline only outputs lessons</strong> — no YouTube scripts, Instagram, articles</li>
+        <li><strong>Course-hardcoded</strong> — Rust School + Rust/Solana wired in. AI Tooling is an afterthought.</li>
+        <li><strong>Transcript storage</strong> — split between Supabase (goal) and local files (reality). Not unified.</li>
+        <li><strong>Notion Kanban</strong> — separate from code, drifts from reality</li>
+        <li><strong>Supabase tables still not built</strong> — blocking everything downstream</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<div class="section">
+  <h3>Current Data Flow</h3>
+  <div class="mockup">
+    <div class="mockup-body" style="font-family:monospace;font-size:0.92rem;line-height:2.2;padding:1.5rem">
+
+      <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap">
+        <span style="background:#1e293b;border:1px solid #334155;padding:0.3rem 0.8rem;border-radius:6px">YouTube / Google Drive</span>
+        <span style="color:#64748b">→</span>
+        <span style="background:#1e293b;border:1px solid #334155;padding:0.3rem 0.8rem;border-radius:6px">Intake Form</span>
+        <span style="color:#64748b">→</span>
+        <span style="background:#1e293b;border:1px solid #3b82f6;padding:0.3rem 0.8rem;border-radius:6px">Supabase <code>sources</code></span>
+      </div>
+
+      <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap">
+        <span style="background:#1e293b;border:1px solid #3b82f6;padding:0.3rem 0.8rem;border-radius:6px">Supabase <code>sources</code></span>
+        <span style="color:#64748b">→</span>
+        <span style="background:#1e293b;border:1px solid #334155;padding:0.3rem 0.8rem;border-radius:6px">pull-transcript.mjs</span>
+        <span style="color:#64748b">→</span>
+        <span style="background:#1e293b;border:1px solid #3b82f6;padding:0.3rem 0.8rem;border-radius:6px">Supabase <code>sources.transcript</code></span>
+      </div>
+
+      <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap">
+        <span style="background:#1e293b;border:1px solid #3b82f6;padding:0.3rem 0.8rem;border-radius:6px">Supabase <code>content</code></span>
+        <span style="color:#64748b">→</span>
+        <span style="background:#1e293b;border:1px solid #f59e0b;padding:0.3rem 0.8rem;border-radius:6px;color:#f59e0b">Claude → Notion pages ⚠️</span>
+        <span style="color:#64748b">→</span>
+        <span style="background:#1e293b;border:1px solid #f59e0b;padding:0.3rem 0.8rem;border-radius:6px;color:#f59e0b">Study in Notion ⚠️</span>
+      </div>
+
+      <div style="margin-top:1rem;padding:0.8rem;background:#1e1a0a;border:1px solid #f59e0b;border-radius:8px;font-size:0.85rem;color:#f59e0b">
+        ⚠️ Notion layer: requires MCP, not in git, only outputs lessons, breaks on MCP auth issues
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>What You Want Instead</h3>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:0.75rem">
+    <div style="background:#0f1a2e;border:1px solid #3b82f6;border-radius:8px;padding:1rem;text-align:center">
+      <div style="font-size:1.5rem">📹</div>
+      <div style="font-weight:600;margin:0.5rem 0">Video</div>
+      <div style="font-size:0.8rem;color:#94a3b8">YouTube or<br>Google Drive</div>
+    </div>
+    <div style="background:#0f1a2e;border:1px solid #3b82f6;border-radius:8px;padding:1rem;text-align:center">
+      <div style="font-size:1.5rem">📝</div>
+      <div style="font-weight:600;margin:0.5rem 0">Transcript</div>
+      <div style="font-size:0.8rem;color:#94a3b8">Raw text,<br>any course</div>
+    </div>
+    <div style="background:#0f2010;border:1px solid #22c55e;border-radius:8px;padding:1rem;text-align:center">
+      <div style="font-size:1.5rem">⚙️</div>
+      <div style="font-weight:600;margin:0.5rem 0">Templates</div>
+      <div style="font-size:0.8rem;color:#94a3b8">Fill once,<br>output many</div>
+    </div>
+    <div style="background:#0f2010;border:1px solid #22c55e;border-radius:8px;padding:1rem">
+      <div style="font-size:1.1rem;font-weight:600;margin-bottom:0.5rem">Multiple outputs</div>
+      <div style="font-size:0.82rem;color:#94a3b8;line-height:1.8">
+        📚 Lesson<br>
+        🎬 YouTube script<br>
+        📸 Instagram<br>
+        ✍️ Article
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,356 @@
+Lesson 5: Structs and State Design in Rust
+
+Topics covered:
+- What a struct is and why it exists
+- Defining and instantiating a struct
+- Accessing fields with dot notation
+- Mutable instances
+- Field init shorthand
+- Struct update syntax
+- Tuple structs
+- Unit-like structs
+- Owned data in structs (`String` vs `&str`)
+- Debug trait and printing structs
+- Methods with `impl` blocks
+- `self`, `&self`, and `&mut self`
+- Associated functions
+- Multiple `impl` blocks
+- Wallet example: putting it all together
+
+
+What is a Struct?
+
+So far we have worked with single values: integers, booleans, strings. A struct lets you package multiple related values together under one name.
+
+The instructor used the example of a user account: instead of keeping `name`, `email`, `active`, and `sign_in_count` as four separate variables, a struct groups them into one custom type.
+
+A struct is like a blueprint or template. It defines the shape of the data. You use it to create instances — the actual data.
+
+
+Defining a Struct
+
+Use the `struct` keyword, give it a name, then list each field with its type.
+
+```rust
+struct User {
+    active: bool,
+    username: String,
+    email: String,
+    sign_in_count: u64,
+}
+```
+
+The struct itself does not create any data yet. It only describes what a `User` looks like.
+
+
+Creating an Instance
+
+To use a struct, create an instance by filling in all the fields.
+
+```rust
+let user1 = User {
+    active: true,
+    username: String::from("alice"),
+    email: String::from("alice@example.com"),
+    sign_in_count: 1,
+};
+```
+
+`user1` is now a variable whose type is `User`. It holds all four fields.
+
+
+Accessing Fields with Dot Notation
+
+Use dot notation to read any field from an instance. The order you access them does not matter.
+
+```rust
+println!("{}", user1.active);
+println!("{}", user1.username);
+println!("{}", user1.email);
+```
+
+Unlike tuples (where you use index numbers like `.0`, `.1`), structs have named fields. This makes the code self-documenting.
+
+
+Mutable Instances
+
+To change a field, the entire instance must be marked `mut`. You cannot mark only one field as mutable.
+
+```rust
+let mut user1 = User {
+    active: true,
+    username: String::from("alice"),
+    email: String::from("alice@example.com"),
+    sign_in_count: 1,
+};
+
+user1.email = String::from("newalice@example.com");
+```
+
+If `mut` is not on the variable, the compiler will not allow any changes.
+
+
+Field Init Shorthand
+
+When a function parameter has the same name as a struct field, you can skip the repetition.
+
+Without shorthand:
+
+```rust
+fn build_user(email: String, username: String) -> User {
+    User {
+        active: true,
+        username: username,
+        email: email,
+        sign_in_count: 1,
+    }
+}
+```
+
+With shorthand (same result, less repetition):
+
+```rust
+fn build_user(email: String, username: String) -> User {
+    User {
+        active: true,
+        username,
+        email,
+        sign_in_count: 1,
+    }
+}
+```
+
+Rust sees that `email` and `username` are already in scope with matching names, so no need to write `email: email`.
+
+
+Struct Update Syntax
+
+To create a new instance that reuses most fields from an existing one, use `..instance_name`. The fields you list explicitly get new values; everything else comes from the original.
+
+```rust
+let user2 = User {
+    email: String::from("user2@example.com"),
+    ..user1
+};
+```
+
+This means: `user2` has a new `email`, but its `active`, `username`, and `sign_in_count` are moved from `user1`.
+
+Important: if any fields moved from `user1` hold heap data (like `String`), then `user1` is no longer valid after this. Fields that are `Copy` types (like `bool`, `u64`) are not affected — `user1` can still use those.
+
+
+Tuple Structs
+
+A tuple struct has the `struct` keyword and a name, but no field names. You access values by index.
+
+```rust
+struct Color(i32, i32, i32);
+struct Point(i32, i32, i32);
+
+let black = Color(0, 0, 0);
+let origin = Point(0, 0, 0);
+```
+
+`Color` and `Point` are different types even though both contain three `i32` values. You cannot pass a `Color` where a `Point` is expected.
+
+Access by index:
+
+```rust
+let red_channel = black.0;
+```
+
+
+Unit-Like Structs
+
+A struct with no fields at all is called a unit-like struct.
+
+```rust
+struct AlwaysEqual;
+
+let subject = AlwaysEqual;
+```
+
+This is useful when you want to implement behavior on a type but the type itself does not need to store any data. You will see this pattern when working with traits in later lessons.
+
+
+Owned Data in Structs
+
+Struct fields should generally use `String`, not `&str`.
+
+```rust
+struct User {
+    username: String,
+    email: String,
+}
+```
+
+`String` means the struct owns that data. Each instance holds its own copy and the data lives as long as the instance does.
+
+Using `&str` would mean the struct borrows the data from somewhere else. That requires lifetime annotations, which are an advanced topic. For now, use `String` so each instance owns its data independently.
+
+
+Debug Trait: Printing a Struct
+
+You cannot print a struct with `println!("{}", rect)` by default. You need to add the `Debug` trait.
+
+Add `#[derive(Debug)]` above the struct definition:
+
+```rust
+#[derive(Debug)]
+struct Rectangle {
+    width: u32,
+    height: u32,
+}
+```
+
+Now you can print the whole struct using the `{:?}` format:
+
+```rust
+let rect1 = Rectangle { width: 30, height: 50 };
+println!("{:?}", rect1);
+```
+
+Output:
+
+```
+Rectangle { width: 30, height: 50 }
+```
+
+You can also use the `dbg!` macro for debugging. It prints the file, line number, and value, and returns ownership of the value.
+
+
+Methods with `impl`
+
+Methods are functions defined inside an `impl` block. They are attached to a specific struct type.
+
+```rust
+#[derive(Debug)]
+struct Rectangle {
+    width: u32,
+    height: u32,
+}
+
+impl Rectangle {
+    fn area(&self) -> u32 {
+        self.width * self.height
+    }
+}
+
+fn main() {
+    let rect1 = Rectangle { width: 30, height: 50 };
+    println!("Area: {}", rect1.area());
+}
+```
+
+The `&self` parameter gives the method read access to the instance without taking ownership. Using `self` alone (without `&`) would move ownership into the method, making the original instance unusable afterward.
+
+To modify the instance from inside a method, use `&mut self`:
+
+```rust
+impl Rectangle {
+    fn double_width(&mut self) {
+        self.width *= 2;
+    }
+}
+```
+
+The instance variable must also be declared `mut` for this to work.
+
+
+Associated Functions
+
+Functions inside an `impl` block that do not take `self` are called associated functions. They are not methods — they do not operate on an instance. They are often used as constructors.
+
+```rust
+impl Rectangle {
+    fn square(size: u32) -> Rectangle {
+        Rectangle { width: size, height: size }
+    }
+}
+```
+
+Call an associated function using `::` syntax:
+
+```rust
+let sq = Rectangle::square(5);
+```
+
+
+Multiple `impl` Blocks
+
+A struct can have more than one `impl` block. All methods and associated functions still belong to the same type.
+
+```rust
+impl Rectangle {
+    fn area(&self) -> u32 {
+        self.width * self.height
+    }
+}
+
+impl Rectangle {
+    fn can_hold(&self, other: &Rectangle) -> bool {
+        self.width > other.width && self.height > other.height
+    }
+}
+```
+
+This is valid Rust. The two blocks are equivalent to writing everything in one block.
+
+
+Wallet Example
+
+The class closed with a practical example. A `Wallet` struct holds a balance, and a `deposit` method adds to it.
+
+```rust
+struct Wallet {
+    balance: u64,
+}
+
+impl Wallet {
+    fn deposit(&mut self, amount: u64) {
+        self.balance += amount;
+    }
+}
+
+fn main() {
+    let mut wallet = Wallet { balance: 400 };
+    wallet.deposit(1000);
+    println!("Balance: {}", wallet.balance);
+}
+```
+
+Output:
+
+```
+Balance: 1400
+```
+
+`&mut self` is used because `deposit` changes the balance. The variable `wallet` must be `mut` for this to compile.
+
+
+Why This Matters for Solana
+
+Every account on Solana stores structured data. When you define a Solana account in Anchor:
+
+```rust
+#[account]
+pub struct PaymentAccount {
+    pub owner: Pubkey,
+    pub balance: u64,
+    pub is_active: bool,
+}
+```
+
+That is a Rust struct. The fields you define are stored on-chain. The methods you add to it are the actions your program can perform.
+
+Rust's ownership rules also protect on-chain data: accidental mutations require explicit `mut`, invalid memory access is caught at compile time, and shared state is controlled. This is why many blockchain ecosystems use Rust.
+
+
+Homework / Practice
+
+- Create a struct with at least three fields of different types.
+- Create an instance and access each field.
+- Add an `impl` block with at least one method using `&self`.
+- Add a second method using `&mut self` that changes a field.
+- Add an associated function that constructs the struct.
+- Try the wallet example from class and extend it with a `withdraw` method.

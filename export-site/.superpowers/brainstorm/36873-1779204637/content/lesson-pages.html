@@ -1,0 +1,130 @@
+<h2>Per-Session Page Structure</h2>
+<p class="subtitle">Every session/lesson gets exactly 3 pages. Same structure every time.</p>
+
+<div class="section">
+<div class="mockup">
+<div class="mockup-header">docs/learn-rust/rust-school/session-1/ — example (Session 1 is fully populated)</div>
+<div class="mockup-body" style="font-family:'Fira Mono',monospace;font-size:0.84rem;line-height:2.2;padding:1.2rem">
+
+  <div style="color:#fb923c">session-1/</div>
+  <div style="margin-left:1.2rem">
+
+    <div style="display:flex;align-items:baseline;gap:0.5rem">
+      <span style="color:#64748b">├── </span>
+      <span style="color:#22c55e">index.mdx</span>
+      <span style="color:#64748b;font-size:0.76rem">← Landing page · class template · recording link · what this session covers</span>
+    </div>
+
+    <div style="display:flex;align-items:baseline;gap:0.5rem">
+      <span style="color:#64748b">├── </span>
+      <span style="color:#22c55e">lesson.mdx</span>
+      <span style="color:#64748b;font-size:0.76rem">← Lesson synthesis · lesson template · key concepts from transcript</span>
+    </div>
+
+    <div style="display:flex;align-items:baseline;gap:0.5rem">
+      <span style="color:#64748b">└── </span>
+      <span style="color:#22c55e">exercise.mdx</span>
+      <span style="color:#64748b;font-size:0.76rem">← Exercises · outcome checks · homework challenges</span>
+    </div>
+
+  </div>
+</div>
+</div>
+</div>
+
+<div class="section">
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.75rem">
+
+  <div style="border:1px solid #3b82f6;border-radius:10px;overflow:hidden">
+    <div style="background:#1e3a5f;padding:0.7rem 0.9rem;font-weight:700;font-size:0.88rem">1. index.mdx — Landing</div>
+    <div style="padding:0.9rem;font-size:0.82rem;line-height:1.9;color:#94a3b8">
+      <div style="color:#e2e8f0;margin-bottom:0.5rem;font-weight:600">Class template</div>
+      <div>• Session title + number</div>
+      <div>• What this session covers (topics)</div>
+      <div>• Recording link</div>
+      <div>• Goal + outcome</div>
+      <div>• Links to lesson + exercise pages</div>
+      <div style="margin-top:0.6rem;padding:0.5rem;background:#0f172a;border-radius:6px;font-size:0.78rem;color:#64748b">
+        Source: LESSON-PLAN-TEMPLATE.md<br>
+        Status: can build for all 4 sessions now (we have the info)
+      </div>
+    </div>
+  </div>
+
+  <div style="border:1px solid #a78bfa;border-radius:10px;overflow:hidden">
+    <div style="background:#1e1040;padding:0.7rem 0.9rem;font-weight:700;font-size:0.88rem">2. lesson.mdx — Synthesis</div>
+    <div style="padding:0.9rem;font-size:0.82rem;line-height:1.9;color:#94a3b8">
+      <div style="color:#e2e8f0;margin-bottom:0.5rem;font-weight:600">Lesson template</div>
+      <div>• Key concepts (plain English)</div>
+      <div>• Analogies + code examples</div>
+      <div>• Solana connection per concept</div>
+      <div>• Generated from transcript</div>
+      <div style="margin-top:0.6rem;padding:0.5rem;background:#0f172a;border-radius:6px;font-size:0.78rem;color:#64748b">
+        Source: LESSON-TEMPLATE.md<br>
+        Session 1: ✅ ready<br>
+        Sessions 2–4: ⬜ needs transcript
+      </div>
+    </div>
+  </div>
+
+  <div style="border:1px solid #34d399;border-radius:10px;overflow:hidden">
+    <div style="background:#0c2820;padding:0.7rem 0.9rem;font-weight:700;font-size:0.88rem">3. exercise.mdx — Practice</div>
+    <div style="padding:0.9rem;font-size:0.82rem;line-height:1.9;color:#94a3b8">
+      <div style="color:#e2e8f0;margin-bottom:0.5rem;font-weight:600">Exercise page</div>
+      <div>• Homework tasks</div>
+      <div>• Challenge exercises</div>
+      <div>• Outcome checks (3 questions)</div>
+      <div>• Pass = next session unlocks</div>
+      <div style="margin-top:0.6rem;padding:0.5rem;background:#0f172a;border-radius:6px;font-size:0.78rem;color:#64748b">
+        Session 1: ✅ content exists<br>
+        Session 3: ✅ homework exists<br>
+        Sessions 2, 4: ⬜ basic only
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<div class="section">
+  <h3>Full docs/ tree — Rust School with 3 pages per session</h3>
+  <div class="mockup">
+  <div class="mockup-body" style="font-family:'Fira Mono',monospace;font-size:0.81rem;line-height:2;padding:1.2rem">
+
+  <div><span style="color:#f87171;font-weight:700">learn-rust/</span></div>
+  <div style="margin-left:1rem">
+    <div><span style="color:#64748b">├── </span><span style="color:#fca5a5">index.mdx</span><span style="color:#64748b;font-size:0.75rem;margin-left:0.5rem">← Learn Rust umbrella landing</span></div>
+    <div><span style="color:#64748b">├── </span><span style="color:#fb923c;font-weight:600">rust-school/</span></div>
+    <div style="margin-left:1.3rem">
+      <div><span style="color:#64748b">├── </span><span style="color:#fdba74">index.mdx</span><span style="color:#64748b;font-size:0.75rem;margin-left:0.5rem">← Rust School landing — 4 sessions overview</span></div>
+      <div><span style="color:#64748b">├── </span><span style="color:#fb923c">session-1/</span><span style="color:#22c55e;font-size:0.75rem;margin-left:0.5rem">✅ all 3 pages ready</span></div>
+      <div style="margin-left:1.3rem">
+        <div><span style="color:#64748b">├── </span><span style="color:#22c55e">index.mdx</span><span style="color:#64748b;font-size:0.75rem;margin-left:0.5rem">landing · class template</span></div>
+        <div><span style="color:#64748b">├── </span><span style="color:#22c55e">lesson.mdx</span><span style="color:#64748b;font-size:0.75rem;margin-left:0.5rem">lesson synthesis from transcript</span></div>
+        <div><span style="color:#64748b">└── </span><span style="color:#22c55e">exercise.mdx</span><span style="color:#64748b;font-size:0.75rem;margin-left:0.5rem">exercises + outcome checks</span></div>
+      </div>
+      <div><span style="color:#64748b">├── </span><span style="color:#fb923c">session-2/</span><span style="color:#f59e0b;font-size:0.75rem;margin-left:0.5rem">⬜ 2 pages now, lesson pending transcript</span></div>
+      <div style="margin-left:1.3rem">
+        <div><span style="color:#64748b">├── </span><span style="color:#f59e0b">index.mdx</span><span style="color:#64748b;font-size:0.75rem;margin-left:0.5rem">landing · topics + recording link</span></div>
+        <div><span style="color:#64748b">├── </span><span style="color:#64748b">lesson.mdx</span><span style="color:#64748b;font-size:0.75rem;margin-left:0.5rem">needs transcript</span></div>
+        <div><span style="color:#64748b">└── </span><span style="color:#f59e0b">exercise.mdx</span><span style="color:#64748b;font-size:0.75rem;margin-left:0.5rem">basic exercises</span></div>
+      </div>
+      <div><span style="color:#64748b">├── </span><span style="color:#fb923c">session-3/</span><span style="color:#f59e0b;font-size:0.75rem;margin-left:0.5rem">⬜ 2 pages + good homework, lesson pending</span></div>
+      <div style="margin-left:1.3rem">
+        <div><span style="color:#64748b">├── </span><span style="color:#f59e0b">index.mdx</span></div>
+        <div><span style="color:#64748b">├── </span><span style="color:#64748b">lesson.mdx</span><span style="color:#64748b;font-size:0.75rem;margin-left:0.5rem">needs transcript</span></div>
+        <div><span style="color:#64748b">└── </span><span style="color:#f59e0b">exercise.mdx</span><span style="color:#64748b;font-size:0.75rem;margin-left:0.5rem">ownership challenges ready</span></div>
+      </div>
+      <div><span style="color:#64748b">└── </span><span style="color:#fb923c">session-4/</span><span style="color:#f59e0b;font-size:0.75rem;margin-left:0.5rem">⬜ same as session 2</span></div>
+      <div style="margin-left:1.3rem">
+        <div><span style="color:#64748b">├── </span><span style="color:#f59e0b">index.mdx</span></div>
+        <div><span style="color:#64748b">├── </span><span style="color:#64748b">lesson.mdx</span><span style="color:#64748b;font-size:0.75rem;margin-left:0.5rem">needs transcript</span></div>
+        <div><span style="color:#64748b">└── </span><span style="color:#f59e0b">exercise.mdx</span></div>
+      </div>
+    </div>
+    <div><span style="color:#64748b">└── </span><span style="color:#fb923c;font-weight:600">rust-solana/</span><span style="color:#64748b;font-size:0.75rem;margin-left:0.5rem">← same 3-page pattern, 17 lessons</span></div>
+  </div>
+
+  </div>
+  </div>
+</div>

@@ -1,8 +1,0 @@
-[build]
-  command = "npx mintlify export && unzip -o export.zip"
-  publish = "dist"
-
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200

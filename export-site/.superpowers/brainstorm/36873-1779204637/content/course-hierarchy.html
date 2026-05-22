@@ -1,0 +1,96 @@
+<h2>Course Hierarchy + Existing Content Map</h2>
+<p class="subtitle">What you described → how it maps to docs/ → what already exists vs what's needed</p>
+
+<div class="section">
+<div class="mockup">
+<div class="mockup-header">docs/ — Mintlify folder</div>
+<div class="mockup-body" style="font-family:'Fira Mono',monospace;font-size:0.84rem;line-height:2.1;padding:1.4rem">
+
+  <div style="color:#94a3b8">docs/</div>
+  <div style="margin-left:1rem">
+
+    <!-- Learn Rust parent -->
+    <div><span style="color:#64748b">├── </span><span style="color:#f87171;font-weight:700">📁 learn-rust/</span><span style="color:#64748b;font-size:0.76rem;margin-left:0.6rem">← umbrella: goal = learn Rust, secondary = Solana</span></div>
+    <div style="margin-left:1.4rem">
+      <div><span style="color:#64748b">├── </span><span style="color:#fca5a5">index.mdx</span><span style="color:#64748b;font-size:0.76rem;margin-left:0.6rem">← LANDING: what is Learn Rust, 2 paths inside</span></div>
+
+      <!-- Rust School -->
+      <div><span style="color:#64748b">├── </span><span style="color:#fb923c;font-weight:600">📁 rust-school/</span><span style="color:#64748b;font-size:0.76rem;margin-left:0.6rem">← community class, 4 sessions</span></div>
+      <div style="margin-left:1.4rem">
+        <div><span style="color:#64748b">├── </span><span style="color:#fdba74">index.mdx</span><span style="color:#64748b;font-size:0.76rem;margin-left:0.6rem">← LANDING: class overview, goal, sessions table</span></div>
+        <div><span style="color:#64748b">├── </span><span style="color:#22c55e">session-1-intro.mdx</span><span style="color:#64748b;font-size:0.76rem;margin-left:0.6rem">✅ content exists → lessons/rust-school/session-1-intro.md</span></div>
+        <div><span style="color:#64748b">├── </span><span style="color:#22c55e">session-2-basics.mdx</span><span style="color:#64748b;font-size:0.76rem;margin-left:0.6rem">✅ content exists → lessons/rust-school/session-2-basics.md</span></div>
+        <div><span style="color:#64748b">├── </span><span style="color:#22c55e">session-3-ownership.mdx</span><span style="color:#64748b;font-size:0.76rem;margin-left:0.6rem">✅ content exists → lessons/rust-school/session-3-ownership.md</span></div>
+        <div><span style="color:#64748b">└── </span><span style="color:#22c55e">session-4-collections.mdx</span><span style="color:#64748b;font-size:0.76rem;margin-left:0.6rem">✅ content exists → lessons/rust-school/session-4-collections.md</span></div>
+      </div>
+
+      <!-- Rust for Solana -->
+      <div><span style="color:#64748b">└── </span><span style="color:#fb923c;font-weight:600">📁 rust-solana/</span><span style="color:#64748b;font-size:0.76rem;margin-left:0.6rem">← 17 lessons, YouTube sources</span></div>
+      <div style="margin-left:1.4rem">
+        <div><span style="color:#64748b">├── </span><span style="color:#fdba74">index.mdx</span><span style="color:#64748b;font-size:0.76rem;margin-left:0.6rem">← LANDING: north star = build Solana payment agents</span></div>
+        <div><span style="color:#64748b">├── </span><span style="color:#f59e0b">lesson-01-setup.mdx</span><span style="color:#64748b;font-size:0.76rem;margin-left:0.6rem">⬜ needs YouTube source + transcript</span></div>
+        <div><span style="color:#64748b">└── </span><span style="color:#64748b">... lessons 2–17</span></div>
+      </div>
+    </div>
+
+    <!-- AI parent -->
+    <div style="margin-top:0.4rem"><span style="color:#64748b">├── </span><span style="color:#818cf8;font-weight:700">📁 ai/</span><span style="color:#64748b;font-size:0.76rem;margin-left:0.6rem">← umbrella: AI as the parent</span></div>
+    <div style="margin-left:1.4rem">
+      <div><span style="color:#64748b">├── </span><span style="color:#a5b4fc">index.mdx</span><span style="color:#64748b;font-size:0.76rem;margin-left:0.6rem">← LANDING: what is AI umbrella</span></div>
+      <div><span style="color:#64748b">└── </span><span style="color:#818cf8;font-weight:600">📁 ai-tooling/</span><span style="color:#64748b;font-size:0.76rem;margin-left:0.6rem">← sub-subject</span></div>
+      <div style="margin-left:1.4rem">
+        <div><span style="color:#64748b">├── </span><span style="color:#a5b4fc">index.mdx</span><span style="color:#64748b;font-size:0.76rem;margin-left:0.6rem">← LANDING: what AI Tooling covers</span></div>
+        <div><span style="color:#64748b">└── </span><span style="color:#64748b">... lessons (pending sources)</span></div>
+      </div>
+    </div>
+
+    <!-- Sources -->
+    <div style="margin-top:0.4rem"><span style="color:#64748b">└── </span><span style="color:#94a3b8">📁 sources/</span><span style="color:#64748b;font-size:0.76rem;margin-left:0.6rem">← one .mdx per source — transcript viewer</span></div>
+
+  </div>
+</div>
+</div>
+</div>
+
+<div class="section">
+  <h3>Existing content that can move into docs/ right now</h3>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;font-size:0.84rem">
+    <div style="background:#0c1a0c;border:1px solid #166534;border-radius:8px;padding:0.9rem">
+      <div style="font-weight:700;color:#22c55e;margin-bottom:0.6rem">✅ Ready to copy in</div>
+      <div style="line-height:2;color:#94a3b8">
+        <div>lessons/rust-school/session-1-intro.md</div>
+        <div>lessons/rust-school/session-2-basics.md</div>
+        <div>lessons/rust-school/session-3-ownership.md</div>
+        <div>lessons/rust-school/session-4-collections.md</div>
+        <div>pipeline/synthesis/rust-school-synthesis.md <span style="color:#64748b;font-size:0.78rem">(→ sources/)</span></div>
+      </div>
+    </div>
+    <div style="background:#1a1200;border:1px solid #92400e;border-radius:8px;padding:0.9rem">
+      <div style="font-weight:700;color:#f59e0b;margin-bottom:0.6rem">⬜ Still needed</div>
+      <div style="line-height:2;color:#94a3b8">
+        <div>Landing pages (index.mdx) for each folder</div>
+        <div>Rust School transcripts — sessions 2, 3, 4</div>
+        <div>YouTube links for Rust/Solana lessons 1–17</div>
+        <div>AI Tooling sources (none yet)</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>Landing page — what each one explains</h3>
+  <div style="font-size:0.84rem;display:flex;flex-direction:column;gap:0.5rem">
+    <div style="background:#0f172a;border:1px solid #334155;border-radius:8px;padding:0.7rem 1rem">
+      <strong style="color:#f87171">learn-rust/index.mdx</strong><span style="color:#64748b;font-size:0.78rem;margin-left:0.8rem">Primary goal: learn Rust. Secondary: use Rust for Solana. Two paths: Rust School (class) + Learning Rust for Solana (self-paced). Choose your path.</span>
+    </div>
+    <div style="background:#0f172a;border:1px solid #334155;border-radius:8px;padding:0.7rem 1rem">
+      <strong style="color:#fb923c">rust-school/index.mdx</strong><span style="color:#64748b;font-size:0.78rem;margin-left:0.8rem">Community class, 4 sessions, instructor-led, Loom + Google Drive recordings. Table of sessions with topic + recording link.</span>
+    </div>
+    <div style="background:#0f172a;border:1px solid #334155;border-radius:8px;padding:0.7rem 1rem">
+      <strong style="color:#fb923c">rust-solana/index.mdx</strong><span style="color:#64748b;font-size:0.78rem;margin-left:0.8rem">17 lessons. North star: build Solana payment agents in Rust. Phase 1 = Rust fundamentals. Phase 2 = Solana fundamentals.</span>
+    </div>
+    <div style="background:#0f172a;border:1px solid #334155;border-radius:8px;padding:0.7rem 1rem">
+      <strong style="color:#818cf8">ai/index.mdx</strong><span style="color:#64748b;font-size:0.78rem;margin-left:0.8rem">AI umbrella. Sub-subject: AI Tooling — tools, workflows, resources for building with AI.</span>
+    </div>
+  </div>
+</div>

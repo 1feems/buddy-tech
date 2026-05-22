@@ -1,0 +1,100 @@
+<h2>Proposed Repo Architecture</h2>
+<p class="subtitle">Filesystem structure — Mintlify replaces Notion. Everything lives in GitHub.</p>
+
+<div class="section">
+<div class="mockup">
+<div class="mockup-header">buddy-tech/ (GitHub repo)</div>
+<div class="mockup-body" style="font-family:'Fira Mono',monospace;font-size:0.88rem;line-height:2;padding:1.5rem">
+
+<div style="color:#94a3b8">buddy-tech/</div>
+
+<div style="margin-left:1.2rem">
+  <div><span style="color:#64748b">├── </span><span style="color:#60a5fa">📁 docs/</span><span style="color:#64748b;font-size:0.8rem;margin-left:1rem">← Mintlify reads this. Your study site.</span></div>
+  <div style="margin-left:1.5rem">
+    <div><span style="color:#64748b">├── </span><span style="color:#94a3b8">mint.json</span><span style="color:#64748b;font-size:0.8rem;margin-left:1rem">← Mintlify config (nav, colors, structure)</span></div>
+    <div><span style="color:#64748b">├── </span><span style="color:#60a5fa">📁 courses/</span></div>
+    <div style="margin-left:1.5rem">
+      <div><span style="color:#64748b">├── </span><span style="color:#60a5fa">📁 rust-solana/</span><span style="color:#64748b;font-size:0.8rem;margin-left:1rem">← Lessons 1–17 as .mdx files</span></div>
+      <div style="margin-left:1.5rem">
+        <div><span style="color:#64748b">├── </span><span style="color:#e2e8f0">lesson-01-setup.mdx</span></div>
+        <div><span style="color:#64748b">├── </span><span style="color:#e2e8f0">lesson-02-variables.mdx</span></div>
+        <div><span style="color:#64748b">└── </span><span style="color:#64748b">...</span></div>
+      </div>
+      <div><span style="color:#64748b">├── </span><span style="color:#60a5fa">📁 rust-school/</span><span style="color:#64748b;font-size:0.8rem;margin-left:1rem">← Sessions 1–4</span></div>
+      <div style="margin-left:1.5rem">
+        <div><span style="color:#64748b">├── </span><span style="color:#e2e8f0">session-01-intro.mdx</span></div>
+        <div><span style="color:#64748b">└── </span><span style="color:#64748b">...</span></div>
+      </div>
+      <div><span style="color:#64748b">└── </span><span style="color:#60a5fa">📁 ai-tooling/</span><span style="color:#64748b;font-size:0.8rem;margin-left:1rem">← AI lessons (expandable)</span></div>
+    </div>
+    <div><span style="color:#64748b">└── </span><span style="color:#60a5fa">📁 sources/</span><span style="color:#64748b;font-size:0.8rem;margin-left:1rem">← Source + transcript viewer pages</span></div>
+    <div style="margin-left:1.5rem">
+      <div><span style="color:#64748b">├── </span><span style="color:#e2e8f0">rust-school-session-1.mdx</span></div>
+      <div><span style="color:#64748b">└── </span><span style="color:#64748b">...</span></div>
+    </div>
+  </div>
+</div>
+
+<div style="margin-left:1.2rem;margin-top:0.5rem">
+  <div><span style="color:#64748b">├── </span><span style="color:#a78bfa">📁 pipeline/</span><span style="color:#64748b;font-size:0.8rem;margin-left:1rem">← All processing scripts</span></div>
+  <div style="margin-left:1.5rem">
+    <div><span style="color:#64748b">├── </span><span style="color:#e2e8f0">pull-transcript.mjs</span><span style="color:#64748b;font-size:0.8rem;margin-left:1rem">← YouTube → raw transcript</span></div>
+    <div><span style="color:#64748b">├── </span><span style="color:#22c55e">generate.mjs</span><span style="color:#64748b;font-size:0.8rem;margin-left:1rem">← transcript + template → content file (NEW)</span></div>
+    <div><span style="color:#64748b">├── </span><span style="color:#e2e8f0">PIPELINE.md</span></div>
+    <div><span style="color:#64748b">├── </span><span style="color:#a78bfa">📁 transcripts/</span><span style="color:#64748b;font-size:0.8rem;margin-left:1rem">← Raw transcripts (one folder per course)</span></div>
+    <div style="margin-left:1.5rem">
+      <div><span style="color:#64748b">├── </span><span style="color:#a78bfa">📁 rust-school/</span></div>
+      <div><span style="color:#64748b">├── </span><span style="color:#a78bfa">📁 rust-solana/</span></div>
+      <div><span style="color:#64748b">└── </span><span style="color:#a78bfa">📁 ai-tooling/</span></div>
+    </div>
+    <div><span style="color:#64748b">└── </span><span style="color:#a78bfa">📁 synthesis/</span><span style="color:#64748b;font-size:0.8rem;margin-left:1rem">← Processed synthesis docs</span></div>
+  </div>
+</div>
+
+<div style="margin-left:1.2rem;margin-top:0.5rem">
+  <div><span style="color:#64748b">├── </span><span style="color:#f59e0b">📁 content/</span><span style="color:#64748b;font-size:0.8rem;margin-left:1rem">← Non-lesson generated content</span></div>
+  <div style="margin-left:1.5rem">
+    <div><span style="color:#64748b">├── </span><span style="color:#f59e0b">📁 scripts/</span></div>
+    <div style="margin-left:1.5rem">
+      <div><span style="color:#64748b">├── </span><span style="color:#e2e8f0">📁 youtube/</span><span style="color:#64748b;font-size:0.8rem;margin-left:1rem">← YouTube video scripts</span></div>
+      <div><span style="color:#64748b">└── </span><span style="color:#e2e8f0">📁 instagram/</span><span style="color:#64748b;font-size:0.8rem;margin-left:1rem">← Instagram captions/scripts</span></div>
+    </div>
+    <div><span style="color:#64748b">└── </span><span style="color:#f59e0b">📁 articles/</span><span style="color:#64748b;font-size:0.8rem;margin-left:1rem">← Blog posts / written pieces</span></div>
+  </div>
+</div>
+
+<div style="margin-left:1.2rem;margin-top:0.5rem">
+  <div><span style="color:#64748b">├── </span><span style="color:#34d399">📁 templates/</span><span style="color:#64748b;font-size:0.8rem;margin-left:1rem">← One template per output type</span></div>
+  <div style="margin-left:1.5rem">
+    <div><span style="color:#64748b">├── </span><span style="color:#e2e8f0">lesson.mdx</span></div>
+    <div><span style="color:#64748b">├── </span><span style="color:#e2e8f0">youtube-script.md</span></div>
+    <div><span style="color:#64748b">├── </span><span style="color:#e2e8f0">instagram.md</span></div>
+    <div><span style="color:#64748b">└── </span><span style="color:#e2e8f0">article.md</span></div>
+  </div>
+</div>
+
+<div style="margin-left:1.2rem;margin-top:0.5rem">
+  <div><span style="color:#64748b">├── </span><span style="color:#94a3b8">📁 weblayout/</span><span style="color:#64748b;font-size:0.8rem;margin-left:1rem">← Intake form (port 4322)</span></div>
+  <div><span style="color:#64748b">├── </span><span style="color:#94a3b8">📁 scoping-buddy/</span><span style="color:#64748b;font-size:0.8rem;margin-left:1rem">← Pomodoro scoper (port 4321)</span></div>
+  <div><span style="color:#64748b">├── </span><span style="color:#94a3b8">📁 supabase/</span><span style="color:#64748b;font-size:0.8rem;margin-left:1rem">← DB schema + migrations</span></div>
+  <div><span style="color:#64748b">├── </span><span style="color:#94a3b8">📁 _archive/</span></div>
+  <div><span style="color:#64748b">├── </span><span style="color:#e2e8f0">HANDOFF.md</span></div>
+  <div><span style="color:#64748b">├── </span><span style="color:#e2e8f0">ARCHITECTURE.md</span></div>
+  <div><span style="color:#64748b">└── </span><span style="color:#e2e8f0">CLAUDE.md</span></div>
+</div>
+
+</div>
+</div>
+</div>
+
+<div class="section">
+  <h3>Key: what each color means</h3>
+  <div style="display:flex;gap:1.5rem;flex-wrap:wrap;font-size:0.88rem">
+    <span><span style="color:#60a5fa">■</span> Mintlify (your study site)</span>
+    <span><span style="color:#a78bfa">■</span> Pipeline (processing)</span>
+    <span><span style="color:#f59e0b">■</span> Generated content (scripts, articles)</span>
+    <span><span style="color:#34d399">■</span> Templates (input forms)</span>
+    <span><span style="color:#22c55e">■</span> New files to build</span>
+    <span><span style="color:#94a3b8">■</span> Existing tools</span>
+  </div>
+</div>

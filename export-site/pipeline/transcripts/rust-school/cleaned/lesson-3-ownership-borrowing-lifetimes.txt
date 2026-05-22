@@ -1,0 +1,251 @@
+Lesson 3: Ownership, Borrowing, Lifetimes, Stack, and Heap
+
+Topics covered:
+- Stack and heap memory
+- Move versus copy
+- Ownership
+- References and borrowing
+- Borrowing rules
+- Dangling references
+- Lifetimes
+- Mini project: safe data transfer program
+
+Opening Student Question
+
+Question: In Java, objects are created on the heap. In Rust, when should I use `Box`? If I can access stack memory, why manually allocate something on the heap? In what situations would I need boxing?
+
+Answer: The instructor noted this would be handled after the session.
+
+Session Focus
+
+The session introduced ownership and borrowing, the concepts that make Rust unique and powerful.
+
+The lesson covered:
+- stack and heap
+- move versus copy
+- references and borrowing
+- borrowing rules
+- lifetimes
+- a mini project
+
+Stack and Heap
+
+Before understanding ownership, it helps to understand where data lives in memory.
+
+The stack can be compared to a restaurant counter:
+- fast access
+- known size
+- easy cleanup
+- used for primitive values such as integers, booleans, and characters
+
+The heap can be compared to a store room:
+- slower but flexible
+- can hold data whose size grows or shrinks at runtime
+- used for strings, vectors, and custom structs
+
+Example:
+
+```rust
+let x = 5;
+```
+
+The value `5` is an integer, so it lives on the stack.
+
+Example:
+
+```rust
+let s = String::from("hello");
+```
+
+The `String` data lives on the heap because it can grow or shrink. Rust stores a pointer, length, and capacity on the stack. The pointer points to the actual string data on the heap.
+
+Why this matters:
+
+Rust needs to know when memory is no longer needed so it can free it safely. Other languages may rely on garbage collection, but Rust uses ownership and borrowing.
+
+Move Versus Copy
+
+When a variable is passed to a function or assigned to another variable, what happens depends on its type.
+
+Stack-only primitive types are copied:
+
+```rust
+let x = 5;
+let y = x;
+println!("x = {}, y = {}", x, y);
+```
+
+Both `x` and `y` remain valid because the value is copied.
+
+Heap-allocated types are moved:
+
+```rust
+let s1 = String::from("hello");
+let s2 = s1;
+println!("{}", s1);
+```
+
+This causes an error because ownership of the string moved from `s1` to `s2`. After the move, `s1` is no longer valid.
+
+Rust moves heap data rather than silently copying it because heap data can be expensive to copy. For example, copying a string with one million characters every time it is assigned would be slow.
+
+Functions and Ownership
+
+Passing a `String` to a function transfers ownership:
+
+```rust
+fn takes_ownership(s: String) {
+    println!("{}", s);
+}
+```
+
+Passing an `i32` copies the value:
+
+```rust
+fn makes_copy(x: i32) {
+    println!("{}", x);
+}
+```
+
+The key idea:
+- values stored fully on the stack are usually copied
+- heap-allocated values such as `String`, `Vec`, and structs are moved unless borrowed or cloned
+
+Borrowing and References
+
+Borrowing lets code use a value without taking ownership.
+
+```rust
+fn print_name(name: &String) {
+    println!("{}", name);
+}
+
+fn main() {
+    let name = String::from("Rust");
+    print_name(&name);
+    println!("{}", name);
+}
+```
+
+The `&` means the function receives a reference. The original owner keeps ownership.
+
+Mutable Borrowing
+
+To modify borrowed data, use a mutable reference:
+
+```rust
+fn update_name(name: &mut String) {
+    name.push_str(" School");
+}
+
+fn main() {
+    let mut name = String::from("Rust");
+    update_name(&mut name);
+    println!("{}", name);
+}
+```
+
+Borrowing Rules
+
+Rule 1: You can have many shared references or one mutable reference, but not both at the same time.
+
+Rule 2: References must always be valid. Rust does not allow dangling references.
+
+Rule 3: Each value has exactly one owner.
+
+Why the rules matter:
+- Rule 1 prevents data races.
+- Rule 2 prevents use-after-free bugs and invalid memory access.
+- Rule 3 makes it clear who is responsible for freeing memory.
+
+Dangling References
+
+This kind of function is invalid:
+
+```rust
+fn dangle() -> &String {
+    let s = String::from("hello");
+    &s
+}
+```
+
+The function tries to return a reference to `s`, but `s` is dropped when the function ends. The returned reference would point to freed memory.
+
+The correct approach is to return ownership:
+
+```rust
+fn no_dangle() -> String {
+    let s = String::from("hello");
+    s
+}
+```
+
+Lifetimes
+
+A lifetime answers the question: how long can a reference live?
+
+Every reference has a lifetime, and Rust tracks lifetimes to ensure a reference is never used after the data it points to is gone.
+
+Important rule:
+
+A reference cannot outlive the data it points to.
+
+Scopes define where values are valid. When a scope ends, values in that scope are dropped.
+
+Lifetime annotations help Rust understand relationships between input and output references when it cannot infer them automatically.
+
+Mini Project: Safe Data Transfer Program
+
+Goal:
+- take a user's name and message
+- pass the data between functions
+- format and print a report
+- avoid unnecessary cloning or copying
+- demonstrate ownership and borrowing
+
+The broken version passes ownership to the first function, making the value unavailable for the next function:
+
+```rust
+fn greet(name: String) {
+    println!("Hello {}", name);
+}
+
+fn shout(name: String) {
+    println!("HEY {}", name.to_uppercase());
+}
+
+fn main() {
+    let name = String::from("Amara");
+    greet(name);
+    shout(name);
+}
+```
+
+The fixed version borrows the value instead:
+
+```rust
+fn greet(name: &String) {
+    println!("Hello {}", name);
+}
+
+fn shout(name: &String) {
+    println!("HEY {}", name.to_uppercase());
+}
+
+fn main() {
+    let name = String::from("Amara");
+    greet(&name);
+    shout(&name);
+}
+```
+
+Homework / Challenge Exercises
+
+- Add a function `fn append_signature(report: &mut String)` that modifies the report in place.
+- Try creating two mutable references to the same `String`. What error do you get?
+- Refactor one function to pass data by value. What changes?
+- Try returning a `&str` that references a local variable from a function. What happens?
+
+Relevant real-world note:
+
+The instructor showed that references and ownership appear in real Rust code, including a codebase called Ironclaw.
