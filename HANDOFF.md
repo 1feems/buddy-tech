@@ -158,6 +158,52 @@ Once tables exist and intake form is confirmed working → archive this DB page.
 
 ---
 
+## Current State (2026-05-22 — Session 12)
+
+**Done this session:**
+- Session 5 pages created: `lesson.mdx`, `homework.mdx`, `learning-guide.mdx`, `index.mdx` — Structs, impl Blocks & State Design
+- `notes.mdx` added to all 5 sessions — lesson feedback log, common questions, lesson verdict
+- **Rust School Recap section** added to all 5 `learning-guide.mdx` pages — 5 fields to submit to Rust School: What I Learned, Code Snippets, Screenshots, Challenges, Insights
+- Rust School landing page rebuilt — full course overview, all 5 sessions with outcomes, page-type explainer table
+- Templates reorganised into subfolders: `Updated templates/mintlify/`, `social/`, `dev/`
+- `notes-template.txt` + `TEMPLATE-INVENTORY.md` created
+- Green colour scheme applied (`#16A34A`), logo added (`logo/logo.png` — transparent orange fish), favicon created
+- All pushed to GitHub — latest commit `d47aae2`
+
+**Mintlify hosting status — ⚠️ reconnection needed:**
+- **Existing site URL: `https://me-1a3586ed.mintlify.app`** — was live in Session 9, just needs GitHub reconnected
+- GitHub OAuth broken: `redirect_uri https://app.mintlify.com/api/onboarding/github/callback` not registered in Mintlify's OAuth app. 100% Mintlify-side bug. NOT a hobby plan issue. NOT a new account needed.
+- **Fix:** Mintlify Discord → report the `redirect_uri` error with client_id `415682771f6be91e6e43` → they fix it → reconnect `1feems/buddy-tech` → site live again
+- **Interim study option:** Drag `export-site/` folder to `netlify.com/drop` → instant live URL, no terminal needed
+
+**Static export for offline use:**
+- `export-site/` folder exists — full offline site. Double-click `Start Docs.command` to open at `localhost:3000`
+- Rebuild after changes: `npx mintlify export` from buddy tech folder, unzip into `export-site/`
+
+**Per-session page structure (current):**
+```
+session-N/
+├── index.mdx          session landing
+├── lesson.mdx         full lesson content
+├── exercise.mdx       ← MISSING all sessions (not yet built)
+├── homework.mdx       step-by-step project (sessions 2–5)
+├── learning-guide.mdx student fill-in + Rust School Recap
+└── notes.mdx          internal feedback log
+```
+
+**Next session — start here:**
+
+| # | Task | Owner |
+|---|---|---|
+| 1 | Mintlify Discord: report `redirect_uri` OAuth bug (client_id `415682771f6be91e6e43`) → reconnect `1feems/buddy-tech` → verify `https://me-1a3586ed.mintlify.app` is live | **You** |
+| 2 | Or: drag `export-site/` to `netlify.com/drop` for instant study URL in the meantime | **You** |
+| 3 | Watch Session 5 recording → fill in `session-5/notes.mdx` (lesson verdict + what the recording covered that the lesson missed) | **You** |
+| 4 | Tell Claude "Update Session 5 lesson based on my notes" → Claude patches `lesson.mdx` | Claude |
+| 5 | Build `exercise.mdx` for all 5 sessions (template at `Updated templates/mintlify/exercise.txt`) | Claude |
+| 6 | `npx supabase db push` — still blocking Hermes and intake form | **You** |
+
+---
+
 ## Current State (2026-05-20 — Session 11)
 
 **Done this session (Session 11):**
