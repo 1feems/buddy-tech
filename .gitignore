@@ -19,6 +19,9 @@ weblayou/
 *.png
 *.rtf
 
+# Logo assets are tracked despite PNG rule
+!logo/*.png
+
 # Supabase local dev (not the migration files)
 supabase/.branches
 supabase/.temp
