@@ -39,11 +39,22 @@ description: "Complete this after studying the lesson. Your own words, your own 
 
 > 💡 Hint: What happens to bugs in other languages at runtime? What does Rust do to them instead?
 
+A compiler is the tool that turns your Rust code into a real program your computer can run. In Rust, the compiler is more than a translator. It is also like a strict reviewer. It checks things like:
+
+Are you using data safely?
+Are two parts of the program trying to change the same thing at once?
+Are you accessing something that no longer exists?
+Could this cause weird memory bugs later?
+
 ### Why Rust for Solana
 
 *Why would a blockchain platform choose Rust specifically?*
 
 > 💡 Hint: Think about what's at stake in smart contracts — money, irreversibility, no easy patches.
+So Solana uses Rust because Rust helps catch dangerous mistakes before the program ever gets deployed.
+
+Solana: Uses Rust because Solana programs are closer to high-performance systems code.
+Solana tries to prevent mistakes with: Rust compiler checks ownership and borrowing memory safety strong typing account validation patterns audits
 
 ---
 
@@ -121,6 +132,12 @@ description: "Complete this after studying the lesson. Your own words, your own 
 
 > 💡 Hint: Write the specific thing you'd ask if you had 60 seconds with the instructor.
 
+Why does solana use rust and ethereum doesnt
+> Ethereum:Uses Solidity because the EVM was designed around smart-contract-specific languages.
+> Ethereum tries to prevent mistakes with: Solidity compiler checks, audits, formal verification
+security tools, EVM constraints, battle-tested standards
+
+
 ---
 
 ## 60-Second Recap
@@ -162,3 +179,19 @@ What's the one thing from this session you'll remember? Something that surprised
 ---
 
 ## Personal Notes
+
+Rust is a programming language that is strict before your program runs.
+
+Rust makes you fix certain problems before the program is allowed to run.
+
+ Rust sees a dangerous pattern, it refuses to run the program.
+
+That is why beginners often feel like Rust is “fighting them.” But really, Rust is saying:
+
+Fix this now, while it is cheap and easy,
+instead of finding it later when the program is live.
+
+Compile time = before the program starts
+Runtime = while the program is running
+
+Rust does not magically make smart contracts safe. It helps prevent certain kinds of bugs, especially memory and concurrency-related bugs. But Solana programs can still have logic bugs, bad account checks, bad authority checks, bad math, or broken economic assumptions.
