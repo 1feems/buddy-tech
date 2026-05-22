@@ -37,53 +37,13 @@ Every session has up to five pages. Work through them in order.
 
 ## Sessions
 
-### Session 1 — Introduction to Rust
-
-What Rust is, why it exists, and why it matters for Solana. The conceptual foundation before any syntax.
-
-**You'll understand:** why memory safety matters, where Rust is used, what to expect from this course
-
-[Go to Session 1 →](./session-1)
-
----
-
-### Session 2 — Rust Basics
-
-Variables, functions, loops, and Rust's core data types. The building blocks of every program.
-
-**You'll be able to:** write basic Rust programs, understand Rust's type system, use `let`, `mut`, `if`, `loop`, `fn`
-
-[Go to Session 2 →](./session-2)
-
----
-
-### Session 3 — Ownership, Borrowing & Memory
-
-The most important session. How Rust manages memory without a garbage collector — and why this is the core idea behind the whole language.
-
-**You'll be able to:** explain ownership rules, use references and borrowing correctly, understand why the borrow checker rejects code
-
-[Go to Session 3 →](./session-3)
-
----
-
-### Session 4 — Collections, Enums & Error Handling
-
-How Rust stores lists of data, handles different states, and deals with things that can go wrong.
-
-**You'll be able to:** use `Vec` and `HashMap`, model state with enums, handle `Option` and `Result` without panicking
-
-[Go to Session 4 →](./session-4)
-
----
-
-### Session 5 — Structs, impl Blocks & State Design
-
-How Rust models real-world data and attaches behaviour to it. The most directly transferable lesson to Solana — every account on-chain is a Rust struct.
-
-**You'll be able to:** define structs, write methods with `&self` and `&mut self`, use associated functions as constructors, understand why Solana accounts are structs
-
-[Go to Session 5 →](./session-5)
+| Session | Topic | Pages |
+|---|---|---|
+| [Session 1](./session-1/) | Introduction to Rust | Overview · Synthesis · Lesson · Learning Guide · Exercise · Notes |
+| [Session 2](./session-2/) | Rust Basics | Overview · Synthesis · Lesson · Learning Guide · Homework · Exercise · Notes |
+| [Session 3](./session-3/) | Ownership, Borrowing and Memory | Overview · Synthesis · Lesson · Learning Guide · Homework · Exercise · Notes |
+| [Session 4](./session-4/) | Collections, Enums and Error Handling | Overview · Synthesis · Lesson · Learning Guide · Homework · Exercise · Notes |
+| [Session 5](./session-5/) | Structs, impl Blocks and State Design | Overview · Synthesis · Lesson · Learning Guide · Homework · Exercise · Notes |
 
 ---
 
