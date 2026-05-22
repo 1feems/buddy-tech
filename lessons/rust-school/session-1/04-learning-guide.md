@@ -7,6 +7,7 @@ description: "Complete this after studying the lesson. Your own words, your own 
 
 > Fill this in after you've read the lesson and watched the recording. Use your own words — not the lesson's words.
 
+
 ---
 
 ## Lesson Feedback
@@ -14,12 +15,16 @@ description: "Complete this after studying the lesson. Your own words, your own 
 > The lesson page was generated from the transcript. If anything is missing, wrong, or explained better in the recording — flag it here. Share this guide with Claude and say: **"Update Session 1 lesson based on my feedback"**
 
 **Missing from the lesson:**
+The lesson could explain more clearly when the compiler actually runs. I was not sure if the compiler checks code while I am writing, when I build it, or only when the program runs. It helped to learn that commands like cargo check, cargo build, and cargo run are what trigger the compiler.
 
 **Explained differently in the recording:**
+Nothing specific from the recording stood out yet. The main idea became clearer through discussion: Rust does not catch every possible bug, but it catches certain important mistakes before the program runs.
 
 **Better analogy or example from class:**
+The strict code reviewer analogy helped. I also liked thinking of the compiler as someone who says, “you cannot proceed until this issue is fixed,” before the code gets deployed.
 
 **Anything else to fix:**
+The lesson could make the Solana vs Ethereum comparison clearer. Both blockchains care about safety, but Ethereum mostly uses Solidity because of the EVM, while Solana uses Rust because of its performance model and runtime. Rust is useful for Solana, but it does not automatically make every smart contract safe.
 
 ---
 
@@ -28,7 +33,24 @@ description: "Complete this after studying the lesson. Your own words, your own 
 *In one sentence, what did this session teach you?*
 
 > 💡 Hint: Think about the core reason Rust exists. What problem does it solve that other languages don't handle as well?
+> I learned that Rust has a strict compiler that acts like a code reviewer, catching certain mistakes before the program runs instead of letting them become problems later.
+> Rust is a programming language that is strict before your program runs.
 
+Rust makes you fix certain problems before the program is allowed to run.
+
+ Rust sees a dangerous pattern, it refuses to run the program.
+
+That is why beginners often feel like Rust is “fighting them.” But really, Rust is saying:
+
+Fix this now, while it is cheap and easy,
+instead of finding it later when the program is live.
+
+Compile time = before the program starts
+Runtime = while the program is running
+
+Rust does not magically make smart contracts safe. It helps prevent certain kinds of bugs, especially memory and concurrency-related bugs. But Solana programs can still have logic bugs, bad account checks, bad authority checks, bad math, or broken economic assumptions.
+
+> 
 ---
 
 ## Explain It In Plain English
@@ -155,6 +177,7 @@ security tools, EVM constraints, battle-tested standards
 **What I Learned**
 
 Write 3–5 sentences on the main thing this session taught you. Not a list of topics — explain it like you'd say it out loud.
+I learned that Rust has a strict compiler that acts like a code reviewer, catching certain mistakes before the program runs instead of letting them become problems later.
 
 **Code Snippets**
 
@@ -179,19 +202,16 @@ What's the one thing from this session you'll remember? Something that surprised
 ---
 
 ## Personal Notes
-
-Rust is a programming language that is strict before your program runs.
+Rust is strict before your program runs.
 
 Rust makes you fix certain problems before the program is allowed to run.
 
- Rust sees a dangerous pattern, it refuses to run the program.
+If Rust sees a dangerous pattern, it refuses to run the program.
 
-That is why beginners often feel like Rust is “fighting them.” But really, Rust is saying:
+Beginners often feel like Rust is fighting them, but really Rust is saying: fix this now, while it is cheap and easy, instead of finding it later when the program is live.
 
-Fix this now, while it is cheap and easy,
-instead of finding it later when the program is live.
+Compile time = before the program starts.
+Runtime = while the program is running.
 
-Compile time = before the program starts
-Runtime = while the program is running
+Rust does not magically make smart contracts safe. It helps prevent certain kinds of bugs, especially memory and concurrency-related bugs. Solana programs can still have logic bugs, bad account checks, bad authority checks, bad math, or broken economic assumptions.
 
-Rust does not magically make smart contracts safe. It helps prevent certain kinds of bugs, especially memory and concurrency-related bugs. But Solana programs can still have logic bugs, bad account checks, bad authority checks, bad math, or broken economic assumptions.
