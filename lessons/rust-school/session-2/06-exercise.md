@@ -25,54 +25,482 @@ A small account summary tool: a function called `print_account` that takes a nam
 
 ---
 
-## Steps
+# Session 2 — Exercise (Beginner Version)
 
-Follow these one at a time. Do not skip ahead.
+## Goal
 
-**1.** Open `src/main.rs` ** and delete everything inside the `main` function so you have a clean slate.
+Build a small Rust program that:
 
-**2.** Write a function called `print_account` above `main`. It should take two parameters:
-- `name` with type `&str`
-- `balance` with type `u64`
+- stores account balances
+- loops through accounts
+- prints account information
+- warns if an account has zero balance
 
-It should print one line like this:
+You are practising:
+
+- functions
+- variables
+- constants
+- vectors (`Vec`)
+- loops
+- `if` statements
+
+---
+
+# Step 1 — Open the Rust File
+
+Open this file:
+
+```text
+src/main.rs
 ```
+
+Delete everything currently inside it.
+
+Paste this:
+
+```rust
+fn main() {
+
+}
+```
+
+Save the file.
+
+## What is happening
+
+- `main` is where every Rust program starts
+- right now the program does nothing
+- we are creating a clean starting point
+
+---
+
+# Step 2 — Create a Function
+
+Above `fn main()`, paste this:
+
+```rust
+fn print_account(name: &str, balance: u64) {
+    println!("Account: {} | Balance: {} lamports", name, balance);
+}
+```
+
+Your full file should now look like:
+
+```rust
+fn print_account(name: &str, balance: u64) {
+    println!("Account: {} | Balance: {} lamports", name, balance);
+}
+
+fn main() {
+
+}
+```
+
+## What is happening
+
+### `fn`
+
+Means:
+
+```text
+Create a function
+```
+
+A function is reusable logic.
+
+---
+
+### `print_account`
+
+The function name.
+
+Later we will use it like this:
+
+```rust
+print_account("alice", 5000);
+```
+
+---
+
+### `name: &str`
+
+Means:
+
+```text
+This function expects text
+```
+
+Example:
+
+```rust
+"alice"
+```
+
+---
+
+### `balance: u64`
+
+Means:
+
+```text
+This function expects a positive whole number
+```
+
+Example:
+
+```rust
+5000
+```
+
+`u64` means:
+
+- `u` = unsigned (cannot be negative)
+- `64` = large integer type
+
+Good for balances and lamports.
+
+---
+
+### `println!`
+
+Prints text to the terminal.
+
+---
+
+### `{}`
+
+Placeholders.
+
+Rust replaces them with values.
+
+This:
+
+```rust
+println!("Account: {} | Balance: {} lamports", name, balance);
+```
+
+becomes:
+
+```text
 Account: alice | Balance: 5000 lamports
 ```
 
-Use `println!` with `{}` placeholders.
+---
 
-**3.** Inside `main`, declare a constant for the lamport conversion rate:
+# Step 3 — Add a Constant
+
+Inside `main`, add:
+
 ```rust
 const LAMPORTS_PER_SOL: u64 = 1_000_000_000;
 ```
 
-**4.** Create a `Vec` of three tuples — each holding a name and a balance:
+Your file should now look like:
+
+```rust
+fn print_account(name: &str, balance: u64) {
+    println!("Account: {} | Balance: {} lamports", name, balance);
+}
+
+fn main() {
+    const LAMPORTS_PER_SOL: u64 = 1_000_000_000;
+}
+```
+
+## What is happening
+
+### `const`
+
+Means:
+
+```text
+This value never changes
+```
+
+---
+
+### `LAMPORTS_PER_SOL`
+
+The constant name.
+
+Rust constants usually use ALL CAPS.
+
+---
+
+### `1_000_000_000`
+
+Rust allows `_` to make large numbers easier to read.
+
+This:
+
+```rust
+1_000_000_000
+```
+
+is the same as:
+
+```rust
+1000000000
+```
+
+On Solana:
+
+```text
+1 SOL = 1,000,000,000 lamports
+```
+
+---
+
+# Step 4 — Create a Vec of Accounts
+
+Inside `main`, BELOW the constant, add:
+
 ```rust
 let accounts = vec![
     ("alice", 5000_u64),
-    ("bob",   2500_u64),
+    ("bob", 2500_u64),
     ("carol", 0_u64),
 ];
 ```
 
-**5.** Write a `for` loop that goes through each account and calls `print_account` with its name and balance.
+Your file should now look like:
 
-**6.** Run your code:
+```rust
+fn print_account(name: &str, balance: u64) {
+    println!("Account: {} | Balance: {} lamports", name, balance);
+}
+
+fn main() {
+    const LAMPORTS_PER_SOL: u64 = 1_000_000_000;
+
+    let accounts = vec![
+        ("alice", 5000_u64),
+        ("bob", 2500_u64),
+        ("carol", 0_u64),
+    ];
+}
+```
+
+## What is happening
+
+### `let`
+
+Means:
+
+```text
+Create a variable
+```
+
+---
+
+### `vec![ ]`
+
+Creates a vector (`Vec`).
+
+A vector is a list.
+
+---
+
+### Each item
+
+```rust
+("alice", 5000_u64)
+```
+
+is a tuple.
+
+A tuple groups values together.
+
+Each account contains:
+
+- a name
+- a balance
+
+---
+
+### `_u64`
+
+Means:
+
+```text
+Treat this number as a u64 type
+```
+
+---
+
+# Step 5 — Loop Through the Accounts
+
+Below the accounts list, add:
+
+```rust
+for (name, balance) in accounts {
+    print_account(name, balance);
+}
+```
+
+Your full file should now look like:
+
+```rust
+fn print_account(name: &str, balance: u64) {
+    println!("Account: {} | Balance: {} lamports", name, balance);
+}
+
+fn main() {
+    const LAMPORTS_PER_SOL: u64 = 1_000_000_000;
+
+    let accounts = vec![
+        ("alice", 5000_u64),
+        ("bob", 2500_u64),
+        ("carol", 0_u64),
+    ];
+
+    for (name, balance) in accounts {
+        print_account(name, balance);
+    }
+}
+```
+
+## What is happening
+
+### `for`
+
+Means:
+
+```text
+Repeat something
+```
+
+Rust goes through the list one item at a time.
+
+---
+
+### `(name, balance)`
+
+Rust unpacks each tuple.
+
+Example:
+
+```rust
+("alice", 5000)
+```
+
+becomes:
+
+```text
+name = "alice"
+balance = 5000
+```
+
+---
+
+### `print_account(name, balance)`
+
+Calls the function.
+
+So Rust runs:
+
+```rust
+print_account("alice", 5000);
+```
+
+then:
+
+```rust
+print_account("bob", 2500);
+```
+
+then:
+
+```rust
+print_account("carol", 0);
+```
+
+---
+
+# Step 6 — Run the Program
+
+In terminal:
+
 ```bash
 cargo run
 ```
 
-**7.** Add one more step inside the loop: if the balance is `0`, also print `"  ⚠ Zero balance"` on the next line. Use an `if` statement inside the loop.
+Expected output:
 
-> If you see a compiler error — read it carefully. Rust errors name the exact line and explain what went wrong. Fix one error at a time.
-
-> If you are stuck on step 2, re-read the **Functions** section on the lesson page.
-> If you are stuck on step 5, re-read the **Loops** section on the lesson page.
+```text
+Account: alice | Balance: 5000 lamports
+Account: bob | Balance: 2500 lamports
+Account: carol | Balance: 0 lamports
+```
 
 ---
 
-## What success looks like
+# Step 7 — Add an `if` Statement
+
+Inside the loop, BELOW:
+
+```rust
+print_account(name, balance);
+```
+
+add:
+
+```rust
+if balance == 0 {
+    println!("  ⚠ Zero balance");
+}
+```
+
+Your loop should now look like:
+
+```rust
+for (name, balance) in accounts {
+    print_account(name, balance);
+
+    if balance == 0 {
+        println!("  ⚠ Zero balance");
+    }
+}
+```
+
+## What is happening
+
+### `if`
+
+Checks a condition.
+
+---
+
+### `==`
+
+Means:
+
+```text
+Compare values
+```
+
+NOT assignment.
+
+---
+
+### `if balance == 0`
+
+Means:
+
+```text
+If the balance is zero
+```
+
+then print:
+
+```text
+⚠ Zero balance
+```
+
+---
+
+# Final Output
 
 ```text
 Account: alice | Balance: 5000 lamports
@@ -80,7 +508,6 @@ Account: bob | Balance: 2500 lamports
 Account: carol | Balance: 0 lamports
   ⚠ Zero balance
 ```
-
 ---
 
 ## Bonus Challenge
