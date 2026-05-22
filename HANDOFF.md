@@ -18,10 +18,12 @@
 > **Data layer is Supabase, not Notion.** Notion Sources DB is being retired. See Supabase Schema section.
 
 **Two parallel courses running simultaneously:**
-- 🏫 **Rust School** — community class, Sessions 1–4, Google Drive recordings. Pages live under Rust School in Notion.
-- 🦀 **Learning Rust for Solana** — structured 17-lesson YouTube-based course. Pages live under Learning Rust for Solana in Notion.
+- 🏫 **Rust School** — community class, Sessions 1–5, recordings. Pages live in `lessons/rust-school/` on GitHub.
+- 🦀 **Learning Rust for Solana** — structured 17-lesson YouTube-based course. Structure in `lessons/rust-for-solana/` — lessons pending content.
 
 Sources feed both. Transcripts unlock content for both. They are separate — do not mix them up.
+
+**Study layer:** Content lives in `lessons/` on GitHub — readable directly on github.com. Mintlify/Netlify dropped as of Session 14.
 
 **Key rule:** Lessons 1–17 are **theme buckets**, not a strict sequence. Drop content into whichever lesson it fits.
 
@@ -155,6 +157,50 @@ To create tables on the remote DB: `cd` into buddy tech and run `supabase db pus
 **ID:** 650738cadec547a1a905b631ce68d32d — being replaced by Supabase `sources` table.
 Intake form already updated to POST to Supabase — blocked only on `supabase db push`.
 Once tables exist and intake form is confirmed working → archive this DB page.
+
+---
+
+## Current State (2026-05-22 — Session 14)
+
+**Done this session:**
+- Mintlify/Netlify dropped — GitHub is the permanent study platform
+- All lesson content moved to `lessons/rust-school/` (sessions 1–5, full page set, numbered files)
+- Mintlify artifacts archived to `_archive/mintlify/` (gitignored — gone from GitHub)
+- `lessons/README.md` created — Learning Rust main landing page
+- `lessons/rust-for-solana/README.md` created — 17-lesson course structure (lessons pending content)
+- Rust School `README.md` updated — sessions table with correct page order per session
+- Transcripts re-cleaned (full conversation, all speakers, errors fixed):
+  - ✅ Lesson 1 — Introduction to Rust
+  - ✅ Lesson 2 — Rust Basics
+  - ✅ Lesson 3 — Ownership, Borrowing and Memory
+  - ✅ Lesson 4 — Collections, Enums and Error Handling
+  - ⏳ Lesson 5 — Structs and State Design (connection error mid-session — retry next session)
+- Templates consolidation and HANDOFF update completed
+
+**Lessons structure (as of Session 14):**
+```
+lessons/
+├── README.md                    ← Learning Rust landing page
+├── rust-school/
+│   ├── README.md                ← Rust School landing
+│   └── session-1 through 5/
+│       Numbered files: 01-overview, 02-synthesis, 03-lesson,
+│       04-learning-guide, 05-homework (sessions 2-5), 05/06-exercise, 06/07-notes
+└── rust-for-solana/
+    └── README.md                ← Landing + 17-lesson course map (lessons pending)
+```
+
+### Next session — start here (Session 15)
+
+| # | Task | Owner |
+|---|---|---|
+| 1 | Re-clean Lesson 5 transcript (socket error stopped it last session) | Claude |
+| 2 | Consolidate templates — archive old Mintlify .mdx templates, rename `templates/Updated templates/` to `templates/current/` | Claude |
+| 3 | Watch Session 5 recording → fill in `session-5/07-notes.md` | **You** |
+| 4 | Submit YouTube links for Rust for Solana lessons via intake form | **You** |
+| 5 | `npx supabase db push` — still blocking Hermes and intake form | **You** |
+| 6 | Once Supabase tables exist: confirm intake form POSTs correctly | **You** |
+| 7 | Once first Rust for Solana transcript exists: build lesson-01 pages | Claude |
 
 ---
 
