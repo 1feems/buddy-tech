@@ -158,6 +158,76 @@ Once tables exist and intake form is confirmed working → archive this DB page.
 
 ---
 
+## Current State (2026-05-22 — Session 13)
+
+**Done this session:**
+- Synthesis pages created for all 5 sessions (`session-1` through `session-5`) — each has:
+  - **Overview** — "What was covered in this session — quick version. Read this instead of watching the recording." + bullet list
+  - **Summary** — 3–4 paragraph narrative of what happened in the recording
+  - Q&A from students, Key concepts, Moments worth remembering, Connections
+- `SYNTHESIS-TEMPLATE.txt` and `SYNTHESIS-TEMPLATE.md` updated to match new structure
+- `templates/synthesis.mdx` created — site-facing MDX template
+- `mint.json` updated — synthesis added to nav for all 5 sessions (order: index → lesson → synthesis → exercise → homework → learning-guide → notes)
+- All pushed to GitHub — commit `eab46b8`
+
+---
+
+### ⚠️ Live Site Problem — Inner Pages Not Loading
+
+**What the screenshot shows:** The landing page at `https://buddyteach.netlify.app/` loads correctly — nav, logo, "Welcome to Buddy Tech" content all render fine.
+
+**What's broken:** Navigating to any inner page (e.g. `https://buddyteach.netlify.app/docs/learn-rust/rust-school`) does not show the page — it redirects back to the home page.
+
+**Root cause diagnosis:**
+
+Mintlify's `npx mintlify export` produces a Next.js SPA — one `index.html` plus `_next/static/` JS bundles. There are no per-route HTML files (no `dist/docs/learn-rust/rust-school/index.html`). All routing happens client-side.
+
+The `netlify.toml` redirect rule (`/* → /index.html 200`) is working correctly — it serves `index.html` for all paths. The SPA loads. But Mintlify's internal Next.js router then redirects to home for deep URLs.
+
+**Why:** Mintlify's exported app may be loading its JS assets from absolute paths pointing to Mintlify's own CDN instead of the current domain. If the route-handling JS bundles fail to load from the correct location, the app can't resolve the page and falls back to home.
+
+**Investigation needed (two checks, ~10 minutes):**
+
+| # | Check | How | What to look for |
+|---|---|---|---|
+| 1 | Confirm build command is running from `netlify.toml` | Netlify dashboard → Deploys → latest deploy → View log → search "Build command" | Should show `npx mintlify export && unzip -o export.zip` — NOT the old `unzip export.zip -d dist` |
+| 2 | Inspect the `index.html` asset paths | In browser at `https://buddyteach.netlify.app/`, right-click → View Page Source → look at `<script src="...">` and `<link href="...">` tags | Are they relative (`/_next/static/...`) or absolute (`https://mintlify.com/...` or `https://me-1a3586ed.mintlify.app/...`)? |
+
+---
+
+### Fix Plan — Inner Pages (scoped, in order)
+
+**Fix 1 — Confirm netlify.toml build command is active (you, ~5 min)**
+
+Go to Netlify dashboard → Deploys → latest build log. Confirm the build ran `npx mintlify export && unzip -o export.zip`. If it still shows the old command (`unzip export.zip -d dist`), go to Site Settings → Build & deploy → Build settings → manually update the build command, then trigger a new deploy.
+
+**Fix 2 — Copy `_redirects` into dist as part of the build (Claude, ~5 min)**
+
+As a belt-and-suspenders fix, update the build command to also write a `_redirects` file directly into `dist/` after export. Netlify gives `_redirects` inside the publish directory higher priority than `netlify.toml` rules. Update `netlify.toml`:
+
+```toml
+[build]
+  command = "npx mintlify export && unzip -o export.zip && echo '/* /index.html 200' > dist/_redirects"
+  publish = "dist"
+```
+
+**Fix 3 — Check asset paths in the exported `index.html` (investigate, ~10 min)**
+
+If Fix 1 + Fix 2 don't resolve it, the issue is Mintlify embedding absolute CDN paths in the export. To check: after a successful build, look inside `dist/index.html`. If `<script>` tags point to `https://mintlify.com/` or `https://me-1a3586ed.mintlify.app/`, the JS bundles are loading from Mintlify's servers, not from Netlify. The route-handling code lives in those bundles — if they load stale/different data they'll route to home.
+
+**Fix 3a — If asset paths are absolute (workaround):**
+This is a Mintlify export limitation. Options:
+- Open source workaround: after `unzip`, run a `sed` command to rewrite absolute paths to relative ones in `index.html`
+- Or: investigate whether `mintlify export` accepts a `--base-url` flag
+
+**Fix 4 — Fallback: use Mintlify's own hosted URL as primary (last resort)**
+
+If Mintlify's export does not support hosting on external platforms with deep-link routing, the fallback is to use `https://me-1a3586ed.mintlify.app` as the primary URL and point `buddyteach.netlify.app` to redirect to it. This keeps Netlify as the entry point but uses Mintlify's hosting for content. Not ideal, but it works.
+
+**Do Fix 1 and Fix 2 first. If those don't work, report back what you see in the asset paths (Fix 3 check).**
+
+---
+
 ## Current State (2026-05-22 — Session 12)
 
 **Done this session:**
@@ -196,7 +266,8 @@ Once tables exist and intake form is confirmed working → archive this DB page.
 session-N/
 ├── index.mdx          session landing
 ├── lesson.mdx         full lesson content
-├── exercise.mdx       ← MISSING all sessions (not yet built)
+├── synthesis.mdx      ✅ all 5 sessions — overview + summary + Q&A
+├── exercise.mdx       ✅ all 5 sessions — built from lesson content
 ├── homework.mdx       step-by-step project (sessions 2–5)
 ├── learning-guide.mdx student fill-in + Rust School Recap
 └── notes.mdx          internal feedback log
