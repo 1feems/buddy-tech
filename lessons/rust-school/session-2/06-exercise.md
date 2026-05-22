@@ -29,7 +29,7 @@ A small account summary tool: a function called `print_account` that takes a nam
 
 Follow these one at a time. Do not skip ahead.
 
-**1.** Open `src/main.rs` and delete everything inside the `main` function so you have a clean slate.
+**1.** Open `src/main.rs` ** and delete everything inside the `main` function so you have a clean slate.
 
 **2.** Write a function called `print_account` above `main`. It should take two parameters:
 - `name` with type `&str`
