@@ -32,24 +32,32 @@ Answer each question below in 2–3 sentences. Use plain English — no jargon u
 **1. Why does Rust have a strict compiler?**
 
 Write your answer here before checking. Think: what kinds of problems is it catching, and when does it catch them?
+Rust has a strict compiler so it can catch certain mistakes before the program runs. It checks for problems like unsafe memory use, wrong types, invalid access, and some concurrency issues while the code is being built. This strictness helps stop bugs early instead of letting them show up later in production.
+
+
 
 ---
 
 **2. What is the difference between a compile-time error and a runtime error? Why does Rust prefer compile-time?**
 
 Think about when each type of error shows up and what it costs to fix it.
+A compile-time error happens before the program runs, when the compiler is checking or building the code. A runtime error happens while the program is already running. Rust prefers compile-time errors because they are cheaper and safer to fix early, before users, money, or production systems are affected.
+
 
 ---
 
 **3. What is concurrency, and why does it cause bugs in most languages?**
 
 You do not need to explain how Rust solves it yet — just explain the problem it is solving.
+Concurrency means multiple things are happening at the same time. Bugs can happen when two parts of a program try to read or change the same data at once, causing unpredictable results. These bugs are hard because the program might work sometimes and fail only under certain timing or real-world conditions.
+
 
 ---
 
 **4. Why does Solana use Rust for smart contracts instead of a language like Python or JavaScript?**
 
 Think about what happens when a bug slips into a smart contract.
+Solana uses Rust because smart contracts handle real value like money, tokens, and account data, so bugs can be expensive or hard to undo. Rust is fast and gives developers low-level control, while also catching certain safety problems before the program runs. Python and JavaScript are easier to start with, but they do not provide the same kind of compile-time safety and performance that Solana needs.
 
 ---
 
