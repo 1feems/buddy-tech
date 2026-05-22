@@ -25,13 +25,22 @@ What was covered in this session — quick version. Read this instead of watchin
 
 ## Summary
 
-The session started with variables — the most basic building block of any program. The instructor introduced Rust's immutability-by-default rule: when you create a variable with `let`, it cannot change. If you need it to change, you have to explicitly say `mut`. The instructor's analogy: a glass is the variable, the water is the value. The point of immutability by default is not restriction — it is a guarantee. When you read a variable and it has no `mut`, you know nothing can change it from somewhere else in the code.
+The session started with variables — the most basic building block of any program. The instructor introduced Rust's immutability-by-default rule: when you create a variable with `let`, it cannot change. If you need it to change, you have to explicitly say `mut`. 
 
-From there, the session moved into data types. Rust requires every variable to have a type, though it can often infer it. The instructor went through the most important ones: `i32` and `i64` for signed integers (can be negative), `u64` for unsigned integers (never negative — this is what you use for SOL balances and lamport amounts), `bool` for true/false flags, and the two string types. `String` is heap-allocated and growable — you use it for text you build at runtime. `&str` is a borrowed reference to fixed text, like a string literal. The instructor flagged a common early mistake: using `i32` for a balance field when it should always be `u64`, since a negative balance makes no sense and can cause real bugs.
+Analogy: a glass is the variable, the water is the value. The point of immutability by default is not restriction — it is a guarantee. When you read a variable and it has no `mut`, you know nothing can change it from somewhere else in the code.
 
-The second half of the session covered functions and control flow. Functions in Rust take typed parameters and return typed values. The `->` syntax specifies the return type. The unusual part: the last expression in a function body is the return value automatically — no `return` keyword, and crucially, no semicolon on that final line. Adding a semicolon turns it into a statement, and the function returns nothing. This trips up new Rustaceans constantly. The session also covered `for` loops with ranges (`1..5` vs `1..=5`), `while` loops, and the `loop` keyword for infinite loops that run until you `break` out.
+**Data types:**
+Rust requires every variable to have a type, though it can often infer it. 
+**Important ones:** `i32` and `i64` for signed integers (can be negative), `u64` for unsigned integers (never negative this is what you use for SOL balances and lamport amounts), `bool` for true/false flags, and the two string types. 
+`String` is heap-allocated and growable — you use it for text you build at runtime. `&str` is a borrowed reference to fixed text, like a string literal. 
 
-The session closed with a reminder that everything here feeds directly into Session 3. The `mut` keyword on variables is the foundation for understanding `&mut` — mutable borrows. Immutability on variables is the same principle as immutability on borrowed references. The concepts compound, they don't reset.
+**Be aware:**  using `i32` for a balance field when it should always be `u64`, since a negative balance makes no sense and can cause real bugs.
+
+**functions and control flow**  Functions in Rust take typed parameters and return typed values. The `->` syntax specifies the return type. 
+
+Rust can return the final value in a function without using the return keyword. To do that, the final line must be an expression with no semicolon, like x + 1. If you write x + 1; with a semicolon, Rust treats it as a completed statement instead of the value to return, so the function returns nothing.
+
+The `mut` keyword on variables is the foundation for understanding `&mut` — mutable borrows. Immutability on variables is the same principle as immutability on borrowed references. The concepts compound, they don't reset.
 
 ---
 
