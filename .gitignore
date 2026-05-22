@@ -25,3 +25,13 @@ weblayou/
 # Supabase local dev (not the migration files)
 supabase/.branches
 supabase/.temp
+
+# export-site is the raw Mintlify export — not tracked (too much junk)
+# dist/ is the clean build output — tracked for Netlify
+
+# Large generated export — not tracked
+export-site/_next/
+
+# Built site output — tracked so Netlify can serve without a build step
+# To rebuild: npx mintlify export → unzip export.zip → replace export-site/
+export-site/node_modules/
