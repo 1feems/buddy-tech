@@ -1,0 +1,77 @@
+---
+title: "[Session Name] — Exercise"
+description: "Guided coding exercise for [main concept from the session]."
+---
+
+# [Session Name] — Exercise
+
+---
+
+## Before You Start
+
+**Concept you are practising:** [Name the one concept from the lesson this exercise focuses on]
+
+**What you need:**
+- A Rust project ready — if you do not have one, run `cargo new session-[N]-exercise` in your terminal and open `src/main.rs`
+- The lesson page open — you will need it if you get stuck
+
+**This exercise should take:** 10–20 minutes
+
+---
+
+## What you're building
+
+[One sentence. Concrete and outcome-focused.]
+
+Good:
+- "A Wallet struct with a deposit method that updates the balance."
+- "A function that takes ownership of a String and passes it to two other functions safely."
+
+Bad:
+- "Practice structs."
+- "Learn ownership."
+
+Write: [Describe the thing being built in one sentence.]
+
+---
+
+## Steps
+
+Follow these one at a time. Do not skip ahead.
+
+1. [First small action — one thing only]
+2. [Next action — one thing only]
+3. [Next action — one thing only]
+4. Run your code:
+```bash
+cargo run
+```
+5. [Next action]
+
+> If you see a compiler error — read it carefully. Rust errors name the exact line and explain what went wrong. Fix one error at a time.
+
+> If you are stuck on step [N], re-read the **[Section Name]** section on the lesson page.
+
+---
+
+## What success looks like
+
+[Exactly what the student should see when the exercise is working. Show the terminal output.]
+
+```text
+[expected output here]
+```
+
+[If there is no terminal output, describe what "compiles and runs without errors" means for this exercise.]
+
+---
+
+## Outcome Check
+
+You are ready to move on when you can check all three:
+
+- [ ] [Plain English understanding — "I can explain [concept] without looking at the lesson"]
+- [ ] [Implementation — "I can write [specific thing] from scratch without notes"]
+- [ ] [Solana connection — "I can explain where [concept] appears in a Solana program"]
+
+If you cannot check all three — go back to the lesson page and re-read the section that is unclear.

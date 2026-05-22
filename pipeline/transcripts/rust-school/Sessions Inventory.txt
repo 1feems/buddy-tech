@@ -353,3 +353,92 @@ cleaned/lesson-4-rust-collections-errors.txt
 
 Notes
 
+--------------------------------------------------------------------------------
+Lesson 5 — Structs, impl Blocks, and State Design
+--------------------------------------------------------------------------------
+
+Overview
+
+Learn how Rust models real-world data using structs and organizes behavior with
+impl blocks. This lesson introduces state design, associated functions, methods,
+and ownership inside structs through a blockchain-style block builder project.
+
+Topics Covered
+
+- Structs in Rust
+- Defining struct fields
+- impl blocks
+- Associated functions
+- Methods
+- Ownership inside structs
+- Storing data inside structs
+- Nested structs
+- Vectors inside structs
+- State modeling
+- Blockchain-style data structures
+- Block Builder mini project
+
+Key Concepts
+
+Structs
+
+Structs group related data together into a custom type.
+
+impl Blocks
+
+impl blocks define methods and functions associated with a struct.
+
+Associated Functions
+
+Functions like new() help create structured instances cleanly.
+
+Ownership Inside Structs
+
+Rust ownership rules still apply when data is stored inside structs.
+
+Nested Data Structures
+
+Structs can contain vectors and other structs to model complex systems.
+
+Homework
+
+Build the Block Builder mini project.
+
+Homework Explanation
+
+Create a small blockchain-style block system in Rust. The goal is to practice
+modeling application state using structs, storing grouped data with vectors,
+and organizing logic with methods and associated functions.
+
+Exercises
+
+- Create a Transaction struct with fields such as sender, receiver, and amount
+- Create a Block struct with fields such as block id and transactions
+- Store multiple transactions inside a block using Vec<Transaction>
+- Create an associated function to initialize a new block
+- Create methods to add transactions to a block
+- Create methods to print or display block details
+- Practice ownership when moving transaction data into a block
+- Experiment with nested structs and vectors
+
+Key Takeaways
+
+- Structs help model real application data clearly
+- impl blocks organize methods and associated functions
+- Ownership rules still apply inside custom data structures
+- Vectors allow structs to store multiple related values
+- Rust encourages explicit and structured state design
+- Blockchain-style systems can be modeled using basic Rust data structures
+
+Relevant Links
+
+Recording: https://drive.google.com/file/d/1bFHNJng7zua8O0iFktyGBZ3cyiksqFKG/view?usp=sharing
+
+Cleaned Transcript
+
+cleaned/lesson-5-structs-and-state-design.txt
+
+Notes
+
+
+
