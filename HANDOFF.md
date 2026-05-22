@@ -228,6 +228,20 @@ If Mintlify's export does not support hosting on external platforms with deep-li
 
 ---
 
+### Next session — start here (Session 14)
+
+| # | Task | Owner |
+|---|---|---|
+| 1 | Netlify dashboard → Deploys → latest build log → confirm build command is `npx mintlify export && unzip -o export.zip` | **You** |
+| 2 | If build command is wrong: Site Settings → Build & deploy → update command → trigger redeploy | **You** |
+| 3 | Update `netlify.toml` to add `_redirects` copy step to build command | Claude |
+| 4 | Confirm inner pages load after redeploy | **You** |
+| 5 | If still broken: View Page Source at `https://buddyteach.netlify.app/` → check `<script src="...">` paths → report back to Claude | **You** |
+| 6 | Watch Session 5 recording → fill in `session-5/notes.mdx` | **You** |
+| 7 | `npx supabase db push` — still blocking Hermes and intake form | **You** |
+
+---
+
 ## Current State (2026-05-22 — Session 12)
 
 **Done this session:**
