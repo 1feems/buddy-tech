@@ -58,9 +58,24 @@ This command tells Terminal:
 
 > "Go into my Rust practice folder."
 
+What should happen
+After you press Enter, Terminal should show a new line similar to this:
+
+MacBook:rust-practice username$
+Look for this part:
+
+rust-practice
+If you see rust-practice in the Terminal line, you are now inside your Rust practice folder and ready for Step 3.
+
+If you see an error
+If Terminal says:
+
+No such file or directory
+your rust-practice folder has not been created in your Home folder yet.
+
 ---
 
-# Step 3: Open Your Rust Practice File
+## Step 3: Open Your Rust Practice File
 
 Type this exactly:
 
