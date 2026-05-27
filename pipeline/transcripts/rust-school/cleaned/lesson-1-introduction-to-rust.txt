@@ -3,30 +3,33 @@ Instructor: Haripria
 
 ---
 
-0:02 [INSTRUCTOR] Hey everyone, welcome to Rust School. This program is called Rust School, and the idea is very simple — we take you from "I don't understand anything" to being able to build something real. And just to be clear, this is designed for beginners. So even if you have never touched Rust before, you are exactly in the right place.
+0:02 [INSTRUCTOR] Hey everyone, welcome to Rust School. This program is called Rust School and the idea is very simple. We check you from, I don't understand anything here too.
 
-0:30 Before we start, let me give you a quick intro about myself. I'm Haripria, and I work with a developer community in India, mainly building and supporting developer communities. I also work on dApps and smart contracts, mostly using Move and Solidity. And honestly, that's exactly how I ended up touching Rust.
+0:15 [INSTRUCTOR] Okay? I can actually build something real. And just be clear, this is designed for beginners. So even if you have never touched Rust before, yeah, you are exactly in the right place.
 
-1:05 When I first tried Rust, I actually didn't like it. I would write code thinking everything is fine, and then the compiler would just say no.
+0:30 [INSTRUCTOR] So before starting up a second. Sure, let me give you a quick intro about myself. Hi, I'm Haripria and I work with a developer community in India, mainly with building and supporting developer communities and helping more.
 
-1:17 But I later understood something important. Rust was not blocking me randomly — it was preventing me from writing unsafe or buggy code. And that shift in mindset changes everything.
+0:48 [INSTRUCTOR] I also work on dApps and smart contracts mostly using Move and Solidity. And honestly, that's exactly how I ended up in touching Rust.
 
-1:31 So, now let's start with a simple question: why is everyone suddenly talking about Rust?
+1:05 [INSTRUCTOR] When I first tried Rust, I actually didn't like it. I would write code, thinking everything is fine and then compiler would just say no.
 
-1:43 If you've been around developer communities, you've probably seen it everywhere — in systems, startups. What's the hype actually about?
+1:17 [INSTRUCTOR] But I later understood something is- One thing is, It's very important, like, Rust was not blocking me randomly. It was preventing me from writing unsafe or buggy code.
 
-2:00 Rust is popular mainly because of three things:
-- It is extremely fast — C++ level performance
-- It avoids random crashes that many languages suffer from
-- It handles concurrency very well — meaning multiple things can run at the same time, safely
+1:31 [INSTRUCTOR] And that shift in mindset changes everything. So, now let's start with simple question. Why is everyone suddenly talking about Rust?
 
-2:32 Just think of it like this: Rust is like that one friend who double-checks everything before shipping. Sometimes it feels strict, but in production, that strictness saves you from disaster.
+1:43 [INSTRUCTOR] If you have been around dev communities, you have probably seen it everywhere. In systems, start-ups. So, what's the hype actually about?
 
-2:51 Now let's talk about the reality. We've all seen it — code works perfectly on your machine, you deploy it, and suddenly something breaks. Everything looks fine until real users start using it.
+2:00 [INSTRUCTOR] Yeah, let me tell you. Because Rust is popular mainly because of these three things. It is extremely fast like C++ level performance and it avoids random crashes that many languages suffer from.
 
-3:12 That's where things go wrong. And with concurrency, when multiple things happen at once, it makes it even worse.
+2:19 [INSTRUCTOR] And also, it handles concurrency very well — meaning, multiple things running at the same time, safely. But I don't want to memorize that.
 
-3:27 So the problem isn't just writing code. The problem is writing code that stays correct under real-world conditions.
+2:32 [INSTRUCTOR] Just think of it like this. Rust is like that one friend who would double-check everything before shipping. Sometimes, it's feel strict, but in production, that strictness saves you from disaster.
+
+2:51 [INSTRUCTOR] Now, let's talk about the reality. We have seen, we have all seen. We have this, that code works perfectly on your machine, you deploy it and suddenly something Everything looks fine until the real user is starting using it.
+
+3:12 [INSTRUCTOR] That's where things go wrong. And with concurrency, when multiple things happen at once, it makes, makes it even worse. So that's the problem, isn't just writing code.
+
+3:27 [INSTRUCTOR] The problem is writing code. That stays correct under real world conditions.
 
 ---
 

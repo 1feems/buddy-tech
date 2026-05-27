@@ -32,7 +32,7 @@ Analogy: a glass is the variable, the water is the value. The point of immutabil
 **Data types:**
 Rust requires every variable to have a type, though it can often infer it. 
 **Important ones:** `i32` and `i64` for signed integers (can be negative), `u64` for unsigned integers (never negative this is what you use for SOL balances and lamport amounts), `bool` for true/false flags, and the two string types. 
-`String` is heap-allocated and growable — you use it for text you build at runtime. `&str` is a borrowed reference to fixed text, like a string literal. 
+`String` is heap-allocated and growable — you use it for text you build at runtime. `&str` is a borrowed reference to fixed text, like a string literal.
 
 **Be aware:**  using `i32` for a balance field when it should always be `u64`, since a negative balance makes no sense and can cause real bugs.
 

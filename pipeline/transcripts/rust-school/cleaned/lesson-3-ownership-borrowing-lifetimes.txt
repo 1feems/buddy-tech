@@ -1,251 +1,2453 @@
-Lesson 3: Ownership, Borrowing, Lifetimes, Stack, and Heap
+Lesson 3 — Ownership, Borrowing and Memory
+Instructor: Nicholas
+Moderator: Moderator
 
-Topics covered:
-- Stack and heap memory
-- Move versus copy
-- Ownership
-- References and borrowing
-- Borrowing rules
-- Dangling references
-- Lifetimes
-- Mini project: safe data transfer program
+---
 
-Opening Student Question
+[00:11:26]
+[MODERATOR] Hi guys, welcome back to the session. Hi. Hi.
 
-Question: In Java, objects are created on the heap. In Rust, when should I use `Box`? If I can access stack memory, why manually allocate something on the heap? In what situations would I need boxing?
+[00:11:42]
+[UNKNOWN] Hi. Hi.
 
-Answer: The instructor noted this would be handled after the session.
+[00:11:44]
+[MODERATOR] I hope we are all doing great today.
 
-Session Focus
+[00:11:49]
+[UNKNOWN] Yeah, we are fine.
 
-The session introduced ownership and borrowing, the concepts that make Rust unique and powerful.
+[00:11:53]
+[MODERATOR] Cool.
 
-The lesson covered:
-- stack and heap
-- move versus copy
-- references and borrowing
-- borrowing rules
-- lifetimes
-- a mini project
+[00:11:55]
+[UNKNOWN] And how about you?
 
-Stack and Heap
+[00:11:57]
+[MODERATOR] Yeah, I'm great.
 
-Before understanding ownership, it helps to understand where data lives in memory.
+[00:12:01]
+[MODERATOR] That's nice to hear. Let's wait for a few minutes so people
 
-The stack can be compared to a restaurant counter:
-- fast access
-- known size
-- easy cleanup
-- used for primitive values such as integers, booleans, and characters
+[00:12:15]
+can join and we will start the session. Thank you.
 
-The heap can be compared to a store room:
-- slower but flexible
-- can hold data whose size grows or shrinks at runtime
-- used for strings, vectors, and custom structs
+[00:15:07]
+[MODERATOR] Okay, let's chat for a few minutes guys. So
 
-Example:
+[00:15:13]
+before we begin, say hi and where you're joining from and honestly
 
-```rust
-let x = 5;
-```
+[00:15:21]
+huge appreciation to everyone showing up consistently and learning something
 
-The value `5` is an integer, so it lives on the stack.
+[00:15:26]
+completely new. So, how's the session going so far?
 
-Example:
+[00:16:18]
+[MODERATOR] So, may I know what you are all building or experimenting with this session?
 
-```rust
-let s = String::from("hello");
-```
+[00:16:28]
+[STUDENT: Ravi] Actually uh I have a doubt regarding boxing like uh uh let me just explain it
 
-The `String` data lives on the heap because it can grow or shrink. Rust stores a pointer, length, and capacity on the stack. The pointer points to the actual string data on the heap.
+[00:16:35]
+in terms of Java for better understanding like uh uh in Java objects
 
-Why this matters:
+[00:16:41]
+are created in heap right in a similar way when we need to create an instance
 
-Rust needs to know when memory is no longer needed so it can free it safely. Other languages may rely on garbage collection, but Rust uses ownership and borrowing.
+[00:16:47]
+or something in the heap memory uh I would be using boxing right. So why
 
-Move Versus Copy
+[00:16:54]
+should I use box? I mean uh I can access in stack memory as well right. So in
 
-When a variable is passed to a function or assigned to another variable, what happens depends on its type.
+[00:17:01]
+what kind of situations I need to manually allocate it so that in
 
-Stack-only primitive types are copied:
+[00:17:06]
+future instances I would be able to access it. I mean what kind of situation
 
-```rust
-let x = 5;
-let y = x;
-println!("x = {}, y = {}", x, y);
-```
+[00:17:12]
+will I be needing uh the boxing technique?
 
-Both `x` and `y` remain valid because the value is copied.
+[00:17:28]
+[MODERATOR] All right. So for your question, we will uh
 
-Heap-allocated types are moved:
+[00:17:33]
+answer in the last session. So we will look at your doubts
 
-```rust
-let s1 = String::from("hello");
-let s2 = s1;
-println!("{}", s1);
-```
+[00:17:38]
+uh after the session ends. Okay, Ravi. Uh
 
-This causes an error because ownership of the string moved from `s1` to `s2`. After the move, `s1` is no longer valid.
+[00:17:44]
+[STUDENT: Ravi] Sure. Thank you so much.
 
-Rust moves heap data rather than silently copying it because heap data can be expensive to copy. For example, copying a string with one million characters every time it is assigned would be slow.
+[00:17:46]
+[MODERATOR] Thank you. What about others? What you are doing?
 
-Functions and Ownership
+[00:18:32]
+[MODERATOR] So, how is it going so far? I can see some of you uh are building
 
-Passing a `String` to a function transfers ownership:
+[00:18:48]
+some stuff with Rust. I have seen it on Twitter. So feel free to unmute yourself
 
-```rust
-fn takes_ownership(s: String) {
-    println!("{}", s);
-}
-```
+[00:18:55]
+and talk about your projects, what you're building with this session.
 
-Passing an `i32` copies the value:
+[00:20:02]
+[MODERATOR] Okay, let's start the session. So today we are going to uh we are actually going
 
-```rust
-fn makes_copy(x: i32) {
-    println!("{}", x);
-}
-```
+[00:20:09]
+to learn new stuff in Rust like we are
 
-The key idea:
-- values stored fully on the stack are usually copied
-- heap-allocated values such as `String`, `Vec`, and structs are moved unless borrowed or cloned
+[00:20:15]
+starting we are going to start ownership and borrowing concepts today. So that
 
-Borrowing and References
+[00:20:21]
+concept that makes Rust unique and powerful.
 
-Borrowing lets code use a value without taking ownership.
+[00:20:34]
+So all right Nicholas uh please start your session.
 
-```rust
-fn print_name(name: &String) {
-    println!("{}", name);
-}
+[00:20:40]
+[INSTRUCTOR] Uh thank you, thank you, thank you so much and uh hello everyone
 
-fn main() {
-    let name = String::from("Rust");
-    print_name(&name);
-    println!("{}", name);
-}
-```
+[00:20:48]
+as you've heard I am Nicholas
 
-The `&` means the function receives a reference. The original owner keeps ownership.
+[00:20:52]
+from Kenya specifically. I'm honored to be with you here to
 
-Mutable Borrowing
+[00:21:00]
+present or to discuss
 
-To modify borrowed data, use a mutable reference:
+[00:21:04]
+one of the most important concept in Rust and uh as a beginner, as an
 
-```rust
-fn update_name(name: &mut String) {
-    name.push_str(" School");
-}
+[00:21:12]
+intermediate, as an expert, if you can get something out of this
 
-fn main() {
-    let mut name = String::from("Rust");
-    update_name(&mut name);
-    println!("{}", name);
-}
-```
+[00:21:18]
+lesson, then going forward, you will ditch your
 
-Borrowing Rules
+[00:21:24]
+current language and move to Rust. Uh most beginners do shy away from Rust
 
-Rule 1: You can have many shared references or one mutable reference, but not both at the same time.
+[00:21:35]
+because of this concept of ownership and borrowing
 
-Rule 2: References must always be valid. Rust does not allow dangling references.
+[00:21:40]
+adding to it is a lifetime. So we'll just go uh uh step by step very basic
 
-Rule 3: Each value has exactly one owner.
+[00:21:50]
+and at a beginner level. Some of the topics we are going to cover
 
-Why the rules matter:
-- Rule 1 prevents data races.
-- Rule 2 prevents use-after-free bugs and invalid memory access.
-- Rule 3 makes it clear who is responsible for freeing memory.
+[00:21:58]
+include uh the following.
 
-Dangling References
+[00:22:10]
+[INSTRUCTOR] Uh kindly confirm if you can see my screen.
 
-This kind of function is invalid:
+[00:22:16]
+[UNKNOWN] Thank you.
 
-```rust
-fn dangle() -> &String {
-    let s = String::from("hello");
-    &s
-}
-```
+[00:22:17]
+[INSTRUCTOR] Thank you so much. So we are going to start uh by looking
 
-The function tries to return a reference to `s`, but `s` is dropped when the function ends. The returned reference would point to freed memory.
+[00:22:27]
+at the memory — that is the stack and the heap. We'll also cover move
 
-The correct approach is to return ownership:
+[00:22:34]
+versus copy. We will uh go to the references and borrowing. What are some
 
-```rust
-fn no_dangle() -> String {
-    let s = String::from("hello");
-    s
-}
-```
+[00:22:41]
+of the rules we must follow while borrowing and uh a bit of lifetime then
 
-Lifetimes
+[00:22:48]
+finally a mini project. Again if we can grasp these four
 
-A lifetime answers the question: how long can a reference live?
+[00:22:55]
+concepts we will be good to go. In your entire
 
-Every reference has a lifetime, and Rust tracks lifetimes to ensure a reference is never used after the data it points to is gone.
+[00:23:01]
+life as a Rust programmer, you will be spending much time not
 
-Important rule:
+[00:23:08]
+fighting the compiler. The moment you are fighting the compiler, then
 
-A reference cannot outlive the data it points to.
+[00:23:15]
+you've lost it as a Rust programmer.
 
-Scopes define where values are valid. When a scope ends, values in that scope are dropped.
+[00:23:22]
+[INSTRUCTOR] Let's start looking at the stack and heap. If you've
 
-Lifetime annotations help Rust understand relationships between input and output references when it cannot infer them automatically.
+[00:23:28]
+uh dug deep into the memory structure of a computer,
 
-Mini Project: Safe Data Transfer Program
+[00:23:34]
+somebody's asking the IDE — that one is ra-ra IDE. Uh if you know some or
 
-Goal:
-- take a user's name and message
-- pass the data between functions
-- format and print a report
-- avoid unnecessary cloning or copying
-- demonstrate ownership and borrowing
+[00:23:46]
+if you've got some little knowledge about the memory, you will
 
-The broken version passes ownership to the first function, making the value unavailable for the next function:
+[00:23:50]
+know that there is stack and heap. Now before we dwell into the Rust
 
-```rust
-fn greet(name: String) {
-    println!("Hello {}", name);
-}
+[00:23:57]
+ownership rules and for it to make sense uh we need a kind of a mental model on
 
-fn shout(name: String) {
-    println!("HEY {}", name.to_uppercase());
-}
+[00:24:04]
+where data actually lives in the memory. Uh you should not worry because I'm
 
-fn main() {
-    let name = String::from("Amara");
-    greet(name);
-    shout(name);
-}
-```
+[00:24:10]
+going to keep it simple and very very practical.
 
-The fixed version borrows the value instead:
+[00:24:16]
+[INSTRUCTOR] So when you look at stack and heap think of it like a restaurant. In a restaurant,
 
-```rust
-fn greet(name: &String) {
-    println!("Hello {}", name);
-}
+[00:24:23]
+we have the counter and we have the store.
 
-fn shout(name: &String) {
-    println!("HEY {}", name.to_uppercase());
-}
+[00:24:27]
+Anything in uh the counter, you can easily access it. You access it very
 
-fn main() {
-    let name = String::from("Amara");
-    greet(&name);
-    shout(&name);
-}
-```
+[00:24:34]
+very fast. Uh the size of whatever you are putting in the counter, you've
 
-Homework / Challenge Exercises
+[00:24:41]
+already known it. Then you can clean it very easily. And also in uh programming
 
-- Add a function `fn append_signature(report: &mut String)` that modifies the report in place.
-- Try creating two mutable references to the same `String`. What error do you get?
-- Refactor one function to pass data by value. What changes?
-- Try returning a `&str` that references a local variable from a function. What happens?
+[00:24:49]
+what is being stored in the stack are what we call the primitives. I believe
 
-Relevant real-world note:
+[00:24:54]
+in the last lesson you were taken through the data types we have in Rust —
 
-The instructor showed that references and ownership appear in real Rust code, including a codebase called Ironclaw.
+[00:25:00]
+the primitives. Those ones are the integers, booleans, characters and all
+
+[00:25:04]
+those. When you compare it to the heap, heap is very very slow and uh very
+
+[00:25:11]
+flexible. Flexible means it can hold uh any size. It is like a store room. In a
+
+[00:25:17]
+store room you just put things anyhow and it can hold much. Then
+
+[00:25:24]
+in a heap the memory size can grow and shrink at runtime. Then uh at the store
+
+[00:25:33]
+or in the heap things must be arranged carefully otherwise you might end up uh
+
+[00:25:41]
+missing or messing up seriously. Um some of the things or some of the data types
+
+[00:25:48]
+being stored in the heap are strings, vectors and your own structs. Your own
+
+[00:25:57]
+structs are equivalent to the classes in other languages.
+
+[00:26:02]
+[INSTRUCTOR] Uh enough of theory. Let's look at uh some code
+
+[00:26:08]
+here. Uh let me just adjust my screen so that
+
+[00:26:13]
+we see it clearly. Here I have just one line — a println hello world which when you run you can see the output as hello world. Now
+
+[00:26:34]
+if I declare a variable like let x = 5. What happens there is this number five
+
+[00:26:48]
+it will go directly to the stack. Why to the stack and not to the heap? It goes to the
+
+[00:26:55]
+stack because it is what we are calling the
+
+[00:26:59]
+primitives and one of the primitives you are told
+
+[00:27:04]
+is integer like five. So it will go to the stack.
+
+[00:27:10]
+Once in the stack the size, the memory size is known and it will take like uh
+
+[00:27:18]
+four bytes in the stack. Remember the counter we
+
+[00:27:23]
+said you must know the size. So when we declare let x our variable x of type i32
+
+[00:27:30]
+is equals to 5 that one goes to the stack. Very simple. Now let's declare
+
+[00:27:37]
+another variable but in this case let's say let
+
+[00:27:43]
+uh s which is of type String is equals to String::from("hello").
+
+[00:27:52]
+This String data type — the variable s is of type String. It
+
+[00:27:59]
+goes directly to the heap.
+
+[00:28:06]
+[INSTRUCTOR] It goes directly to the heap. Why to the heap? Because
+
+[00:28:12]
+String can shrink or grow as needed. But in stack whatever is in stack its size must
+
+[00:28:22]
+be known. I want you to note that difference — that
+
+[00:28:32]
+[UNKNOWN] Sorry sorry. Thank you.
+
+[00:28:36]
+[INSTRUCTOR] I want you to note that
+
+[00:28:36]
+difference that whatever is going into the stack and whatever is going into the
+
+[00:28:42]
+heap. If you can understand that first concept then you are just done with the
+
+[00:28:50]
+ownership and borrowing. We've said um that uh the String data
+
+[00:28:56]
+type goes on the heap. This is because the String can be of any length.
+
+[00:29:03]
+Now on the stack, Rust stores only a small pointer that says where on the
+
+[00:29:12]
+heap the real data lives. Like it stores
+
+[00:29:21]
+just a small pointer where the real data lives. Something
+
+[00:29:28]
+like this. Don't know whether yeah
+
+[00:29:32]
+something like this. So here on the stack we have the pointer which is
+
+[00:29:38]
+stored on the stack. Now this pointer is pointing directly to where the data is
+
+[00:29:46]
+on the heap. Remember the old data is not stored on the stack
+
+[00:29:53]
+but just a pointer to it. And if you follow the pointer to the
+
+[00:30:00]
+heap you will find that whatever is being stored is the
+
+[00:30:06]
+length of your string and also the capacity. These ones with time you
+
+[00:30:11]
+will be able to understand as you move on with Rust. Now here
+
+[00:30:22]
+again you need to note that for String we only
+
+[00:30:31]
+store the pointer — that is point number two. Remember point number one we
+
+[00:30:37]
+talked about the stack and the heap and what is being stored in those two.
+
+[00:30:43]
+Then the second one we are saying that the data is being stored on the heap but
+
+[00:30:49]
+the pointer to that data — to where in the memory it is being stored — the pointer
+
+[00:30:56]
+is stored in the stack. The pointer is stored in the stack because uh the size
+
+[00:31:02]
+is known. I hope up to there we are together. So
+
+[00:31:08]
+why do you think this matters? Why does it matter that we should be knowing all
+
+[00:31:15]
+this or why uh not Rust storing this String into the stack?
+
+[00:31:22]
+This is because Rust needs to know when the memory is no longer needed so that it
+
+[00:31:29]
+can free it. And this is exactly what ownership
+
+[00:31:36]
+solves. Again, the reason why whatever can grow
+
+[00:31:42]
+and shrink is being stored on the heap and its pointer on the stack is just
+
+[00:31:49]
+because Rust needs to know that this memory is no longer needed so that it
+
+[00:31:56]
+can free it. In other languages, we have what we call the GC, the garbage
+
+[00:32:01]
+collectors. Anytime the memory is no
+
+[00:32:07]
+longer needed, it is being cleaned up for you by that GC. But here in Rust, we
+
+[00:32:14]
+don't have that. They are being cleaned automatically. And what helps is this
+
+[00:32:21]
+ownership and borrowing. So that is point number three — why is it
+
+[00:32:28]
+important or why does it matter? It is because Rust needs to know when the
+
+[00:32:33]
+memory is no longer needed so that it can free it. Up to there I believe we
+
+[00:32:40]
+are together. If something is not clear, you can write it into the chat and uh we
+
+[00:32:47]
+will look at it. We will look at it.
+
+[00:32:54]
+[INSTRUCTOR] And we are done with that section. Thank you so much.
+
+[00:33:00]
+Let's proceed to the next one. In our lesson today the next topic is move versus copy.
+
+[00:33:12]
+When do we say something has moved? Just to recap point number three, which one
+
+[00:33:21]
+was two and one? Number
+
+[00:33:27]
+one, we talked about what stack and heap is. Number two, we talked about what is
+
+[00:33:34]
+being stored in stack and in heap. Uh number three is why does it matter
+
+[00:33:42]
+that this one here that grows and shrinks uh easily is being stored on the
+
+[00:33:47]
+heap and only its pointer is being stored
+
+[00:33:52]
+uh on the stack. Thank you so much. Now let's move to the next one which is move
+
+[00:33:59]
+versus copy. Let's go back to our program. Here
+
+[00:34:06]
+we have two variables that is x and s. We've already used them and even in the
+
+[00:34:14]
+previous lesson you used uh the variables.
+
+[00:34:18]
+[INSTRUCTOR] But there is something that happens in Rust
+
+[00:34:24]
+when you pass a variable to a function or assign it uh to another variable.
+
+[00:34:33]
+Get that — there is something that happens when you pass a variable to a function
+
+[00:34:40]
+or assign it to another variable. What do I mean?
+
+[00:34:47]
+Let's say I have a function. Let's say I have a function and this
+
+[00:34:54]
+function can be of anything. Then it needs uh a parameter
+
+[00:35:04]
+or uh let's say it takes i of type uh uh i32
+
+[00:35:11]
+then it will return something. Actually that is how we define functions in Rust —
+
+[00:35:17]
+fn function name uh the arguments or the parameters it will take, the return type,
+
+[00:35:24]
+then whatever the logic is there, then the last statement becomes the return value.
+
+[00:35:30]
+Now if I have this function let me just call it number so that we see
+
+[00:35:39]
+if I call number here, number, then I pass x —
+
+[00:35:45]
+that one we are calling it uh passing a variable
+
+[00:35:51]
+to the function. Then the second one we are talking about is when I say let
+
+[00:35:57]
+y is equals to x. This one here is
+
+[00:36:04]
+now assigning it to another variable. Assign
+
+[00:36:08]
+variable x to variable y. There is something very
+
+[00:36:15]
+interesting that happens here. There is something that happens there
+
+[00:36:23]
+and I want you to pay attention to it. The moment we take this our variable
+
+[00:36:35]
+and pass it to this. The moment we take our variable here and
+
+[00:36:44]
+assign it to another function. Now beyond this line here, beyond line
+
+[00:36:51]
+10, what happens to x and what happens to s?
+
+[00:37:00]
+Are they still valid? Can they still be used?
+
+[00:37:06]
+And that is where most people find it difficult.
+
+[00:37:12]
+Beyond this line 10, can I still use s? Can I still use x or are they not
+
+[00:37:22]
+valid? What happens here
+
+[00:37:28]
+depends on the type of the variable you are dealing with. Like here we have x is
+
+[00:37:37]
+of type i32.
+
+[00:37:41]
+Then s — please do assign to y —
+
+[00:37:50]
+already done that. Line 8 is doing that.
+
+[00:37:58]
+We will demonstrate that. What happens depends on the data type you have. Like x
+
+[00:38:06]
+we've said is i32. s is of type String. So whether this x
+
+[00:38:13]
+and s are valid after they have been passed to a function
+
+[00:38:19]
+and assigned to another variable depends on the type. That is point five.
+
+[00:38:29]
+That is — whatever happens to a variable after
+
+[00:38:36]
+it has been assigned to another variable or passed to a function
+
+[00:38:43]
+depends on the type of
+
+[00:38:49]
+that variable. Now
+
+[00:38:55]
+copy and move — for five,
+
+[00:39:02]
+x — what happens to x is the value of x, that is five, is being
+
+[00:39:11]
+copied. x will be copied.
+
+[00:39:19]
+[INSTRUCTOR] But what happens to s is s will be moved.
+
+[00:39:29]
+s will be moved. Why is s being moved? s is being moved
+
+[00:39:36]
+because if you remember we said it is being stored on the heap and we said
+
+[00:39:42]
+some of the types that are being stored on the heap. x is being copied because
+
+[00:39:50]
+it is a primitive and all primitives — their data types are known and hence the
+
+[00:39:58]
+memory sizes are also known. All right.
+
+[00:40:06]
+[INSTRUCTOR] Uh let's proceed. Simple types that live entirely on the
+
+[00:40:12]
+stack. Right. Simple
+
+[00:40:16]
+types that live on the stack such as numbers, uh, booleans, characters — those
+
+[00:40:25]
+ones are copied automatically by the system or by the Rust runtime. They are
+
+[00:40:32]
+copied for you. Like here x, if we pass it to a function, it is being copied.
+
+[00:40:41]
+The value five is being copied. The whole of it is being copied. But
+
+[00:40:50]
+s which is of type String —
+
+[00:40:55]
+when we've assigned let y is equals to s. When we assign y to s, the all of s
+
+[00:41:13]
+is now moved. The ownership of this value is now moved and s is no longer
+
+[00:41:22]
+valid. The all of it, it is like we've erased
+
+[00:41:26]
+the whole of that s and it is no longer there. We've moved it.
+
+[00:41:32]
+So, heap allocated types — the ones we started with like strings,
+
+[00:41:40]
+like vectors, like your structs which you will define — they are moved. They are
+
+[00:41:48]
+moved. Meaning after you've moved it, the
+
+[00:41:52]
+original uh variable is gone. The original variable is gone and you can't
+
+[00:42:01]
+use it. So just uh an example so that you see uh
+
+[00:42:09]
+what is happening so that we demonstrate with you. You
+
+[00:42:15]
+also see um
+
+[00:42:20]
+something like that. So here we are assigning
+
+[00:42:24]
+x to y. x is being copied into y. So both are still valid. And even if we now
+
+[00:42:31]
+run our program — cargo run — sorry —
+
+[00:42:39]
+if we run our program you can see that x is five, y is also five.
+
+[00:42:51]
+x is five and y is also five. They have been copied.
+
+[00:43:00]
+Sorry. Now let's look at another example where
+
+[00:43:04]
+it is now moved completely. This other example
+
+[00:43:09]
+uh this one here. Let's see what happens now.
+
+[00:43:21]
+If we have that then uh we want to run our program. What will
+
+[00:43:31]
+happen? Now you can see the IDE itself is
+
+[00:43:38]
+complaining and what is the error here? We can run and see.
+
+[00:43:47]
+Good. You can see our nicely printed out error that
+
+[00:43:56]
+uh could not compile because of the one previous error. And what is the error?
+
+[00:44:03]
+The error is here being explained. It is saying that value borrowed here after
+
+[00:44:09]
+moved. Value borrowed here after it has been
+
+[00:44:15]
+moved. In summary,
+
+[00:44:22]
+after passing a variable to a function or assigning it
+
+[00:44:29]
+to another variable, what happens after that depends on the
+
+[00:44:34]
+type. The type which is being stored on the stack, you can still use it because
+
+[00:44:41]
+it is just copied. But the types being stored on the heap, you can't use them.
+
+[00:44:49]
+They become invalid. And the types which are being stored
+
+[00:44:54]
+there, they are like the String. We've seen the Vec which we'll see and
+
+[00:44:59]
+your structs the ones you will define. All these after you've assigned them to
+
+[00:45:05]
+a variable or you've passed them to a function, you can no longer use them.
+
+[00:45:14]
+That summarizes the move and the copy. If there is any concern, we will uh
+
+[00:45:21]
+address it. So why not just copy? You can ask yourself why not just copy
+
+[00:45:28]
+whatever is being stored uh on the heap. And the reason is
+
+[00:45:36]
+copying heap data is very very expensive. If you had a string with 1 million
+
+[00:45:43]
+characters, silently copying it every time you
+
+[00:45:47]
+assign it would be very slow. So Rust forces you to be intentional.
+
+[00:45:54]
+So if this String here let's say has like a million characters
+
+[00:46:02]
+and this one you want to copy it to another variable that one is very
+
+[00:46:09]
+expensive. That one is very expensive.
+
+[00:46:20]
+[INSTRUCTOR] What we are doing here — I hope that correct pronunciation — we are
+
+[00:46:28]
+demonstrating what is being moved and what is uh being copied and we've said
+
+[00:46:36]
+that um there are two ways of uh dealing with variables after you've either
+
+[00:46:45]
+passed them to a function
+
+[00:46:51]
+or after you've assigned them to another variable,
+
+[00:46:57]
+right? And we said that if we have a type
+
+[00:47:03]
+which is being stored on the stack like the primitive
+
+[00:47:08]
+after assigning it to another variable, you can still use it which we've
+
+[00:47:14]
+demonstrated here. But for the types being stored on the heap like String
+
+[00:47:22]
+once you've passed it or once the variable — like here we have variable
+
+[00:47:29]
+s2 we are moving or assigning the same as
+
+[00:47:36]
+s1 — this s1 is now not valid. Why? Because it has been moved. The
+
+[00:47:44]
+ownership of this value has been moved from s1 to s2. Now when we try to
+
+[00:47:52]
+use s1 here you can see it is complaining because the value has been
+
+[00:47:58]
+moved. Thank you so much. And that marks our
+
+[00:48:05]
+point 6. Very important. Whenever you will be writing Rust, whenever you
+
+[00:48:11]
+will be writing your programs, check on the data type whether it is primitive or
+
+[00:48:18]
+user defined, whether it is being stored on the stack or on the heap. If
+
+[00:48:24]
+it is being stored on the heap then once it has been passed to a function
+
+[00:48:32]
+or once it has been assigned to a variable, you can't use it. But there is
+
+[00:48:40]
+good news because if the program was designed like that or the language
+
+[00:48:46]
+itself was designed like that, it would have been very messy. There is a way
+
+[00:48:50]
+around where even after using uh the value or the variable that is
+
+[00:48:59]
+being stored on the heap and maybe you still want to know the original value
+
+[00:49:07]
+before it is moved. You can — there is a way you can use s1 here
+
+[00:49:14]
+without much problem. Let's see that way.
+
+[00:49:22]
+[INSTRUCTOR] But before I reach that way, let me
+
+[00:49:26]
+demonstrate uh another thing. Now the functions — the one I've been saying all
+
+[00:49:31]
+along — we have two functions and we want to pass the value.
+
+[00:49:37]
+So in functions, let me just have this uh uh two
+
+[00:49:46]
+functions. I have a function here.
+
+[00:49:51]
+First function is called takes_ownership and it expects a String. Then we are
+
+[00:49:59]
+just printing that string. Then the second one is makes_copy. It takes a
+
+[00:50:07]
+primitive i32 and it is just printing that. Remember what we are still trying
+
+[00:50:16]
+to understand is what happens to a variable when it is assigned
+
+[00:50:23]
+to another variable or passed
+
+[00:50:31]
+to a function.
+
+[00:50:39]
+What happens after that? Let's say you have your String there. Now this your
+
+[00:50:44]
+String x you passed it to a function or you assign it to a variable. What we are
+
+[00:50:50]
+asking ourselves here is very simple — after doing all that what happens here.
+
+[00:50:56]
+Can I still use it? Is it still valid or what? Now we have two functions here we
+
+[00:51:02]
+want to demonstrate. So the first one is takes_ownership. The second one is
+
+[00:51:10]
+makes_copy. Now I want to call these two functions up here and see what is
+
+[00:51:18]
+happening. And see what is happening.
+
+[00:51:27]
+[INSTRUCTOR] So how do we call it? Let's say the first one is takes_ownership and we are
+
+[00:51:34]
+passing our s. Right.
+
+[00:51:39]
+It's on a separate line and passing our first variable.
+
+[00:51:46]
+Let's try to use or print out this s and see what
+
+[00:51:52]
+happens. Let's see what happens. Let's see what happens when we now try uh to
+
+[00:52:00]
+print s. Now what I've been saying — what happens after we've passed it. So
+
+[00:52:06]
+if I do that,
+
+[00:52:11]
+if I do that, you can see outright that the Rust compiler itself is
+
+[00:52:19]
+complaining. Why is it complaining? Because we've removed
+
+[00:52:26]
+from this scope to this scope here.
+
+[00:52:35]
+Get that right. In Rust a scope is defined by opening the curly brace.
+
+[00:52:42]
+Here whatever is inside we say those are in that scope defined
+
+[00:52:50]
+by the opening and the closing curly brace. So if I'm taking my variable here and passing it
+
+[00:52:59]
+to this function — meaning I'm moving the all of it from this scope to a new scope
+
+[00:53:07]
+here — hence it becomes invalid within this
+
+[00:53:13]
+scope. The moment I change its scope then it becomes invalid in that
+
+[00:53:20]
+specified scope. So like in this case we are moving it
+
+[00:53:26]
+uh from this scope here to a new scope there and that is why it is
+
+[00:53:33]
+complaining — you can see that the value moved here. You can just check
+
+[00:53:38]
+there value moved. But what happens if it is a primitive? If it is a primitive
+
+[00:53:45]
+there is no problem because the value will be copied for you. Let's just
+
+[00:53:50]
+try to run this and see what happens again. You can see the error is very
+
+[00:53:58]
+clear that value borrowed here after moved —
+
+[00:54:03]
+after it has been moved. It has been moved from this main function scope to
+
+[00:54:11]
+takes_ownership scope. Changed the scope then that variable
+
+[00:54:17]
+becomes invalid. Right, it becomes invalid. Now let's
+
+[00:54:25]
+see I demonstrate with makes_copy. What happens to makes_copy? We
+
+[00:54:32]
+have uh let's just say five. Let's just use five.
+
+[00:54:41]
+Uh let's say that one will not compile because it has ownership problems. Now
+
+[00:54:48]
+when we have let x is equals to 5 then we move
+
+[00:54:58]
+x to a new scope which is makes_copy. What happens here? Can we still use it?
+
+[00:55:05]
+Yes, we can still use it because it has just been copied and not moved
+
+[00:55:12]
+completely. That is why we are able to write
+
+[00:55:17]
+here and you can see it is not complaining. But up here when we try to
+
+[00:55:22]
+use it after it has been moved it is complaining.
+
+[00:55:28]
+To wind up on that you need to check the type of the data
+
+[00:55:35]
+type you are trying to move. That is one. Two. You need to know that after
+
+[00:55:42]
+passing it to a function or assigning it to a new variable, what happens depends
+
+[00:55:50]
+on the type. What happens after that — whether you can use it or not — depends on
+
+[00:55:58]
+the type. Thank you so much. Thank you so much.
+
+[00:56:03]
+[INSTRUCTOR] Uh up to there again if there is any question you can just uh make it we will
+
+[00:56:10]
+uh look at them. But uh sometimes you want to keep the
+
+[00:56:18]
+data — like here we've seen that once we've
+
+[00:56:23]
+taken the ownership we can't use this s but we still want to use that s. In that
+
+[00:56:29]
+case there is a solution or rescue. The first rescue is you just clone it
+
+[00:56:39]
+explicitly. Clone. Or if you don't want to clone, you
+
+[00:56:45]
+can use what we call a reference. You can use a reference. Let's start
+
+[00:56:53]
+with cloning. I want it such that even after passing this my variable to a
+
+[00:57:01]
+function or assigning it to another variable I still want to use it. So to
+
+[00:57:06]
+retain it first I can clone. By cloning I can just say let s2 is equals to
+
+[00:57:14]
+s1.clone(). This one when I try to print now s1 and s2 they are all
+
+[00:57:21]
+valid. s1. If now I have s1 here, you can see
+
+[00:57:27]
+is complaining. Uh, it is s. Sorry, it is s. It is now not complaining.
+
+[00:57:34]
+Right. But when I remove the word clone, you can see it is now complaining
+
+[00:57:42]
+because the value has been moved. So if you want to retain it, you just say your
+
+[00:57:48]
+value then .clone(). That is one.
+
+[00:57:54]
+Your variable is still valid even after moving it. The second way which is very
+
+[00:58:02]
+very important is using what we call a reference.
+
+[00:58:09]
+[INSTRUCTOR] But before I go to a reference, you need to know that cloning
+
+[00:58:16]
+makes a full deep copy. A full deep copy of the variable being cloned.
+
+[00:58:26]
+Right? That is now point 8. It makes a very very deep full
+
+[00:58:35]
+copy of the variable being cloned. Let's look at the second one which is using a
+
+[00:58:42]
+reference. That takes us to the third point
+
+[00:58:49]
+which is references and borrowing. References and borrowing. A
+
+[00:58:56]
+good analogy of um borrowing can be this way.
+
+[00:59:04]
+[INSTRUCTOR] Let me just remove all this so that we see.
+
+[00:59:08]
+You have a phone or you have let's say a bank account.
+
+[00:59:16]
+This bank account you can give me access to it,
+
+[00:59:22]
+right? You can give me your card,
+
+[00:59:28]
+then I just go to the ATM or whichever way then borrow —
+
+[NOTE: Connection lost — gap from 59:28 to 1:04:47]
+
+[01:04:47]
+[INSTRUCTOR] Apologies. Blackout.
+
+[01:04:55]
+There was a blackout.
+
+[01:04:59]
+[UNKNOWN] Thank you so much. Thank you so much.
+
+[01:05:05]
+[INSTRUCTOR] I really apologize for that
+
+[01:05:05]
+inconvenience. Uh you will allow me just to
+
+[01:05:12]
+almost done. Yeah, I was explaining that if you give
+
+[01:05:22]
+me your bank card, I'll just be able to withdraw but not change uh the account. So
+
+[01:05:31]
+just before I went uh off air, we were looking at using a variable after it has been
+
+[01:05:39]
+assigned to a variable and also after it has been passed to a function. We want
+
+[01:05:46]
+to preserve it and use it beyond those two. We said the first one we can clone
+
+[01:05:52]
+it and the second one we can use the reference — the one we want to look at
+
+[01:05:58]
+now. Now in reference
+
+[01:06:04]
+in reference there are some symbols that uh you will be seeing most of the
+
+[01:06:13]
+time that you will be seeing most of the time
+
+[01:06:20]
+and if you can master the difference between these two then you are just good
+
+[01:06:26]
+to go. They might appear to be a bit scary at first, but once you've mastered
+
+[01:06:33]
+them, you will be good to go. So, let's look at the references. Moving data
+
+[01:06:40]
+every time you pass it to a function would be very very exhausting,
+
+[01:06:46]
+right? Every time you want to do something you move it, you move it, you move it, you
+
+[01:06:50]
+move it. Meaning it becomes invalid in that scope. So, Rust has a better way of
+
+[01:06:57]
+doing that which we've said — through the references. What the reference lets you
+
+[01:07:03]
+do is it lets you borrow data without taking ownership.
+
+[01:07:11]
+It lets you borrow data without taking ownership.
+
+[01:07:18]
+That is very important and it will come again when we are
+
+[01:07:23]
+looking at the rules of borrowing. You just don't go here and there borrowing
+
+[01:07:29]
+anyhow. Look at this statement. A reference lets you borrow data without
+
+[01:07:37]
+taking ownership of it. Like here if I say let
+
+[01:07:45]
+s = String::from("hello"). This data here hello — the owner is s.
+
+[01:07:57]
+Hello is owned by s. Very important. But the moment I do something like let
+
+[01:08:07]
+s1 is equals to s —
+
+[01:08:16]
+s no longer owns hello. We've moved the ownership of this hello to s1
+
+[01:08:24]
+meaning s is now invalid. What we are looking at — we want to retain
+
+[01:08:32]
+s with its value. We want s to at any time be the owner of this hello
+
+[01:08:39]
+regardless of what, right? So that is where the references
+
+[01:08:46]
+come in. How do you show that you want a
+
+[01:08:54]
+reference to a piece of data? You use what we call that sign. It is called the
+
+[01:09:01]
+ampersand. This sign here shows that you are just
+
+[01:09:06]
+borrowing. You are not taking but just borrowing. You want to appear to be rich
+
+[01:09:13]
+but you are not rich. Right? Maybe I've asked my friend for his expensive phone
+
+[01:09:21]
+or expensive jacket. So I want also to be amongst the rich. But in the real
+
+[01:09:26]
+sense I've just borrowed it. After I've done using it. I'll return it. If you
+
+[01:09:33]
+are in that category then this is the sign for you.
+
+[01:09:39]
+[INSTRUCTOR] And so how do we show that we are now borrowing and not taking?
+
+[01:09:45]
+And I want you to be very very keen about what happens. Remember here if we try to
+
+[01:09:52]
+print to print uh s
+
+[01:10:02]
+because we've taken — like he has given you that phone or that jacket
+
+[01:10:08]
+completely. He no longer or she no longer owns it.
+
+[01:10:12]
+But now let's borrow. Let's borrow and not take. Let's just
+
+[01:10:19]
+borrow and not take. If you want to show that you are borrowing, you will do
+
+[01:10:26]
+something like this. Let now s2 is equals to — we are borrowing —
+
+[01:10:35]
+sorry we are borrowing from s. Let me remove this so that we see.
+
+[01:10:46]
+Are you seeing — it is complaining? No, it is no longer complaining because we've
+
+[01:10:52]
+just shown we are borrowing. And that takes me to point number 10.
+
+[01:11:01]
+Instead of moving the whole ownership
+
+[01:11:08]
+from one variable to another, you can reference the same data,
+
+[01:11:17]
+right? You can reference the same data by
+
+[01:11:23]
+using what we call this ampersand. This sign here — it shows that you've not
+
+[01:11:30]
+taken the ownership. s is still the owner, but you've only borrowed it,
+
+[01:11:39]
+right? But you know, some people are very funny.
+
+[01:11:45]
+Maybe let me continue with the analogy of the phone. I'm given the phone. I
+
+[01:11:51]
+want to buy a new cover. The owner gave me the phone without a cover. But
+
+[01:11:57]
+now I want to change — I want to change the cover. Meaning I'll have to go buy the
+
+[01:12:04]
+cover and modify this data. For example, let's say with references
+
+[01:12:12]
+we've borrowed this hello from s but we are being cheeky here — we want to add
+
+[01:12:21]
+"hello world" — that takes you to the second one which
+
+[01:12:29]
+is now you reference and you show that you want
+
+[01:12:34]
+to mutate. Mutability — I believe it was covered in
+
+[01:12:40]
+the first lesson — you must indicate that you want to mutate
+
+[01:12:48]
+whatever value you are given. The funny thing or the good thing which
+
+[01:12:55]
+takes me to point 11 is you can only
+
+[01:13:02]
+mutate it if the owner also explicitly showed that
+
+[01:13:10]
+whoever is borrowing this can change. If the owner said no,
+
+[01:13:19]
+if the owner said no, you can't change it, then you can't.
+
+[01:13:23]
+But if the owner allowed you — first you must show that you can change it.
+
+[01:13:32]
+But if the owner you are borrowing from said no, you can't. Let's see some
+
+[01:13:37]
+examples. Let's just look at the examples so that
+
+[01:13:44]
+whatever we are explaining uh becomes relevant. Let me use uh another function
+
+[01:13:52]
+here. This one to demonstrate what we are
+
+[01:13:57]
+calling shared references. I have this function
+
+[01:14:04]
+here. We have a function called calculate_length. It takes a
+
+[01:14:11]
+String and you can see that it is taking a
+
+[01:14:16]
+reference. These two are very different
+
+[01:14:22]
+and remember that anytime you are dealing with it. These two —
+
+[01:14:28]
+calculate_length. Let me just add the t then remove this sign. These two are
+
+[01:14:36]
+very different. This one is taking a shared reference or
+
+[01:14:44]
+a shared borrowing. But this one here is taking the all of it. Meaning if we have
+
+[01:14:51]
+a variable here like s of type String after we've passed it to this function
+
+[01:14:58]
+here calculate_length. We can no longer use s because
+
+[01:15:05]
+s the ownership has been taken. Let's see this one where the ownership
+
+[01:15:12]
+is still uh preserved. So we can um
+
+[01:15:21]
+we can uh have something like this. We can have something like this.
+
+[01:15:34]
+Now here we are just defining the variable we've been defining. Then here
+
+[01:15:40]
+we are — because it is returning a value — that value we can assign it to a
+
+[01:15:45]
+variable. So our variable name is called len and len is calling calculate_length.
+
+[01:15:52]
+And the way we are borrowing is using the ampersand. We are showing that
+
+[01:16:00]
+we are not taking the ownership. We are only interested in shared reference. So
+
+[01:16:07]
+both — s after this point s is still valid. It is
+
+[01:16:13]
+not invalid because we've just done what what we are calling shared
+
+[01:16:20]
+reference. So whenever you see this, this one is a shared reference.
+
+[01:16:29]
+This one is a shared reference. Now let me um go to the second one whereby
+
+[01:16:37]
+we now want to change the value we are being given.
+
+[01:16:44]
+[INSTRUCTOR] So uh think of a shared reference as um
+
+[01:16:50]
+like lending someone your book. You still own that book. They can read the
+
+[01:16:54]
+book but when they are done they will give you back the book, right? And uh
+
+[01:17:00]
+you can have as many shared references as you like because they are read only —
+
+[01:17:07]
+there is no conflict. Now let's look at um the second one whereby we were using
+
+[01:17:14]
+the analogy of a phone. You are being given a phone. Now you want to also
+
+[01:17:18]
+change it. That is what we call mutable references. And mutable references —
+
+[01:17:25]
+you must show that you want the reference. Then other than showing that you are
+
+[01:17:31]
+interested in referencing that value, you must again indicate that you want to
+
+[01:17:37]
+mutate — you want to change that value. If you don't include mut — short form for
+
+[01:17:45]
+mutability or mutable — you will not be able to
+
+[01:17:50]
+change. So whenever you are borrowing, tell the owner that I want to change the
+
+[01:17:57]
+value. How do you show that you want to change a value? You show that you want
+
+[01:18:04]
+to change a value by — let's define another function like that. So here we
+
+[01:18:13]
+have s_mutable. Remember like this one here we are
+
+[01:18:23]
+taking the ownership but with this we are now in a shared
+
+[01:18:30]
+reference. But because we also want to add something like if we are given a
+
+[01:18:36]
+String like hello then we want to add ours like world or
+
+[01:18:43]
+something — we must show that if you give us that value then I'll be able to
+
+[01:18:49]
+mutate it, to change it. You must show mut.
+
+[01:18:55]
+Now when your function is called now in main
+
+[01:19:01]
+when your function is called in main like this one here.
+
+[01:19:09]
+So here in main we have another
+
+[01:19:17]
+variable. Let's call it ss. Then also from below — but remember down here
+
+[01:19:25]
+we said that we indicated that we want to change that value and remember I told
+
+[01:19:31]
+you or I said that the owner of that value must explicitly
+
+[01:19:39]
+say that my value you can change it. If the owner has not said so you can't.
+
+[01:19:48]
+How will the owner say that my value you can mutate? By saying
+
+[01:19:55]
+also mut. Without that mut even if your function
+
+[01:20:03]
+is changing or mutating it it will not be able — like if we pass s to this
+
+[01:20:10]
+function here it will not work it will complain because here s is saying you
+
+[01:20:16]
+can't mutate me. You can only read me but you cannot do anything. But here ss
+
+[01:20:21]
+is saying yes — on top of reading me or on top of borrowing me by referencing my
+
+[01:20:29]
+value you can as well do anything you want because it has allowed it. So when
+
+[01:20:35]
+we now call our function by saying add_exclamation —
+
+[01:20:43]
+again it was mut reference — the mutable
+
+[01:20:49]
+reference — then the value we are passing — that takes me to point number 12
+
+[01:20:59]
+that you must explicitly show
+
+[01:21:05]
+that you want to mutate a value and the owner of that value must also agree by
+
+[01:21:13]
+including a mut keyword in its definition.
+
+[01:21:19]
+Up to there. If you have any question you can write into the chat. If there is
+
+[01:21:26]
+none we proceed. So let's just look at it at a glance.
+
+[01:21:34]
+[INSTRUCTOR] So at a glance, let's start by shared uh reference.
+
+[01:21:40]
+Shared reference obeys the following. This one is the
+
+[01:21:45]
+shared reference. This one here. Shared references are read only.
+
+[01:21:53]
+They are not changing. They are allowed as many times as you can.
+
+[01:21:59]
+Then other code can also read them. So the analogy is just like lending the money.
+
+[01:22:08]
+The other one is mutable reference. Mutable reference
+
+[01:22:14]
+on the other hand uh these ones are now
+
+[01:22:19]
+uh mutable reference. Mutable references — they are read and write access as we've
+
+[01:22:27]
+demonstrated here. Other than that, you can only have one
+
+[01:22:32]
+at a time and that one will be coming next in the rules.
+
+[01:22:37]
+No other reference is allowed. It is like lending your pencil because if I
+
+[01:22:43]
+give you my pencil, you can sharpen it. You can even break it because I have
+
+[01:22:49]
+allowed. Very important. So you have read and write access only one at a time
+
+[01:22:57]
+within a given scope. That is there is no other reference allowed. Then it is
+
+[01:23:02]
+like lending a pencil — pencil you can sharpen as we've said but a book you can
+
+[01:23:08]
+only read and return back. That is the shared versus mutable
+
+[01:23:16]
+references at a glance. Um as we conclude on that
+
+[01:23:21]
+part the variable itself must be declared with mut before you can create
+
+[01:23:27]
+a mutable reference to it. Rust requires this so that it is always
+
+[01:23:34]
+clear at the declaration site that something will be modified.
+
+[01:23:41]
+That is why we must include this mut. You are telling Rust — yes, this
+
+[01:23:46]
+one — there are other guys who will change me as the program goes or as the
+
+[01:23:53]
+uh scope proceeds. Now let's look at the rules.
+
+[01:24:05]
+[INSTRUCTOR] Rules of borrowing. You can't just be borrowing things here
+
+[01:24:11]
+and there without following those rules. And we've talked actually about some.
+
+[01:24:18]
+Let's look at the first rule. The first rule says
+
+[01:24:25]
+and if in this lesson you can get out with something then it
+
+[01:24:31]
+is this one. The rules. Rule number one says that
+
+[01:24:41]
+uh sorry rule number one says
+
+[01:24:52]
+that rule number one says that
+
+[01:25:05]
+any shared references and or one mutable reference — never both
+
+[01:25:14]
+at a time — that is within that scope. What that
+
+[01:25:19]
+means is you can have uh
+
+[01:25:26]
+shared references as many as you want. You can have it as many as you want. But
+
+[01:25:34]
+let's say after this I try passing this s here. So I don't have this s.
+
+[01:25:41]
+Now I want to pass this s.
+
+[01:25:51]
+You can see it is complaining. But even if I add
+
+[01:25:58]
+here mut, what will happen?
+
+[01:26:03]
+You can see it is still complaining. Why is it complaining? Yet I've obeyed
+
+[01:26:09]
+whatever it wanted. That one I'm leaving to you or for you as an exercise.
+
+[01:26:16]
+You go find out why it is complaining. So rule one is you can have as many
+
+[01:26:22]
+shared references or one mutable reference, not both. And remember all
+
+[01:26:29]
+that applies within a given scope defined by opening and closing uh of the
+
+[01:26:36]
+curly brace. Rule number two.
+
+[01:26:44]
+Rule number two which is again as important as rule one is no
+
+[01:26:55]
+dangling references — references must always be valid.
+
+[01:27:02]
+No dangling. Actually, those dangling references is
+
+[01:27:07]
+one of the things why Rust is very important.
+
+[01:27:11]
+The last rule which is rule number three and this one
+
+[01:27:17]
+we've been singing kind of — that each and every value must have only one owner.
+
+[01:27:27]
+Each value has exactly one owner. Like here, hello is owned by s. You can only
+
+[01:27:36]
+reference it or you pass it. The moment you pass it, that value is no longer
+
+[01:27:43]
+owned by s but by something else. Up to there. If you have any question. But
+
+[01:27:51]
+before the question, let me just give you why these rules are very important.
+
+[01:27:57]
+Rule number one — the reason why it is very important this rule here that we
+
+[01:28:03]
+can have many shared references and one mutable reference is because
+
+[01:28:10]
+it prevents what we are calling data races. Prevents data races. So two
+
+[01:28:18]
+threads can't both write or write and read at the same time. Maybe you are
+
+[01:28:26]
+reading or want to change a variable. Let's say a counter and that counter is
+
+[01:28:32]
+being changed by two uh two threads. This one wants to change the value.
+
+[01:28:39]
+You've already have it. So somebody will have to wait. So rule one prevents data
+
+[01:28:46]
+races. Two threads can read both or write and read. Then rule two which says
+
+[01:28:55]
+references must always be valid. What does it prevent? Rule number two
+
+[01:29:03]
+prevents use-after-free bugs
+
+[01:29:08]
+where you access freed memory. Java uh those who are
+
+[01:29:16]
+familiar with Java there is this what we call null pointer —
+
+[01:29:21]
+a very stubborn error. So Rust prevents those use-after-free bugs where you are
+
+[01:29:29]
+trying to access a memory which has been uh freed. That's why when a value is
+
+[01:29:34]
+copied or a value is moved or you just reference it. Then finally the last rule
+
+[01:29:42]
+is whereby one value, one owner. One owner, one
+
+[01:29:48]
+value. What is its significance? It makes it unambiguous who is responsible
+
+[01:29:56]
+for freeing memory. Let me say something about that.
+
+[01:30:03]
+If this one — I believe by now you know that from here
+
+[01:30:07]
+to here that is um that is a scope. The moment we reach this closing curly brace
+
+[01:30:16]
+Rust automatically calls what we call a
+
+[01:30:21]
+drop. This drop it is a trait implemented for
+
+[01:30:28]
+all types. Like let uh x is equals to 6. The moment the program
+
+[01:30:39]
+is running then we reach this point here. It will be x's responsibility to
+
+[01:30:46]
+ensure that the memory held by this is freed the moment they
+
+[01:30:53]
+are moving out of scope. That is why each value has exactly one owner.
+
+[01:31:02]
+Right? It makes it unambiguous of who is responsible for freeing memory and when.
+
+[01:31:11]
+[INSTRUCTOR] I will ask for guidance uh from the organizers — if we can still
+
+[01:31:17]
+proceed or the time is gone. Back to you.
+
+[01:31:29]
+[MODERATOR] That's school. Uh I don't know whether I'm the one who
+
+[01:31:46]
+is not getting them. I think
+
+[01:31:53]
+it is important to continue if someone has a drop they can catch up.
+
+[01:31:59]
+Uh so
+
+[01:32:03]
+I'm waiting for that confirmation please — what is your full name sir?
+
+[01:32:11]
+[INSTRUCTOR] I said Nicholas, from Kenya. Specifically I'm asking whether the time is gone or
+
+[01:32:18]
+we continue —
+
+[01:32:25]
+[MODERATOR] Uh thank you because we are almost — wow, wow. Much love, appreciated.
+
+[01:32:37]
+[INSTRUCTOR] Rules. Thank you. These three rules are very
+
+[01:32:47]
+very important and you can write them somewhere. If
+
+[01:32:53]
+you've forgotten them, I can remind you. You can reach out to me at nicoteno
+
+[01:32:59]
+in Telegram when we can have a chat. Uh the last bit of uh today's session
+
+[01:33:08]
+is uh to show you how a dangling reference will behave.
+
+[01:33:18]
+[INSTRUCTOR] Yes. Let's say that I have a function like this.
+
+[01:33:27]
+I have a function like — which one? Like this one here.
+
+[01:33:34]
+Let me just remove all this so that we remain with uh yes I have a function
+
+[01:33:40]
+like this. Now
+
+[01:33:48]
+this one will dangle. Why is it dangling?
+
+[01:33:52]
+We are returning not just a data — though it is a data — but
+
+[01:33:58]
+a reference to data somewhere. We are returning a reference. We have our
+
+[01:34:04]
+variable within that scope.
+
+[01:34:09]
+Then we want to return its reference. Remember we said that
+
+[01:34:18]
+it makes it unambiguous for who is responsible for freeing memory and when.
+
+[01:34:26]
+Here we are saying that because this s owns hello.
+
+[01:34:34]
+It is s's responsibility to ensure that that memory is freed. And remember
+
+[01:34:42]
+whenever we are getting out of that scope drop is called and when drop is
+
+[01:34:47]
+called memory is being freed. But here we are saying we want to return that
+
+[01:34:52]
+reference yet we are out of scope and s has already
+
+[01:34:59]
+freed the memory. It means we are returning a reference to a memory which
+
+[01:35:04]
+is null and that one will dangle — makes it ambiguous.
+
+[01:35:14]
+Rule number two — references must always be valid. No dangling references — must
+
+[01:35:21]
+always be valid. But in this case, it will not be valid because s is dropped
+
+[01:35:27]
+and memory cleared. But let's see a better way of defining that function.
+
+[01:35:35]
+What will be the better way? The better way is you just return uh the String
+
+[01:35:43]
+itself. You have no choice but just to transfer the ownership
+
+[01:35:52]
+right — you must — you will have no choice but just to say I've given you that data
+
+[01:35:59]
+so that it becomes yours. With this it will dangle, but with this it will
+
+[01:36:05]
+not dangle because the data itself is being — the ownership being
+
+[01:36:12]
+taken. Ownership being taken. It is just like
+
+[01:36:16]
+saying you have string one and string two and you are saying now string
+
+[01:36:22]
+three becomes either of them — string one or string two — you are now saying take
+
+[01:36:28]
+the ownership. I don't want it. But in this case it will dangle.
+
+[01:36:34]
+So that one we've looked at. The borrowing rules —
+
+[01:36:41]
+the last part is um just introduction to the lifetime.
+
+[01:36:49]
+[INSTRUCTOR] So the lifetime answers this question. How long can a reference live?
+
+[01:37:00]
+Every reference within that scope has a lifetime in which it is valid. And this
+
+[01:37:09]
+one is being tracked to ensure that you never use a reference after the data it
+
+[01:37:15]
+points to is gone. Get that clearly. That is why here the
+
+[01:37:22]
+moment we want to use this reference yet the data it is pointing to is gone — that
+
+[01:37:29]
+one — that reference is not valid. And that is where the lifetime comes in.
+
+[01:37:38]
+It can be very very intimidating to grasp the concept of lifetimes but I want to
+
+[01:37:45]
+make it very very slow so that we understand what it is
+
+[01:37:52]
+and once you figure this lifetime then your life as a Rust developer will
+
+[01:37:57]
+become very easy. We have said and we are repeating that
+
+[01:38:03]
+every reference has a lifetime and that lifetime is defined within the scope.
+
+[01:38:10]
+For example, if you check x, it is defined from line one to five.
+
+[01:38:19]
+This x is only valid as long as it is within this scope. If you take s, s is
+
+[01:38:27]
+only valid as long as that. However, however many lines this main
+
+[01:38:33]
+might have, it is only valid within that scope. That one is what we call
+
+[01:38:39]
+lifetime. In case we pass it to a function as we demonstrated before, we
+
+[01:38:45]
+are now moving the ownership or we are borrowing.
+
+[01:38:50]
+Very important. So
+
+[01:38:54]
+[INSTRUCTOR] uh let me just show you something. Let me just show you something here just
+
+[01:39:01]
+to demonstrate uh this reference thing. So this one is your function.
+
+[01:39:17]
+This one is your function. We have a variable called r.
+
+[01:39:24]
+And remember we are saying that this r is only valid between here. In fact, it
+
+[01:39:32]
+is valid in line two, line three. Uh sorry.
+
+[01:39:41]
+So that we demonstrate something. I want you to check something here. This
+
+[01:39:53]
+r is valid from here up to here. Line 3, 4, 5, and 6, it is valid. But
+
+[01:40:07]
+do you think it is valid inside line 9 and 10?
+
+[01:40:14]
+Do you think it is still valid? Let's go back to where we were so that
+
+[01:40:21]
+we explain lifetime in simple terms. So we have defined r within that scope.
+
+[01:40:30]
+Then we have inside this scope we have another scope here.
+
+[01:40:35]
+Remember each and every variable is only valid within a given scope.
+
+[01:40:44]
+Now we've defined x here.
+
+[01:40:50]
+Its lifetime already starts there. The moment we are moving out,
+
+[01:40:58]
+its lifetime becomes invalid. Why? Because it is being dropped.
+
+[01:41:05]
+It is no longer valid. But here you are saying we want r to be a reference to
+
+[01:41:11]
+what? To x — which is invalid. x is dropped.
+
+[01:41:18]
+So x and r — those ones are now dangling references —
+
+[01:41:26]
+the ones we were looking at. Then at this point x's
+
+[01:41:32]
+uh r lifetime also ends because it is the end of that scope. That
+
+[01:41:40]
+takes me to point number 11 — that every reference has a lifetime as
+
+[01:41:47]
+I've demonstrated and that lifetime is defined within the
+
+[01:41:52]
+scope. The moment the scope ends the lifetime is dropped like r. You can see
+
+[01:42:00]
+lifetime begins after this lifetime has ended. The scope — x lifetime has started
+
+[01:42:09]
+but immediately we are here the lifetime has ended. Now
+
+[01:42:16]
+if I want to still use this reference to x
+
+[01:42:21]
+but its lifetime has also ended. How do I do that?
+
+[01:42:29]
+I will use what we call lifetime annotation.
+
+[01:42:35]
+In lifetime annotation,
+
+[01:42:39]
+it helps you uh to know — or it helps Rust to know because most of the time Rust
+
+[01:42:47]
+sometimes can't figure out which input the output reference came from.
+
+[01:42:54]
+Right? So for you to do that you must annotate.
+
+[01:42:59]
+How do we annotate? We annotate using this tick symbol. The tick
+
+[01:43:07]
+symbol. Something like this. I'm using this one here. This one we are
+
+[01:43:13]
+annotating — that this one is lifetime. This one is lifetime. This one is
+
+[01:43:18]
+lifetime. This one is lifetime. Right?
+
+[01:43:23]
+[INSTRUCTOR] I know this concept we will have to continue the discussion uh in
+
+[01:43:30]
+Telegram so that you grasp it. It becomes very very intimidating at first
+
+[01:43:36]
+but once uh you've mastered it you will. Now I want you to forget about this for
+
+[01:43:42]
+now — what I want you to remember is just one which is very important. This is the
+
+[01:43:51]
+only thing I want you to remember which is
+
+[01:43:56]
+I want you to remember this — that every reference has a lifetime — that is
+
+[01:44:04]
+the scope. You only know that this is a scope when you see opening and closing
+
+[01:44:10]
+curly braces and that scope during which it is valid.
+
+[01:44:15]
+[INSTRUCTOR] So this one helps Rust to track and ensure that you are never referencing
+
+[01:44:21]
+something which is not there. You are referencing something which is
+
+[01:44:29]
+still there. A reference cannot outlive the data it
+
+[01:44:35]
+is pointing to. That is what we were trying to demonstrate here. We
+
+[01:44:41]
+had said that the x lifetime begins. But here we are getting out of scope
+
+[01:44:48]
+meaning its lifetime is ending. But r — we want to assign it to a reference to x.
+
+[01:44:55]
+Meaning r will be pointing to something which is not there. That violates
+
+[01:45:02]
+this rule which is very important again and you remember it
+
+[01:45:08]
+anywhere as long as you are writing Rust — that a reference cannot outlive the data
+
+[01:45:18]
+it is pointing at. This one here — a reference cannot outlive the data it is
+
+[01:45:25]
+pointing at. Like r cannot continue with its life when x has
+
+[01:45:31]
+already ended. Let's look at the last bit
+
+[01:45:38]
+which is now our mini project. Our mini project. Our mini project — we want to
+
+[01:45:46]
+design a very simple uh application and this
+
+[01:45:53]
+application it is just a mini project to simulate passing data between functions
+
+[01:45:59]
+and uh exactly the patterns you will use in real programs.
+
+[01:46:04]
+We want to intentionally break it and understand why then fix them.
+
+[01:46:11]
+So this is what we'll be building. This is what we will be
+
+[01:46:19]
+uh building. Let me just say
+
+[01:46:24]
+file project ext add.
+
+[01:46:32]
+[INSTRUCTOR] So the goal is very simple. We want to build a small program that takes a
+
+[01:46:39]
+user's name and message. It passes
+
+[01:46:44]
+the information — that is user's name and
+
+[01:46:48]
+message — between multiple functions. Then it formats and prints a report. Then it
+
+[01:46:56]
+does this without unnecessary cloning or copying to demonstrate ownership and
+
+[01:47:03]
+borrowing. So the first thing is we must take the user's name and message. The
+
+[01:47:09]
+second one we pass it to a function. The third one we format and print it. Then
+
+[01:47:15]
+we want to do this without cloning or recopying all that. Let's get started.
+
+[01:47:21]
+[INSTRUCTOR] Now we want to start by breaking it. By breaking it. So this is how our
+
+[01:47:30]
+program will go. Of course, we will have our main function.
+
+[01:47:35]
+Any Rust program must have that. Then the second one, we want to have a function
+
+[01:47:43]
+that does what? That greets the user. Function that greets the user. Of
+
+[01:47:50]
+course, it will take the name of whoever it wants to greet, right? So, greet.
+
+[01:47:59]
+Now we want to just pass the name as a String.
+
+[01:48:05]
+Uh we don't want to pass message first. Then we will just say println
+
+[01:48:10]
+hello then name. Then the second one we now want to shout.
+
+[01:48:19]
+We want to shout that name. Meaning we want to shout it in capital letters.
+
+[01:48:26]
+Hello Nick in capital letters. How do we shout? We just write another function
+
+[01:48:32]
+shout. It also takes a String and it prints it. And as at now you know that
+
+[01:48:38]
+whatever variable — if we have a variable like let s_name — then the moment
+
+[01:48:45]
+the moment we call uh these two functions here.
+
+[01:48:51]
+The moment we call these two functions here the ownership has been moved. That
+
+[01:48:59]
+is why this one is complaining and it is one of the rules.
+
+[01:49:04]
+[INSTRUCTOR] Now let's come to our main.
+
+[01:49:13]
+Our main — just like we have this one is valid because it is the one now taking
+
+[01:49:21]
+ownership of the String for the first time. But here shout cannot use it because
+
+[01:49:29]
+the ownership had already been moved.
+
+[01:49:35]
+Remember when we are starting — the scope for main is from here to here. It is
+
+[01:49:41]
+valid. But the moment we pass it to a function
+
+[01:49:46]
+we are passing the ownership from this scope to this
+
+[01:49:54]
+scope. So it is no longer valid here but it is
+
+[01:49:58]
+valid in greet. So when we try to call it again here — the ownership had
+
+[01:50:03]
+already been moved — that is why it is not
+
+[01:50:09]
+uh compiling. Name already moved. And that gives us the error
+
+[01:50:17]
+here and in one of the error messages it becomes very
+
+[01:50:22]
+clear — name already moved. How can we avert this? How can we ensure that even
+
+[01:50:30]
+after passing it in the first one, this one is still valid?
+
+[01:50:34]
+In that case, we fix by using the reference. So instead of taking the
+
+[01:50:43]
+ownership, we just take a reference. So that means we will change
+
+[01:50:50]
+here. We only need the reference — reference to it. And even this one also
+
+[01:50:57]
+we don't want to take ownership. We want to take the reference.
+
+[01:51:05]
+[INSTRUCTOR] Will that solve it? Yes, that will solve it. What is
+
+[01:51:10]
+remaining is just saying that now instead of uh taking the full ownership,
+
+[01:51:18]
+I just want the reference. I just want the reference. And with
+
+[01:51:24]
+that our program compiles. It takes the name.
+
+[01:51:30]
+It formats it by saying hello. And all this we are doing without —
+
+[01:51:36]
+are you seeing any cloning anywhere? No. That was the objective of our program —
+
+[01:51:43]
+that it takes a user's name and a message. Then it passes it between
+
+[01:51:48]
+multiple functions. And those functions you can see we have greet and we have
+
+[01:51:54]
+shout. And finally it formats. You can see we have said here shout hey. Then we
+
+[01:52:03]
+have changed it to uppercase. And finally we've done all this without
+
+[01:52:09]
+uh saying clone and all that. Now the full project will look something like
+
+[01:52:17]
+this. The full project will be like this one here. These are just the same
+
+[01:52:24]
+things we've uh looked at. This one is we are taking the reference.
+
+[01:52:31]
+This one we are also taking the reference. Actually this function and
+
+[01:52:34]
+this function they're just the same except for what they are doing. This one
+
+[01:52:38]
+is just changing and formatting. Then this one we are now formatting it again.
+
+[01:52:46]
+You can see it is a reference. It is a reference returning a String. Then this
+
+[01:52:51]
+format here will return for you that String. Now we print the
+
+[01:52:57]
+report. Then finally we are just calling them — name one, message, passing them to
+
+[01:53:04]
+the two functions and passing them to the next, then printing. Now when we run
+
+[01:53:10]
+this, when we run this one here, what do we have?
+
+[01:53:15]
+[UNKNOWN] What do we have? You can see that hello Amara. Hey Amara,
+
+[01:53:23]
+then the report — user Amara message safely passed. All that
+
+[01:53:30]
+intact — data transferred successfully. Then um you can as well in your own time
+
+[01:53:40]
+uh see if you can replicate this and write them. You can write um just a very
+
+[01:53:47]
+small program like this to help you learn. I understand AI can write it for
+
+[01:53:51]
+you but it is good you understand what is going on. Now this
+
+[01:53:58]
+um I want to give you a small challenge
+
+[01:54:03]
+that at your own time you can go through. The challenge is as follows.
+
+[01:54:09]
+You will add a function called append_signature which you will
+
+[01:54:16]
+be able to mutate the String you are passed — that modifies the report in
+
+[01:54:21]
+place. Then you will try creating two mutable
+
+[01:54:26]
+references to the same String error. Which error will you get?
+
+[01:54:31]
+Finally, refactor the mistake you've done in line 11 to pass data by value to
+
+[01:54:38]
+one function. What changes will you make? Then try returning a reference to a String
+
+[01:54:46]
+that is a local variable from a function. What will
+
+[01:54:52]
+happen? As I wind up — let me show you a real snippet from um a real world
+
+[01:55:03]
+uh program that is currently running called ion claw. This program here,
+
+[01:55:11]
+ion claw. So this ion claw — there is this snippet that I took just to show you
+
+[01:55:19]
+that there is um these references and uh ownership —
+
+[01:55:25]
+they are not stories — they are used. So if you go to that code base you will see
+
+[01:55:31]
+something like this. If you go to the open claw codebase you will see a code like
+
+[01:55:38]
+this and you will see a code like this — process
+
+[01:55:45]
+packets. You can see that this one — I know now it won't scare you because you know
+
+[01:55:50]
+what it means — this one here it won't scare you. Then the result — this one you
+
+[01:55:55]
+will learn later when you will be handling the nulls and whatever. Then you
+
+[01:56:00]
+can see the first data, the second data and how it is being passed. Then the
+
+[01:56:06]
+second one here you can see the reference. So this topic of ownership
+
+[01:56:15]
+and borrowing it forms a very big chunk of Rust and if you can master it then
+
+[01:56:24]
+you will be good. Up to there. Ladies and gentlemen, I take this time to
+
+[01:56:29]
+appreciate you for listening to me and I hope you've learned something. Until
+
+[01:56:34]
+then, Nicholas. Bye-bye.
+
+[01:57:27]
+[MODERATOR] Thank you everyone for joining today's session and big thanks to the mentor
+
+[01:57:33]
+Nicholas for such a wonderful session. I can see everyone really enjoyed it and I
+
+[01:57:40]
+really appreciate your time and effort. Thank you.
+
+[01:58:02]
+[MODERATOR] See you guys in the next session. Tata. Bye-bye. Take care.
+
+---
+
+[END OF TRANSCRIPT]

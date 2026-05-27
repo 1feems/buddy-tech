@@ -10,7 +10,7 @@ Work through them in order — each lesson builds on the last.
 
 | Lesson | Topic | Status |
 |---|---|---|
-| Lesson 1 | Setup + Variables | Pending |
+| Lesson 1 | Rust Data Types and Variables | [Overview](lesson-1/01-overview.md) · [Synthesis](lesson-1/02-synthesis.md) |
 | Lesson 2 | Functions + Control Flow | Pending |
 | Lesson 3 | Ownership Basics | Pending |
 | Lesson 4 | Borrowing + References | Pending |

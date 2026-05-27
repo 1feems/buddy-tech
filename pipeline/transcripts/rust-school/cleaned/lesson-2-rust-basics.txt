@@ -1,220 +1,1053 @@
-Lesson 2: Rust Basics
+Lesson 2 — Rust Basics
+Instructor: Shiv Nyak
+Moderator: Aria
 
-Topics covered:
-- Variables
-- Mutability
-- Constants
-- Shadowing
-- Data types
-- Functions
-- Parameters and return values
-- Control flow
-- Loops
+---
 
-Variables
+3:29 [MODERATOR] Stay moving. Hello everyone. Um, welcome to another
 
-Variables are containers for values. For example, a glass can be thought of as the variable and the water in the glass as the value.
+15:21 [MODERATOR] session of the Rust class and today we will be having Shiv Nyak
 
-In Rust, `let` is used to declare a variable:
+15:29 [MODERATOR] take us through today's session. Um, I think people will be joining while we
 
-```rust
-let a: i32 = 32;
-```
+15:36 [MODERATOR] continue. So
 
-In this example:
-- `let` is the keyword used to declare a variable.
-- `a` is the variable name.
-- `i32` is a signed 32-bit integer type.
+15:40 [MODERATOR] yeah, so nice to see everyone here. It's it's a Saturday. Thank you so much for
 
-Signed integers can store positive and negative values. Unsigned integers store only positive values.
+15:44 [MODERATOR] joining. Uh Shiv, um take it away.
 
-Variables in Rust are immutable by default. That means once a value is assigned, it cannot be changed unless the variable is declared mutable.
+16:00 [STUDENT] H your voice is a bit low.
 
-To make a variable mutable, add `mut`:
+16:04 [INSTRUCTOR] Are we good now? Yes.
 
-```rust
-let mut a: i32 = 32;
-a = 40;
-```
+16:10 [INSTRUCTOR] Hello everyone. So I'm Shiv.
 
-Question: Are Rust variables immutable by default?
+16:14 [INSTRUCTOR] I've been working as a developer for the past two years. So glad to be part of this
 
-Answer: Yes. Variables are immutable by default. Use `mut` when the value needs to change.
+16:20 [INSTRUCTOR] cool program. So yeah uh before starting the session uh probably how many folks
 
-Question: Do we always have to specify the type?
+16:27 [INSTRUCTOR] are familiar with uh Python or JavaScript?
 
-Answer: No. It is not always mandatory because Rust can infer types. However, specifying a type can make code clearer and can help with memory efficiency.
+16:31 [UNKNOWN] Hi guys. Hi. Hi Nancy.
 
-Constants
+16:38 [INSTRUCTOR] Guys, uh let's make this session interactive.
 
-Constants are similar to variables declared with `let`, but their values cannot be changed.
+16:45 [INSTRUCTOR] Yes, JS. Yeah. So, what I feel is before starting uh what I feel is correct me if
 
-```rust
-const VALUE: i32 = 10;
-```
+16:50 [INSTRUCTOR] I'm wrong. Uh Rust looks like the combination of Python and JavaScript,
 
-Question: Should constants always be written in uppercase?
+16:56 [INSTRUCTOR] isn't it? Like the combination of both syntax. Do you
 
-Answer: It is not mandatory, but uppercase names are conventional and make code easier for developers to read.
+17:02 [INSTRUCTOR] feel the same? So
 
-Question: Are constants mutable?
+17:16 [INSTRUCTOR] like the if else statements and the conditions it feels like a combination
 
-Answer: No. Constants are always immutable.
+17:23 [INSTRUCTOR] of both JS and Python. Uh that's what I mean to say.
 
-Important difference:
-- `let` creates a variable, immutable by default but optionally mutable with `mut`.
-- `const` creates a constant that cannot be changed.
-- Constants require a type annotation.
+17:28 [INSTRUCTOR] Okay. Am I audible now? Uh yeah. Yeah. Okay. Okay then. Hope you're good to uh
 
-Shadowing
+17:38 [INSTRUCTOR] start this session. Let me share my screen.
 
-Shadowing means creating a new variable with the same name as an existing variable. The new value hides the old one.
+17:55 [INSTRUCTOR] So you guys can you guys see my screen? If yes, thumbs up.
 
-```rust
-let a = 10;
-let a = 12;
-```
+18:04 [INSTRUCTOR] Yep. Thank you guys. Thank you for — Okay. So, today's session will be uh
 
-The second `a` shadows the first `a`. It is not the same as mutating the original value; it creates a new binding with the same name.
+18:13 [INSTRUCTOR] simple. There are no complicated terms and jargon here. Straightforward concept
 
-Data Types
+18:19 [INSTRUCTOR] in every — I mean mostly the common terms.
 
-Data types describe the nature of data. Different values have different types, such as integers, floats, booleans, characters, and strings.
+18:24 [INSTRUCTOR] So, yeah, let's begin. So, this is our agenda. This is what
 
-Data types matter because they affect memory usage, safety, and correctness. For example, using a larger integer type than needed can waste memory.
+18:29 [INSTRUCTOR] we're going to cover in this session. Try to understand.
 
-Common Rust data types discussed:
-- `i32`, `i64`: signed integers
-- floating-point types: decimal values
-- `bool`: true or false
-- `char`: character values
-- strings: text values
+18:36 [INSTRUCTOR] Let me know if uh my voice is low or high. If you are good, I will start the
 
-Functions
+18:40 [INSTRUCTOR] session — like thumbs up if you guys can hear me properly. Yeah,
 
-Functions are reusable blocks of code. They save time because you do not have to repeat the same logic in multiple places.
+18:46 [INSTRUCTOR] thank you. Thank you. Thank you everyone. So yeah, so the first thing is
 
-Example:
+18:51 [INSTRUCTOR] first — variables. So basically what are the variables,
 
-```rust
-fn greet() {
-    println!("Hey");
-}
-```
+18:56 [INSTRUCTOR] right? So the variables are — but think of it uh — I hope most of the people — the
 
-Calling `greet()` runs the code inside the function.
+19:01 [INSTRUCTOR] session is the combination of uh the beginners and the advanced. For advanced
 
-Function Parameters
+19:06 [INSTRUCTOR] folk it might be bit uh low and dull — might try to cooperate with them. Okay so
 
-Parameters allow functions to receive values dynamically.
+19:13 [INSTRUCTOR] yeah back to the session — variables right. Think of variables like a containers.
 
-```rust
-fn greet(name: String) {
-    println!("Hello, {}", name);
-}
+19:18 [INSTRUCTOR] Okay the containers to store some value. Or like let's say there is a glass of water.
 
-greet(String::from("Shiva"));
-```
+19:24 [INSTRUCTOR] So in this case the glass is the container. In our term it is a the
 
-In this example:
-- `name` is a parameter.
-- `"Shiva"` is an argument passed into the function.
+19:29 [INSTRUCTOR] container variable. So what I'm saying is the glass is a variable and the water in
 
-Function Return Values
+19:35 [INSTRUCTOR] the glass is the value. As simple as that. Are we good here? So a variable is a
 
-Functions can return values. The return type is written after `->`.
+19:41 [INSTRUCTOR] simple place where we store the data. Does that make sense?
 
-```rust
-fn add(a: i32, b: i32) -> i32 {
-    a + b
-}
+19:48 [INSTRUCTOR] Thumbs up if you guys are good. Yeah thank you guys.
 
-fn main() {
-    let result = add(2, 3);
-    println!("{}", result);
-}
-```
+19:53 [INSTRUCTOR] So uh I'm audible now. I see some folks are saying the audio is
 
-The `-> i32` means the function returns a 32-bit integer.
+20:00 [INSTRUCTOR] bit low. Yeah.
 
-Control Flow
+20:07 [INSTRUCTOR] Yeah. Okay. Then let's jump into some video and yeah I hope your Rust setup is
 
-Control flow decides which code runs and when.
+20:14 [INSTRUCTOR] ready. If not you guys can use Replit and
 
-`if` statements run a block only when a condition is true:
+20:20 [INSTRUCTOR] yeah so the first thing is first — we set that variable right. So let's declare
 
-```rust
-let age = 18;
+20:25 [INSTRUCTOR] the variable. First of all uh the let is a keyword
 
-if age >= 18 {
-    println!("adult");
-}
-```
+20:29 [INSTRUCTOR] to — you know — let's uh say the name or a value of a. I would like to take uh
 
-`if else` handles both true and false cases:
+20:40 [INSTRUCTOR] a as a variable and it consists of an i32
 
-```rust
-if age >= 18 {
-    println!("adult");
-} else {
-    println!("minor");
-}
-```
+20:46 [INSTRUCTOR] weight. So let me break down every
 
-`else if` is used when there are multiple conditions, such as assigning grades based on scores.
+20:50 [INSTRUCTOR] term in this so that you guys can understand better.
 
-Loops
+20:58 [INSTRUCTOR] So this one right. So in this uh let — let is a keyword and here our a is a
 
-Loops repeat blocks of code.
+21:04 [INSTRUCTOR] variable and i32 indicates uh you know signed and unsigned. I means the value
 
-For loops are useful when iterating through a range:
+21:10 [INSTRUCTOR] can be — and yes uh — can you see my
 
-```rust
-for i in 1..=5 {
-    println!("{}", i);
-}
-```
+21:19 [INSTRUCTOR] Rust IDE? We can't see. Okay. Okay. Just give me a
 
-Question: What is the difference between `1..5` and `1..=5`?
+21:25 [INSTRUCTOR] moment. Sorry, guys. Just give me a moment.
 
-Answer: `1..5` stops before 5. `1..=5` includes 5.
+22:06 [INSTRUCTOR] Oh, quick quick check. Can you guys see my Rust IDE — like the environment over here?
 
-While loops repeat while a condition remains true:
+22:13 [INSTRUCTOR] Are we good now? Yeah. So, what I'm saying is uh we are uh we are in a stage
 
-```rust
-let mut count = 1;
+22:20 [INSTRUCTOR] of declaring a variable. The let is a keyword that is used to declare a variable.
 
-while count <= 5 {
-    println!("{}", count);
-    count += 1;
-}
-```
+22:25 [INSTRUCTOR] In this the variable is a and this i32 is a signed
 
-The parts of a while loop are:
-- initialization: starting value
-- condition: what must remain true
-- update: how the value changes each iteration
+22:32 [INSTRUCTOR] integer. So signed integer basically — we can use both negative and positive
 
-The `loop` keyword creates an infinite loop unless it is stopped with `break`.
+22:38 [INSTRUCTOR] values for that. If it is unsigned we only go with the positive. So this is a
 
-```rust
-let mut count = 1;
+22:43 [INSTRUCTOR] simple basic declaring of variable. I hope you guys can see. Are we good?
 
-loop {
-    println!("{}", count);
+22:58 [INSTRUCTOR] But if you confirm me if you can see my uh VS Code — some other — just
 
-    if count == 5 {
-        break;
-    }
+23:05 [STUDENT] yes we can see your screen it's visible.
 
-    count += 1;
-}
-```
+23:10 [INSTRUCTOR] Okay. So we are right. So the next is next. So
 
-Question: Why would I use an infinite loop in real life?
+23:17 [INSTRUCTOR] variables are — variables are immutable — I mean mutable
 
-Answer: It can be used when a program needs to keep running until a specific event happens, but in most beginner examples you will work mainly with `for` and `while` loops.
+23:24 [INSTRUCTOR] by default. Wait — actually they are immutable by default. Okay. We can't modify the variables. So what exactly we need to do
 
-Homework / Practice
+23:30 [INSTRUCTOR] uh to make it mutable. Right. All we need to do is a simple thing — we need to
 
-Practice loop patterns. Try nested `for` loops and print star or diamond patterns to build logic skills.
+23:36 [INSTRUCTOR] adjust one keyword — that is — yeah
+
+23:43 [INSTRUCTOR] just like const something. Yeah. So it is something similar to the const but there
+
+23:49 [INSTRUCTOR] is a key difference. We're going to discuss that — the difference between let
+
+23:52 [INSTRUCTOR] and const as well. Okay. So all we need to do is we need to add mut over here.
+
+23:59 [INSTRUCTOR] That's it. Now we can
+
+24:04 [INSTRUCTOR] change that. So this uh thing acts as the changeable. Now you can change the
+
+24:09 [INSTRUCTOR] value of a as well. Can be done or run. I hope you guys set
+
+24:25 [INSTRUCTOR] up your setup. Can you can you see the
+
+24:51 [INSTRUCTOR] song? Is it not a mut? We need to put
+
+25:03 [INSTRUCTOR] mut — where we have mutable actually. Yeah, it is
+
+25:10 [INSTRUCTOR] never written. Yeah.
+
+25:18 [INSTRUCTOR] Okay. So, one more check. Uh we uh am I
+
+25:22 [INSTRUCTOR] audible clear? A lot of folks are complaining that can't hear the audio.
+
+25:25 [INSTRUCTOR] Can you guys hear me? Your voice is breaking.
+
+25:29 [UNKNOWN] I thought it should be put even clearing this.
+
+25:34 [INSTRUCTOR] Yep. Aria, are we good to you? Like uh most of
+
+25:42 [INSTRUCTOR] people are complaining that I can't hear your voice.
+
+25:46 [MODERATOR] Your your voice is — it's it's like it breaks. So it's like maybe you're far
+
+25:51 [MODERATOR] away from from your device or you can try changing the input —
+
+25:58 [INSTRUCTOR] Yes, same. Yeah, what you're saying is right. Uh so by default these are
+
+26:02 [INSTRUCTOR] immutable. The variables are immutable. We need to add a keyword mut to make it
+
+26:07 [INSTRUCTOR] as you know a mutable thing. So that's the variable and mutable concept in our
+
+26:14 [INSTRUCTOR] uh Rust. So yeah, so we are good with this uh variables
+
+26:28 [INSTRUCTOR] and mutables right — any — variables are by default immutable which means this manually.
+
+26:34 [UNKNOWN] Yeah, correct.
+
+26:42 [INSTRUCTOR] Okay, thumbs up if we can continue. If not, please drop any questions. Happy to
+
+26:48 [INSTRUCTOR] answer them. So, we are good with the variables and mutables, right?
+
+26:53 [INSTRUCTOR] And Ravi. Yeah. Okay guys, uh let's think uh someone
+
+26:59 [INSTRUCTOR] asked uh we can we use the const, right? Yeah, we can definitely use the const.
+
+27:04 [INSTRUCTOR] Does we have to always specify? No. Uh it is not mandatory just to you know uh
+
+27:10 [INSTRUCTOR] it is — or internally it will uh consider as an some integer. It's better to put
+
+27:14 [INSTRUCTOR] uh for just uh memory efficiency — that you can — for low values you can come up
+
+27:19 [INSTRUCTOR] with something like i32 or 64. Yeah it's not mandatory. It's yeah
+
+27:26 [INSTRUCTOR] but the purpose of the Rust type safety right. So it's fine. Yeah.
+
+27:32 [INSTRUCTOR] So yeah, now we are jumping into const. The const uh — so the const is something like
+
+27:38 [INSTRUCTOR] you can't change that. Once you once you fix that — and that value is uh assigned
+
+27:43 [INSTRUCTOR] to that variable — and how — yeah I will — let's do one thing guys. Uh
+
+27:52 [INSTRUCTOR] after three or four slides I will give you two or three minutes that will help
+
+27:56 [INSTRUCTOR] us to you know Q&A so doesn't interrupt the session — as well then we can discuss
+
+28:01 [INSTRUCTOR] the doubts. Hope that will be better. Yes. If you will — yeah. So yeah where we are —
+
+28:07 [INSTRUCTOR] yeah declaring const right. So the const is similar to the let. Yeah the const is
+
+28:13 [INSTRUCTOR] something to let uh the difference is you can change uh let keyword but you
+
+28:19 [INSTRUCTOR] can't change the value that is by const. Okay, as simple as that.
+
+28:26 [INSTRUCTOR] Uh someone who asked what's — okay so how we declare uh — again I will
+
+28:38 [INSTRUCTOR] share that — Ravi do you have a question I saw your
+
+28:45 [INSTRUCTOR] hand was up —
+
+28:50 [STUDENT] So yeah. So yeah here you can see right this is
+
+28:55 [STUDENT] what it's likely to be near. Yeah sure. Yeah.
+
+29:01 [INSTRUCTOR] So here I hope the Rust IDE is visible. Yes. So here we can declare something as
+
+29:09 [INSTRUCTOR] const and say value or name
+
+29:17 [INSTRUCTOR] value. So let me put some value as some
+
+29:22 [INSTRUCTOR] 10 for now and we need to assign that type as well — int 32 bit. Yeah i32.
+
+29:32 [INSTRUCTOR] Yeah. So here the question is simple. So should we add — I mean should we always
+
+29:38 [INSTRUCTOR] use caps for const? So that's if that's a question here.
+
+29:47 [INSTRUCTOR] It's not mandated. It's not important to use the caps — just to you know for the developer
+
+29:52 [INSTRUCTOR] friendly. Yeah, correct. Yeah, it's not mandatory to use that caps — just
+
+29:58 [INSTRUCTOR] readable. It's just code readable. So that makes developer life easy. Nothing
+
+30:03 [INSTRUCTOR] specific. Yes. Yes. Constants are always immutable.
+
+30:08 [INSTRUCTOR] You can't change them because once you fix them, that's it.
+
+30:13 [INSTRUCTOR] So the key points are simple. The caps — should the const variable be declared with
+
+30:18 [INSTRUCTOR] caps — no — why — just it is developer friendly to understand readable — the code
+
+30:25 [INSTRUCTOR] came up with that. And the uh point number two is it mutable — no — is not
+
+30:30 [INSTRUCTOR] mutable — it's immutable — it's a global thing. I hope uh we got the
+
+30:36 [INSTRUCTOR] difference between the let and the const. So here for let it is mutable and const
+
+30:42 [INSTRUCTOR] is immutable. And let is used you know uh within a scope where
+
+30:50 [INSTRUCTOR] this — okay sure I will go back to the slides.
+
+31:10 [INSTRUCTOR] Upper case — yes — as I said right the upper case is just a developer friendly to
+
+31:16 [INSTRUCTOR] understand — makes our life easier. Nothing
+
+31:20 [INSTRUCTOR] much in uh — just a developer friendly thing.
+
+31:26 [INSTRUCTOR] Nothing much — you can use without upper case as well. Early braces — yes — Samsung —
+
+31:31 [INSTRUCTOR] yes — that's curly braces — use please folders basically. We will remove that.
+
+31:37 [INSTRUCTOR] Can you guys see my presentation? Stop sharing your screen. We can't see
+
+31:54 [INSTRUCTOR] it.
+
+31:58 [INSTRUCTOR] Is it? I hope it is.
+
+32:05 [STUDENT] Yes, we can see it.
+
+32:12 [INSTRUCTOR] Yeah. We are done with our first big simple step — that is variables and
+
+32:19 [INSTRUCTOR] constants. Right? I hope these things are basic but I hope you guys understand. As
+
+32:25 [INSTRUCTOR] you guys said — constant need not to be in upper case — it can be —
+
+32:34 [UNKNOWN] Okay guys please — come — thank you.
+
+32:45 [INSTRUCTOR] So here are the key things we discussed right. The keywords are simple — let and const —
+
+32:49 [INSTRUCTOR] where then you can change them — const specific —
+
+32:53 [INSTRUCTOR] those options. Yeah. One more thing — the point to add is you know type is
+
+32:58 [INSTRUCTOR] mandatory for const — you need to put the type for that.
+
+33:06 [INSTRUCTOR] Yeah. Next — we are slowly diving into the Rust related concept.
+
+33:11 [INSTRUCTOR] Does this name remind you something — like you guys are familiar with shadowing or
+
+33:19 [INSTRUCTOR] Does this meme trigger your brain? Anyone? Can anyone —
+
+33:25 [INSTRUCTOR] What does it mean? Like — who is — David describe chat?
+
+33:39 [INSTRUCTOR] Okay. So yeah, shadowing is something you know —
+
+33:51 [INSTRUCTOR] what happens. Uh let's say let's go to this.
+
+34:18 [INSTRUCTOR] So yeah shadowing right — what is uh shadowing — simple —
+
+34:24 [INSTRUCTOR] complicated — so initially
+
+34:30 [INSTRUCTOR] a is some — initially this. And
+
+34:46 [INSTRUCTOR] yep. So what happens initially? A is standard. So then
+
+35:17 [INSTRUCTOR] place here. Yeah.
+
+35:28 [INSTRUCTOR] So here initially a value is 10 and then we uh assign 12 to the a. What happens
+
+35:34 [INSTRUCTOR] here is — so far —
+
+36:01 [INSTRUCTOR] Yeah. So initially the value is a uh value is 10 to the a and then it was
+
+36:07 [INSTRUCTOR] overridden by our two. So whatever the previous value — that value will be hidden
+
+36:11 [INSTRUCTOR] by the new value. So in the same case as what I'm trying to make you understand
+
+36:15 [INSTRUCTOR] in this name is — no — the new value overrides the old value. So I hope you
+
+36:21 [INSTRUCTOR] guys uh — shadowing is simple. The old value will be overridden by the new
+
+36:26 [INSTRUCTOR] one. As simple as that. This is it.
+
+36:49 [INSTRUCTOR] It has understood the concept of just replacing the old value —
+
+36:57 [INSTRUCTOR] entirely new container. It's not an existing one. We are even giving —
+
+37:10 [INSTRUCTOR] the next thing. So here are the keywords. Can you guys
+
+37:14 [INSTRUCTOR] see the PPT as well? Let's just say I should just —
+
+37:21 [UNKNOWN] Yes. Yes. Yes. Yes.
+
+37:36 [INSTRUCTOR] Yeah. That's shadowing. So shadowing means creating a new variable with the same name. The
+
+37:41 [INSTRUCTOR] name will be same. The thing is it hides the old one.
+
+37:52 [INSTRUCTOR] So yeah basic things — now slowly getting into the
+
+37:59 [INSTRUCTOR] data types. What are data types? Everyone familiar
+
+38:04 [INSTRUCTOR] with the — understand what are the data types. So
+
+38:10 [INSTRUCTOR] let's let's assume analogy — okay — come up with some real time example. Let's say
+
+38:14 [INSTRUCTOR] there is a mango juice container and there is some uh water or glass of water. So
+
+38:21 [INSTRUCTOR] what happens here. So the container of mango juice is some you know juice container
+
+38:27 [INSTRUCTOR] and the container of uh you know water is a glass — different nature right. Every
+
+38:33 [INSTRUCTOR] data has its own nature. In the same case every data — every
+
+38:40 [INSTRUCTOR] thing has it — like mango has its own nature, water has its own nature. The
+
+38:45 [INSTRUCTOR] same way in our case the data also has different nature. We just put it as data
+
+38:50 [INSTRUCTOR] type. Every data has its own type. Does it really matter — all the data
+
+38:58 [INSTRUCTOR] types? Yes. Why? No. Uh without data — let's say we
+
+39:05 [INSTRUCTOR] assigned a value of uh — let's say we given the variable as uh i64 — i64 which is uh
+
+39:11 [INSTRUCTOR] way more for simple uh data like 10. So we are wasting the memory right. So is it
+
+39:17 [INSTRUCTOR] that is mandatory — we need to know the data space that
+
+39:23 [INSTRUCTOR] occupies. Exactly for 10 value we can't assign like heavy right uh i64 —
+
+39:29 [INSTRUCTOR] something like that — we need to come up with something low like i32.
+
+39:33 [INSTRUCTOR] So yeah for efficiency and safety — that's what matters.
+
+39:39 [INSTRUCTOR] Before compiling itself it shows errors — that's the main
+
+39:44 [INSTRUCTOR] pain point for developers — you know the point is while running code errors — stuff while
+
+39:50 [INSTRUCTOR] running — to get it before itself is very easy to debug right.
+
+39:58 [INSTRUCTOR] So what type of data types do we have right?
+
+40:03 [INSTRUCTOR] So as I mentioned right — i32 — the I in the sense integers — 32 some size — that's it
+
+40:09 [INSTRUCTOR] nothing fancy. And say i64 — there are a lot — i32, i64. So for this I is an integer. So
+
+40:18 [INSTRUCTOR] next type is f64 is for float values — like decimal things — you can see that. The
+
+40:24 [INSTRUCTOR] boolean — boolean is simple thing — boolean that deals with either true or false
+
+40:32 [INSTRUCTOR] right. So the boolean value deals with the true or false — mostly we can see
+
+40:37 [INSTRUCTOR] these booleans in conditions from operators.
+
+40:44 [STUDENT] Um hey Shiv — I'm sorry to interrupt you. But I can't hear — maybe most of us can't
+
+40:50 [STUDENT] hear 80% of what what you're saying.
+
+40:53 [INSTRUCTOR] Uh is it guys? I'm sorry. I just confirm.
+
+40:59 [STUDENT] Um it's more clearer but so we'll see. Yeah.
+
+41:03 [INSTRUCTOR] So just raise hand if you can. Uh yeah.
+
+41:08 [INSTRUCTOR] Thank you for letting me know. Yeah. You guys can hear me right now? Yeah. Am I
+
+41:13 [INSTRUCTOR] audible?
+
+41:14 [STUDENT] Yeah, I can. I can hear you. Yeah.
+
+41:17 [STUDENT] Hey, I think you're now audible. I think you should just stay in that position.
+
+41:21 [STUDENT] You're now more audible.
+
+41:24 [INSTRUCTOR] Okay. Thank you guys. Thank you for correcting. Okay. Yeah. Get back to
+
+41:30 [INSTRUCTOR] that.
+
+41:32 [INSTRUCTOR] So yeah. So
+
+41:38 [INSTRUCTOR] so as we discussed right there are more data types. The basic essential that we
+
+41:43 [INSTRUCTOR] are dealing with — the essential data types — those are integers and you know
+
+41:47 [INSTRUCTOR] float — boolean and char and strings. So that's it. I think you know it's pretty
+
+41:54 [INSTRUCTOR] straightforward right? Knowing the data types — there are —
+
+41:59 [INSTRUCTOR] I hope you guys — beginners — understood what is the data type. So the nature of
+
+42:04 [INSTRUCTOR] a variable — to keep it simple.
+
+42:12 [INSTRUCTOR] So guys can see the PPT or Rust IDE — what you guys can currently — is it VS Code or just
+
+42:18 [INSTRUCTOR] a PPT — you guys — there is a issue between switching them. So just want to
+
+42:23 [INSTRUCTOR] confirm — are you guys watching PPT or VS Code guys.
+
+42:33 [INSTRUCTOR] Hello. Sorry.
+
+42:49 [INSTRUCTOR] Okay, it's fine. Okay. Yeah. Are we good with the data types, sir? Guys, quick
+
+42:57 [INSTRUCTOR] check.
+
+42:59 [STUDENT] Yes, it's true. That's — we can move on.
+
+43:02 [INSTRUCTOR] Yeah. What else? The next thing is next. The
+
+43:06 [INSTRUCTOR] functions. So, you know the functions are very good actually because uh why —
+
+43:11 [INSTRUCTOR] saves a lot of developer time. Why? So, we can't always write the same basic
+
+43:18 [INSTRUCTOR] code to execute every time, right? So, what does this function do? So, let's
+
+43:23 [INSTRUCTOR] put it in real time example. Let's say so instead of preparing a coffee or a
+
+43:28 [INSTRUCTOR] tea to guest every time — like you just — you need to go to the stove and you need
+
+43:33 [INSTRUCTOR] to on them and you know to put on some milk — you know — lot of headache process
+
+43:37 [INSTRUCTOR] right. So let's put in this way — instead of doing that — what if you come up
+
+43:42 [INSTRUCTOR] with some coffee machine right? What you will do — all you do is just uh few clicks —
+
+43:47 [INSTRUCTOR] like whatever the whatever the coffee type you need you just click that and it
+
+43:52 [INSTRUCTOR] will give you some you know uh beverage on that right. The same way let's
+
+43:56 [INSTRUCTOR] consider this functions as a coffee machine. So all it does is we'll take
+
+44:00 [INSTRUCTOR] some inputs and throw some result. As simple as that. Nothing too fancy. So
+
+44:06 [INSTRUCTOR] function is a block of code that is uh mostly a reusable code. Uh it helps us to
+
+44:12 [INSTRUCTOR] you know avoid the uh time spending on the uh the same code and it is easy to
+
+44:20 [INSTRUCTOR] debug. So are we good with this uh definition — what does this function do
+
+44:25 [INSTRUCTOR] primarily? I hope.
+
+44:38 [UNKNOWN] Yeah. Thank you guys.
+
+44:48 [INSTRUCTOR] Yeah. So yeah, over here. So in function side
+
+44:55 [INSTRUCTOR] pattern is important. So instead of uh instead of writing uh
+
+45:28 [INSTRUCTOR] multiple times print statements, what we did is we just put the greet — a block in
+
+45:34 [INSTRUCTOR] function — greet function. Then all we do is just call the function. As simple as
+
+45:39 [INSTRUCTOR] that. All right. So instead of writing multiple statements multiple times, all
+
+45:44 [INSTRUCTOR] we do is we put that hey in the greet function block. And now we will call
+
+45:48 [INSTRUCTOR] that. So it's basic right.
+
+45:54 [INSTRUCTOR] See? Hey. Yeah.
+
+46:02 [INSTRUCTOR] So now — yeah. So those are the functions. Uh yeah.
+
+46:12 [INSTRUCTOR] Function is something. It's just a block of code that
+
+46:16 [INSTRUCTOR] repeats multiple times. So yeah, this is the basic function call
+
+46:20 [INSTRUCTOR] that we saw and let's uh you know just go a bit more. What are parameters in
+
+46:26 [INSTRUCTOR] functions, right? What are parameters?
+
+46:39 [INSTRUCTOR] So if we pass this — let's say let me pass this — I will declare this param over here
+
+46:56 [INSTRUCTOR] and Shiva is a string type. So we will enable
+
+47:01 [INSTRUCTOR] that type as well. We come up with some
+
+47:10 [INSTRUCTOR] placeholder placeholder over here.
+
+47:15 [INSTRUCTOR] What else — I mean you guys can see this?
+
+47:26 [INSTRUCTOR] You see the Rust IDE guys? Quick check. Hello.
+
+47:39 [INSTRUCTOR] No. So yeah, this is what I'm talking about.
+
+47:52 [INSTRUCTOR] I hope now right you guys can see. So this is what I am explaining like. So
+
+47:57 [INSTRUCTOR] the function with parameters — here the name — name here right — the name
+
+48:02 [INSTRUCTOR] thing is called a parameter. So when you want to pass some options
+
+48:07 [INSTRUCTOR] dynamically — what you do is you just add a parameter. And yeah in this case Shiva
+
+48:14 [INSTRUCTOR] is a you know argument. The argument is passed to the parameter and that via a
+
+48:19 [INSTRUCTOR] parameter the function block can access the value. As simple as that. Pretty
+
+48:24 [INSTRUCTOR] straightforward right? Yeah. So what else?
+
+48:33 [INSTRUCTOR] Yeah. The next is — the function with — we are done with functions with parameters.
+
+48:37 [INSTRUCTOR] Now we will move to functions with return values. So
+
+48:51 [INSTRUCTOR] so we are done with the basic function. We are done with our you know
+
+48:57 [INSTRUCTOR] parameters. Now we are dealing with the functions with return types.
+
+49:07 [INSTRUCTOR] So let me share screen of PPT again. Yes sir. It's like TypeScript. Yeah we
+
+49:16 [INSTRUCTOR] are using the TypeScript interfaces. I hope you guys can you know marinate this
+
+49:20 [INSTRUCTOR] all stuff. Who ever gone through the TypeScript interfaces? No enums jargon.
+
+49:25 [INSTRUCTOR] Yeah, it will be there — something have to manual specific.
+
+49:38 [INSTRUCTOR] Okay, sir. Yeah,
+
+49:44 [INSTRUCTOR] it's an it's a keyword to indicate that the value is an in string actually.
+
+49:49 [INSTRUCTOR] Yeah, that's what that indicates. Yeah.
+
+49:55 [INSTRUCTOR] So, nice. Yeah, we are here with our return type.
+
+50:02 [INSTRUCTOR] Okay, we are good. So, I got any any doubts guys? Just just let's take a
+
+50:08 [INSTRUCTOR] quick check. So far, I understand it's been a 5 to 10 minutes. Uh I just want
+
+50:12 [INSTRUCTOR] to make sure that we are on same page. Guys, if you are good, thumbs up.
+
+50:23 [STUDENT] Yes, bro. We can move on.
+
+50:26 [INSTRUCTOR] Thank you. Thank you for confirming.
+
+50:28 [STUDENT] Yeah. Yes, sir. It's a pointer. Yes.
+
+50:40 [INSTRUCTOR] So here now we are going with the function with return type value.
+
+50:50 [INSTRUCTOR] Trying to understand that screen also is this thing.
+
+51:07 [INSTRUCTOR] I can't see my video, guys. Just — give me a moment.
+
+51:25 [INSTRUCTOR] Yeah, now I can. So we are done with our
+
+51:31 [INSTRUCTOR] functions basic terminology and now we are in you know return type in this. So
+
+51:37 [INSTRUCTOR] in this — the main — main is an entry function right? Computer can
+
+51:40 [INSTRUCTOR] automatically handle the — yes sir. So the main — the main function here is an entry
+
+51:45 [INSTRUCTOR] function. Uh I need to mention the way before. Yeah. So here we are assigning
+
+51:49 [INSTRUCTOR] the result — our function — to a result variable. So we
+
+51:55 [INSTRUCTOR] are passing two arguments here. One is two another is three. So here is uh the
+
+52:01 [INSTRUCTOR] here — these are the parameters and these are the specific data type and assign
+
+52:06 [INSTRUCTOR] bit to that parameter. So what is this? This is the new thing right? Screen is
+
+52:12 [INSTRUCTOR] not showing. Guys, can you see the screen — I
+
+52:21 [INSTRUCTOR] sharing the screen actually? No, no, no. Okay.
+
+52:28 [INSTRUCTOR] Sorry. Okay, guys.
+
+52:42 [INSTRUCTOR] I hope you guys can see the screen.
+
+52:53 [UNKNOWN] Nope.
+
+52:59 [INSTRUCTOR] Oh my god. Yeah. Yeah, it is showing. Thank you.
+
+53:03 [INSTRUCTOR] Thank you for confirming. Yeah. So what we are discussing is the functions with
+
+53:07 [INSTRUCTOR] return. So here — so the add is a function block. So we are passing the two
+
+53:10 [INSTRUCTOR] arguments here. The arguments in this case is number two which is assigned to
+
+53:15 [INSTRUCTOR] a and three which is assigned to b. Okay. So
+
+53:21 [INSTRUCTOR] this will assign the parameters of a here. Right? So the thing is the new — the
+
+53:27 [INSTRUCTOR] new uh word that we can see is this arrow right — this arrow — this arrow and
+
+53:32 [INSTRUCTOR] this I32 — what does this really mean? So this section means that whatever the
+
+53:40 [INSTRUCTOR] value returns it should be in I32 form. It is — it it says that the value that is
+
+53:46 [INSTRUCTOR] returning from the function is integer 32 bit. That's what it indicates,
+
+53:54 [INSTRUCTOR] right? The TypeScript uh TypeScript folks — I guess you guys understood this.
+
+53:58 [UNKNOWN] Yeah. Great. Great guys. Great. Great.
+
+54:07 [INSTRUCTOR] Good. Yeah. So, yeah. So those are the functions —
+
+54:18 [INSTRUCTOR] functions — to keep simple — it's a block of code that all it does is uh you know it
+
+54:22 [INSTRUCTOR] takes some inputs and does some processing over there and yeah we'll throw some
+
+54:28 [INSTRUCTOR] value. As simple as that. But in return type we will uh for return
+
+54:34 [INSTRUCTOR] we will indicate uh some type for return as well. Can be —
+
+54:40 [INSTRUCTOR] that's it. So we are good with functions — are we guys? Let's go with uh control
+
+54:46 [INSTRUCTOR] flow. If you are good with — thank you man. Thank you. Yeah. Thank
+
+54:51 [INSTRUCTOR] you for confirming. Yeah. So control flow. So why control flow?
+
+54:57 [INSTRUCTOR] So the program is — just to you know —
+
+55:01 [INSTRUCTOR] something like a traffic — uh somehow I feel the control flow plays a crucial role
+
+55:07 [INSTRUCTOR] in managing the programming statements right. So what to execute — what not to
+
+55:11 [INSTRUCTOR] execute — what's the priority — that just decides the flow of a you know program.
+
+55:16 [INSTRUCTOR] Nothing much — it should or not. As simple — just keep that — whether the statement
+
+55:21 [INSTRUCTOR] should indicate — should uh print or the logic should execute or —
+
+55:27 [INSTRUCTOR] That's it. Nothing nothing much. So there are multiple — else is not used —
+
+55:34 [INSTRUCTOR] else is not used. What does it mean?
+
+55:39 [INSTRUCTOR] Else is not used. Okay. So if statement first — first we start
+
+55:44 [INSTRUCTOR] the basic thing. If — it's just an if — if is like condition basic — you know if do
+
+55:50 [INSTRUCTOR] you have the ticket you can go to the mall. You are above 18 — you are. It's
+
+55:55 [INSTRUCTOR] pretty straightforward. Just to confirm that uh
+
+56:04 [INSTRUCTOR] the age —
+
+56:10 [INSTRUCTOR] age — something 18.
+
+56:16 [INSTRUCTOR] if age ==
+
+56:22 [INSTRUCTOR] to 18 print —
+
+56:32 [INSTRUCTOR] len — right. If we need to decide whether this
+
+56:41 [INSTRUCTOR] guy is an adult or not — all we did is simple — why I compared initially with you
+
+56:46 [INSTRUCTOR] know Python — the combination of uh then —
+
+56:53 [INSTRUCTOR] combination of JavaScript and Python. So,
+
+56:58 [INSTRUCTOR] so here this this syntax — something the condition right — this is how we — exactly
+
+57:03 [INSTRUCTOR] somehow somehow it is similar in Python as well right. So in JavaScript we add
+
+57:09 [INSTRUCTOR] some braces if I'm not wrong — correct me if I'm wrong. Yeah this is something like
+
+57:13 [INSTRUCTOR] this in JS — yeah — it's a simple print — yeah. If in
+
+57:18 [INSTRUCTOR] this case we are saying that if the guy is above 18 or 18 consider him as an
+
+57:23 [INSTRUCTOR] adult. That's it. A basic — switch the screen. Sorry.
+
+57:41 [INSTRUCTOR] Yeah, this is what I'm saying. So if a guy is above 18, he's an adult.
+
+57:47 [INSTRUCTOR] So that's it. Simple straightforward statement. What is if? That is — you're
+
+57:51 [INSTRUCTOR] eligible. If not — what happens if the guy is not —
+
+57:56 [INSTRUCTOR] just uh we all — we need to ask is if not it will consider as else. Let's go with
+
+58:02 [INSTRUCTOR] this statement — small statement — say uh let's go with
+
+58:14 [INSTRUCTOR] same — yeah — that's a five. So the control states if
+
+58:20 [INSTRUCTOR] blocks or something. If the condition satisfies right — that will
+
+58:24 [INSTRUCTOR] execute the particular block. In this case if a guy is 18 he will you know the
+
+58:28 [INSTRUCTOR] print adult block will be executed — else it will throw to — you know — by
+
+58:32 [INSTRUCTOR] default it goes to the minor. That's it nothing.
+
+58:42 [INSTRUCTOR] Okay. So
+
+58:49 [INSTRUCTOR] is there any questions? Please run — tell us you to use the features of JavaScript
+
+58:53 [INSTRUCTOR] syntax. Yeah. Yes. Uh that's what I feel. Correct me if I'm wrong. I see
+
+59:03 [INSTRUCTOR] the screen just —
+
+59:07 [INSTRUCTOR] I know my screen sharing is boring you guys but some patience.
+
+59:15 [INSTRUCTOR] Yeah. So that's it guys. Yeah. Uh those are the control uh — something simple —
+
+59:19 [INSTRUCTOR] pretty straightforward if else statements right. So there is another
+
+59:24 [INSTRUCTOR] statement — that is else if statement. What is that? What is else?
+
+59:31 [INSTRUCTOR] What if we have a multiple conditions to check? Right? The grades — the best
+
+59:37 [INSTRUCTOR] example or scenario to deal with is grades, right? If a guys get above 90,
+
+59:41 [INSTRUCTOR] the A grade. If a guys gets 80 to 90 — B grade. No. If a guy just barely
+
+59:48 [INSTRUCTOR] passes, right? 36 above is a pass. Else fail. Something like that. I'll see.
+
+59:58 [INSTRUCTOR] Are we good with this guys? I'll say and guys statements. Yes. Can switch to next —
+
+1:00:08 [INSTRUCTOR] finish. Thank you.
+
+1:00:16 [INSTRUCTOR] So yeah, again the loops. So loops right — these are uh you know — to
+
+1:00:28 [INSTRUCTOR] keep it simple — the loop concept is introduced to you know how many times
+
+1:00:33 [INSTRUCTOR] that we need to execute a particular block of code — like execution of a —
+
+1:00:38 [INSTRUCTOR] besides — let's say if you want to execute uh a hello
+
+1:00:44 [INSTRUCTOR] till file — oops — no — did we do anything? That's fine. Okay. So
+
+1:00:51 [INSTRUCTOR] yeah loops. So the first is first — the loop is used to you know repeat multiple
+
+1:00:57 [INSTRUCTOR] times a block of code. That's it. So if we add a condition that will be while — we
+
+1:01:03 [INSTRUCTOR] add a range that will be a for. What if we leave it as a loop? It's infinity —
+
+1:01:11 [INSTRUCTOR] infinite loop. We can't get out of it. If we want to get out of it we need to
+
+1:01:15 [INSTRUCTOR] add a break statement. Yeah, we will go and
+
+1:01:18 [INSTRUCTOR] excuse me — times. Okay. Yeah, we will go slow — we'll take it slow. Okay. Yeah,
+
+1:01:22 [INSTRUCTOR] first we will go with the for loop. Okay. The loop is simple, right? What is
+
+1:01:26 [INSTRUCTOR] loop? Loop — a block of code that repeats. Are we good with this? Loops are
+
+1:01:32 [INSTRUCTOR] something that repeats the code multiple times.
+
+1:01:35 [INSTRUCTOR] Yes. Good. So now for loop, right? So now let's — yeah, thank you guys. Yeah, so
+
+1:01:41 [INSTRUCTOR] now let's go with the for loop. So what does this? So
+
+1:01:45 [STUDENT] yes sir there is a difference between adding the equal and — yeah let me expand
+
+1:01:50 [INSTRUCTOR] that — uh yeah so let's go with uh the for loop first.
+
+1:01:56 [INSTRUCTOR] So the for loop here indicates that the range lies between 1 to uh equal to
+
+1:02:02 [INSTRUCTOR] five. What does it mean? What is the difference between this? Let me show
+
+1:02:06 [INSTRUCTOR] you the Rust IDE — that will be way better. That's nice —
+
+1:02:15 [INSTRUCTOR] again. Yeah. Yeah.
+
+1:02:28 [INSTRUCTOR] Yeah. So there's a guy who says — there is a — we need to uh — what happens if we —
+
+1:02:34 [INSTRUCTOR] this is a basic syntax of for loop. Yeah. Here it is — for is a keyword. I
+
+1:02:38 [INSTRUCTOR] is an iteration of each item. Let's say in this case of item — what are the items?
+
+1:02:42 [INSTRUCTOR] 1 to five. So the value of I changes like one — two — three. So that's it. So
+
+1:02:51 [INSTRUCTOR] in this case what happens is we set a range between 1 to 5
+
+1:03:01 [INSTRUCTOR] which means 1 2 3 4 5. So if we don't make it — I mean initially it is equal to —
+
+1:03:08 [INSTRUCTOR] right — what is the difference uh you know uh putting the equal to and without
+
+1:03:13 [INSTRUCTOR] equal. Simple — without equal to it will stop before the last index — in this case
+
+1:03:18 [INSTRUCTOR] the last index is five right. So it doesn't uh — it writes — just stop
+
+1:03:24 [INSTRUCTOR] way before uh 5. So if you add a equal to right — what happens is it says that
+
+1:03:30 [INSTRUCTOR] hey you can iterate till the end — that includes the last index. So this —
+
+1:03:36 [INSTRUCTOR] we are giving permission — by adding equal to we are giving
+
+1:03:40 [INSTRUCTOR] permission that you can iterate until 5. So
+
+1:03:46 [INSTRUCTOR] let's run this. We added the equal. Let's run. Yeah.
+
+1:03:51 [INSTRUCTOR] See — that's the simple difference between
+
+1:03:55 [INSTRUCTOR] adding you know adding equal to and — with and without equal to. If
+
+1:03:58 [INSTRUCTOR] you add equal to it will iterate till the last index. If you don't add it will
+
+1:04:04 [INSTRUCTOR] stop before you know n minus one — like let's say uh just before.
+
+1:04:10 [STUDENT] Yes sir. So but we here — we didn't start with zero actually — we started with one.
+
+1:04:14 [INSTRUCTOR] So yeah zero doesn't come but in your case yes — it is — you consider zero.
+
+1:04:22 [INSTRUCTOR] So uh — did we understood what does this loop mean?
+
+1:04:29 [STUDENT] Yes sir.
+
+1:04:29 [INSTRUCTOR] Are we good with this for loop? Like the range. You guys understand the
+
+1:04:34 [INSTRUCTOR] code, right? That — what does this for? What does this I and — in — this is the
+
+1:04:40 [INSTRUCTOR] range. Okay.
+
+1:04:45 [INSTRUCTOR] The next thing is next — after the you know while loop. What does this — it is
+
+1:04:50 [INSTRUCTOR] completely conditional based — you know conditional based loop. So it satisfies
+
+1:04:55 [INSTRUCTOR] uh let's say if the condition satisfies — I'm done. I'm not going to repeat uh one
+
+1:05:00 [INSTRUCTOR] more uh block. If you are done, you're done. The condition is satisfied. That's
+
+1:05:03 [INSTRUCTOR] it. Not going to execute one more iteration. That's what the while loop
+
+1:05:08 [INSTRUCTOR] says. So how does it loop?
+
+1:05:19 [INSTRUCTOR] Let's declare some — let me let —
+
+1:05:25 [INSTRUCTOR] some count value equal to one. See it auto — it says hey you can add the
+
+1:05:33 [INSTRUCTOR] type. Want here is the condition. Let's break down
+
+1:05:41 [INSTRUCTOR] the code later uh — it's a — I will explain the signal.
+
+1:05:53 [INSTRUCTOR] Try on this — if you have a Rust IDE you can try hands on — or just go to Replit and open
+
+1:06:01 [INSTRUCTOR] select rust.rs. Yes, that will be simpler. So yeah, here we
+
+1:06:42 [INSTRUCTOR] are in outside the while. Yeah.
+
+1:07:02 [INSTRUCTOR] You correcting me? Yes. Yeah. Now it's okay.
+
+1:07:08 [INSTRUCTOR] So, uh yeah, let's break down the sign here.
+
+1:07:12 [INSTRUCTOR] So here in this right — what happens is — let's uh — can see my PPT —
+
+1:07:23 [INSTRUCTOR] guys can see my — no — we cannot see your — it's so obvious.
+
+1:07:34 [INSTRUCTOR] Yeah let me break down the block that we trying to exit. Right. So here
+
+1:07:39 [INSTRUCTOR] fn is a main entry — you still know that — that is the
+
+1:07:44 [INSTRUCTOR] main function. So within that function — this count — why we added mut
+
+1:07:49 [INSTRUCTOR] count — because it increments every time. So the effect — the block — assume the block in
+
+1:07:54 [INSTRUCTOR] three parts. Okay. The first time — the first is first — count equal to one. In
+
+1:07:59 [INSTRUCTOR] this case the count equal to one means initializing — we initializing some value
+
+1:08:03 [INSTRUCTOR] to that. So this is the first block. So this is this part is called as
+
+1:08:09 [INSTRUCTOR] initialization. So now this is like this is condition. Okay. So
+
+1:08:17 [INSTRUCTOR] it checks the condition satisfies. The third and most important part is
+
+1:08:24 [INSTRUCTOR] updation part. This piece of code right here — this is updation.
+
+1:08:32 [INSTRUCTOR] I hope you understand the difference between the for loop and — so for loop
+
+1:08:36 [INSTRUCTOR] begins with the ranges and this while loop
+
+1:08:40 [INSTRUCTOR] iterates until the condition that's there.
+
+1:08:50 [INSTRUCTOR] The third thing is loop —
+
+1:08:56 [INSTRUCTOR] if you just add — you just adding. So here — this — the running — I think I'm
+
+1:09:28 [INSTRUCTOR] not sure. So
+
+1:09:41 [INSTRUCTOR] can you hear me now? Yeah. What we are discussing — yeah — what I'm saying is we
+
+1:09:44 [INSTRUCTOR] are done with our for loops and while loops. Now we are navigating through
+
+1:09:47 [INSTRUCTOR] the loop keyword actually. What does this — so without any you know restrictions or any
+
+1:09:53 [INSTRUCTOR] conditions — what is happening here is — going on — there is no stop for this —
+
+1:09:58 [INSTRUCTOR] there's no full stop for this loop. So this loop indicates an infinite loop.
+
+1:10:02 [INSTRUCTOR] Continually prints — you can see internal right — it's a continuous thing. So loop is
+
+1:10:07 [INSTRUCTOR] simple uh — if a guy — or if you see this loop
+
+1:10:12 [INSTRUCTOR] without any conditions or for loops. You can say that it's an infinite loop — goes
+
+1:10:18 [INSTRUCTOR] on — iteration goes on multiple iterations keep on going. Okay,
+
+1:10:23 [INSTRUCTOR] you most probably won't see this loop but mostly we deal with for loops and
+
+1:10:26 [INSTRUCTOR] you know while loops. Just it — it creates infinitely — just keep
+
+1:10:31 [INSTRUCTOR] that point — uh the loop — you see the loop — it's just infinite — that's it. Yeah, last but
+
+1:10:37 [INSTRUCTOR] not least. So how can we stop this? How can we break this right? How can we
+
+1:10:42 [INSTRUCTOR] start this?
+
+1:10:46 [INSTRUCTOR] What we can do is just break. So how can we add here?
+
+1:10:54 [INSTRUCTOR] So you guys can see right? Uh just to check — is it PPT or Rust IDE? Sorry.
+
+1:11:04 [INSTRUCTOR] I think you guys saw the Rust IDE. Okay, that's fine. Let me switch to
+
+1:11:16 [INSTRUCTOR] the PPT. So, loop is something that will no um
+
+1:11:22 [INSTRUCTOR] iterate — keeps on iterating. There's no condition. So, it won't stop. As simple
+
+1:11:25 [INSTRUCTOR] as that.
+
+1:11:27 [STUDENT] Why would I even want to use this in real life?
+
+1:11:38 [INSTRUCTOR] Uh iteration blocks keep on iterating — just to say that there's an
+
+1:11:48 [STUDENT] I think you use it against the memory —
+
+1:11:57 [INSTRUCTOR] just to introduce — there is a loop — but we mostly deal with the for loops and while
+
+1:12:02 [INSTRUCTOR] loops. No worries about this loop — you can probably ignore it.
+
+1:12:10 [INSTRUCTOR] If so there is need to be a guy who will
+
+1:12:15 [INSTRUCTOR] stop this uh infinite loop — break. What does this guy do?
+
+1:12:22 [INSTRUCTOR] This guy will stop that iterations. So here in this uh Rust IDE syntax right —
+
+1:12:29 [INSTRUCTOR] initially we declared — yeah let's go one by one — and this is called an
+
+1:12:34 [INSTRUCTOR] initialization statement — we initialize with the value one the count. And within
+
+1:12:40 [INSTRUCTOR] loop it's printing the count value and if — if the count reaches to five
+
+1:12:45 [INSTRUCTOR] right — if the count reaches to five — no matter what — just come out of the loop.
+
+1:12:50 [INSTRUCTOR] That's what this break is — I don't care whatever maybe it can — but all I want to
+
+1:12:54 [INSTRUCTOR] do is immediately break the statement and come out. That's it. So here
+
+1:12:59 [INSTRUCTOR] this count plus one — this again — this is comes under updation. So hope somehow
+
+1:13:05 [INSTRUCTOR] you guys can marinate this all — the break — for loop — while loop —
+
+1:13:11 [INSTRUCTOR] nice uh are we good —
+
+1:13:25 [INSTRUCTOR] any questions. If you guys have questions I'm glad to take the questions.
+
+1:13:31 [INSTRUCTOR] I hope uh you guys — I'll try to put them in the real time examples like functions
+
+1:13:36 [INSTRUCTOR] and I'm happy to take questions. So guys —
+
+1:13:47 [INSTRUCTOR] uh Aria — want to add anything on that. So I hope you guys understand the basic uh
+
+1:13:54 [INSTRUCTOR] you know common concept — nothing heavy — just all you know — what does it mean — the
+
+1:14:00 [INSTRUCTOR] basic variables — data types and control statements
+
+1:14:06 [INSTRUCTOR] and you know to — I I will say never never never never
+
+1:14:11 [INSTRUCTOR] ignore these for loop patterns — try to go with some star patterns and try to
+
+1:14:15 [INSTRUCTOR] play with multiple nested for loops — you know try to create some diamond you know
+
+1:14:19 [INSTRUCTOR] patterns — that will help you build logic — lot of logic building guys.
+
+1:14:26 [INSTRUCTOR] Hey guys uh — here I'm happy to take questions — or friend if required uh you
+
+1:14:30 [INSTRUCTOR] can have to connect up with you guys with —
+
+1:14:37 [INSTRUCTOR] you can take over.
+
+1:14:41 [MODERATOR] Thank you. Thank you so much for for the session. People are asking for
+
+1:14:47 [MODERATOR] the presentation slides.
+
+1:14:54 [MODERATOR] They want the PDF that you're using. Um this one —
+
+1:14:58 [INSTRUCTOR] I'll be sharing this PDF in the Telegram group. We'll be sharing it as
+
+1:15:04 [INSTRUCTOR] well — that will help.
+
+1:15:07 [MODERATOR] Okay. Thank you so much. Uh everyone — I don't — I don't think people have uh
+
+1:15:14 [MODERATOR] questions. Yeah. Thank you so much. Thank you everyone and see you in the
+
+1:15:18 [MODERATOR] next one. Bye guys. Hey guys. Okay. We'll be sharing —
+
+1:15:54 [MODERATOR] again. Thank you guys.
+
+---
+
+[END OF TRANSCRIPT]

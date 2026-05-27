@@ -1,256 +1,1559 @@
-Lesson 4: Rust Collections, Enums, Option, and Result
+Lesson 4 — Collections, Enums and Error Handling
+Instructor: Emmanuel
 
-Topics covered:
-- Pattern matching with `match`
-- Vectors
-- Strings and `&str`
-- HashMap
-- Generics
-- Option
-- Result
-- Recoverable and unrecoverable errors
-- Mini project: ledger/account manager
+---
 
-Pattern Matching
+[0:06]
+[INSTRUCTOR] Okay, I think I think we are right here. Sorry. Is this just one that's been
 
-The lesson began with `match`, using enum variants as conditions.
+[0:10]
+[INSTRUCTOR] given? Don't know why. Sorry.
 
-`match` can be used like a switch statement. It checks a value against multiple possible patterns and runs the matching branch.
+[0:22]
+[INSTRUCTOR] I've been getting here. Sorry. So like that.
 
-Question: Does `match` work like a switch statement? Can it have a default or fallback value?
+[0:32]
+[INSTRUCTOR] So let's just use match to demonstrate this so I don't complicate it. So we can
 
-Answer: Yes. `match` can work like a switch statement, and a fallback can be written with `_`, which covers other possibilities.
+[0:38]
+[INSTRUCTOR] say match match um this color. Then we can now call our distance of our
 
-Example:
+[0:48]
+[INSTRUCTOR] race um of our yeah can say race oh sorry
 
-```rust
-match color {
-    Race::Black => "blackberry",
-    Race::Spanish => "potato",
-    _ => "salad",
-}
-```
+[0:54]
+[INSTRUCTOR] um race um black. So if you are black, you
 
-Vectors
+[1:02]
+[INSTRUCTOR] should um return
 
-Vectors are collection types similar to arrays. They allow multiple values to be stored in a single variable.
+[1:06]
+[INSTRUCTOR] um let's say can you give me can you give me suggestions of food that black
 
-Important rules:
-- A vector stores many values.
-- All values in a vector must have the same type.
-- Vectors can grow in size.
+[1:12]
+[INSTRUCTOR] black people let me just check this comment section.
 
-Creating an empty vector:
+[1:19]
+[INSTRUCTOR] Can you give us suggestions of foods for blackberry?
 
-```rust
-let mut v: Vec<i32> = Vec::new();
-```
+[1:26]
+[INSTRUCTOR] Blackberry. Okay. See? So can see black
 
-The vector must be mutable if values will be added later.
+[1:34]
+[INSTRUCTOR] blackberry. That's that's funny. Let's just change.
 
-Adding values:
+[1:40]
+[INSTRUCTOR] So that means if our if our um function is passed with black,
 
-```rust
-v.push(5);
-v.push(10);
-```
+[1:49]
+[INSTRUCTOR] they will be served with blackberry. All right. So if
 
-Creating a vector with initial values:
+[1:55]
+[INSTRUCTOR] um if it is Spanish sorry if it is Spanish
 
-```rust
-let v = vec![2, 3, 5];
-```
+[2:04]
+[INSTRUCTOR] can um please can you suggest for Spanish too
 
-Vectors and Scope
+[2:10]
+[INSTRUCTOR] I don't know food from Spanish let's just see potato
 
-When a vector goes out of scope, it is dropped and becomes invalid.
+[2:17]
+[INSTRUCTOR] string all right let's move fast and American
 
-Accessing Vector Values
+[2:26]
+[INSTRUCTOR] This is American.
 
-Vector indexes start at zero:
+[2:30]
+[INSTRUCTOR] You can give American salad. Let's say salad.
 
-```rust
-let v = vec![2, 3, 5];
-let value = &v[2];
-```
+[2:38]
+[INSTRUCTOR] All right. So this this is a condition is more of like um value from different
 
-This accesses the value at index `2`, which is `5`.
+[2:45]
+[INSTRUCTOR] um enums. So if you pass a value for Spanish, we are going to get this.
 
-Trying to access an index outside the vector's bounds is invalid.
+[2:52]
+[INSTRUCTOR] All right. Another thing about match is that um if you want to cover other
 
-Using `get` with Option
+[3:00]
+[INSTRUCTOR] variants, we can just use this this parameter which means S. So S S
 
-The safer way to access vector values is with `.get()`, which returns an `Option`.
+[3:11]
+[INSTRUCTOR] should be salad. If it is not black, if it is not Spanish, then it should be
 
-```rust
-match v.get(2) {
-    Some(third) => println!("The third element is {}", third),
-    None => println!("The value does not exist"),
-}
-```
+[3:15]
+[INSTRUCTOR] American, then it should be salad. That's what this means. is other um
 
-This handles both cases:
-- `Some(value)` when the value exists
-- `None` when it does not
+[3:21]
+[INSTRUCTOR] other possibilities. Okay, it means other possibilities.
 
-Strings and `&str`
+[3:27]
+[INSTRUCTOR] So, are we getting it? Okay, fine. All right. So, that's that's
 
-Strings are a collection of bytes. Rust handles strings carefully because of ownership and memory safety.
+[3:40]
+[INSTRUCTOR] it for pattern matching. All right, let's move fast.
 
-Two common string types:
+[3:46]
+[STUDENT] Sorry, can you can you hear me?
 
-```rust
-let s = String::from("Europe");
-let literal = "Europe";
-```
+[3:49]
+[INSTRUCTOR] Yes, I can hear you.
 
-`String` is heap-allocated and can grow or shrink.
+[3:50]
+[STUDENT] Yeah. So, I was asking if um match works just like the switch statement. I mean,
 
-`&str` is a string slice, often referencing string data stored elsewhere, such as in the compiled binary.
+[3:56]
+[STUDENT] you can always have a default uh like more like a fallback value. Yeah.
 
-Mutating a String
+[4:02]
+[INSTRUCTOR] Yes. Yes. Yes. Yes. Yeah. It's possible. Yeah. You can you can get a value from
 
-```rust
-let mut y = String::from("hello");
-y.push_str(" there");
-```
+[4:07]
+[INSTRUCTOR] your match. Yes.
 
-Accessing String Content
+[4:10]
+[STUDENT] Okay. But you can always check um resources from other possibilities. So
 
-Rust does not index strings directly by integer because strings are UTF-8 and characters can have different byte lengths.
+[4:17]
+[STUDENT] let's move on. Okay. So we are going to be considering
 
-You can use ranges carefully:
+[4:25]
+[INSTRUCTOR] what's next? Um vectors. Vectors. Vectors.
 
-```rust
-let s = String::from("hello");
-let slice = &s[0..4];
-```
+[4:32]
+[INSTRUCTOR] All right. So vectors. So vectors are like um
 
-You can iterate over characters:
+[4:39]
+[INSTRUCTOR] um collection um
 
-```rust
-for letter in s.chars() {
-    println!("{}", letter);
-}
-```
+[4:44]
+[INSTRUCTOR] let's think this vectors. All right. So this is a collection type
 
-You can also iterate over bytes:
+[4:51]
+[INSTRUCTOR] just like um arrays. All right. So it allows us to store more
 
-```rust
-for byte in s.bytes() {
-    println!("{}", byte);
-}
-```
+[4:57]
+[INSTRUCTOR] than one value in a single data. So that means we can store many value in
 
-HashMap
+[5:04]
+[INSTRUCTOR] vectors. All right. But it must be the same data type.
 
-A `HashMap` is a collection of key-value pairs, similar to mappings in other languages.
+[5:10]
+[INSTRUCTOR] All right. So like that. So for example, let's create a value. Let's call it V
 
-Example use case:
-- account name as the key
-- account balance as the value
+[5:22]
+[INSTRUCTOR] of vector. This. So the vector comes with this
 
-Importing HashMap:
+[5:26]
+[INSTRUCTOR] keyword Vec. Some of these keywords we have to be familiar with them to know
 
-```rust
-use std::collections::HashMap;
-```
+[5:31]
+[INSTRUCTOR] the kind of types we are we are um dealing with like str like enums like um
 
-Creating an empty mutable HashMap:
+[5:40]
+[INSTRUCTOR] vectors like we are considering now. So these brackets we hold the the name the
 
-```rust
-let mut accounts = HashMap::new();
-```
+[5:46]
+[INSTRUCTOR] kind of the type of the data that we want our vector to hold. So in our case
 
-Inserting values:
+[5:52]
+[INSTRUCTOR] we are we are using we are holding sign in values. All right. So another um um
 
-```rust
-accounts.insert(String::from("Alice"), 12);
-```
+[6:01]
+[INSTRUCTOR] feature of vector is that we can create empty vectors and then add value to it.
 
-Using `entry`
+[6:05]
+[INSTRUCTOR] Consider a um maybe um a cart. Maybe you want to go and shop in um the
 
-The `entry` API checks whether a key exists and can insert a default value if it does not.
+[6:11]
+[INSTRUCTOR] supermarket and then you just carry the cart. The cart is empty. There's nothing
 
-```rust
-accounts.entry(String::from("Alice")).or_insert(10);
-```
+[6:16]
+[INSTRUCTOR] inside. But as you are going along, you see what you like. Then you put um the
 
-Generics
+[6:23]
+[INSTRUCTOR] things you like inside that cart. So that's the way um also vectors looks
 
-The instructor pointed out generic type syntax, such as:
+[6:29]
+[INSTRUCTOR] like. All right. But what we want so we can so to have that new category that
 
-```rust
-Vec<T>
-HashMap<K, V>
-Result<T, E>
-Option<T>
-```
+[6:35]
+[INSTRUCTOR] doesn't have any item we can just say Vec so what this does is that it creates um
 
-Generics allow types to work with many possible inner data types.
+[6:43]
+[INSTRUCTOR] new vector that doesn't have any value inside just like var.
 
-Result and Errors
+[6:49]
+[INSTRUCTOR] All right. So um before we move on, I want you also to
 
-Rust distinguishes between recoverable and unrecoverable errors.
+[6:55]
+[INSTRUCTOR] realize that each time you find you might come across things like this. All
 
-Recoverable errors:
-- expected problems the program can handle
-- example: file not found
-- handled with `Result`
+[7:01]
+[INSTRUCTOR] right? Maybe when you add something like this Vec
 
-Unrecoverable errors:
-- serious bugs or invalid states
-- example: indexing outside a vector's bounds
-- handled with `panic!`
+[7:05]
+[INSTRUCTOR] so I think I've mentioned it before. What this T means is that is a generic
 
-Rust does not use exceptions for this. It uses types such as `Result`.
+[7:12]
+[INSTRUCTOR] which means it can hold any kind of data. All right, this T can hold any
 
-`Result` has two variants:
+[7:18]
+[INSTRUCTOR] kind of data including str including enums just name it. All right, so that's
 
-```rust
-enum Result<T, E> {
-    Ok(T),
-    Err(E),
-}
-```
+[7:26]
+[INSTRUCTOR] right that being said. So let's try to um ask values to
 
-Meaning:
-- `Ok(T)` means the operation succeeded and returned a value.
-- `Err(E)` means the operation failed and returned an error.
+[7:37]
+[INSTRUCTOR] all right now
 
-Example: opening a file returns a `Result`.
+[7:43]
+[INSTRUCTOR] because this data is not can someone tell me some
 
-```rust
-use std::fs::File;
+[7:49]
+[INSTRUCTOR] something is wrong with this definition. We cannot add values to it because it is
 
-let f = File::open("hello.txt");
+[7:56]
+[INSTRUCTOR] not mutable. Right? So because we want to add value to it, we have to add the
 
-let f = match f {
-    Ok(file) => file,
-    Err(error) => panic!("Problem opening the file: {:?}", error),
-};
-```
+[8:01]
+[INSTRUCTOR] new keyword. Right? So let's say let's let v
 
-The instructor also compared this to blockchain transactions: a transaction may fail not because of a code bug, but because a wallet lacks funds. That kind of expected failure can be modeled with `Result`.
+[8:09]
+[INSTRUCTOR] um let's v equals to um Vec like that because we want to say in the future in
 
-Mini Project: Ledger / Account Manager
+[8:20]
+[INSTRUCTOR] the future we want to add values.
 
-The mini project modeled account balances and transaction activity.
+[8:27]
+[INSTRUCTOR] All right. So how do we add values to this empty vector? We can do that by
 
-Concepts used:
-- `HashMap` for account names and balances
-- enums for transaction types such as deposit, withdraw, and transfer
-- vectors for transaction history
-- structs for grouping ledger state
-- `Result` for success or failure
+[8:33]
+[INSTRUCTOR] using the push keyword. Right? So we just say call then the name of the
 
-The instructor recommended using the project as a case study and practicing with the Rust API documentation.
+[8:41]
+[INSTRUCTOR] variable dot push.
 
-Homework / Practice
+[8:45]
+[INSTRUCTOR] All right. Then we are pushing five. This is I believe this is a an assigned
 
-- Practice creating vectors with `Vec::new()` and `vec![]`.
-- Use `.push()` and `.get()`.
-- Use `match` with `Option`.
-- Create a `HashMap` of accounts and balances.
-- Try `entry(...).or_insert(...)`.
-- Read Rust documentation for additional vector, string, HashMap, Option, and Result methods.
+[8:51]
+[INSTRUCTOR] integer. So we are pushing an integer to right. So we can push as much as you
+
+[8:58]
+[INSTRUCTOR] want. vectors can grow in size. All right.
+
+[9:05]
+[INSTRUCTOR] Okay. So also we can have instances where we want to just um give our vector
+
+[9:13]
+[INSTRUCTOR] some particular values at coded um at um the first um instance. For example, let
+
+[9:22]
+[INSTRUCTOR] v is equals to. So to like I said vectors is similar to array that mean
+
+[9:29]
+[INSTRUCTOR] list of values. So to put values of let's say numbers we use this word Vec
+
+[9:38]
+[INSTRUCTOR] with an exclamation mark. We didn't pass the type because um sometimes it's not
+
+[9:45]
+[INSTRUCTOR] necessary. Rust can always infer the type of the data we are working with. So we
+
+[9:50]
+[INSTRUCTOR] might not need to. So let's say you want to add 2 3 4. So this vector contains a
+
+[9:58]
+[INSTRUCTOR] list of variables 2 three and four and five rather. All right. So um like that
+
+[10:08]
+[INSTRUCTOR] and also I want to um acknowledge something about scope. Let's say this is
+
+[10:15]
+[INSTRUCTOR] in a scope like this. All right. Um, whenever we move out of
+
+[10:22]
+[INSTRUCTOR] this scope, whenever we move down here,
+
+[10:30]
+[INSTRUCTOR] V is no longer relevant. V is invalid. All right? Because it is dropped because
+
+[10:39]
+[INSTRUCTOR] it is out of scope. Let's just have that at the back of our mind. Okay? So let's
+
+[10:45]
+[INSTRUCTOR] So now that we know that we can create we can create um vectors we can update
+
+[10:52]
+[INSTRUCTOR] um our vectors all right and then we can destroy
+
+[10:57]
+[INSTRUCTOR] vectors if you you can remove values from your this using pop. I think you
+
+[11:04]
+[INSTRUCTOR] can check the um documentations the API documentations. I would recommend you
+
+[11:09]
+[INSTRUCTOR] check Rust API documentations for other standard libraries that or methods that
+
+[11:16]
+[INSTRUCTOR] you can perform on vectors. All right. So
+
+[11:21]
+[INSTRUCTOR] that is that also I want to make mention of something just like you have um using
+
+[11:27]
+[INSTRUCTOR] indices to access um arrays like you know your arrays let's
+
+[11:35]
+[INSTRUCTOR] say we have like this let's use this as an example this is um index one two is
+
+[11:40]
+[INSTRUCTOR] on index one index zero rather three is on index one and five is on index two so
+
+[11:48]
+[INSTRUCTOR] your indexes starts from zero. So that means you can assess the values in your
+
+[11:53]
+[INSTRUCTOR] vectors using their indices, right? You can access values from your vector using
+
+[11:59]
+[INSTRUCTOR] their indices. For example, if you want to access um this value, this five
+
+[12:06]
+[INSTRUCTOR] value, how do we do it? Let's say let third let third value. Yeah, I believe
+
+[12:14]
+[INSTRUCTOR] let value be um
+
+[12:19]
+[INSTRUCTOR] and also we have to reference this value.
+
+[12:26]
+[INSTRUCTOR] We cannot if you call V, we already take ownership of it.
+
+[12:31]
+[INSTRUCTOR] Are we together? All right. And we want to call the index. So we have to use the
+
+[12:38]
+[INSTRUCTOR] word um the reference sign which means we are referencing
+
+[12:43]
+[INSTRUCTOR] on here and also even before here I think we have to add our reference
+
+[12:48]
+[INSTRUCTOR] indicator to data type that we want. We have to add our reference indicator. All
+
+[12:55]
+[INSTRUCTOR] right. Then we can now go ahead and reference our vector using this
+
+[13:01]
+[INSTRUCTOR] reference sign. Then v
+
+[13:05]
+[INSTRUCTOR] um using this bracket then we can pass in the index here. So this will um
+
+[13:12]
+[INSTRUCTOR] access 0 1 2. It will print five because five
+
+[13:19]
+[INSTRUCTOR] is at the index two. Are we together?
+
+[13:27]
+[INSTRUCTOR] Are we together? Sorry. Are we together? All right. So
+
+[13:33]
+[INSTRUCTOR] let's move on to the um next um
+
+[13:39]
+[INSTRUCTOR] Yeah. And also um you cannot access a value that is not
+
+[13:44]
+[INSTRUCTOR] that is beyond that that's not within bound. For example, let's say um on this
+
+[13:53]
+[INSTRUCTOR] on this you want to access um let's say you want to access let's say
+
+[14:00]
+[INSTRUCTOR] value not
+
+[14:05]
+[INSTRUCTOR] value not all right then you want to don't forget
+
+[14:10]
+[INSTRUCTOR] we have to reference so that we don't take ownership with this so we have to
+
+[14:15]
+[INSTRUCTOR] reference this that we want to access the value
+
+[14:18]
+[INSTRUCTOR] Then let's say we now put 100. This is not valid because
+
+[14:23]
+[INSTRUCTOR] 100 is beyond the um the range at which we can access
+
+[14:29]
+[INSTRUCTOR] our value here. So it will not work right. So it must be in the range of the
+
+[14:34]
+[INSTRUCTOR] values. Okay. So in that sense in that sense you know
+
+[14:42]
+[INSTRUCTOR] we said we we use so this is where option
+
+[14:46]
+[INSTRUCTOR] option is um is now um option is now um very important to understand now because
+
+[14:55]
+[INSTRUCTOR] we can now pass um use um a condition or a logic to return we don't know if the
+
+[15:03]
+[INSTRUCTOR] value is in existence or not. So we can now use option in this case. So what do
+
+[15:10]
+[INSTRUCTOR] I need? For example, we can use don't let us forget that we learned from our
+
+[15:16]
+[INSTRUCTOR] um um pattern matching, right? We can use
+
+[15:23]
+[INSTRUCTOR] this pattern matching to consider um sorry
+
+[15:28]
+[INSTRUCTOR] we can use this pattern matching to consider various
+
+[15:32]
+[INSTRUCTOR] um variance of conditions to to be met. So which means is either we can have a
+
+[15:39]
+[INSTRUCTOR] value in the vector or not. So
+
+[15:49]
+[INSTRUCTOR] um I know also I didn't make mention we can also get our value using the get
+
+[15:55]
+[INSTRUCTOR] word. All right for example we can get um value from this variable using get
+
+[16:03]
+[INSTRUCTOR] then we pass the um indices we want to get for example um
+
+[16:08]
+[INSTRUCTOR] the yeah the indexes we want to get. So let's get this value
+
+[16:15]
+[INSTRUCTOR] like this like this. So that means this will
+
+[16:19]
+[INSTRUCTOR] return value on index um two on index one sorry I believe. All
+
+[16:27]
+[INSTRUCTOR] right. Are we getting it? I think this is a lot. You might need to
+
+[16:35]
+[INSTRUCTOR] digest some. Can I move on?
+
+[16:46]
+[INSTRUCTOR] Are we together? So if we are together, can I get a emoji
+
+[16:51]
+[INSTRUCTOR] or an emoji? Sorry. Let's move fast. Let's move fast. Let's
+
+[16:57]
+[INSTRUCTOR] move fast. I'm trying to beat time. There's a lot um to be honest. There's a
+
+[17:03]
+[INSTRUCTOR] lot to cover in this part. It's a lot. It's a lot. And I want to match up with
+
+[17:09]
+[INSTRUCTOR] time. All right. So let me just quickly use option in this case. Let me use
+
+[17:15]
+[INSTRUCTOR] option as as a case study. So we want to check if the value is there or not. So
+
+[17:21]
+[INSTRUCTOR] we say match v do get let's say .get two. We can say some
+
+[17:31]
+[INSTRUCTOR] third value. I just call this third value. So if it is if there's value in
+
+[17:36]
+[INSTRUCTOR] this in this in this is it should return it should print the third value print
+
+[17:44]
+[INSTRUCTOR] the value that it gets. All right. So we can do this using our print macro like
+
+[17:51]
+[INSTRUCTOR] this. Let us forget. So we can say the third
+
+[17:55]
+[INSTRUCTOR] uh element is this and we pass in third like this. So, and don't forget this
+
+[18:04]
+[INSTRUCTOR] this this returns an option. It returns two options um some or um
+
+[18:13]
+[INSTRUCTOR] unknown. So, if it is none um we should just say the value doesn't
+
+[18:19]
+[INSTRUCTOR] exist. Say print um value doesn't exist.
+
+[18:28]
+[INSTRUCTOR] Does not exist. So this is how you can use option in
+
+[18:34]
+[INSTRUCTOR] this case. All right, with our pattern matching, right, let's just move fast.
+
+[18:40]
+[INSTRUCTOR] So um I want to get to
+
+[18:46]
+[INSTRUCTOR] the next we have here. So we'll be talking about strings.
+
+[18:52]
+[INSTRUCTOR] I'll be talking about strings. All right. So we talk about strings in
+
+[18:57]
+[INSTRUCTOR] the sections of ownership. Um if you can still remember um your scalar types your
+
+[19:04]
+[INSTRUCTOR] scalar types are stored on um they are stored on your stack. So your
+
+[19:11]
+[INSTRUCTOR] stack the Rust doesn't move value from stack it just copies
+
+[19:16]
+[INSTRUCTOR] explicitly. But when you talk about complex data
+
+[19:20]
+[INSTRUCTOR] types like strings then you have to discuss about ownership because your
+
+[19:25]
+[INSTRUCTOR] data is is stored on the heap right so which is um which is moved not copied I
+
+[19:33]
+[INSTRUCTOR] said to use the copy of the clone word like when we were talking about
+
+[19:39]
+[INSTRUCTOR] ownership if you can still um remember all right so and because of this the um
+
+[19:45]
+[INSTRUCTOR] strings is a bit complicated for programmers
+
+[19:49]
+[INSTRUCTOR] because Rust handles memory in a different way like ownership and whatnot.
+
+[19:54]
+[INSTRUCTOR] So and then it is important for us to know that um strings is also a type
+
+[20:01]
+[INSTRUCTOR] of collection. All right, not just English but a type of collection of
+
+[20:07]
+[INSTRUCTOR] bytes. All right. So, collection of bytes that mix up um whatever string um
+
+[20:17]
+[INSTRUCTOR] you are getting from it. All right. So,
+
+[20:22]
+[INSTRUCTOR] so how do we do this? So, we already know about strings and um string lit.
+
+[20:30]
+[INSTRUCTOR] All right. this um this um guy sorry if you can see this guy here is um the
+
+[20:39]
+[INSTRUCTOR] string type of Rust that is hardcoded in the language itself. So you just
+
+[20:44]
+[INSTRUCTOR] reference um the binary from which that um string is located. All right. So this
+
+[20:51]
+[INSTRUCTOR] one is located on the binary. So and this is why we using the reference just
+
+[20:55]
+[INSTRUCTOR] to reference from the binary data. Are we getting it?
+
+[21:00]
+[INSTRUCTOR] All right. So, uh let's do some examples.
+
+[21:05]
+[INSTRUCTOR] Let's see. You can programmers think of Rust um think of um sorry programmer in
+
+[21:14]
+[INSTRUCTOR] Rust think of string as either this guy here or this guy here. Right? So, how do
+
+[21:23]
+[INSTRUCTOR] we define this guy? We already did before. Let's just call this any kind of
+
+[21:29]
+[INSTRUCTOR] name and then we can define it like this um from
+
+[21:36]
+[INSTRUCTOR] call it Europe or anything. You can also define it like this. Um this is a string
+
+[21:46]
+[INSTRUCTOR] literal you do to string. So either ways it
+
+[21:52]
+[INSTRUCTOR] works the same. While this guy is a reference
+
+[21:58]
+[INSTRUCTOR] is a reference string is a reference string. It can also be
+
+[22:03]
+[INSTRUCTOR] used for string lit because like I said you're only reference referencing string
+
+[22:09]
+[INSTRUCTOR] that already stored on the binary um in the language itself.
+
+[22:16]
+[INSTRUCTOR] Okay. So what can we do? We can also have
+
+[22:22]
+[INSTRUCTOR] characters inside. We can have different kinds of we can have this. You can have
+
+[22:28]
+[INSTRUCTOR] this. It will still be valid. Okay. Okay. So, and also we can change our
+
+[22:37]
+[INSTRUCTOR] string. We can change our string. We can mutate our string. Let's call this M
+
+[22:46]
+[INSTRUCTOR] string Y. Let's just copy this.
+
+[22:55]
+[INSTRUCTOR] So what it means is that you can add string to this. All right, by just using
+
+[23:02]
+[INSTRUCTOR] the this work let's say push str. So you can push
+
+[23:09]
+[INSTRUCTOR] um let's say you let's say there let me use a language that is very hello. So if
+
+[23:18]
+[INSTRUCTOR] you do this so the result will be it's going to be hello
+
+[23:24]
+[INSTRUCTOR] here because this is um when you print from here when you print the value y
+
+[23:32]
+[INSTRUCTOR] because this has been updated it will be hello there. So um like this. So you
+
+[23:38]
+[INSTRUCTOR] can also add values to your existing string.
+
+[23:42]
+[INSTRUCTOR] Okay. So what else?
+
+[23:48]
+[INSTRUCTOR] Um that being said, you can you can also use the form.
+
+[23:56]
+[INSTRUCTOR] Okay. Let's let's look at that let's look at that.
+
+[23:59]
+[INSTRUCTOR] Okay. So like you can also reference um
+
+[24:05]
+[INSTRUCTOR] your string characters.
+
+[24:09]
+[INSTRUCTOR] Um sorry I'm sorry. Um you can access the
+
+[24:15]
+[INSTRUCTOR] character in this um string. How do we access the
+
+[24:20]
+[INSTRUCTOR] character in this string? Right. we
+
+[24:25]
+[INSTRUCTOR] we um we cannot index it by an integer, right? So we only use um a range
+
+[24:35]
+[INSTRUCTOR] um we use this you know in vector we can access using maybe this or using the
+
+[24:41]
+[INSTRUCTOR] indexes but we have to use um this range. Okay, let's use let's see an
+
+[24:48]
+[INSTRUCTOR] example. Let's say let= to
+
+[24:53]
+[INSTRUCTOR] let's say how are you sorry just the way I'm
+
+[24:58]
+[INSTRUCTOR] thinking so you can now say let um let y equals to a reference on this
+
+[25:09]
+[INSTRUCTOR] hello right then you can so what this does
+
+[25:16]
+[INSTRUCTOR] all right if It's it's saying that this string is a type of this. Don't forget
+
+[25:24]
+[INSTRUCTOR] the type of this. Okay. So it's saying that um um s will be this type. Oh sorry
+
+[25:33]
+[INSTRUCTOR] y will be this type and then it will contain the four bytes of the string.
+
+[25:38]
+[INSTRUCTOR] So as um four bytes which means each each of our string
+
+[25:45]
+[INSTRUCTOR] um each of our string is um is a is two
+
+[25:49]
+[INSTRUCTOR] bytes. I think I get that each of the string is
+
+[25:54]
+[INSTRUCTOR] is two bytes. So when you say you want to get um the four bytes the first of
+
+[25:58]
+[INSTRUCTOR] four bytes of the string. So it will print um this H and this
+
+[26:05]
+[INSTRUCTOR] um O like this. Okay.
+
+[26:10]
+[INSTRUCTOR] Right. So like that. So but there's a way we can also we can
+
+[26:17]
+[INSTRUCTOR] access elements in our string by first
+
+[26:20]
+[INSTRUCTOR] converting to characters. Then we can use our for loop to to access
+
+[26:27]
+[INSTRUCTOR] um those elements. What do I mean? You can see for um
+
+[26:35]
+[INSTRUCTOR] for n for letters we are still referencing this guy for
+
+[26:41]
+[INSTRUCTOR] letters in
+
+[26:46]
+[INSTRUCTOR] um hello dot we convert this to characters
+
+[26:54]
+[INSTRUCTOR] and print print um
+
+[27:00]
+[INSTRUCTOR] let So,
+
+[27:02]
+[INSTRUCTOR] so what this does is it prints each letter. Let's call this letter.
+
+[27:09]
+[INSTRUCTOR] Prints each letter in this this um guy here. So, that's another way we can
+
+[27:16]
+[INSTRUCTOR] access characters in our strings. All right. So you can also access the bytes
+
+[27:24]
+[INSTRUCTOR] of each each same thing you can just instead of character you convert it to
+
+[27:30]
+[INSTRUCTOR] bytes then you access each byte located in this string file.
+
+[27:38]
+[INSTRUCTOR] All right so I think that's that on string.
+
+[27:43]
+[INSTRUCTOR] Do you have any questions? Are we are we clear?
+
+[27:52]
+[INSTRUCTOR] Okay, let's move on to our HashMap. Um, HashMap is like mappings. All right.
+
+[27:59]
+[INSTRUCTOR] Okay. So, HashMap HashMap is like I think we have done we have done this we have
+
+[28:10]
+[INSTRUCTOR] um five HashMaps. So HashMap is like in like other programming languages like
+
+[28:18]
+[INSTRUCTOR] solidity for example like other programming languages you can think of.
+
+[28:24]
+[INSTRUCTOR] So what is HashMap? All right. Um HashMap HashMap is like um a collection that
+
+[28:31]
+[INSTRUCTOR] holds um a key and a value.
+
+[28:37]
+[INSTRUCTOR] for example, your accounts and your balance.
+
+[28:43]
+[INSTRUCTOR] All right. So,
+
+[28:47]
+[INSTRUCTOR] HashMap is also a standard library. Before we can use it, we have to know
+
+[28:52]
+[INSTRUCTOR] bring it to our code.
+
+[28:56]
+[INSTRUCTOR] All right. I know you have not talked about libraries and you know modules but
+
+[29:03]
+[INSTRUCTOR] I think it will be okay if you go and read about them so that you can have
+
+[29:07]
+[INSTRUCTOR] more idea on what they do. So we have to bring the standard library called HashMap
+
+[29:13]
+[INSTRUCTOR] into our code before we can then use it. Okay. So how do we do it? So I think you
+
+[29:22]
+[INSTRUCTOR] can say use let's do the standard library collections
+
+[29:28]
+[INSTRUCTOR] then sorry then HashMap HashMap like that. So we
+
+[29:37]
+[INSTRUCTOR] have brought HashMap so we can now use this HashMap. So like every other um
+
+[29:43]
+[INSTRUCTOR] data type we can always create empty ones.
+
+[29:47]
+[INSTRUCTOR] So let's say it's account is equals to
+
+[29:53]
+[INSTRUCTOR] because we want to change this let's say in the future I want it to be mutable.
+
+[29:59]
+[INSTRUCTOR] So we put the instance of HashMap sorry HashMap HashMap new. So this is a new guy here.
+
+[30:07]
+[INSTRUCTOR] All right. It doesn't have any value. All right. Um
+
+[30:15]
+[INSTRUCTOR] yeah. Okay. Before I go on, I didn't say that he also has this the generics. So
+
+[30:22]
+[INSTRUCTOR] let's say HashMap key and value. All right. Just have this at
+
+[30:30]
+[INSTRUCTOR] the back of your mind. Option holds um this.
+
+[30:37]
+[INSTRUCTOR] All right. Enums. Okay. We know the type of enum
+
+[30:44]
+[INSTRUCTOR] types vectors. Yeah, vector
+
+[30:49]
+[INSTRUCTOR] this. So it these are these are generics. Just have it at back of mind.
+
+[30:55]
+[INSTRUCTOR] See these are generics which means they can house any
+
+[30:59]
+[INSTRUCTOR] you can hold any value any type. Okay. So in our account we want to our
+
+[31:07]
+[INSTRUCTOR] account to have the name and the balance. Okay. So we create an empty
+
+[31:13]
+[INSTRUCTOR] one. So we want to put values into it. All right. So how do we do it? We just
+
+[31:19]
+[INSTRUCTOR] say um we call the name of the account and we use the insert word. Insert.
+
+[31:27]
+[INSTRUCTOR] Insert. Then we want it to be a string. So let's see Alice
+
+[31:36]
+[INSTRUCTOR] right dot do string then he has 10 Ethereum or 12 Ethereum
+
+[31:44]
+[INSTRUCTOR] then we can also do the same thing can can go on and on like that can go on and
+
+[31:51]
+[INSTRUCTOR] on. Okay. So that is how you can put your
+
+[31:56]
+[INSTRUCTOR] values inside your so just know that your HashMap is the key value. So this
+
+[32:02]
+[INSTRUCTOR] is the name of the account and this is the account balance. This is the key and
+
+[32:07]
+[INSTRUCTOR] this is the value. Okay. So
+
+[32:12]
+[INSTRUCTOR] what else? What else? What else? What else? Um
+
+[32:18]
+[INSTRUCTOR] okay. I'm trying to move very fast so I don't
+
+[32:24]
+[INSTRUCTOR] I don't right. Yeah. So another thing about this is that we can override
+
+[32:30]
+[INSTRUCTOR] values. For example, if you want to increase the balance of Alice
+
+[32:37]
+[INSTRUCTOR] increase the balance. So how do we do that? Maybe to to override the value. So
+
+[32:43]
+[INSTRUCTOR] let's see let's let's just consider this overriding value.
+
+[32:50]
+[INSTRUCTOR] I want to move as fast as possible because
+
+[32:57]
+[INSTRUCTOR] okay it comes it's common to check whether um
+
+[33:02]
+[INSTRUCTOR] a key has a value and if it doesn't have a value for it um you can call a special
+
+[33:08]
+[INSTRUCTOR] entry to take the key you want a check as a parameter and the value of the
+
+[33:13]
+[INSTRUCTOR] entry is an enum called entry that represents a team as a value associated
+
+[33:19]
+[INSTRUCTOR] it. It doesn't want to insert the value. All right. So, um so so we use so to
+
+[33:28]
+[INSTRUCTOR] update the value of this guy. Oh, sorry. To update the value on this guy, we have
+
+[33:35]
+[INSTRUCTOR] to use the entry. All right. So, entry
+
+[33:44]
+[INSTRUCTOR] to update the value on this guy, we have to use the entry. So
+
+[33:49]
+[INSTRUCTOR] if we use um entry on this guy,
+
+[33:55]
+[INSTRUCTOR] let's let's start. Let's account entry. We can just say
+
+[34:06]
+[INSTRUCTOR] let's use this guy. This guy. Sorry.
+
+[34:15]
+[INSTRUCTOR] All right. um
+
+[34:21]
+[INSTRUCTOR] want to insert a value to this to this we want to like insert. So what this
+
+[34:28]
+[INSTRUCTOR] entry does is that it checks whether um we have an existing key.
+
+[34:34]
+[INSTRUCTOR] All right. So if there's an existing key whatever value we pass like or inserts
+
+[34:42]
+[INSTRUCTOR] set
+
+[34:43]
+[STUDENT] just sorry just take that bracket out at the start.
+
+[34:48]
+[INSTRUCTOR] Yeah. Okay. All right.
+
+[34:52]
+[INSTRUCTOR] So okay. So it means whichever value we pass here is what this guy will get
+
+[35:01]
+[INSTRUCTOR] as um we are supposed to be printing all this but because of time to take a lot
+
+[35:07]
+[INSTRUCTOR] of time for me to be printing um our this thing here so that we can
+
+[35:13]
+[INSTRUCTOR] understand. So in your free time you can get to play around this guys. So let me
+
+[35:19]
+[INSTRUCTOR] just explain this concept. This insert putting
+
+[35:24]
+[INSTRUCTOR] um a new value in this HashMap. This entry checks if this is existing and if
+
+[35:33]
+[INSTRUCTOR] it um if it is um existing it um gives it
+
+[35:40]
+[INSTRUCTOR] updates the value to date. All right. And if it is not, let's say it's another
+
+[35:45]
+[INSTRUCTOR] um guy here, it gives the um key and the value.
+
+[35:51]
+[INSTRUCTOR] You put it inside here. Am I am I? No, not results. Are we together? You
+
+[36:02]
+[INSTRUCTOR] have not gotten to results. And I really want to I don't know. It's a bit a lot
+
+[36:08]
+[INSTRUCTOR] of things to take in. So I don't know how to speed up.
+
+[36:13]
+[INSTRUCTOR] Are we understanding this? Yes. Are we together? Please, if we are
+
+[36:20]
+[INSTRUCTOR] together, let's get this because if you want to go to our mini
+
+[36:26]
+[INSTRUCTOR] projects, we have to understand some of these variants, these approaches.
+
+[36:36]
+[INSTRUCTOR] Okay. Um let's move to
+
+[36:40]
+[INSTRUCTOR] sorry um for the for your information for information there are some parts
+
+[36:46]
+[INSTRUCTOR] that I might not have mentioned like or explain well because they are they have
+
+[36:53]
+[INSTRUCTOR] a lot of things to talk about I mean time will not permit to really discuss
+
+[36:58]
+[INSTRUCTOR] everything. All right. So, hence you might need to check um your Rust um
+
+[37:06]
+[INSTRUCTOR] language API documentation for to access um other many other approaches that that
+
+[37:15]
+[INSTRUCTOR] you can have with Rust. Are we together? So, let me move let me
+
+[37:20]
+[INSTRUCTOR] just move to the next so that I can complete this.
+
+[37:25]
+[INSTRUCTOR] So, we are moving to results. Okay. All right. So I know we have we
+
+[37:32]
+[INSTRUCTOR] know about um panic. I don't think we have treated panic right. So result is a
+
+[37:40]
+[INSTRUCTOR] way to handle errors in in Rust. All right. Is the way you handle errors in
+
+[37:46]
+[INSTRUCTOR] Rust. Let me go back to my so is the way you handle errors in Rust.
+
+[37:52]
+[INSTRUCTOR] Okay. So errors are a fact in software. So and in many cases Rust requires you to
+
+[37:59]
+[INSTRUCTOR] accept of an error or take action before your code will compile. This requirement
+
+[38:05]
+[INSTRUCTOR] makes your code more robust ensuring that you discover errors and handle them
+
+[38:10]
+[INSTRUCTOR] appropriately. So we have two categories of these errors.
+
+[38:15]
+[INSTRUCTOR] We have recoverable and the non on
+
+[38:23]
+[INSTRUCTOR] unrecoverable. Okay. So what what do we mean by
+
+[38:26]
+[INSTRUCTOR] recoverable and unrecoverable errors? Okay. So there's a distinct um for
+
+[38:34]
+[INSTRUCTOR] example a if I'm not going to for for a recovery
+
+[38:42]
+[INSTRUCTOR] for for example if I'm not going to mistake this is for example is like um
+
+[38:48]
+[INSTRUCTOR] if you have a file not found if you want to read file from a library and the file
+
+[38:53]
+[INSTRUCTOR] is not found it's a reasonable report problem to the user for re-entry
+
+[38:59]
+[INSTRUCTOR] operation and you have to know the reason why there was an error.
+
+[39:05]
+[INSTRUCTOR] All right. So it is not um it is not good enough to stop it is not serious
+
+[39:12]
+[INSTRUCTOR] enough to stop the whole operation but to inform the user the reason why there
+
+[39:17]
+[INSTRUCTOR] was the in the first place. But all recovering where for example is the one
+
+[39:22]
+[INSTRUCTOR] that we had in our um
+
+[39:27]
+[INSTRUCTOR] in our um this guy in our vector here we are trying to call a value that doesn't
+
+[39:36]
+[INSTRUCTOR] exist. This is a bug. All right. So it's classified under the unrecoverable
+
+[39:43]
+[INSTRUCTOR] uh error. All right. Okay. Do we understand that?
+
+[39:55]
+[INSTRUCTOR] Okay. All right. So, um
+
+[40:01]
+[INSTRUCTOR] most language don't discriminate between these kind of errors. They both are the
+
+[40:06]
+[INSTRUCTOR] same. But in Rust, we have a way to distinguish these errors. So, um we use
+
+[40:14]
+[INSTRUCTOR] mechanisms such as exceptions. All right, Rust doesn't have exceptions.
+
+[40:19]
+[INSTRUCTOR] Instead, it has um type Rust results. All right. So, this result is like this.
+
+[40:27]
+[INSTRUCTOR] You might see something like this also. It takes
+
+[40:30]
+[INSTRUCTOR] um just takes a generic which is two or so. So,
+
+[40:37]
+[INSTRUCTOR] this what this means like we said Result type is used to handle
+
+[40:42]
+[INSTRUCTOR] errors in um Rust. It means if it is successful return this. If it is not
+
+[40:49]
+[INSTRUCTOR] successful return this. These two these things we will we come like I said
+
+[40:55]
+[INSTRUCTOR] these are generics. So which means the error can be any kind of value.
+
+[41:03]
+[INSTRUCTOR] All right. Whether successful or not. Okay. Sometimes bad happens. So uh like
+
+[41:10]
+[INSTRUCTOR] we say okay bad things happens in our code for
+
+[41:16]
+[INSTRUCTOR] example and we will need to panic um um and also if you realize that if you
+
+[41:25]
+[INSTRUCTOR] get your error okay let let's use a practical example
+
+[41:30]
+[INSTRUCTOR] sorry I might have to remove all this I want to use a classic
+
+[41:38]
+[INSTRUCTOR] example to explain this. Let's see. Let's call this
+
+[41:47]
+[INSTRUCTOR] right. This is this is a kind of error without any logic. Crash. Let's just say
+
+[41:54]
+[INSTRUCTOR] crash. Right. So, let's run our code to see.
+
+[42:03]
+[INSTRUCTOR] Okay. Sorry. Sorry, sorry.
+
+[42:15]
+[INSTRUCTOR] Okay. Sorry.
+
+[42:22]
+[INSTRUCTOR] Okay. Okay. I don't know why it's doing this.
+
+[42:33]
+[INSTRUCTOR] Okay. Sorry.
+
+[42:44]
+[INSTRUCTOR] Okay. So, yeah. So, we have an error at line
+
+[42:51]
+[INSTRUCTOR] two, right? So, this error is saying that we
+
+[42:57]
+[INSTRUCTOR] have this error, but we don't we know where the error is coming from.
+
+[43:05]
+[INSTRUCTOR] All right. When you run your program, you see so to so this error message
+
+[43:10]
+[INSTRUCTOR] contain in two lines. First is this um yeah you can see the details of the
+
+[43:16]
+[INSTRUCTOR] error in line two and a character five. So when you count from
+
+[43:23]
+[INSTRUCTOR] this 1 2 3 4 5. All right. You can be able to locate where your error is
+
+[43:31]
+[INSTRUCTOR] coming from. So in this case it's indicated in part of our code where the
+
+[43:35]
+[INSTRUCTOR] particular error is coming from. All right. So it's also good practices to
+
+[43:39]
+[INSTRUCTOR] read your your debugging
+
+[43:45]
+[INSTRUCTOR] what's it called your errors here. All right. And the file name under which all
+
+[43:51]
+[INSTRUCTOR] right. So now let's look at something. Let's look at something. Let's say we
+
+[43:58]
+[INSTRUCTOR] want to um
+
+[44:02]
+[INSTRUCTOR] do this. This is another kind of error but we will see in a different light
+
+[44:09]
+[INSTRUCTOR] right there. We can just say if we want to call
+
+[44:17]
+[INSTRUCTOR] an index this index doesn't is not valid.
+
+[44:22]
+[INSTRUCTOR] Okay. So you see that it will error with with say index
+
+[44:31]
+[INSTRUCTOR] is out of. Now when we see when we read this error we see that thread main panicked at
+
+[44:39]
+[INSTRUCTOR] um 4 um 4 92 96 but we this guy we did not
+
+[44:48]
+[INSTRUCTOR] use the panic word. So where is the panic coming from? So he said we should
+
+[44:52]
+[INSTRUCTOR] run with this to display the backtrace. All right. For for example, you
+
+[44:58]
+[INSTRUCTOR] might be calling a code and the error is actually coming from another code that
+
+[45:06]
+[INSTRUCTOR] is calling the code. All right. So this this error is coming from a library that
+
+[45:13]
+[INSTRUCTOR] divides that um this range of value is not present.
+
+[45:18]
+[INSTRUCTOR] So how do we check this backtrace? So we just run this guy here with our
+
+[45:26]
+[INSTRUCTOR] command. So it's help us to check.
+
+[45:32]
+[INSTRUCTOR] So this you can use this one to check where your error is coming from. So we
+
+[45:36]
+[INSTRUCTOR] start from here. All right. Which is um where the error first first time
+
+[45:43]
+[INSTRUCTOR] originated from. All right. You can always know check this to know why
+
+[45:52]
+[INSTRUCTOR] your code is error. Panic bounds check. You can see all these libraries. All
+
+[45:58]
+[INSTRUCTOR] right, which is not the code and the fire root. All right, that is one.
+
+[46:05]
+[INSTRUCTOR] Okay. So, um let's move to um
+
+[46:13]
+[INSTRUCTOR] um recoverable recover the unrecoverable
+
+[46:18]
+[INSTRUCTOR] error part. So, let's move to recoverable
+
+[46:21]
+[INSTRUCTOR] um um error or what's it called? because this panic or our code um having bugs is
+
+[46:31]
+[INSTRUCTOR] under this um type of errors not under this. So under this we will be
+
+[46:38]
+[INSTRUCTOR] considering um results.
+
+[46:43]
+[INSTRUCTOR] All right. So result is a kind of enum that has two variants.
+
+[46:50]
+[INSTRUCTOR] Okay. Result is the kind of enum has two variants. Yes. Um results
+
+[46:57]
+[INSTRUCTOR] um sorry Ellen results.
+
+[47:02]
+[INSTRUCTOR] You can always define this guy. She'll have done this earlier. Sorry.
+
+[47:09]
+[INSTRUCTOR] We have our generics here. So we have Ok and
+
+[47:21]
+[INSTRUCTOR] error. Okay. So
+
+[47:27]
+[INSTRUCTOR] so for example let's say we want to check a file in a standard library. All
+
+[47:33]
+[INSTRUCTOR] right. You want to check a file in a standard library. Um
+
+[47:39]
+[INSTRUCTOR] we we use um like I said when you want to reference
+
+[47:45]
+[INSTRUCTOR] your standard library there's a way you you define it on project you have to
+
+[47:51]
+[INSTRUCTOR] import the library using use standard library and depending on the libraries
+
+[47:56]
+[INSTRUCTOR] you want to use but this case you want to use file you want to open a file in
+
+[48:01]
+[INSTRUCTOR] this location. All right. So how do we know the type that the data type we
+
+[48:08]
+[INSTRUCTOR] interacting with? Let's just do this. We will do this as a check. We say let f is
+
+[48:16]
+[INSTRUCTOR] equals to let's say we call open. We want to open the data.
+
+[48:25]
+[INSTRUCTOR] So we want to open this file. Sorry. Hello txt.
+
+[48:30]
+[INSTRUCTOR] This is the file we want to open. But we don't even know data type of this file.
+
+[48:39]
+[INSTRUCTOR] So how do we know the data type? So there's something we can do. We can just
+
+[48:46]
+[INSTRUCTOR] call this um any data type. All right. So and then we will just run
+
+[48:55]
+[INSTRUCTOR] and see what happens. Cargo sorry
+
+[49:05]
+[INSTRUCTOR] I'm having a lot of I need to copy so we can just go like
+
+[49:09]
+[INSTRUCTOR] this. Okay.
+
+[49:14]
+[INSTRUCTOR] So we get this. It says okay I think I have error here. So it said expected you
+
+[49:22]
+[INSTRUCTOR] found results. So this error we got here give us an in on the data type will be
+
+[49:30]
+[INSTRUCTOR] interacting from this file. Are we together? So it gets he found
+
+[49:38]
+[INSTRUCTOR] this um this file this um so it's supposed to return this not this data
+
+[49:46]
+[INSTRUCTOR] type. Okay. So that that's been said. So we know what we're expecting. We
+
+[49:50]
+[INSTRUCTOR] expecting a result from this. So the result is supposed to be whether there's
+
+[49:56]
+[INSTRUCTOR] the the um the file is in the library or
+
+[50:02]
+[INSTRUCTOR] not. Okay. So as usual what do we do? We will
+
+[50:08]
+[INSTRUCTOR] just um um I think we we match we use this um
+
+[50:15]
+[INSTRUCTOR] pattern matching method. You know we said matching is like considering
+
+[50:21]
+[INSTRUCTOR] various scenarios then each each scenarios if it is true
+
+[50:27]
+[INSTRUCTOR] it returns the value of that scenario like when we were considering
+
+[50:33]
+[INSTRUCTOR] um when we considering um was it enum if you can remember the analogy I gave on
+
+[50:40]
+[INSTRUCTOR] if you're black you are going to eat um blackberry like our brother said and if
+
+[50:46]
+[INSTRUCTOR] you uh is an American you're going to get salad. So So now we now want to use
+
+[50:53]
+[INSTRUCTOR] um results to check if the value if is there or not. So how do we do this? So
+
+[51:01]
+[INSTRUCTOR] we just say let f is equals to match this
+
+[51:08]
+[INSTRUCTOR] um guy. All right. So we will just say Ok variant
+
+[51:15]
+[INSTRUCTOR] um this like I said this is generic it can
+
+[51:18]
+[INSTRUCTOR] take any data type right. So we can return
+
+[51:23]
+[INSTRUCTOR] the file or it errors with this Err variant
+
+[51:31]
+[INSTRUCTOR] and we can we can panic like
+
+[51:38]
+[INSTRUCTOR] the um the error
+
+[51:44]
+[INSTRUCTOR] so it prints the error. Okay. So this is this is result
+
+[51:50]
+[INSTRUCTOR] in in operation. All right. You can use
+
+[51:56]
+[INSTRUCTOR] your results to check if something is going to happen is going to
+
+[52:03]
+[INSTRUCTOR] be successful or is not going to be successful. Let's use um
+
+[52:09]
+[INSTRUCTOR] blockchain transactions for example. Let's use blockchain transaction as an
+
+[52:14]
+[INSTRUCTOR] example. you can say um if this transaction is going to succeed, it's
+
+[52:19]
+[INSTRUCTOR] not going to succeed. Sometimes it might not be as a result of a bug in the code.
+
+[52:24]
+[INSTRUCTOR] It might be as a result of probably lack of um funds in the wallet of the user.
+
+[52:33]
+[INSTRUCTOR] So that is an error, a logical error from from not from the bug but from the
+
+[52:39]
+[INSTRUCTOR] user perspective, not from the developer perspective. So that's how we use
+
+[52:44]
+[INSTRUCTOR] results. I I advise we play around this results guide. Just know that the return
+
+[52:53]
+[INSTRUCTOR] generics of whether something is successful or errors
+
+[52:59]
+[INSTRUCTOR] or is not successful. Okay. So I think that's that. So I will just use this to
+
+[53:07]
+[INSTRUCTOR] wrap everything up. I think this is the code that's already
+
+[53:11]
+[INSTRUCTOR] written. All right, we just um our mini project. Okay, let's see. So, we we want
+
+[53:20]
+[INSTRUCTOR] to manage ledger um like we want to manage our accounts
+
+[53:27]
+[INSTRUCTOR] with different our accounts as um names and addresses and balances.
+
+[53:34]
+[INSTRUCTOR] All right. And also those accounts they also have transaction and financial
+
+[53:40]
+[INSTRUCTOR] activities. All right. So your accounts you can use
+
+[53:45]
+[INSTRUCTOR] your HashMap to hold your account. All right. Defining the name and the value.
+
+[53:52]
+[INSTRUCTOR] And then you can also use enums. Like I said enums is to manage the state of
+
+[53:58]
+[INSTRUCTOR] transactions. If you are thinking in terms of blockchain, you can think in
+
+[54:01]
+[INSTRUCTOR] terms of other like use cases. But in terms of
+
+[54:07]
+[INSTRUCTOR] blockchain transaction, it can be successful, it can be rejected, it can
+
+[54:11]
+[INSTRUCTOR] be um dropped, it can be not confirmed or as the case may be. It can also be
+
+[54:20]
+[INSTRUCTOR] malicious. So your enums can enumerate this. So let's just look at our code to
+
+[54:27]
+[INSTRUCTOR] you know to explain this enum different transaction deposit you withdraw this is
+
+[54:36]
+[INSTRUCTOR] just a deposit withdraw transfer like that. All right. Um this is an anonymous
+
+[54:43]
+[INSTRUCTOR] truth. If you can still remember we said enums can take different kinds of um
+
+[54:52]
+[INSTRUCTOR] different kinds of variants. Variants can take different kind of data. All
+
+[54:56]
+[INSTRUCTOR] right. This variant is taking an all this also is taking an right. Let's move to
+
+[55:01]
+[INSTRUCTOR] this one. Your struct. Okay. We have not considered this.
+
+[55:07]
+[INSTRUCTOR] Right? So it might not be but struct is just like you have um a value and
+
+[55:15]
+[INSTRUCTOR] sorry a variable name and a value right. So this value type this value is having
+
+[55:20]
+[INSTRUCTOR] a type of um HashMap which also can take um you know all these generics but
+
+[55:30]
+[INSTRUCTOR] in our case is taking the account name and the balance and then vector like I
+
+[55:36]
+[INSTRUCTOR] said vector can take in any any any data type so it's taking transaction our
+
+[55:43]
+[INSTRUCTOR] own so yeah so you can just study is I think I can I can drop this one for case
+
+[55:53]
+[INSTRUCTOR] study as a mini project so that I don't exhaust time
+
+[55:59]
+[INSTRUCTOR] because time is because it's a lot time time is already fast I can drop this as
+
+[56:04]
+[INSTRUCTOR] a case so what do you think can audience are we together
+
+[56:15]
+[INSTRUCTOR] I think um That will be that'll be my my that'll be the end of
+
+[56:22]
+[INSTRUCTOR] today's lesson. Any question? Thank you, Emmanuel. If there's no
+
+[56:36]
+[UNKNOWN] questions, we can wrap up the session. And please don't forget to follow us on
+
+[56:46]
+[UNKNOWN] Twitter. join the X community. Make sure you check your emails, your
+
+[56:51]
+[UNKNOWN] spam. Um, a lot of information is going there. And yeah, it's been a wonderful
+
+[56:58]
+[UNKNOWN] session, Emmanuel. Thank you so much. And uh, we shall see you next week.
+
+[57:07]
+[UNKNOWN] Bye everyone.
+
+---
+
+[END OF TRANSCRIPT]

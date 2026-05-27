@@ -160,6 +160,39 @@ Once tables exist and intake form is confirmed working → archive this DB page.
 
 ---
 
+## Current State (2026-05-27 — Session 15)
+
+**Done this session:**
+- `creating-learning-syntheses` skill created at `skills/creating-learning-syntheses/SKILL.md`
+- `pipeline/SYNTHESIS-TEMPLATE.md` rebuilt to 13-section standard (Overview, Why This Matters, What You Need Before Starting, Key Terms, Summary, Worked Examples, Key Concepts, Common Confusions, Q&A, Try This, Connections, On-Chain Agent Payment Connection, Source)
+- `templates/synthesis.mdx` rebuilt to match the same 13-section standard
+- Writing standard and Q&A guidance embedded in template as comment block
+- `lessons/rust-for-solana/lesson-1/` created — Lesson 1 renamed to "Rust Data Types and Variables"
+  - `01-overview.md` — video framing, terms list, key questions
+  - `02-synthesis.md` — full 13-section synthesis from Trevor Sullivan YouTube transcript
+- `lessons/rust-for-solana/README.md` — Lesson 1 renamed and linked
+
+**Key decisions made:**
+- Synthesis serves two purposes: learning AND content creation source
+- Overview page = what's covered, terms, key questions (uses instructor's own framing)
+- Summary = teaches the content, not a recap of what the instructor did
+- Q&A section = learner's ChatGPT research after watching, not recording questions (for YouTube tutorials)
+- On-Chain Agent Payment Connection = its own section with real code, not just a bullet list
+- "Why This Matters" ties each concept directly to Solana with a table
+- Visual-first format throughout: tables, callout boxes, code with comments
+
+**Next session — start here (Session 16):**
+
+| # | Task | Owner |
+|---|---|---|
+| 1 | Watch Lesson 1 video → bring ChatGPT Q&A → Claude adds it to synthesis | **You** |
+| 2 | Re-clean Lesson 5 Rust School transcript (socket error stopped it last session) | Claude |
+| 3 | Consolidate templates — archive old Mintlify .mdx templates | Claude |
+| 4 | `npx supabase db push` — still blocking Hermes and intake form | **You** |
+| 5 | Submit YouTube links for Rust for Solana lessons via intake form | **You** |
+
+---
+
 ## Current State (2026-05-22 — Session 14)
 
 **Done this session:**
