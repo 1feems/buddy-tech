@@ -6,26 +6,31 @@
 
 ## START HERE NOW — Next Session
 
-**2026-05-29 — Scoping Buddy card "Promote education template system" is complete.**
+**2026-05-29 — Session 17 complete. All Rust School sessions 1–5 now have matching overview, synthesis, and study guide pages.**
 
-**What was completed:**
+**What was completed this session:**
 
 | # | Task | Artifact |
 |---|---|---|
-| 1 | Archived old personal reflection learning guide template | `_archive/LEARNING-GUIDE-TEMPLATE-old.md` |
-| 2 | Promoted study guide template as canonical learning guide template | `templates/LEARNING-GUIDE-TEMPLATE.md` |
-| 3 | Applied Rust School Session 2 study guide | `lessons/rust-school/session-2/04-learning-guide.md` |
-| 4 | Created Rust for Solana Lesson 1 study guide | `lessons/rust-for-solana/lesson-1/04-learning-guide.md` |
+| 1 | Renamed learning guide template to study guide template | `templates/STUDY-GUIDE-TEMPLATE.md` |
+| 2 | Created overview template | `templates/OVERVIEW-TEMPLATE.md` |
+| 3 | Rewrote overview, synthesis, and study guide for session 1 | `lessons/rust-school/session-1/01-overview.md`, `02-synthesis.md`, `04-learning-guide.md` |
+| 4 | Rewrote overview, synthesis, and study guide for session 3 | `lessons/rust-school/session-3/01-overview.md`, `02-synthesis.md`, `04-learning-guide.md` |
+| 5 | Rewrote overview, synthesis, and study guide for session 4 | `lessons/rust-school/session-4/01-overview.md`, `02-synthesis.md`, `04-learning-guide.md` |
+| 6 | Rewrote overview, synthesis, and study guide for session 5 | `lessons/rust-school/session-5/01-overview.md`, `02-synthesis.md`, `04-learning-guide.md` |
 
-**Canonical template:** `templates/LEARNING-GUIDE-TEMPLATE.md` — 15-section study guide format. Brainstorm drafts reused, not regenerated.
+**Canonical templates:**
+- Overview: `templates/OVERVIEW-TEMPLATE.md`
+- Synthesis: `pipeline/SYNTHESIS-TEMPLATE.md` (13-section format)
+- Study guide: `templates/STUDY-GUIDE-TEMPLATE.md` (15-section format, replaces old learning guide)
 
 **Next session — start here:**
 
 | # | Task | Owner |
 |---|---|---|
-| 1 | Watch Lesson 1 video → bring ChatGPT Q&A → Claude adds it to synthesis | **You** |
+| 1 | Watch Lesson 1 (Rust for Solana) video → bring ChatGPT Q&A → Claude adds it to synthesis | **You** |
 | 2 | Re-clean Lesson 5 Rust School transcript (socket error stopped it last session) | Claude |
-| 3 | Consolidate templates — archive old Mintlify .mdx templates | Claude |
+| 3 | Consolidate templates — archive old Mintlify .mdx templates in `templates/Updated templates/` | Claude |
 | 4 | Submit YouTube links for Rust for Solana lessons via intake form | **You** |
 
 ---
