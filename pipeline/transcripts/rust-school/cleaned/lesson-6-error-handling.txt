@@ -1,0 +1,256 @@
+Rust School — Lesson 6: Error Handling
+Instructor: Sanjay
+Course: Rust School
+
+--------------------------------------------------------------------------------
+SESSION START
+--------------------------------------------------------------------------------
+
+12:35
+Hey guys, welcome back to Rust School. I hope you are all doing well.
+
+12:41
+So today's session is honestly one of the most useful topics in real world
+development. That is error handling. Because no matter what kind of
+applications you build, things will eventually go wrong. Maybe a file doesn't
+exist, your request fails, input is invalid, or some operation behaves
+unexpectedly. And how we handle those situations matters a lot.
+
+13:07
+Good software is not software that never fails. Actual good software is
+software that fails safely and predictably. That's one of the reasons Rust has
+become so popular in production systems. Rust encourages you to handle errors
+properly instead of ignoring them silently, which helps us write applications
+that are much more reliable and easier to maintain.
+
+13:43
+So in today's session we will learn about:
+- Panic versus recoverable errors
+- Result<T, E>
+- The ? operator
+- Custom enums for errors
+- The thiserror crate
+
+--------------------------------------------------------------------------------
+TOPIC 1 — PANIC (UNRECOVERABLE ERRORS)
+--------------------------------------------------------------------------------
+
+18:08
+So let's go straight into the topic. You can pass me questions at any time.
+If I go too fast or too slow, just let me know.
+
+19:15
+So the things we are going to cover today. First we need to understand what
+recoverable errors and unrecoverable errors are. Then we need to master panic,
+the Result type, the ? operator, and custom errors using thiserror.
+
+19:46
+I took a banking system as an example so we can relate it to blockchain.
+Most of the concepts are the same.
+
+23:17
+So what does panic do? Panic stops the execution of the program completely.
+Look here — you can see that error at main. It totally stops the program
+running. If you are building a banking application and someone does something
+malicious, panic completely closes the app. This is known as an unrecoverable
+error. We cannot recover from it.
+
+24:00
+Just think about it. There is an if condition with panic — insufficient balance.
+There is a balance of 100 but the withdrawal amount is also 100 — due to
+insufficient balance the program totally stops. This is a panic. This is what
+we use for critical, unrecoverable situations.
+
+--------------------------------------------------------------------------------
+TOPIC 2 — RESULT<T, E> (RECOVERABLE ERRORS)
+--------------------------------------------------------------------------------
+
+25:24
+Look at this code. We are handling using the Result type. There are two types
+of outcome. T is for success — that is the Ok condition. E is for error —
+that is the Err condition.
+
+25:49
+Look at the withdraw function. It has a return type of Result. I already showed
+you the syntax. We have a type i32 to get the number to check the insufficient
+balance amount. We have a String for the error. Then we have a simple if
+condition to check whether the balance is sufficient.
+
+26:31
+In the main function we call the withdraw function with balance and amount.
+If it is Ok we handle the success. If it is Err we handle the failure.
+This is totally recoverable. It does not stop the app. Look here — it keeps
+running.
+
+27:32
+Anyone who has worked with APIs in front end will recognize this. In JavaScript
+frameworks like Next, Vue, or Angular, if an API call fails we need to handle
+that error. The API failed — we handle it, the front end stays alive. That is
+recoverable. If instead you used panic, the entire application stops. That is
+only for critical situations where you cannot continue safely.
+
+28:20
+So in certain conditions, when malicious actors try to access your app,
+panic is appropriate. But mostly we use recoverable errors with Result.
+
+--------------------------------------------------------------------------------
+TOPIC 3 — THE ? OPERATOR
+--------------------------------------------------------------------------------
+
+28:39
+Now let's look at the ? operator.
+
+29:01
+We already saw the match method. We can match on error conditions like
+transaction error and success. But without the ? operator, every time you need
+to propagate an error you need to write a match. Look at the previous code.
+If you implement another function like process_transaction, then another like
+process_decline, you need to write match result for each one. That is
+redundant code.
+
+29:51
+A good developer writes low code. A good developer removes redundant patterns.
+So how do we get rid of writing match every time? Look here — instead of the
+match function, just add the ? operator. It automatically propagates the error.
+Instead of writing match result everywhere, the ? operator handles it
+automatically.
+
+31:03
+Look at the previous code we had the match function. Now look — just add the ?.
+It automatically maps the error. It eliminates all that repeated match writing.
+
+31:38
+Yes — it is syntactic sugar. It eradicates the repeated written code. Just
+use ? instead.
+
+--------------------------------------------------------------------------------
+TOPIC 4 — CUSTOM ERROR ENUMS
+--------------------------------------------------------------------------------
+
+32:48
+Previously we handled errors using Strings. Every time you write a string error
+message, every time you need to write it again. In a system where many
+developers work, if someone writes "transaction success" and someone else writes
+"money sent successfully" — handling string errors without agreement between
+developers is a real headache.
+
+33:56
+To solve this we use enums for error handling. Custom error enums give
+everyone on the team uniformity. Look here. Instead of passing a String we
+pass the enum variant.
+
+34:32
+Look at the output — insufficient balance is the error. Account lookup failed.
+Now we just declare the enum. Instead of passing a string each time we pass
+the enum. With enum handling, everyone has the same set of errors to work with.
+
+35:05
+Look here. We have a withdraw function with find_account. If the account is not
+found it returns Unknown Account. Everyone uses the same variants. No more
+inconsistent strings.
+
+--------------------------------------------------------------------------------
+MID-SESSION RECAP (student-requested)
+--------------------------------------------------------------------------------
+
+36:42
+Sanjay summarizes at student request:
+
+So for now we covered how we handle errors in production systems. In any
+banking application many users come and use the app — we need to handle those
+errors. Someone tries to withdraw more than their balance — we need to handle
+that.
+
+37:32
+There are two types of errors. One is unrecoverable — the application totally
+crashes, we cannot recover it, we need to restart. For those situations we use
+panic!. This is the syntax for a critical error.
+
+38:20
+For recoverable errors we use Result<T, E>. T is for the success message OK.
+E is for the error condition. The application does not crash. We handle it and
+keep running.
+
+39:08
+In the results we use the match method to match the conditions. Then to avoid
+writing match every time we use the ? operator, which propagates the error
+upward automatically.
+
+39:43
+After that we used custom enums — instead of handling errors with strings we
+use enum variants so everyone on the team has the same error types.
+
+--------------------------------------------------------------------------------
+TOPIC 5 — THISERROR CRATE
+--------------------------------------------------------------------------------
+
+40:26
+So now we include a new dependency — thiserror. Anyone know how to include
+a new dependency? In front end we use npm. In Python we use pip. In Java we
+use Gradle. In Rust we add dependencies to Cargo.toml.
+
+43:07
+This is the final topic — the thiserror crate. Before, we handled errors using
+custom strings, then enums. There is a crate called thiserror — a package
+that helps you handle errors in Rust systems professionally.
+
+43:23
+Look here. We have the error type defined using thiserror. InsufficientBalance
+and AccountNotFound. Look at the output — insufficient balance is the error.
+Account lookup failed.
+
+43:48
+So we replaced strings, then replaced with enums, and now we use thiserror
+on top of enums. It is okay and safe.
+
+--------------------------------------------------------------------------------
+Q&A
+--------------------------------------------------------------------------------
+
+47:27
+Student: Why do we use the thiserror crate? Why can't we just pass the enum
+directly?
+
+Sanjay: You absolutely can pass the enum directly. I just wanted to show you
+that this crate exists. thiserror is a dependency you can use — it is not
+required. In enterprise and corporate projects though, most teams use
+thiserror because it gives a standard format for error types. Since at the
+end of this bootcamp you will build an application, I provided thiserror so
+you know it is available. But passing enum directly is completely valid.
+
+--------------------------------------------------------------------------------
+HOMEWORK
+--------------------------------------------------------------------------------
+
+48:36
+For this week's homework I want you to spend time exploring real production
+Rust code inside the IronCloud codebase. The goal is not to understand the
+entire project — that would be overwhelming. Instead focus specifically on
+one thing: how error handling is implemented in a real production Rust system.
+
+49:11
+While exploring the codebase, try to observe a few patterns:
+
+1. Look at how errors are defined. Do they use enums, structs, or custom types?
+2. Find places where Result is used. Ask yourself: what operations can fail
+   here, and how does the system respond to failure?
+3. Pay attention to the ? operator. Notice how errors propagate across
+   functions without deep nested logic.
+4. Observe production patterns like structured error messages, validation
+   checks, layered error handling, and places where the system avoids panic.
+
+50:05
+The purpose of this homework is to help you become more comfortable reading
+real world Rust codebases. Learning syntax is one thing, but understanding
+how large systems are actually built is a completely different skill.
+
+50:31
+For submission: share a short write-up about the IronCloud codebase —
+screenshots, code snippets, or a small post explaining what you discovered
+and learned. Don't worry about understanding everything perfectly. Focus on
+observation and pattern recognition. That is how real world engineering
+learning starts.
+
+51:15
+Resources for each session will be shared on the Telegram group.
+IronCloud codebase walkthrough will be covered in a future class.

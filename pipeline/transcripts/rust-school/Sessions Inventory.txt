@@ -441,4 +441,96 @@ cleaned/lesson-5-structs-and-state-design.txt
 Notes
 
 
+--------------------------------------------------------------------------------
+Lesson 6 — Error Handling
+--------------------------------------------------------------------------------
+
+Overview
+
+Learn how Rust handles things going wrong — safely and predictably. This
+session covers the two types of errors in Rust, how to use Result to handle
+failures without crashing the program, how the ? operator removes repetitive
+match code, and how to define custom error types using enums and the
+thiserror crate. A banking system example is used throughout to connect
+error handling directly to real production code.
+
+Topics Covered
+
+- Panic and unrecoverable errors
+- Result<T, E> and recoverable errors
+- Matching on Ok and Err
+- The ? operator (error propagation)
+- Custom error enums (replacing strings with enum variants)
+- The thiserror crate
+
+Key Concepts
+
+Panic
+
+panic! stops the program completely. Use it only for critical situations where
+continuing would be unsafe — like a malicious actor accessing restricted
+functionality.
+
+Result<T, E>
+
+Result is Rust's way of handling expected failures. Ok(value) means success.
+Err(reason) means failure. The program keeps running. You handle both cases
+explicitly.
+
+The ? Operator
+
+Instead of writing a match on every Result, add ? after the call. It
+automatically propagates the error upward to the calling function. Cleaner
+code, same safety.
+
+Custom Error Enums
+
+Using String for errors causes inconsistency across a team. Enum variants give
+everyone the same set of error types. No more mismatched error messages.
+
+thiserror Crate
+
+A production-grade crate that makes defining custom error types with enums
+cleaner and more standardized. Optional but widely used in enterprise Rust.
+
+Homework
+
+Explore the IronCloud codebase and study how error handling is implemented in
+a real production Rust system.
+
+Homework Explanation
+
+Find the IronCloud repository (link shared on Telegram). Look at how errors
+are defined — enums, structs, or custom types. Find places where Result is
+used and ask what can fail and how the system responds. Watch for the ?
+operator propagating errors across functions. Notice where panic is avoided.
+Submit a short write-up, screenshots, or code snippets of what you observed.
+
+Exercises
+
+- Write a function that returns Result<u64, String> for an insufficient balance
+- Rewrite it using a custom error enum instead of String
+- Add the ? operator to propagate errors across two functions
+- Add thiserror as a dependency and define an error enum using it
+
+Key Takeaways
+
+- Good software fails safely and predictably, not silently
+- panic! is for unrecoverable bugs — not expected failures
+- Result<T, E> is for anything that might fail normally
+- The ? operator eliminates repetitive match code
+- Custom error enums replace inconsistent String errors
+- thiserror is the production standard for defining error types
+
+Relevant Links
+
+Recording: (to be added — check Telegram group for session resources)
+Instructor: Sanjay
+
+Cleaned Transcript
+
+cleaned/lesson-6-error-handling.txt
+
+Notes
+
 

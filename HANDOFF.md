@@ -6,32 +6,40 @@
 
 ## START HERE NOW — Next Session
 
-**2026-05-29 — Session 17 complete. All Rust School sessions 1–5 now have matching overview, synthesis, and study guide pages.**
+**2026-05-29 — Session 18 complete. Rust School Session 6 (Error Handling) fully built and committed. Pipeline also fully rewritten and tested.**
 
 **What was completed this session:**
 
 | # | Task | Artifact |
 |---|---|---|
-| 1 | Renamed learning guide template to study guide template | `templates/STUDY-GUIDE-TEMPLATE.md` |
-| 2 | Created overview template | `templates/OVERVIEW-TEMPLATE.md` |
-| 3 | Rewrote overview, synthesis, and study guide for session 1 | `lessons/rust-school/session-1/01-overview.md`, `02-synthesis.md`, `04-learning-guide.md` |
-| 4 | Rewrote overview, synthesis, and study guide for session 3 | `lessons/rust-school/session-3/01-overview.md`, `02-synthesis.md`, `04-learning-guide.md` |
-| 5 | Rewrote overview, synthesis, and study guide for session 4 | `lessons/rust-school/session-4/01-overview.md`, `02-synthesis.md`, `04-learning-guide.md` |
-| 6 | Rewrote overview, synthesis, and study guide for session 5 | `lessons/rust-school/session-5/01-overview.md`, `02-synthesis.md`, `04-learning-guide.md` |
+| 1 | Renamed all `04-learning-guide.md` to `04-study-guide.md` across sessions 1–5 and rust-for-solana lesson-1 | `git mv` — history preserved |
+| 2 | Fixed 3 overview page links to point to `04-study-guide.md` | Sessions 3, 4, 5 |
+| 3 | Fixed `docs/DOC-INVENTORY.md` — stale template name + added missing template entries | `docs/DOC-INVENTORY.md` |
+| 4 | Fully rewrote `pipeline/PIPELINE.md` — course-agnostic, two output tracks, three content types, three user flows | `pipeline/PIPELINE.md` |
+| 5 | Created new pipeline infrastructure — rust-for-solana/, ai/, qa/, content/ folders + roster.md | Various folders |
+| 6 | Ran Session 6 end-to-end through the pipeline — cleaned transcript, inventory update, all 6 pages | `lessons/rust-school/session-6/` |
+
+**Session 6 pages:**
+- `01-overview.md` — terms, key questions, page links
+- `02-synthesis.md` — 13-section format, 4 worked code examples
+- `03-lesson.md` — full lesson (panic, Result, ?, enums, thiserror)
+- `04-study-guide.md` — 15-section study guide
+- `05-homework.md` — IronCloud codebase exploration
+- `06-exercise.md` — 4-part guided exercise + thiserror stretch
 
 **Canonical templates:**
 - Overview: `templates/OVERVIEW-TEMPLATE.md`
 - Synthesis: `pipeline/SYNTHESIS-TEMPLATE.md` (13-section format)
-- Study guide: `templates/STUDY-GUIDE-TEMPLATE.md` (15-section format, replaces old learning guide)
+- Study guide: `templates/STUDY-GUIDE-TEMPLATE.md` (15-section format)
 
 **Next session — start here:**
 
 | # | Task | Owner |
 |---|---|---|
-| 1 | Watch Lesson 1 (Rust for Solana) video → bring ChatGPT Q&A → Claude adds it to synthesis | **You** |
-| 2 | Re-clean Lesson 5 Rust School transcript (socket error stopped it last session) | Claude |
-| 3 | Consolidate templates — archive old Mintlify .mdx templates in `templates/Updated templates/` | Claude |
-| 4 | Submit YouTube links for Rust for Solana lessons via intake form | **You** |
+| 1 | Fix `lessons/rust-for-solana/lesson-1/01-overview.md` Pages section — missing study guide link | Claude |
+| 2 | Session 2 overview and synthesis are old format — update to match new templates | Claude |
+| 3 | Watch Lesson 1 (Rust for Solana) video → bring ChatGPT Q&A → Claude adds it to synthesis | **You** |
+| 4 | Consolidate templates — archive old Mintlify .mdx templates in `templates/Updated templates/` | Claude |
 
 ---
 
