@@ -4,18 +4,44 @@
 
 ---
 
+## START HERE NOW — Next Session
+
+**2026-05-29 — Scoping Buddy card "Promote education template system" is complete.**
+
+**What was completed:**
+
+| # | Task | Artifact |
+|---|---|---|
+| 1 | Archived old personal reflection learning guide template | `_archive/LEARNING-GUIDE-TEMPLATE-old.md` |
+| 2 | Promoted study guide template as canonical learning guide template | `templates/LEARNING-GUIDE-TEMPLATE.md` |
+| 3 | Applied Rust School Session 2 study guide | `lessons/rust-school/session-2/04-learning-guide.md` |
+| 4 | Created Rust for Solana Lesson 1 study guide | `lessons/rust-for-solana/lesson-1/04-learning-guide.md` |
+
+**Canonical template:** `templates/LEARNING-GUIDE-TEMPLATE.md` — 15-section study guide format. Brainstorm drafts reused, not regenerated.
+
+**Next session — start here:**
+
+| # | Task | Owner |
+|---|---|---|
+| 1 | Watch Lesson 1 video → bring ChatGPT Q&A → Claude adds it to synthesis | **You** |
+| 2 | Re-clean Lesson 5 Rust School transcript (socket error stopped it last session) | Claude |
+| 3 | Consolidate templates — archive old Mintlify .mdx templates | Claude |
+| 4 | Submit YouTube links for Rust for Solana lessons via intake form | **You** |
+
+---
+
 ## What This Is
 
 **Buddy Tech** is a personal learning tool for a non-technical founder learning Rust (and later Solana).
 
+**Find docs here:** Use `docs/DOC-INVENTORY.md` to see what each guide, template, spec, and plan doc is for, when to use it, and why it exists.
+
 **Core loop:**
 1. Drop a link into the intake form (`weblayout/public/index.html`)
-2. Form POSTs directly to Supabase `sources` table — no paste step, no Claude needed for intake
-3. Hermes queries Supabase for unprocessed sources → pulls transcript → writes back to `sources.transcript`
-4. Hermes-generated scripts/summaries → written to Supabase `content` table
-5. Claude queries Supabase `content` → writes lesson pages to Notion
-
-> **Data layer is Supabase, not Notion.** Notion Sources DB is being retired. See Supabase Schema section.
+2. Source/transcript material is stored locally in `pipeline/` and `lessons/`
+3. Agents generate lesson artifacts directly in the repo
+4. Study content lives in `lessons/` on GitHub
+5. Scoping Buddy + `HANDOFF.md` preserve the active work plan
 
 **Two parallel courses running simultaneously:**
 - 🏫 **Rust School** — community class, Sessions 1–5, recordings. Pages live in `lessons/rust-school/` on GitHub.
@@ -38,61 +64,11 @@ Sources feed both. Transcripts unlock content for both. They are separate — do
 | Role | Tool | Responsibilities | Output |
 |---|---|---|---|
 | Decision Maker | You | Drop links · study content · approve lessons | Links queued · lessons marked done |
-| PM + Lesson Creator | Claude (Claude Code) | Query Supabase for processed content · write lesson pages to Notion · manage workspace | Lesson pages · clean Notion · updated docs |
-| Source Researcher | Hermes | Query Supabase for unprocessed sources · pull transcripts · write back to Supabase | Transcripts in `sources.transcript` · scripts/summaries in `content` table |
+| PM + Lesson Creator | Claude (Claude Code) | Read local sources/transcripts · write lesson pages · manage workspace | Lesson pages · updated docs |
+| Source Researcher | Hermes | Research sources · analyze transcripts/content · provide scoping insights | Transcripts · summaries · scoping analysis |
 | Platform Developer | Codex | Build tools · Rust exercises · Solana programs | Working software · coded exercises |
-| Data Layer | Supabase | Store all sources, transcripts, scripts, summaries | Queryable tables — `sources` + `content` |
-| Study Environment | Notion | Host lesson pages · Kanban boards · session recaps | Lessons to study · progress tracking |
+| Study Layer | GitHub repo | Store lessons, templates, transcripts, and handoffs | Readable lesson files · reproducible source artifacts |
 | Session Scope Manager | VibeBuddy | Read Kanban · set 2hr focus block | Scoped session · one card at a time |
-
----
-
-## Notion Workspace
-
-**Home:** https://www.notion.so/Buddy-Tech-3644d68c3567800c98a8c2948011eca4
-
-```
-Buddy Tech
-├── 🛠️ Development
-│   ├── Project Build Board      Kanban — active build tasks
-│   ├── Project Scope — Phases   Kanban — 6 phases tracked
-│   ├── Sources                  Master intake DB — all links go here first
-│   ├── Architecture             Roles & system flowchart (live HTML + JSON)
-│   ├── PRD — Product Requirements
-│   ├── Design Doc — System Architecture
-│   ├── Architecture — Roles & Workflow
-│   ├── Session Recaps
-│   └── 🗄️ _archive              Stale pages moved here
-├── 🦀 Learning Rust for Solana
-│   ├── 📝 Source Template       Generic — applies to any course
-│   ├── 📚 Class Template        Generic — applies to any course
-│   ├── Phase 1 — Rust Fundamentals (Lessons 1–8)
-│   ├── Lesson 1 — Setup + Variables  (shell, content pending)
-│   ├── Production Board         Kanban — 17 lesson slots
-│   ├── YouTube Link Portal      Lesson YouTube links (pending from user)
-│   ├── Rust + Solana — Sources  Source DB
-│   └── 🏫 Rust School
-│       ├── Session/Lesson 1 — Introduction to Rust  ✅ pages built, cleaned transcript ✅
-│       │   ├── Source — Session 1
-│       │   ├── Class — Session 1
-│       │   └── Learning Notes — Session 1
-│       ├── Session/Lesson 2 — Rust Basics      ✅ cleaned transcript ✅
-│       │   ├── Source — Session 2
-│       │   ├── Class — Session 2
-│       │   └── Learning Notes — Session 2
-│       ├── Session/Lesson 3 — Ownership, Borrowing & Lifetimes  ✅ cleaned transcript ✅
-│       │   ├── Source — Session 3
-│       │   ├── Class — Session 3
-│       │   └── Learning Notes — Session 3
-│       └── Session/Lesson 4 — Collections & Types  ✅ cleaned transcript ✅
-│           ├── Source — Session 4
-│           ├── Class — Session 4
-│           └── Learning Notes — Session 4
-└── 🤖 AI Tooling
-    ├── ✍️ Articles
-    ├── 🎬 Scripts & Output
-    └── AI Tooling — Sources     Source DB
-```
 
 ---
 
@@ -106,61 +82,24 @@ All three pages served by the same server: `node weblayout/server.mjs` (port 432
 | Architecture Diagram | `weblayout/public/architecture.html` | `http://127.0.0.1:4322/architecture.html` |
 | PM View — Roles + Flow | `weblayout/public/roles.html` | `http://127.0.0.1:4322/roles.html` |
 | Architecture Data | `weblayout/public/architecture.json` | Edit JSON → refresh diagram |
-| Scoping Buddy | `scoping-buddy/public/index.html` | `http://127.0.0.1:4321/` — `node scoping-buddy/server.mjs` |
+| Scoping Buddy | `/Users/feems/Desktop/scoping-buddy/public/index.html` | `http://127.0.0.1:4321/` — `node /Users/feems/Desktop/scoping-buddy/server.mjs` |
 
----
+**Scoping Buddy rule:** If the user says "Run Scoping Buddy with these tasks," use the external Scoping Buddy app at `/Users/feems/Desktop/scoping-buddy` as-is. Create/send an approved-session JSON to `~/Library/Application Support/Scoping Buddy/inbox/`, optionally update `HANDOFF.md` and `.vibebuddy/SCOPING-LEARNINGS.md`, and do not modify Scoping Buddy code unless explicitly asked. Full template instruction lives in `.vibebuddy/HANDOFF-TEMPLATE.md`.
 
-## Supabase Schema
+**Default project-work workflow with Scoping Buddy:**
 
-> Supabase is the data layer. Notion Sources DB is being retired next session.
+1. Name the project outcome.
+2. Break the work into concrete tasks.
+3. Assign each task a task type: Approval, Spec Writing, Plan Writing, Template Promotion, Content Application, Handoff, or Verification.
+4. Estimate each task in minutes.
+5. Send the approved session payload to Scoping Buddy.
+6. Work only the active Buddy tasks.
+7. Record actual times in `.vibebuddy/SCOPING-LEARNINGS.md` when estimate tracking is active.
+8. Update `HANDOFF.md` only for decisions, unfinished work, exact resume paths, and canonical file locations.
 
-**`sources` table** — one row per source, Hermes writes transcript back to this row
+When writing future handoffs, include a PM task block with columns: `#`, `Task Type`, `Task`, `Estimate`, `Done When`, and `Target Files / Artifacts`. The reusable instruction lives in `.vibebuddy/HANDOFF-TEMPLATE.md`; the Scoping Buddy learning reference lives at `/Users/feems/Desktop/scoping-buddy/docs/product/task-type-learning-template.md`; the multi-step task-block reference lives at `/Users/feems/Desktop/scoping-buddy/docs/handoffs/focused-build-scope-template.md`. Do not read Scoping Buddy implementation files unless the task is to change or debug Scoping Buddy itself.
 
-| Column | Type | Notes |
-|---|---|---|
-| id | uuid | auto |
-| url | text | required |
-| title | text | |
-| type | text | YouTube Video · Article · PDF · X Post |
-| course | text | Rust + Solana · AI Tooling |
-| lesson | text | Lesson 1–16 · General |
-| what_is_it | text | |
-| content_tags | text[] | Lesson Plan · Explainer · Exercise · Term Library |
-| notes | text | |
-| transcript | text | Hermes writes raw transcript here |
-| transcript_status | text | Not Pulled · Pulled · Failed |
-| added_at | timestamp | auto |
-
-**`content` table** — scripts, summaries, lesson notes generated from a source
-
-| Column | Type | Notes |
-|---|---|---|
-| id | uuid | auto |
-| source_id | uuid | FK → sources.id |
-| content_type | text | summary · script · lesson_notes |
-| course | text | Rust + Solana · AI Tooling |
-| lesson | text | Lesson 1–16 |
-| body | text | generated text |
-| created_at | timestamp | auto |
-
-**Connection:**
-- Project URL: `https://sjpocroqycxdcwunuxch.supabase.co`
-- Anon key: `sb_publishable_wQiZcW0nuUFXNqdXKokVdA_FDmCiW0W`
-
-**Schema lives in:** `supabase/migrations/20260519000000_init.sql`
-To create tables on the remote DB: `cd` into buddy tech and run `supabase db push`
-
----
-
-## Notion Sources DB ⚠️ Retiring
-
-**ID:** 650738cadec547a1a905b631ce68d32d — being replaced by Supabase `sources` table.
-Intake form already updated to POST to Supabase — blocked only on `supabase db push`.
-Once tables exist and intake form is confirmed working → archive this DB page.
-
----
-
-## Current State (2026-05-27 — Session 15)
+## Historical State (2026-05-27 — Session 15)
 
 **Done this session:**
 - `creating-learning-syntheses` skill created at `skills/creating-learning-syntheses/SKILL.md`
@@ -181,19 +120,60 @@ Once tables exist and intake form is confirmed working → archive this DB page.
 - "Why This Matters" ties each concept directly to Solana with a table
 - Visual-first format throughout: tables, callout boxes, code with comments
 
-**Next session — start here (Session 16):**
+**Historical next-session note from Session 15 — do not use as the active task unless the user asks:**
 
 | # | Task | Owner |
 |---|---|---|
 | 1 | Watch Lesson 1 video → bring ChatGPT Q&A → Claude adds it to synthesis | **You** |
 | 2 | Re-clean Lesson 5 Rust School transcript (socket error stopped it last session) | Claude |
 | 3 | Consolidate templates — archive old Mintlify .mdx templates | Claude |
-| 4 | `npx supabase db push` — still blocking Hermes and intake form | **You** |
-| 5 | Submit YouTube links for Rust for Solana lessons via intake form | **You** |
+| 4 | Submit YouTube links for Rust for Solana lessons via intake form | **You** |
 
 ---
 
-## Current State (2026-05-22 — Session 14)
+## Current Brainstorm / Scoping Note (2026-05-29)
+
+**Status:** Study guide template is approved. Scoping Buddy is running at `http://127.0.0.1:4321` with a 60-minute card named **Promote education template system**.
+
+**Scoping log:** `.vibebuddy/SCOPING-LEARNINGS.md`
+
+**Scoping Buddy bug note:** On 2026-05-29, the external Scoping Buddy app was fixed so task updates can be loaded from the latest inbox JSON without filename hacks or browser-storage clearing. The launcher now checks `/api/inbox`.
+
+**Approved direction:** Use one master education template guide for learning-page templates. Reuse existing templates first, optimize existing templates second, and create a new template only when a page type has a real new need.
+
+**Completed tasks from the 60-minute Scoping Buddy card:**
+
+Times below are manual actuals from the Codex run because the Scoping Buddy timer reset during debugging.
+
+| # | Task Type | Task | Estimate | Actual | Artifact / Decision |
+|---|---|---|---:|---:|---|
+| 1 | Approval | Approve study guide template | 5m | ~5m | Approved `.superpowers/brainstorm/36873-1779204637/content/study-guide-template-draft-v2.md` |
+| 2 | Spec Writing | Write education template system design | 15m | ~7m | `docs/superpowers/specs/2026-05-29-education-template-system-design.md` |
+| 3 | Plan Writing | Write education template implementation plan | 10m | ~5m | `docs/superpowers/plans/2026-05-29-education-template-system-implementation.md` |
+| 4 | Template Promotion | Create master education template guide | 15m | ~8m | `templates/EDUCATION-TEMPLATE-GUIDE.md` |
+| 5 | Documentation | Create doc inventory and link from handoff | Unscoped | ~4m | `docs/DOC-INVENTORY.md`; linked near top of `HANDOFF.md` |
+
+**Remaining tasks for Claude:**
+
+Do not reread the full brainstorm. Use the exact sources and targets below.
+
+| # | Task Type | Task | Estimate | Source | Target / Done When |
+|---|---|---|---:|---|---|
+| 1 | Content Application | Apply generated guides and promote study guide template | 25m | `.superpowers/brainstorm/36873-1779204637/content/study-guide-example-rust-school-lesson-2-v2.md`; `.superpowers/brainstorm/36873-1779204637/content/study-guide-example-rust-data-types-v2.md`; `.superpowers/brainstorm/36873-1779204637/content/study-guide-template-draft-v2.md` | Update `lessons/rust-school/session-2/04-learning-guide.md`; update/create `lessons/rust-for-solana/lesson-1/04-learning-guide.md`; update `templates/LEARNING-GUIDE-TEMPLATE.md` |
+| 2 | Handoff | Update canonical template paths after content application | 5m | Build results from task 1 | `HANDOFF.md` says final canonical paths and confirms generated drafts were reused, not regenerated |
+
+**Canonical docs for this work:**
+
+- Doc inventory: `docs/DOC-INVENTORY.md`
+- Master education template guide: `templates/EDUCATION-TEMPLATE-GUIDE.md`
+- Spec: `docs/superpowers/specs/2026-05-29-education-template-system-design.md`
+- Plan: `docs/superpowers/plans/2026-05-29-education-template-system-implementation.md`
+
+**Immediate next task:** Claude should run the remaining Content Application task using the three source files listed above.
+
+---
+
+## Historical State (2026-05-22 — Session 14)
 
 **Done this session:**
 - Mintlify/Netlify dropped — GitHub is the permanent study platform
@@ -223,7 +203,7 @@ lessons/
     └── README.md                ← Landing + 17-lesson course map (lessons pending)
 ```
 
-### Next session — start here (Session 15)
+### Historical next-session note from Session 14 — do not use as the active task unless the user asks
 
 | # | Task | Owner |
 |---|---|---|
@@ -231,13 +211,11 @@ lessons/
 | 2 | Consolidate templates — archive old Mintlify .mdx templates, rename `templates/Updated templates/` to `templates/current/` | Claude |
 | 3 | Watch Session 5 recording → fill in `session-5/07-notes.md` | **You** |
 | 4 | Submit YouTube links for Rust for Solana lessons via intake form | **You** |
-| 5 | `npx supabase db push` — still blocking Hermes and intake form | **You** |
-| 6 | Once Supabase tables exist: confirm intake form POSTs correctly | **You** |
 | 7 | Once first Rust for Solana transcript exists: build lesson-01 pages | Claude |
 
 ---
 
-## Current State (2026-05-22 — Session 13)
+## Historical State (2026-05-22 — Session 13)
 
 **Done this session:**
 - Synthesis pages created for all 5 sessions (`session-1` through `session-5`) — each has:
@@ -307,7 +285,7 @@ If Mintlify's export does not support hosting on external platforms with deep-li
 
 ---
 
-### Next session — start here (Session 14)
+### Historical next-session note from Session 13 — do not use as the active task unless the user asks
 
 | # | Task | Owner |
 |---|---|---|
@@ -317,11 +295,10 @@ If Mintlify's export does not support hosting on external platforms with deep-li
 | 4 | Confirm inner pages load after redeploy | **You** |
 | 5 | If still broken: View Page Source at `https://buddyteach.netlify.app/` → check `<script src="...">` paths → report back to Claude | **You** |
 | 6 | Watch Session 5 recording → fill in `session-5/notes.mdx` | **You** |
-| 7 | `npx supabase db push` — still blocking Hermes and intake form | **You** |
 
 ---
 
-## Current State (2026-05-22 — Session 12)
+## Historical State (2026-05-22 — Session 12)
 
 **Done this session:**
 - Session 5 pages created: `lesson.mdx`, `homework.mdx`, `learning-guide.mdx`, `index.mdx` — Structs, impl Blocks & State Design
@@ -366,7 +343,7 @@ session-N/
 └── notes.mdx          internal feedback log
 ```
 
-**Next session — start here:**
+**Historical next-session note — do not use as the active task unless the user asks:**
 
 | # | Task | Owner |
 |---|---|---|
@@ -375,11 +352,10 @@ session-N/
 | 3 | Watch Session 5 recording → fill in `session-5/notes.mdx` | **You** |
 | 4 | Tell Claude "Update Session 5 lesson based on my notes" → Claude patches `lesson.mdx` | Claude |
 | 5 | Build `exercise.mdx` for all 5 sessions | Claude |
-| 6 | `npx supabase db push` — still blocking Hermes and intake form | **You** |
 
 ---
 
-## Current State (2026-05-20 — Session 11)
+## Historical State (2026-05-20 — Session 11)
 
 **Done this session (Session 11):**
 - All 4 `lesson.mdx` pages fully rebuilt using updated template (Overview, Why This Matters, Core Concept, Mental Model, Key Concepts, Syntax Breakdown, Common Mistakes, Solana Relevance, Vocabulary, Connection to Future Lessons). Content sourced from cleaned transcripts.
@@ -404,7 +380,7 @@ session-N/
 - Student watches recording → reads lesson page → fills in Lesson Feedback section at top of learning-guide.mdx
 - Tells Claude: "Update Session [N] lesson based on my feedback" → Claude patches lesson.mdx
 
-**Next session — start here (in order):**
+**Historical next-session note — do not use as the active task unless the user asks:**
 
 | # | Task | Owner |
 |---|---|---|
@@ -413,7 +389,6 @@ session-N/
 | 2 | Fill in Lesson Feedback section in `session-1/learning-guide.mdx` with anything the recording covered that the lesson page missed | **You** |
 | 3 | Tell Claude: "Update Session 1 lesson based on my feedback" — Claude patches lesson.mdx | Claude |
 | 4 | Repeat for sessions 2–4 at your own pace | **You** + Claude |
-| 5 | `npx supabase db push` — still blocking Hermes and intake form | **You** |
 | 6 | Update `roles.html` + `architecture.html` to current architecture | Claude |
 
 **Previous current state (2026-05-20 — Session 10)
@@ -442,7 +417,6 @@ session-N/
 - Existing template `.txt` companions were also created beside several original template files for easier viewing.
 
 **Important naming note:**
-- Rust School items are now treated locally as **Lesson 1–4** in the cleaned transcript/inventory workflow, even if older docs or Notion pages still say Session 1–4.
 
 **Previous current state (2026-05-20 — Session 9):**
 
@@ -464,7 +438,6 @@ session-N/
 **Identified gaps (next session work):**
 - Use cleaned Rust School Lesson 1–4 transcripts to refresh any generated `lesson.mdx` pages that still contain recording-placeholder language.
 - `WORKFLOW.md` — no session workflow doc exists. Need to document: session start → scoping buddy → work → end-of-session push.
-- `roles.html` + `architecture.html` — still show old Notion-based architecture. Need updating.
 - User journey + pipeline docs need a home — add as Mintlify pages or update HTML tools.
 - Mintlify site `/mcp` routing issue — investigate and fix after MCP connects.
 
@@ -481,7 +454,6 @@ session-N/
 
 **Previous session (Session 7):**
 - Architecture redesign designed, spec written, build plan created — 9 phases with checkbox tasks.
-- Replacing Notion with Mintlify — `docs/` folder is the new study layer, read by Mintlify from GitHub.
 - Pipeline redesigned as course-agnostic, multi-output — one transcript → lesson, YouTube script, Instagram, article.
 - Course hierarchy locked. Template inventory defined (7 total).
 - `pipeline/PIPELINE.md`, `pipeline/pull-transcript.mjs` committed.
@@ -489,12 +461,8 @@ session-N/
 - `ENGINEERING-HANDOFF.md` fully rewritten.
 
 **Done previously (Session 6):**
-- Two-course structure clarified — Rust School (Sessions 1–4, class recordings) vs Learning Rust for Solana (17-lesson YouTube course). Separate Notion sections, separate pipelines.
 - Rust School landing page rebuilt — welcome text + sessions table with topic + link per session.
-- Sessions 2, 3, 4 landing pages created in Notion — each with Source, Class, Learning Notes sub-pages. Recording links pre-filled. Content pending transcripts.
 - Templates moved up — 📝 Source Template + 📚 Class Template now live under Learning Rust for Solana (not Rust School). Generic, apply to any course.
-- Lesson order corrected by Rust engineer review — 17 lessons. Ownership moved to Lesson 4 (from 7). Traits added as Lesson 7 (new). Notion progress checklist updated.
-- Stale Notion task pages archived — 3 old task pages moved to 🗄️ _archive under Buddy Tech.
 - Intake form upgraded — YouTube URL auto-fills title, type, and what-is-it via server-side oEmbed + page scrape. Review step added before submit.
 - `sources.html` created — local sources preview page at `http://127.0.0.1:4322/sources.html`.
 - `GET /api/sources` + `/api/youtube-meta` endpoints added to weblayout server.
@@ -503,50 +471,38 @@ session-N/
 **Done previously (Session 5):**
 - `sources.csv` — clean slate, 2 rows (Solana general + Rust school class). Old `youtube-sources.csv` archived.
 - GitHub repo live — private: https://github.com/1feems/buddy-tech. Push at session end.
-- Items 10 + 12 deferred — `supabase db push` and Notion Sources DB retirement parked.
 - Full repo cleanup — `weblayou/` archived, stray files archived, `rust.rtf` moved to `rust/`.
 - `pipeline/` folder — `transcripts/` + `synthesis/` + `SYNTHESIS-TEMPLATE.md`. Tool-agnostic assets.
 - `templates/` folder — `LESSON-TEMPLATE.md`, `LEARNING-GUIDE-TEMPLATE.md`, `PROMPT.md` moved from root.
 - `lessons/rust-school/` folder — local markdown docs for sessions 1–4 written.
 - AI Development Governance added to `CLAUDE.md` + `ENGINEERING-HANDOFF.md`.
-- Intake form fixed — POSTs to local `/api/sources` → writes to `sources.csv`. No Supabase needed until db push.
 - `rust school lessons.rtf` found at root — converted, moved to `rust/`. Outline saved to `pipeline/transcripts/`.
-- Session 1 Notion pages created — parent + 3 sub-pages (Source, Class, Learning Notes) under 🏫 Rust School.
 - Session 1 transcript pasted (Loom) — saved to `pipeline/transcripts/Rust School/session-1-transcript.txt`.
 - Source + Class pages rebuilt using correct templates — LESSON-SUMMARY-TEMPLATE (Source) + LESSON-PLAN-TEMPLATE (Class).
 - Templates saved to `templates/LESSON-SUMMARY-TEMPLATE.md` + `templates/LESSON-PLAN-TEMPLATE.md`. RTF originals archived.
 - Pipeline rule established — **no content without transcript**. INTAKE → STORED → PROCESSED → ORGANIZED → STUDIED.
 
 **Done previously (Session 4):**
-- `kanban-local.md` — local Kanban mirror built. Fetch Notion once per session start, push at end.
 - `COURSE.md` + `OUTLINE.md` merged — OUTLINE.md archived. COURSE.md is canonical (16 lessons, code examples).
 - `CONTEXT.md` folded into HANDOFF.md — archived. HANDOFF.md is now the single source of truth.
 - YouTube URL table removed from HANDOFF.md — pointer to `youtube-sources.csv` instead.
 - Git repo initialized — `.gitignore` added, initial commit 693ddfd (40 files).
-- Intake form → now POSTs to Supabase `sources` table. No more paste-to-Claude step.
 - `roles.html` built — combined PM view: status bar, data flow diagram, role cards, tools list.
-- Notion Quick Links updated — all 3 HTML tools listed with correct URLs + server commands.
-- Session 4 recap written to Notion Session Recaps page.
-- 3 Done Kanban cards added: COURSE merge, git init, intake form → Supabase.
 
 **Done previously (Session 3):**
 - Full repo audit completed — duplicates, dead code, naming issues, drift risks identified
 - `_archive/` folder created
 - Root `architecture.html` archived — `weblayout/public/architecture.html` is now canonical
 - Duplicate `scoping-buddy/workflow-status.md` archived
-- Architecture finalized: Supabase as data layer, Git for code/instructions, Notion for study content + Kanbans
-- Supabase schema designed + migration written: `sources` table + `content` table
 - Engineering handoff template created at `.vibebuddy/HANDOFF-TEMPLATE.md`
 
 **Done previously (Session 2):**
-- Notion workspace reorganized — 3 clean sections: Development, Rust for Solana, AI Tooling
 - Sources database built in Development — schema matches intake form exactly
 - Project Build Board cleaned — done tasks marked Done, noise removed
 - Project Scope → Kanban with 6 phase cards
 - AI Tooling restructured — Articles + Scripts & Output sub-pages added
 - Architecture diagram built — `weblayout/public/architecture.html`
 - HANDOFF.md rewritten clean
-- Rust School page created in Notion under Learning Rust for Solana
 
 ---
 
@@ -558,16 +514,12 @@ session-N/
 - [x] **4. Kill duplicate workflow-status** — done 2026-05-18. `scoping-buddy/workflow-status.md` archived.
 - [x] **5. Archive root architecture.html** — done 2026-05-18. Weblayout version is canonical.
 - [x] **6. Move rust.rtf** — done 2026-05-19. Moved to `rust/rust.rtf` with source PDFs.
-- [x] **7. Create Supabase migration** — done 2026-05-18. `supabase/migrations/20260519000000_init.sql` exists.
 - [x] **8. Add startup docs** — done 2026-05-19. `weblayout/README.md` + `scoping-buddy/README.md` with start command + port.
 - [x] **9. Initialize git repo** — done 2026-05-19. Initial commit 693ddfd. `.gitignore` in place.
-- [ ] **10. Build Supabase tables** — ⚠️ BLOCKING. Run: `npx supabase login` → `npx supabase link --project-ref sjpocroqycxdcwunuxch` → `npx supabase db push`. Unblocks items 11, 12, Hermes, and all lesson work.
-- [x] **11. Update intake form** — done 2026-05-19. Submit POSTs to Supabase REST API. Paste-to-Claude removed.
-- [ ] **12. Retire Notion Sources DB** — blocked by item 10. Once tables exist + intake confirmed working → archive Notion Sources DB page (ID: 650738cadec547a1a905b631ce68d32d).
 
 ---
 
-**Next session — start here (in order):**
+**Historical next-session note — do not use as the active task unless the user asks:**
 
 | # | Task | Owner |
 |---|---|---|
@@ -578,21 +530,13 @@ session-N/
 | 5 | Build `WORKFLOW.md` — session workflow + scoping buddy flow | Claude |
 | 6 | Update `roles.html` + `architecture.html` to new architecture | Claude |
 | 7 | Add user journey + pipeline as Mintlify pages | Claude |
-| 8 | `npx supabase db push` | **You** |
-| 9 | Use cleaned Rust School Lesson 1–4 transcripts to refresh any placeholder-heavy lesson pages | Claude |
+| 8 | Use cleaned Rust School Lesson 1–4 transcripts to refresh any placeholder-heavy lesson pages | Claude |
 
 **Hard rule — pipeline gate:**
 No content without transcript. No lesson without approved previous lesson.
 Pipeline = INTAKE → STORED → PROCESSED → ORGANIZED → STUDIED.
 
-**Session 1 Notion pages:**
-- Parent: https://www.notion.so/3654d68c3567814dab38fc31743b3760
-- Source: https://www.notion.so/3654d68c356781ea99cbf889f1b9636f
-- Class: https://www.notion.so/3654d68c356781f89215f601b8d68aa8
-- Learning Notes: https://www.notion.so/3654d68c356781f59970f0153c5720a9
-
 **Parked (don't touch yet):**
-- `supabase db push` + Notion Sources DB retirement — deferred, not blocking lesson work
 - Instagram caption template
 - YouTube weekly summary template
 - Voice tutor (Phase 4)
@@ -617,5 +561,3 @@ Two sources coming from user:
 2. Rust school class — personal class link (link TBD)
 
 These two sources feed all 16 lessons. Lesson mapping happens when content is generated from transcripts.
-Columns match Supabase `sources` table schema exactly.
-Once Supabase tables are built, this CSV feeds directly into the DB.
