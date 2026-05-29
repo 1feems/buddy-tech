@@ -1,153 +1,226 @@
 # Buddy Tech — Pipeline
 
-> How content moves from a raw URL to a study-ready lesson page.
+> How content moves from a raw source to study-ready lesson pages or published content.
 
-**Rule: no content without a transcript. No lesson without the previous lesson approved.**
+**Rule: transcript is the primary source. Q&A supplements it but never replaces it. No pages without a transcript.**
 
 ---
 
-## Two Courses, One Pipeline
+## Two Output Tracks
 
-Both courses use the exact same flow. The only difference is how the transcript arrives.
+Every piece of content that comes in can go to one or both tracks:
 
-| | Rust School | Learning Rust for Solana |
+| Track | What it produces | When to use it |
 |---|---|---|
-| **Video source** | Google Drive (class recordings) | YouTube |
-| **How transcript arrives** | You paste it manually into `pipeline/transcripts/rust-school/` | `pull-transcript.mjs` pulls it automatically |
-| **Content output** | Lesson page + synthesis doc | Lesson page + synthesis doc |
-| **Notion section** | 🏫 Rust School | 🦀 Learning Rust for Solana |
+| **Study track** | Lesson pages on GitHub | Teaching and learning the material |
+| **Content track** | Video scripts, social posts, articles | Publishing or sharing the material |
 
-Everything else — synthesis, lesson writing, Notion organization — is identical.
+You tell Claude which track when you drop the content, or ask for both.
 
 ---
 
-## The 5 Stages
+## Step 1 — Identify What You Have
 
-```
-INTAKE → STORED → PROCESSED → ORGANIZED → STUDIED
-```
+Before anything is generated, Claude needs to know three things:
 
----
-
-### Stage 1 — INTAKE
-
-**Who:** You (the learner)
-**Where:** `http://127.0.0.1:4322` (run `node weblayout/server.mjs` first)
-
-Drop a URL into the intake form. The form:
-1. Auto-fills title, type (YouTube/Article/PDF), and a one-line description via oEmbed
-2. Shows a review step so you can confirm or edit before submitting
-3. POSTs to Supabase `sources` table with `transcript_status: "Not Pulled"`
-
-**Output:** One row in the `sources` table.
-
----
-
-### Stage 2 — STORED
-
-**Who:** Supabase (automatic on form submit)
-**Where:** `https://sjpocroqycxdcwunuxch.supabase.co`
-
-The `sources` table holds everything about a source:
-
-| Field | What it is |
+| Question | Why it matters |
 |---|---|
-| `url` | The original link |
-| `title` | Video/article title |
-| `type` | YouTube Video · Article · PDF · X Post |
-| `course` | Rust + Solana · AI Tooling |
-| `lesson` | Lesson 1–16 · General |
-| `what_is_it` | One-line description |
-| `transcript_status` | Not Pulled · Pulled · Failed |
-| `transcript` | Empty until Stage 3 fills it |
+| What is the source? | Transcript file, Q&A doc, or both |
+| What course or topic does it belong to? | Determines the folder, inventory, and page set |
+| What type of content is it? | Determines how many pages to generate (see Content Types below) |
 
-Sources stay here until processed. Nothing is ever deleted — `transcript_status` is how you know where each source is in the pipeline.
+**You tell Claude when you drop the transcript.** If you are unsure which lesson it belongs to, Claude reads the transcript and the existing lesson folders and suggests a fit.
 
 ---
 
-### Stage 3 — PROCESSED
+## Content Types → Page Sets
 
-**Who:** Hermes (or you manually using `pull-transcript.mjs`)
-**Where:** `pipeline/`
-
-Hermes queries Supabase for rows where `transcript_status = "Not Pulled"`, pulls the transcript, and writes it back:
-- `sources.transcript` ← raw transcript text
-- `sources.transcript_status` ← `"Pulled"` (or `"Failed"` if captions aren't available)
-- `content` table ← generated summary, script, or lesson notes (one row per content type)
-
-**How transcripts arrive — two paths, same destination:**
-
-| Course | How |
-|---|---|
-| **Learning Rust for Solana** (YouTube) | `node pipeline/pull-transcript.mjs <youtube-url>` → writes to `pipeline/transcripts/<video-id>.txt` |
-| **Rust School** (Google Drive recordings) | You paste the transcript manually into `pipeline/transcripts/rust-school/session-N-transcript.txt` |
-
-`pull-transcript.mjs` requires `yt-dlp`: `brew install yt-dlp`
-
-**After a transcript lands** — write a synthesis doc using the template:
-```
-pipeline/synthesis/SYNTHESIS-TEMPLATE.md → copy → pipeline/synthesis/<source-name>.md
-```
-
----
-
-### Stage 4 — ORGANIZED
-
-**Who:** Claude (Claude Code)
-**Where:** Notion
-
-Claude reads the `content` table (or local transcript + synthesis doc) and writes lesson pages to Notion using the templates in `templates/`.
-
-**Templates used:**
-- `templates/LESSON-PLAN-TEMPLATE.md` → Class page in Notion
-- `templates/LESSON-SUMMARY-TEMPLATE.md` → Source page in Notion
-- `templates/LESSON-TEMPLATE.md` → Full lesson page in Notion
-
-**Output:** Notion pages under 🦀 Learning Rust for Solana or 🏫 Rust School — ready to study.
-
-**Lesson page structure (per session/lesson):**
-```
-Session N
-├── Source — Session N     (what is this video/class?)
-├── Class — Session N      (lesson plan + key concepts)
-└── Learning Notes — N     (what you actually need to remember)
-```
-
----
-
-### Stage 5 — STUDIED
-
-**Who:** You (the learner)
-**Where:** Notion
-
-Open the lesson page. Work through it:
-1. Read the Class page (concepts + examples)
-2. Do the exercise
-3. Check all 3 Outcome Checks
-
-When all 3 checks pass → lesson is done → move to the next one.
-
-**Gate:** Lesson N must be validated before Lesson N+1 is written.
-
----
-
-## Current Pipeline State
-
-| Course | Stage | Status |
+| Type | Example | Pages generated |
 |---|---|---|
-| Rust School — Session 1 | Stage 4 complete | Notion pages built. Awaiting Stage 5 (you read it). |
-| Rust School — Sessions 2–4 | Stage 2 | Sources in Notion. Transcripts not pulled yet. |
-| Learning Rust for Solana — Lessons 1–17 | Stage 1 | YouTube links not submitted yet. |
+| **Course lesson** | Rust School session recording | Overview, Synthesis, Lesson, Study Guide, Homework (from transcript), Exercise |
+| **Topic lesson** | Rust for Solana YouTube video | Overview, Synthesis, Lesson, Study Guide, Homework (Claude designs), Exercise |
+| **Reference / tool** | AI tool overview, concept explainer | Synthesis + Study Guide only |
+
+**Rust Practice.md** is a shared terminal reference doc. It is not regenerated per session.
 
 ---
 
-## Blockers
+## Folder Structure
 
-1. **Supabase tables not built** — intake form submits to Supabase but tables don't exist yet. Run:
-   ```bash
-   npx supabase login
-   npx supabase link --project-ref sjpocroqycxdcwunuxch
-   npx supabase db push
-   ```
-2. **Rust School Sessions 2–4 transcripts** — need you to get the Google Drive recordings and paste transcripts into `pipeline/transcripts/rust-school/`.
-3. **YouTube links for Lessons 1–17** — not submitted yet. Go to `http://127.0.0.1:4322` once server is running.
+```
+pipeline/
+├── transcripts/
+│   ├── rust-school/
+│   │   ├── raw/                        ← paste raw RTF or txt here
+│   │   ├── cleaned/                    ← cleaned txt, ready for page generation
+│   │   └── Sessions Inventory.txt      ← one entry per session
+│   ├── rust-for-solana/
+│   │   ├── raw/                        ← yt-dlp txt or manual drop
+│   │   ├── cleaned/                    ← lightly cleaned if needed
+│   │   └── Sources Inventory.txt       ← one entry per source
+│   └── ai/
+│       ├── raw/
+│       ├── cleaned/
+│       └── Sources Inventory.txt
+├── qa/
+│   └── [course]-[lesson]-qa.txt        ← post-video ChatGPT Q&A doc (optional)
+└── roster.md                           ← all sources across all topics: link → lesson → status
+```
+
+**File naming:**
+- Rust School cleaned: `lesson-N-kebab-title.txt` (e.g. `lesson-6-traits.txt`)
+- Open topics cleaned: `lesson-N-kebab-title.txt` (e.g. `lesson-2-solana-accounts.txt`)
+- Q&A files: `rust-school-session-6-qa.txt` or `rust-for-solana-lesson-2-qa.txt`
+
+---
+
+## Transcript Cleaning Rules
+
+**Rust School (class recordings) — always clean:**
+
+| Remove | Keep |
+|---|---|
+| Waiting room chatter before class starts | All course explanations and code walkthroughs |
+| Audio checks ("can you hear me?") | Student questions, even casual ones |
+| Sign-offs and end-of-class small talk | Homework and exercise instructions |
+| Off-topic side conversations | Analogies the instructor used |
+| | Any links or resources mentioned |
+
+**YouTube / open topics — usually skip cleaning.** Auto-captions are mostly clean. Only clean if there are duplicate lines from VTT conversion or the transcript is hard to follow.
+
+---
+
+## User Flow — Study Track
+
+### Mode 1: Rust School (course lesson)
+
+```
+You drop transcript file into pipeline/transcripts/rust-school/raw/
+        ↓
+Tell Claude: "Session 6 transcript is ready"
+        ↓
+Claude cleans it → saves to cleaned/lesson-6-title.txt
+        ↓
+Claude updates Sessions Inventory.txt
+        ↓
+Q&A doc available? → YES → drop into pipeline/qa/rust-school-session-6-qa.txt
+                  → NO  → skip
+        ↓
+Claude generates 6 pages in lessons/rust-school/session-6/
+(overview, synthesis, lesson, study guide, homework, exercise)
+        ↓
+Claude commits + pushes to GitHub
+```
+
+### Mode 2: Open topic — new lesson (Rust for Solana, AI, other)
+
+```
+You drop transcript file into pipeline/transcripts/[topic]/raw/
+        ↓
+Tell Claude: topic + any context ("Solana accounts video — not sure which lesson")
+        ↓
+Claude reads transcript + existing lesson folders
+        ↓
+Claude suggests: "New lesson — Lesson 4: Solana Account Model"
+        ↓
+You confirm or redirect
+        ↓
+Claude cleans if needed → saves to cleaned/
+        ↓
+Claude updates Sources Inventory + roster.md
+        ↓
+Q&A doc available? → YES → drop into pipeline/qa/
+                  → NO  → skip
+        ↓
+Claude generates pages based on content type:
+  - Topic lesson → 6 pages (homework is Claude-designed)
+  - Reference/tool → synthesis + study guide only
+        ↓
+Claude commits + pushes to GitHub
+```
+
+### Mode 3: Open topic — adds to existing lesson
+
+```
+You drop transcript file
+        ↓
+Tell Claude: "This fits Lesson 2" (or Claude suggests after reading)
+        ↓
+Claude reads existing lesson-2 pages
+        ↓
+Claude identifies what the new source adds that isn't already covered
+        ↓
+Claude updates synthesis and study guide in place
+        ↓
+Claude updates Sources Inventory + roster.md
+        ↓
+Claude commits + pushes to GitHub
+```
+
+---
+
+## User Flow — Content Track
+
+Use this when you want to turn existing lesson content into a video script, social post, or article.
+
+```
+Tell Claude: "Make a YouTube script from Session 3 synthesis"
+             "Turn Lesson 1 study guide into an Instagram post"
+             "Write an article from the Rust for Solana Lesson 2 lesson page"
+        ↓
+Claude reads the specified source pages
+        ↓
+Claude generates the content using the relevant template
+(see docs/DOC-INVENTORY.md for template locations)
+        ↓
+Claude saves output to content/[format]/[title].md
+        ↓
+Claude commits + pushes
+```
+
+**Available formats:** YouTube script, Instagram post, article. Templates are in `templates/`.
+
+---
+
+## Templates
+
+Before generating any pages, Claude checks `docs/DOC-INVENTORY.md` for the canonical template for each page type. Do not generate pages from memory — always use the current template.
+
+| Page | Template |
+|---|---|
+| Overview | `templates/OVERVIEW-TEMPLATE.md` |
+| Synthesis | `pipeline/SYNTHESIS-TEMPLATE.md` |
+| Study Guide | `templates/STUDY-GUIDE-TEMPLATE.md` |
+| Lesson, Homework, Exercise | `templates/LESSON-SUMMARY-TEMPLATE.md` |
+| YouTube script | `templates/youtube-script.md` |
+| Instagram | `templates/instagram.md` |
+| Article | `templates/article.md` |
+
+---
+
+## Inventory Entry Format
+
+Each session or source gets one entry in the relevant inventory file. Follow the format already established in `pipeline/transcripts/rust-school/Sessions Inventory.txt`.
+
+Minimum fields per entry:
+- Title
+- Overview (2–3 sentences)
+- Topics Covered
+- Key Concepts
+- Homework (if applicable)
+- Exercises (if applicable)
+- Key Takeaways
+- Relevant Links (recording URL)
+- Cleaned Transcript path
+- Notes
+
+---
+
+## Writing Standard
+
+All generated pages must follow the project writing standard:
+
+- **Reading level:** 10th grade — plain English, define every term before using it
+- **Tone:** smart friend explaining over coffee, never academic
+- **Source priority:** transcript first, Q&A supplements only
+- **No content without a transcript**

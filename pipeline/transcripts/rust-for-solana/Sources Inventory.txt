@@ -1,0 +1,72 @@
+Sources Inventory
+
+Course: Learning Rust for Solana
+Transcript Folder: pipeline/transcripts/rust-for-solana
+Cleaned Transcript Folder: pipeline/transcripts/rust-for-solana/cleaned
+
+--------------------------------------------------------------------------------
+Lesson 1 — Rust Data Types and Variables
+--------------------------------------------------------------------------------
+
+Overview
+
+This video covers the core data types in the Rust programming language. Trevor
+walks through the unit type, booleans, integers, floating point values,
+characters, string pointers, type coercion, and variable mutability — with live
+code and compiler errors shown along the way.
+
+Topics Covered
+
+- Unit type
+- Booleans
+- Integers (signed and unsigned)
+- Floating point values
+- Characters
+- String pointers (&str)
+- Type coercion with as
+- Variable mutability
+
+Key Concepts
+
+Data Types
+Every value in Rust has a type that tells the compiler what kind of value it is.
+
+Mutability
+Variables are immutable by default. Add mut to allow a value to change.
+
+Type Coercion
+Use as to convert between types explicitly. Rust does not convert automatically.
+
+Homework
+
+None assigned — solo YouTube tutorial.
+
+Exercises
+
+- Declare variables of each type covered: bool, i32, u64, f64, char, &str
+- Try assigning the wrong type and read the compiler error
+- Use as to convert a float to an integer
+- Create a tuple and access its values by position
+- Create an array and access values by index
+
+Key Takeaways
+
+- Every value in Rust has a type
+- Rust catches type mistakes before the program runs
+- Variables are immutable by default
+- Type conversion is always explicit — never automatic
+- u64 is the type for Solana balances (cannot go negative)
+
+Relevant Links
+
+Recording: https://www.youtube.com/watch?v=MJrBLTHJPCo&t=121s
+Instructor: Trevor Sullivan
+
+Cleaned Transcript
+
+cleaned/ (transcript was used directly — needs to be saved here)
+
+Notes
+
+Lesson 1 pages exist at lessons/rust-for-solana/lesson-1/
+Post-video Q&A doc: lessons/rust-for-solana/rust - learning - post videochatpt.txt

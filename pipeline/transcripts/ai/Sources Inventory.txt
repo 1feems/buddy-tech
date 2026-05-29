@@ -1,0 +1,9 @@
+Sources Inventory
+
+Course: AI Tooling
+Transcript Folder: pipeline/transcripts/ai
+Cleaned Transcript Folder: pipeline/transcripts/ai/cleaned
+
+--------------------------------------------------------------------------------
+No lessons added yet.
+--------------------------------------------------------------------------------
