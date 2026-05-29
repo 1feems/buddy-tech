@@ -32,6 +32,10 @@
 - Synthesis: `pipeline/SYNTHESIS-TEMPLATE.md` (13-section format)
 - Study guide: `templates/STUDY-GUIDE-TEMPLATE.md` (15-section format)
 
+**Next session — start here:**
+
+User will provide a new lesson plan transcript for Solana. Run it through the pipeline (Mode 2 or Mode 3 depending on whether it fits an existing lesson in `lessons/rust-for-solana/` or needs a new one). Check `pipeline/roster.md` and `pipeline/transcripts/rust-for-solana/Sources Inventory.txt` before creating anything new.
+
 ---
 
 ## What This Is
