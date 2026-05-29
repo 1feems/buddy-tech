@@ -50,6 +50,6 @@ This session introduces the tools Rust uses to store groups of data, model diffe
 
 - [Synthesis →](./02-synthesis.md)
 - [Lesson →](./03-lesson.md)
-- [Study Guide →](./04-learning-guide.md)
+- [Study Guide →](./04-study-guide.md)
 - [Homework →](./05-homework.md)
 - [Exercise →](./06-exercise.md)
