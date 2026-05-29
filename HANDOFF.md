@@ -32,15 +32,6 @@
 - Synthesis: `pipeline/SYNTHESIS-TEMPLATE.md` (13-section format)
 - Study guide: `templates/STUDY-GUIDE-TEMPLATE.md` (15-section format)
 
-**Next session — start here:**
-
-| # | Task | Owner |
-|---|---|---|
-| 1 | Fix `lessons/rust-for-solana/lesson-1/01-overview.md` Pages section — missing study guide link | Claude |
-| 2 | Session 2 overview and synthesis are old format — update to match new templates | Claude |
-| 3 | Watch Lesson 1 (Rust for Solana) video → bring ChatGPT Q&A → Claude adds it to synthesis | **You** |
-| 4 | Consolidate templates — archive old Mintlify .mdx templates in `templates/Updated templates/` | Claude |
-
 ---
 
 ## What This Is
