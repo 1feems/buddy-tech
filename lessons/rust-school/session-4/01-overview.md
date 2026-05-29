@@ -5,30 +5,51 @@ description: "How Rust stores lists of data, handles different states, and deals
 
 # Session 4 — Collections, Enums & Error Handling
 
-**Recording:** https://drive.google.com/file/d/1lEWFvHlaUxhzTcLFQje7kCbM6dkQ6KeN/view?usp=sharing
+**Recording:** [Google Drive](https://drive.google.com/file/d/1lEWFvHlaUxhzTcLFQje7kCbM6dkQ6KeN/view?usp=sharing)
+**Instructor:** Emmanuel
+**Course:** Rust School
 
 ---
 
 ## What this session covers
 
-Learn how Rust stores groups of data, models different states, and handles missing values or errors safely. This lesson introduces collections like vectors and HashMaps, then connects them with enums, pattern matching, `Option`, and `Result` for more reliable program design.
+This session introduces the tools Rust uses to store groups of data, model different states, and handle things that can go wrong. The instructor covers `match` for pattern matching, `Vec` for growable lists, `HashMap` for key-value lookups, `Option` for values that might not exist, and `Result` for operations that might fail. By the end you will understand how Solana programs handle errors and why `Result` appears everywhere in Rust code.
 
-## Topics
+---
 
-- `String` vs `&str` — when to own a string and when to borrow one
-- `Vec<T>` — a list that can grow and shrink
-- `HashMap` — a lookup table: give it a key, get back a value
-- Enums — a type that can be one of several named states
-- `Option` — a value that might or might not be there
-- `Result` — a value that either worked or failed, with a reason
+## Terms you will learn
 
-## Goal
+- **`match`** — checks a value against multiple patterns and runs the matching branch. Every case must be handled or the code won't compile
+- **Enum** — a type that can be one of several named states (variants)
+- **`Vec<T>`** — a growable list of same-type values. Like an array that can expand at runtime
+- **`HashMap<K, V>`** — a key-value store. Give it a key, get back a value
+- **`Option<T>`** — a value that is either `Some(value)` or `None`. Rust's replacement for null
+- **`Some`** — the variant of `Option` that contains a value
+- **`None`** — the variant of `Option` that contains nothing
+- **`Result<T, E>`** — the result of an operation that either succeeded (`Ok`) or failed (`Err`)
+- **`Ok`** — the variant of `Result` that means success
+- **`Err`** — the variant of `Result` that means failure, with a reason
+- **Panic** — an unrecoverable error that stops the program immediately
+- **Recoverable error** — an expected problem that can be handled gracefully. Use `Result`
+- **Unrecoverable error** — a programming bug that should stop everything. Use `panic!`
 
-Use a `HashMap` to track wallet balances, use an enum to label transaction types, and use `Option` and `Result` to handle missing data and errors without crashing.
+---
+
+## Key questions this session answers
+
+- How do I store a list of values that can grow?
+- How do I look up a value by name or key?
+- What happens when something might not exist?
+- How does Rust handle errors without exceptions?
+- What is the difference between a recoverable and unrecoverable error?
+- Why does every Solana instruction handler return `Result`?
 
 ---
 
 ## Pages
 
-- [Lesson notes →](./lesson)
-- [Exercises →](./exercise)
+- [Synthesis →](./02-synthesis.md)
+- [Lesson →](./03-lesson.md)
+- [Study Guide →](./04-learning-guide.md)
+- [Homework →](./05-homework.md)
+- [Exercise →](./06-exercise.md)

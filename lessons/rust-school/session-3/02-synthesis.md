@@ -1,30 +1,60 @@
----
-title: "Session 3 — Synthesis"
-description: "What was covered in Session 3 — read this instead of rewatching the recording."
----
+# Session 3 — Ownership, Borrowing & Memory — Synthesis
 
-# Session 3 — Synthesis
-
+**Course:** Rust School
+**Session:** 3
 **Recording:** [Google Drive](https://drive.google.com/file/d/1SgKLgvU9qtFQhkBqTyWHgEG9IR34K-sJ/view?usp=sharing)
+**Transcript:** `pipeline/transcripts/rust-school/cleaned/lesson-3-ownership-borrowing-lifetimes.txt`
+**Added:** 2026-05-29
 
 ---
 
-## Overview
+## 1. Overview
 
-What was covered in this session — quick version. Read this instead of watching the recording.
+What was covered in plain language.
 
 - Stack vs heap: simple values (integers, booleans) live on the stack. Strings and structs live on the heap because their size can change. Rust tracks exactly when to free heap memory — no garbage collector needed
 - Move vs copy: stack types are copied when assigned. Heap types like `String` are **moved** — after the move, the original is gone
+- Clone: if you need both copies of a heap value, call `.clone()` — it makes a full deep copy, but it is expensive
 - Ownership rule: every value has exactly one owner. When the owner goes out of scope, the value is dropped and memory is freed
 - Borrowing with `&`: lets a function use a value without taking ownership. The original stays valid. Many immutable borrows allowed at once
 - Mutable borrowing with `&mut`: lets a function modify the value. Only one mutable borrow allowed at a time — no immutable borrows at the same time
 - Dangling references are a compile error in Rust. You cannot return a reference to a value that gets dropped when the function ends
 
-**Homework:** Safe Data Transfer Program — pass a name and message between functions using references. Challenge exercises: try two mutable borrows, try returning a `&str` from a local variable, refactor to pass by value and see what changes.
+**Homework assigned:** Safe Data Transfer Program — pass a name and message between functions using references. Challenge exercises: try two mutable borrows, try returning a `&str` from a local variable, refactor to pass by value and see what changes.
 
 ---
 
-## Summary
+## 2. Why This Matters
+
+Memory management is the source of a huge category of bugs in systems programming — crashes, security holes, and data corruption. Other languages solve this by either making you manage it manually (and get it wrong) or using a garbage collector (and paying a performance cost). Rust does neither. Understanding ownership means you can read any Rust code and know exactly how long data lives, who controls it, and when it will be freed — without guessing.
+
+---
+
+## 3. What You Need Before Starting
+
+- Session 2: variables (`let`, `mut`), basic data types (`i32`, `String`), and functions. You need to know what a `String` is before understanding why it moves.
+
+---
+
+## 4. Key Terms
+
+| Term | Meaning |
+|---|---|
+| Stack | Fast memory for values with a known size at compile time. Automatically cleaned up when a function ends |
+| Heap | Flexible memory for values that can grow at runtime. Requires careful management |
+| Ownership | Rust's rule: every value has exactly one owner. When the owner is done, the value is dropped |
+| Move | When a heap value is assigned to a new variable, ownership transfers. The original is invalidated |
+| Copy | When a stack value is assigned to a new variable, a full copy is made. Both remain valid |
+| Clone | Explicitly making a full deep copy of a heap value. Expensive, but keeps both copies valid |
+| Reference (`&`) | A way to borrow a value without taking ownership. Read-only. Many can exist at once |
+| Mutable reference (`&mut`) | A borrow that allows modifying the value. Only one allowed at a time. No other borrows during |
+| Scope | The region of code where a variable is valid, defined by `{ }` curly braces |
+| Dangling reference | A reference to a value that has already been dropped. Rust refuses to compile this |
+| Ampersand | The `&` symbol. Signals that you are borrowing, not taking |
+
+---
+
+## 5. Summary
 
 The session opened with a question: how does Rust manage memory without a garbage collector? The instructor set up the answer with a mental model — two places values can live. The stack is fast and automatic. It holds values whose size is known at compile time: integers, booleans, characters. When a function ends, its stack is cleaned up instantly. The heap is for values whose size can grow at runtime — like a `String` that starts as a few characters and gets longer. The instructor compared the stack to a restaurant counter (fast, small, known size) and the heap to a storeroom (more space, slower to access, needs explicit management).
 
@@ -32,109 +62,153 @@ With that foundation in place, the instructor introduced ownership — Rust's co
 
 The practical tool for working around moves is borrowing. Instead of giving a function ownership of a value, you lend it — pass `&value` — and ownership stays with the original variable. The function can read the data; the original remains valid after the call returns. The instructor showed this with a safe data transfer example: passing the same name to two functions back-to-back using `&name` instead of `name`. Mutable borrows (`&mut`) let a function modify the data, but Rust enforces a hard rule: only one mutable borrow can exist at a time, and no immutable borrows can exist at the same time as a mutable borrow.
 
-The session closed with dangling references — what happens when you try to return a reference to a local variable that gets dropped when the function ends. Rust refuses to compile it. The instructor showed the correct pattern: return the value itself instead of a reference, and let ownership transfer to the caller. One student asked about `Box` — the heap-allocation type from Java experience. The instructor noted it would be covered later; for now, heap allocation happens automatically when you use `String`, `Vec`, and structs. This session's patterns appear directly in Solana programs, where accounts are passed as mutable references to instruction handlers.
+The session closed with dangling references — what happens when you try to return a reference to a local variable that gets dropped when the function ends. Rust refuses to compile it. The correct pattern: return the value itself instead of a reference, and let ownership transfer to the caller.
 
 ---
 
-## The big idea
+## 6. Worked Examples, Step by Step
 
-Ownership is what makes Rust unique. Every other language either makes you manage memory manually (and get it wrong) or uses a garbage collector (and pay the performance cost). Rust does neither — it figures out exactly when to free memory at compile time, using one rule: every value has one owner, and when that owner is done, the value is cleaned up.
+### Example: Copy vs Move
 
----
-
-## Key concepts covered
-
-### Stack vs heap
-
-The stack is fast, fixed-size, automatic cleanup. Used for integers, booleans, characters.
-
-The heap is flexible, can hold data whose size changes at runtime. Used for `String`, `Vec`, structs. When you write `let s = String::from("hello")`, a small pointer lives on the stack — the actual text data lives on the heap.
-
-### Move vs copy
-
-Stack types are copied when assigned to a new variable. Both copies are valid.
+**What the instructor typed:**
 
 ```rust
 let x = 5;
 let y = x;
-println!("x = {}, y = {}", x, y);  // both valid — stack copy
-```
+println!("x = {}, y = {}", x, y);  // both valid — copied
 
-Heap types are moved. After a move, the original is invalid.
-
-```rust
 let s1 = String::from("hello");
 let s2 = s1;
-println!("{}", s1);  // ❌ s1 was moved into s2 — s1 is gone
+println!("{}", s1);  // ❌ error: s1 was moved into s2
 ```
 
-Rust does this intentionally. Silently copying a large string every time it is assigned would be slow and surprising.
+**What each part does:**
 
-### Borrowing with `&`
+- `let x = 5` — `x` is an `i32`, stored on the stack
+- `let y = x` — a copy of `5` is made. Both `x` and `y` are valid
+- `let s1 = String::from("hello")` — `s1` owns the string on the heap
+- `let s2 = s1` — ownership of the string moves to `s2`. `s1` is now invalid
+- `println!("{}", s1)` — compiler error: value borrowed after move
 
-Pass `&value` to lend without giving up ownership. The function can read but not change.
+**What happened when it ran:** Compiler rejected the code at the `println!` line, with `value borrowed here after moved`.
+
+**Why the instructor showed this:** To prove that the same-looking assignment (`=`) behaves differently depending on whether the type lives on the stack or the heap.
+
+---
+
+### Example: Borrowing with `&`
+
+**What the instructor typed:**
 
 ```rust
-fn print_name(name: &String) {
-    println!("{}", name);
+fn calculate_length(s: &String) -> usize {
+    s.len()
 }
 
-let name = String::from("Rust");
-print_name(&name);
-println!("{}", name);  // still valid — we only lent it
+let s = String::from("hello");
+let len = calculate_length(&s);
+println!("s = {}, length = {}", s, len);  // s is still valid
 ```
 
-### Mutable borrowing with `&mut`
+**What each part does:**
 
-Pass `&mut value` to let the function modify the data. The variable must be `mut`. Only one mutable borrow allowed at a time.
+- `&String` in the parameter — the function borrows `s`, not owns it
+- `&s` in the call — pass a reference, not the value itself
+- After the call — `s` is still valid because ownership was never transferred
 
-```rust
-fn update_name(name: &mut String) {
-    name.push_str(" School");
-}
+**What happened when it ran:** Printed the string and its length. `s` was usable after the call.
 
-let mut name = String::from("Rust");
-update_name(&mut name);
-println!("{}", name);   // prints: Rust School
-```
+**Why the instructor showed this:** The practical solution to moves — lend a value instead of giving it away.
 
-### Dangling references
+---
 
-Returning a reference to a local variable is a compile error — the variable is dropped when the function ends, making the reference invalid.
+### Example: Dangling Reference (compile error)
+
+**What the instructor showed:**
 
 ```rust
 // ❌ This does not compile
 fn dangle() -> &String {
     let s = String::from("hello");
-    &s   // s gets dropped here — the reference would point to nothing
+    &s  // s gets dropped when the function ends — reference would point to nothing
 }
 
-// ✅ Return the value itself instead
+// ✅ Return the value instead
 fn no_dangle() -> String {
     let s = String::from("hello");
-    s   // ownership transfers to the caller
+    s  // ownership transfers to the caller
 }
 ```
 
----
-
-## Q&A from students
-
-**Q: In Java, objects are created on the heap. In Rust, when should I use `Box`? If I can access stack memory, why manually allocate something on the heap?**
-
-A: The instructor noted this would be covered after the session. The short answer: `Box` forces a value onto the heap, which is useful when you need a fixed-size pointer to something whose size is unknown at compile time (like a recursive type). For most beginner programs you will not need it — heap allocation happens automatically when you use `String`, `Vec`, and structs.
+**Why the instructor showed this:** To show that Rust prevents a common C/C++ bug — returning a pointer to memory that has already been freed.
 
 ---
 
-## Moments worth remembering
+## 7. Key Concepts Covered
 
-- The instructor compared the stack to a restaurant counter (fast, known size, easy cleanup) and the heap to a store room (flexible, slower)
-- Rust moves heap data rather than copying it because copying a million-character string silently would be "slow and surprising"
-- The safe data transfer program — passing `name` to two functions using `&name` instead of `name` — is the exact pattern you will use in Solana programs when passing account data between instructions
-- "Ironclaw" was referenced as a real Rust codebase — the instructor showed that references and ownership appear in real production code
+### Stack vs heap
+
+The stack holds values whose size is known at compile time: `i32`, `bool`, `char`. Fast to access, automatically cleaned up. The heap holds values that can grow: `String`, `Vec`, structs. Requires a pointer on the stack to track where the data lives.
+
+### The ownership rule
+
+Every value has one owner. When the owner goes out of scope, the value is dropped. No garbage collector. No manual free. The compiler enforces it.
+
+### Move vs copy
+
+Heap types like `String` move when assigned. After the move, the original is invalid. Stack types like `i32` copy automatically — both copies are valid. Copying heap data is intentionally not automatic because it would be slow for large values.
+
+### Borrowing with `&`
+
+Pass `&value` to lend a reference without moving. Many immutable borrows can exist at once. The borrowed value is read-only.
+
+### Mutable borrowing with `&mut`
+
+Pass `&mut value` to lend with write permission. Only one mutable reference can exist at a time. No immutable references can exist during a mutable borrow. Both the variable and the parameter must be declared `mut`.
 
 ---
 
-## Connections
+## 8. Common Confusions
 
-Solana instruction handlers receive accounts as mutable references (`&mut`). The single mutable reference rule — which you practiced in the homework — means two parts of a program cannot accidentally write to the same account at the same time. Session 3 is directly applicable to every Solana program you will write.
+- **"Why can't I use `s1` after `let s2 = s1`?"** — `String` is a heap type. Assignment moves ownership to `s2`. `s1` is gone. Use `&s1` to borrow instead, or `.clone()` if you need both.
+- **"Can I have two mutable references?"** — No. Only one mutable reference allowed at a time. This prevents data races.
+- **"What is the difference between `String` and `&str`?"** — `String` is owned heap data. `&str` is a borrowed reference to text. For function parameters that just need to read text, `&str` is more flexible.
+- **"Why can't I return a reference to a local variable?"** — The local variable is dropped when the function ends. The reference would point to freed memory. Return the value itself instead.
+
+---
+
+## 9. Q&A
+
+**Q: (From the recording) In Java, objects are created on the heap. In Rust, when should I use `Box`? If I can access stack memory, why manually allocate to the heap?**
+
+A: The instructor noted this would be covered later. Short answer: `Box` forces a value onto the heap, which is useful when you need a fixed-size pointer to something whose size is unknown at compile time (like a recursive type). For most beginner programs, heap allocation happens automatically when you use `String`, `Vec`, and structs. You do not need `Box` for everyday code.
+
+---
+
+## 10. Try This Before Moving On
+
+1. Write a function that takes a `String` by move. Call it and then try to use the original — what error do you get?
+2. Rewrite that function to take `&String` instead. Does the original stay valid now?
+3. Add a mutable reference — try to add text to a string inside a function using `&mut String`. What does the variable declaration need?
+
+---
+
+## 11. Connections
+
+- **Homework:** Safe Data Transfer Program — pass `name` and `message` between functions using `&` references
+- **Next session:** Session 4 covers collections (`Vec`, `HashMap`), `Option`, and `Result` — all of which involve ownership and borrowing in practice
+
+---
+
+## 12. On-Chain Agent Payment Connection
+
+Solana instruction handlers receive accounts as mutable references (`&mut`). The single mutable reference rule — which you practiced in the homework — means two parts of a program cannot accidentally write to the same account at the same time. Ownership is what makes Solana programs safe with financial data. Every account you pass as `writable` in a Solana transaction is a mutable borrow at the program level.
+
+---
+
+## 13. Source
+
+- **Recording:** [Google Drive](https://drive.google.com/file/d/1SgKLgvU9qtFQhkBqTyWHgEG9IR34K-sJ/view?usp=sharing)
+- **Transcript:** `pipeline/transcripts/rust-school/cleaned/lesson-3-ownership-borrowing-lifetimes.txt`
+- **Course:** Rust School
+- **Session:** 3
