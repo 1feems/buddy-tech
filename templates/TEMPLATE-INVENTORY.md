@@ -170,9 +170,36 @@ The framing is correct — "this is your record of understanding, not notes." Th
 
 ---
 
+---
+
+## Template 5 — Exercise Page (Canonical — Playground)
+
+**File:** `templates/EXERCISE-TEMPLATE.md`
+**Produces:** `lessons/[course]/[lesson]/06-exercise.md`
+**Replaces:** `Updated templates/mintlify/exercise.txt` (Mintlify era — do not use)
+
+### What it is
+A step-by-step coding exercise tied to one concept from the lesson. Uses the Rust Playground (play.rust-lang.org) for all concept exercises. Switches to Terminal only when the exercise needs multiple files (modules, crates, project structure).
+
+### Goal
+Get the student writing real code immediately after learning a concept. Steps are small and sequential. Every step explains what the code does AND why that step exists. Success is defined with exact expected output so the student knows when they are done.
+
+### Student outcome
+The student has written working Rust code, seen a real error on purpose, understood how to read it, and connected the concept to Solana.
+
+### Design rules (confirmed from Lesson 1 Q&A)
+- Every step has "What this means" + "Why this step exists" — never syntax alone
+- `println!` is always broken down into a table (syntax vs custom text) on first use
+- Concepts are introduced only after showing the problem they solve — never before
+- Variable state changes are shown as a timeline table, not prose
+- The full program is shown at every step — never a snippet the student has to slot in
+- Uses "top to bottom", "starting value", "this is just a label" framing throughout
+
+---
+
 ## Status
 
-All issues resolved. Templates updated 2026-05-22.
+Last updated: 2026-05-30. Exercise template rebuilt from scratch based on real student Q&A.
 
 **Changes made:**
 - `LESSON-SUMMARY-TEMPLATE up.txt` — added Builds On field, fixed unclosed code block in Syntax Breakdown, expanded Step-by-Step Walkthrough with line-by-line format instruction and "how to run" note, added explicit instruction to replace concept name placeholders

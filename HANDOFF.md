@@ -6,9 +6,56 @@
 
 ## START HERE NOW — Next Session
 
-**2026-05-29 — Session 18 complete. Rust School Session 6 (Error Handling) fully built and committed. Pipeline also fully rewritten and tested.**
+**2026-05-30 — Session 19 complete. rust-for-solana Lessons 2 and 3 fully built (10 pages total). Ready to push to GitHub.**
 
 **What was completed this session:**
+
+| # | Task | Artifact |
+|---|---|---|
+| 1 | Built all 5 pages for rust-for-solana Lesson 2 (Functions) from Trevor Sullivan transcript | `lessons/rust-for-solana/lesson-2/` |
+| 2 | Built all 5 pages for rust-for-solana Lesson 3 (Basic Modules) from Trevor Sullivan transcript | `lessons/rust-for-solana/lesson-3/` |
+| 3 | Updated `lessons/rust-for-solana/README.md` — course map with correct lesson order (Lesson 4 = Full Module System from Let's Get Rusty) and all 3 lessons linked | `README.md` |
+
+**Lesson 2 pages (Functions):**
+- `01-overview.md` — recording link, terms, key questions, pages nav
+- `02-synthesis.md` — 13-section format, format! vs println!, Anchor instruction handler real example
+- `03-lesson.md` — practitioner lesson, vending machine mental model, CPIs connection
+- `04-study-guide.md` — 15-section study guide with Solana + AI agent relevance
+- `05-exercise.md` — Playground exercise (add_lamports, make_message, is_above_minimum functions)
+
+**Lesson 3 pages (Basic Modules):**
+- `01-overview.md` — recording note (modules section of Trevor's video starts ~9:36)
+- `02-synthesis.md` — private by default, pub mod, pub fn, child modules, Anchor lib.rs connection
+- `03-lesson.md` — practitioner lesson, departments mental model
+- `04-study-guide.md` — 15-section study guide
+- `05-exercise.md` — Terminal exercise using VS Code to edit files (avoids nano), cargo commands only
+
+**Key decisions made this session:**
+- Lesson 2 = Functions (Playground exercise — single file)
+- Lesson 3 = Basic Modules from Trevor (Terminal exercise — multi-file requires cargo project)
+- Lesson 4 = Full Module System from Let's Get Rusty (packages, crates, use keyword, paths, glob)
+- Exercise for Lesson 3 uses VS Code for file editing — avoids nano (user got stuck in nano previously)
+- Course map updated: removed Control Flow from Lesson 2 topic (Functions only), added Lesson 4 as Full Module System
+
+**Canonical templates used:**
+- Practitioner lesson: `templates/PRACTITIONER-LESSON-TEMPLATE.md`
+- Exercise: `templates/EXERCISE-TEMPLATE.md`
+- Study guide: `templates/STUDY-GUIDE-TEMPLATE.md` (15-section format)
+
+**Next session — start here:**
+
+All changes are local. User said to push to GitHub after Lessons 2 and 3 are done — do that first: `git add -A && git commit -m "Add rust-for-solana Lessons 2 and 3" && git push`.
+
+Then: Lesson 4 (Full Module System) using the Let's Get Rusty transcript at:
+`/Users/feems/Desktop/buddy tech/pipeline/transcripts/rust-solana/Functions and Modules /Rust's Module System Explained! .rtfd/TXT.rtf`
+
+Lesson 4 covers: packages, crates, defining modules, paths, the `use` keyword, nested paths, glob operator, modules in separate files.
+
+---
+
+**Previous session (2026-05-29 — Session 18 complete):**
+
+Rust School Session 6 (Error Handling) fully built and committed. Pipeline also fully rewritten and tested.
 
 | # | Task | Artifact |
 |---|---|---|
@@ -18,23 +65,6 @@
 | 4 | Fully rewrote `pipeline/PIPELINE.md` — course-agnostic, two output tracks, three content types, three user flows | `pipeline/PIPELINE.md` |
 | 5 | Created new pipeline infrastructure — rust-for-solana/, ai/, qa/, content/ folders + roster.md | Various folders |
 | 6 | Ran Session 6 end-to-end through the pipeline — cleaned transcript, inventory update, all 6 pages | `lessons/rust-school/session-6/` |
-
-**Session 6 pages:**
-- `01-overview.md` — terms, key questions, page links
-- `02-synthesis.md` — 13-section format, 4 worked code examples
-- `03-lesson.md` — full lesson (panic, Result, ?, enums, thiserror)
-- `04-study-guide.md` — 15-section study guide
-- `05-homework.md` — IronCloud codebase exploration
-- `06-exercise.md` — 4-part guided exercise + thiserror stretch
-
-**Canonical templates:**
-- Overview: `templates/OVERVIEW-TEMPLATE.md`
-- Synthesis: `pipeline/SYNTHESIS-TEMPLATE.md` (13-section format)
-- Study guide: `templates/STUDY-GUIDE-TEMPLATE.md` (15-section format)
-
-**Next session — start here:**
-
-User will provide a new lesson plan transcript for Solana. Run it through the pipeline (Mode 2 or Mode 3 depending on whether it fits an existing lesson in `lessons/rust-for-solana/` or needs a new one). Check `pipeline/roster.md` and `pipeline/transcripts/rust-for-solana/Sources Inventory.txt` before creating anything new.
 
 ---
 
