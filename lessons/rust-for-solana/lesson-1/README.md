@@ -1,4 +1,4 @@
-# Lesson 1 — Rust Data Types and Variables
+# Lesson 1 — Data Types and Variables
 
 **Course:** Learning Rust for Solana
 **Instructor:** Trevor Sullivan
