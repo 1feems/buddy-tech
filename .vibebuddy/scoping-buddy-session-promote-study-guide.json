@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "sessionId": "buddy-tech-education-template-system-2026-05-29-01",
+  "createdAt": "2026-05-29T04:50:00.000Z",
+  "workPath": "/Users/feems/Desktop/buddy tech",
+  "workType": "content-workflow",
+  "title": "Promote education template system",
+  "plannedMinutes": 60,
+  "tasks": [
+    {
+      "id": "approve-template",
+      "title": "Approval: approve study guide template",
+      "estimatedMinutes": 5,
+      "status": "complete",
+      "actualSeconds": 300,
+      "completedAt": "2026-05-29T04:20:00.000Z",
+      "doneWhen": "study-guide-template-draft-v2.md is approved as canonical"
+    },
+    {
+      "id": "write-spec",
+      "title": "Spec Writing: write education template system design",
+      "estimatedMinutes": 15,
+      "status": "complete",
+      "actualSeconds": 420,
+      "completedAt": "2026-05-29T04:52:00.000Z",
+      "doneWhen": "docs/superpowers/specs/2026-05-29-education-template-system-design.md exists"
+    },
+    {
+      "id": "write-plan",
+      "title": "Plan Writing: write education template implementation plan",
+      "estimatedMinutes": 10,
+      "status": "complete",
+      "actualSeconds": 300,
+      "completedAt": "2026-05-29T04:53:00.000Z",
+      "doneWhen": "docs/superpowers/plans/2026-05-29-education-template-system-implementation.md exists"
+    },
+    {
+      "id": "create-master-guide",
+      "title": "Template Promotion: create master education template guide",
+      "estimatedMinutes": 15,
+      "status": "complete",
+      "actualSeconds": 480,
+      "completedAt": "2026-05-29T04:54:00.000Z",
+      "doneWhen": "templates/EDUCATION-TEMPLATE-GUIDE.md exists and explains reuse/optimize/create rules"
+    },
+    {
+      "id": "apply-guides",
+      "title": "Content Application: apply generated guides and promote study guide template",
+      "estimatedMinutes": 25,
+      "doneWhen": "both lesson guides and templates/LEARNING-GUIDE-TEMPLATE.md are updated"
+    },
+    {
+      "id": "update-handoff",
+      "title": "Handoff: update HANDOFF with canonical template paths",
+      "estimatedMinutes": 5,
+      "doneWhen": "HANDOFF.md says what changed and where the canonical files live"
+    }
+  ]
+}

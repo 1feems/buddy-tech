@@ -26,8 +26,13 @@ synthesis for the transcript:
 - `lessons/rust-for-solana/Beginner's Guide to Rust Data Types and Variables 🦀 .rtf`
 - Source recording: `https://www.youtube.com/watch?v=MJrBLTHJPCo&t=121s`
 
-Existing Rust School synthesis pages are not rewritten in this task unless
-requested later.
+Create that companion page as:
+
+- `lessons/rust-school/session-2/02-synthesis-data-types-and-variables.md`
+
+Update the existing Rust School Session 2 synthesis in this task because it
+has now been requested. Other existing synthesis pages are not rewritten
+unless requested later.
 
 ## Required Page Structure
 
