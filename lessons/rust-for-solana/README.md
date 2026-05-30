@@ -13,7 +13,7 @@ Work through them in order — each lesson builds on the last.
 | Lesson 1 | Rust Data Types and Variables | [Overview](lesson-1/01-overview.md) · [Synthesis](lesson-1/02-synthesis.md) · [Lesson](lesson-1/03-lesson.md) · [Study Guide](lesson-1/04-study-guide.md) · [Exercise](lesson-1/05-exercise.md) |
 | Lesson 2 | Functions | [Overview](lesson-2/01-overview.md) · [Synthesis](lesson-2/02-synthesis.md) · [Lesson](lesson-2/03-lesson.md) · [Study Guide](lesson-2/04-study-guide.md) · [Exercise](lesson-2/05-exercise.md) |
 | Lesson 3 | Basic Modules | [Overview](lesson-3/01-overview.md) · [Synthesis](lesson-3/02-synthesis.md) · [Lesson](lesson-3/03-lesson.md) · [Study Guide](lesson-3/04-study-guide.md) · [Exercise](lesson-3/05-exercise.md) |
-| Lesson 4 | Full Module System | Pending |
+| Lesson 4 | Full Module System | [Overview](lesson-4/01-overview.md) · [Synthesis](lesson-4/02-synthesis.md) · [Lesson](lesson-4/03-lesson.md) · [Study Guide](lesson-4/04-study-guide.md) · [Exercise](lesson-4/05-exercise.md) |
 | Lesson 5 | Ownership Basics | Pending |
 | Lesson 6 | Borrowing + References | Pending |
 | Lesson 7 | Structs + impl Blocks | Pending |
