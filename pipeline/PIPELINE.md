@@ -37,8 +37,8 @@ Before anything is generated, Claude needs to know three things:
 
 | Type | Example | Pages generated |
 |---|---|---|
-| **Course lesson** | Rust School session recording | Overview, Synthesis, Lesson, Study Guide, Homework (from transcript), Exercise |
-| **Topic lesson** | Rust for Solana YouTube video | Overview, Synthesis, Lesson, Study Guide, Homework (Claude designs), Exercise |
+| **Course lesson** | Rust School session recording | Overview, Synthesis, Lesson, Study Guide, Homework, Exercise (6 pages) |
+| **Topic lesson** | Rust for Solana YouTube video | Overview, Synthesis, Lesson, Study Guide, Exercise (5 pages — no homework) |
 | **Reference / tool** | AI tool overview, concept explainer | Synthesis + Study Guide only |
 
 **Rust Practice.md** is a shared terminal reference doc. It is not regenerated per session.
@@ -186,15 +186,20 @@ Claude commits + pushes
 
 Before generating any pages, Claude checks `docs/DOC-INVENTORY.md` for the canonical template for each page type. Do not generate pages from memory — always use the current template.
 
-| Page | Template |
-|---|---|
-| Overview | `templates/OVERVIEW-TEMPLATE.md` |
-| Synthesis | `pipeline/SYNTHESIS-TEMPLATE.md` |
-| Study Guide | `templates/STUDY-GUIDE-TEMPLATE.md` |
-| Lesson, Homework, Exercise | `templates/LESSON-SUMMARY-TEMPLATE.md` |
-| YouTube script | `templates/youtube-script.md` |
-| Instagram | `templates/instagram.md` |
-| Article | `templates/article.md` |
+| Page | Template | Used for |
+|---|---|---|
+| Overview | `templates/OVERVIEW-TEMPLATE.md` | All courses |
+| Synthesis | `pipeline/SYNTHESIS-TEMPLATE.md` | All courses |
+| Lesson | `templates/PRACTITIONER-LESSON-TEMPLATE.md` | rust-for-solana + AI subjects |
+| Lesson | `templates/LESSON-SUMMARY-TEMPLATE.md` | Rust School sessions |
+| Study Guide | `templates/STUDY-GUIDE-TEMPLATE.md` | All courses |
+| Exercise | `templates/EXERCISE-TEMPLATE.md` | All courses |
+| Homework | `templates/LESSON-SUMMARY-TEMPLATE.md` | Rust School only |
+| YouTube script | `templates/youtube-script.md` | Content track |
+| Instagram | `templates/instagram.md` | Content track |
+| Article | `templates/article.md` | Content track |
+
+See `templates/EDUCATION-TEMPLATE-GUIDE.md` for the full guide on which template to use and when.
 
 ---
 
