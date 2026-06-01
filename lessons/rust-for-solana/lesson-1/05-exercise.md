@@ -49,9 +49,11 @@ Before going further, here is what each part of that print line does:
 |---|---|---|
 | `println!` | The print command — required Rust syntax | No |
 | `"My balance is: {}"` | Your custom text — you wrote this | Yes — change the words inside the quotes |
-| `{}` | A placeholder — Rust fills this with the variable value | No — keep the curly braces |
+| `{}` | A placeholder — curly braces or braces Used to define blocks of code | No — keep the curly braces |
 | `,` | Separates the template from the value | No |
 | `balance` | The variable whose value fills the `{}` | Yes — use any variable name here |
+| ! | exclamation mark In Rust, this means it is a macro, not a normal function| No |
+
 
 ---
 
