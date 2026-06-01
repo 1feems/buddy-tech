@@ -1,4 +1,4 @@
-# Exercise — Lesson 1: Rust Data Types and Variables
+# Exercise — Lesson 1: Rust Variables Exercise
 
 > **What you are practicing:** Creating variables, changing them with `mut`, and understanding why types matter
 > **Estimated time:** 20 minutes
@@ -9,6 +9,8 @@
 ## What You Are Building
 
 You are going to write a small Rust program that stores a wallet balance and tries to update it. Along the way you will see a real Rust error — on purpose — so you know what it looks like and how to fix it.
+
+A variable is a named container that stores a value in a program.
 
 ---
 
