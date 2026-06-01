@@ -135,41 +135,43 @@ fn main() {
 
 ## Real Example
 
-Here is what a complete Anchor instruction handler looks like — a function with typed parameters, a return type, and a call to a helper function:
+Scenario: A token program wants to check if a transfer amount is valid before sending tokens.
 
 ```rust
-// An Anchor program — instruction handler is a function
-// Program type: simple payment tracker
-
-pub fn record_payment(ctx: Context<RecordPayment>, amount: u64) -> Result<()> {
-    // 'pub' makes this function callable from outside the module
-    // Context<RecordPayment> is the first parameter — always present in Anchor instructions
-    // amount: u64 — the payment amount in lamports (typed parameter from the client)
-    // -> Result<()> — returns success or a typed error
-
-    // call a helper function to validate the amount
-    validate_amount(amount)?;
-    // '?' means: if validate_amount returned an error, stop here and return that error
-
-    // get a mutable reference to the account we are updating
-    let account = &mut ctx.accounts.payment_account;
-
-    // update the account's state using types from Lesson 1
-    account.amount  = amount;     // u64
-    account.is_paid = true;       // bool
-
-    Ok(())  // return success — Ok wrapping () means "succeeded with no value"
+```rust id="4yy0sq"
+fn validate_amount(amount: u64) {
+    if amount == 0 {
+        println!("Invalid transfer amount");
+    }
 }
 
-// helper function — same syntax as what Trevor showed
-// takes a u64, returns a Result (success or error)
-fn validate_amount(amount: u64) -> Result<()> {
-    if amount == 0 {
-        return Err(error!(PaymentError::ZeroAmount));
-    }
-    Ok(())
+fn main() {
+    validate_amount(100);
 }
 ```
+
+**What To Notice**
+
+* `fn validate_amount`
+
+  * creates a function named `validate_amount`
+
+* `(amount: u64)`
+
+  * the function expects a number input
+
+* `validate_amount(100)`
+
+  * calls the function and passes data into it
+
+* `if amount == 0`
+
+  * checks if the value is invalid
+
+** Why This Matters **
+
+Instead of rewriting the same validation logic before every token transfer, programs can place the logic inside a reusable function and call it whenever needed.
+
 
 > **Note:** `pub`, `Context<T>`, `Result<()>`, and `?` are Anchor and error-handling concepts you will learn in later lessons. This shows the core pattern — a function with typed parameters and a return type, calling a helper function. That part you can read right now.
 
@@ -189,9 +191,10 @@ fn validate_amount(amount: u64) -> Result<()> {
 
 ## When NOT to Use This
 
-- **Don't create a function for logic used exactly once.** If something only happens in one place, inline code is clearer. Functions pay off when logic is reused.
+- **Don't create a function for logic used exactly once.** Don't create extra functions (`fn`) for tiny logic that only happens once. If the same output can be written clearly inside the current function, inline code is usually simpler. Functions become useful when logic is reused, grows larger, or helps organize the program.
+
 - **Don't return `String` when `&str` will do.** If your function just passes through text that already exists, returning a reference (`&str`) avoids an unnecessary allocation.
-- **Don't write private helper functions when a public instruction calls them.** If a helper only makes sense in the context of one instruction, keep it close to that instruction — don't over-extract.
+
 
 ---
 
