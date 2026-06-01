@@ -60,12 +60,6 @@ By the end of this homework, the student should have:
 
 ---
 
-# What You Are Building
-
-A simplified blockchain block. A block has an ID and contains a list of transactions. Each transaction records who sent funds, who received them, and how much. You build up a block by pushing transactions into it, then print the full block to verify everything is correct.
-
-This is the same pattern Solana uses to group instructions into a transaction: structured data, owned by a parent container, built up incrementally and then processed.
-
 ---
 
 # Step-by-Step Homework Breakdown
@@ -268,14 +262,6 @@ for tx in &self.transactions {    // ✅ borrows each element
 - "doesn't implement `Debug`" → add `#[derive(Debug)]` above the struct definition
 
 ---
-
-# How This Connects to Solana
-
-- **A Solana transaction is a list of instructions** — the same structure as your `Block` holding a `Vec<Transaction>`. Instructions are grouped, processed together, and either all succeed or all fail.
-- **Account structs in Anchor** — `#[account] pub struct Block { ... }` is exactly this pattern. Fields are stored on-chain. Methods in `impl Block` define what the program can do with that account's data.
-- **Ownership when writing to accounts** — in a Solana instruction, you pass account data as `&mut AccountData`. The borrow checker ensures you cannot accidentally use account data after it has been consumed or moved.
-- **`Vec` inside on-chain accounts** — Solana accounts have a fixed size at creation. Storing a `Vec` on-chain requires pre-allocating space. Understanding how `Vec` grows in memory in this homework prepares you to reason about account sizing in Anchor.
-
 ---
 
 # Stretch Goals
@@ -299,14 +285,3 @@ for tx in &self.transactions {    // ✅ borrows each element
 - [ ] I understand what happens to ownership when a transaction is pushed into the Vec
 
 ---
-
-# Reflection Questions
-
-- What happened to a transaction variable after you passed it to `add_transaction`? Why?
-- Why does `print_block` use `&self` instead of `&mut self`?
-- Why does iterating `self.transactions` require `&self.transactions`?
-- How does this `Block` + `Vec<Transaction>` pattern relate to how a Solana transaction groups instructions?
-
----
-
-# Personal Notes
