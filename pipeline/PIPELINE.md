@@ -35,11 +35,11 @@ Before anything is generated, Claude needs to know three things:
 
 ## Content Types → Page Sets
 
-| Type | Example | Pages generated |
-|---|---|---|
-| **Course lesson** | Rust School session recording | Overview, Synthesis, Lesson, Study Guide, Homework, Exercise (6 pages) |
-| **Topic lesson** | Rust for Solana YouTube video | Overview, Synthesis, Lesson, Study Guide, Exercise (5 pages — no homework) |
-| **Reference / tool** | AI tool overview, concept explainer | Synthesis + Study Guide only |
+| Type | Example | Pages generated | Output repo |
+|---|---|---|---|
+| **Rust School lesson** | Rust School session recording | Overview, Lesson Recap, Study Guide, Homework (4 pages) | `rust-journey` |
+| **Topic lesson** | Rust for Solana YouTube video | Overview, Synthesis, Lesson, Study Guide, Exercise (5 pages — no homework) | `buddy-tech` |
+| **Reference / tool** | AI tool overview, concept explainer | Synthesis + Study Guide only | `buddy-tech` |
 
 **Rust Practice.md** is a shared terminal reference doc. It is not regenerated per session.
 
@@ -97,19 +97,19 @@ pipeline/
 ```
 You drop transcript file into pipeline/transcripts/rust-school/raw/
         ↓
-Tell Claude: "Session 6 transcript is ready"
+Tell Claude: "Session N transcript is ready"
         ↓
-Claude cleans it → saves to cleaned/lesson-6-title.txt
+Claude cleans it → saves to cleaned/lesson-N-title.txt
         ↓
 Claude updates Sessions Inventory.txt
         ↓
-Q&A doc available? → YES → drop into pipeline/qa/rust-school-session-6-qa.txt
-                  → NO  → skip
+Claude generates 4 pages in rust-journey/rust-school/
+  → lessons/session-N/01-overview.md       (OVERVIEW-TEMPLATE.md)
+  → lessons/session-N/02-lesson-recap.md   (LESSON-RECAP-TEMPLATE.md)
+  → lessons/session-N/03-study-guide.md    (RUST-SCHOOL-STUDY-GUIDE-TEMPLATE.md)
+  → homework/session-N/homework.md         (HOMEWORK-TEMPLATE.md)
         ↓
-Claude generates 6 pages in lessons/rust-school/session-6/
-(overview, synthesis, lesson, study guide, homework, exercise)
-        ↓
-Claude commits + pushes to GitHub
+Claude commits + pushes to rust-journey
 ```
 
 ### Mode 2: Open topic — new lesson (Rust for Solana, AI, other)
@@ -189,12 +189,13 @@ Before generating any pages, Claude checks `docs/DOC-INVENTORY.md` for the canon
 | Page | Template | Used for |
 |---|---|---|
 | Overview | `templates/OVERVIEW-TEMPLATE.md` | All courses |
-| Synthesis | `pipeline/SYNTHESIS-TEMPLATE.md` | All courses |
+| Lesson Recap | `templates/LESSON-RECAP-TEMPLATE.md` | Rust School only |
+| Study Guide | `templates/RUST-SCHOOL-STUDY-GUIDE-TEMPLATE.md` | Rust School only |
+| Study Guide | `templates/STUDY-GUIDE-TEMPLATE.md` | rust-for-solana + AI subjects (12 sections) |
+| Homework | `templates/HOMEWORK-TEMPLATE.md` | Rust School only |
+| Synthesis | `pipeline/SYNTHESIS-TEMPLATE.md` | rust-for-solana + AI subjects |
 | Lesson | `templates/PRACTITIONER-LESSON-TEMPLATE.md` | rust-for-solana + AI subjects |
-| Lesson | `templates/LESSON-SUMMARY-TEMPLATE.md` | Rust School sessions |
-| Study Guide | `templates/STUDY-GUIDE-TEMPLATE.md` | All courses |
-| Exercise | `templates/EXERCISE-TEMPLATE.md` | All courses |
-| Homework | `templates/LESSON-SUMMARY-TEMPLATE.md` | Rust School only |
+| Exercise | `templates/EXERCISE-TEMPLATE.md` | rust-for-solana + AI subjects |
 | YouTube script | `templates/youtube-script.md` | Content track |
 | Instagram | `templates/instagram.md` | Content track |
 | Article | `templates/article.md` | Content track |

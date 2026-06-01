@@ -226,23 +226,7 @@ LLM guidance:
 
 ---
 
-## 10. Tiny Drills
-
-Short repetitions. These should take 1-3 minutes each.
-
-- [Drill]
-- [Drill]
-- [Drill]
-- [Drill]
-
-LLM guidance:
-
-- Tiny drills should be fast repetitions, not homework.
-- Good formats: "name the type", "can this change?", "same or different?", "what prints?"
-
----
-
-## 11. Active Recall
+## 10. Active Recall
 
 Answer without looking:
 
@@ -254,7 +238,7 @@ Answer without looking:
 
 ---
 
-## 12. Relevance To Solana & Blockchain
+## 11. Relevance To Solana & Blockchain
 
 | Lesson idea | Where it appears in Solana/blockchain | Why it matters |
 |---|---|---|
@@ -272,7 +256,7 @@ LLM guidance:
 
 ---
 
-## 13. Relevance To AI Agents
+## 12. Relevance To AI Agents
 
 | Lesson idea | Where it appears in AI agents | Why it matters |
 |---|---|---|
@@ -287,35 +271,3 @@ LLM guidance:
 - Connect to the user's AI agent project.
 - Prefer concrete links: tool calls, agent state, memory, task status, credits/payments, structured inputs/outputs.
 
----
-
-## 14. Transcript Coverage Check
-
-Use this to make sure the study guide did not miss anything important from the transcript.
-
-| Transcript topic | Covered? | Where |
-|---|---|---|
-| [topic] | [Yes/No] | [section] |
-| [topic] | [Yes/No] | [section] |
-| [topic] | [Yes/No] | [section] |
-
-If a topic was in the transcript but not in the student's Q&A, still include it if it is important for understanding the lesson.
-
-LLM guidance:
-
-- This is a self-check before finalizing.
-- List the main transcript topics and where they appear.
-- If any important topic is "No", add it to the appropriate section before finishing.
-
----
-
-## 15. Final Study Checklist
-
-- [ ] I know the main idea
-- [ ] I know the key terms
-- [ ] I can choose the right tool/type
-- [ ] I understand the common confusions
-- [ ] I can avoid the beginner traps
-- [ ] I completed the practice
-- [ ] I can explain the Solana/blockchain relevance
-- [ ] I can explain the AI agent relevance

@@ -6,23 +6,55 @@
 
 ## START HERE NOW — Next Session
 
-**2026-05-30 — Session 20 complete. rust-for-solana Lessons 1–4 fully built and pushed to GitHub.**
+**2026-06-01 — Session 21 in progress. rust-journey public repo created. Templates and pipeline updated locally but NOT yet pushed to buddy-tech.**
 
-**What was completed this session:**
+---
 
-| # | Task | Artifact |
-|---|---|---|
-| 1 | Built all 5 pages for rust-for-solana Lesson 4 (Full Module System) from Let's Get Rusty transcript | `lessons/rust-for-solana/lesson-4/` |
-| 2 | Updated `lessons/rust-for-solana/README.md` — Lesson 4 linked | `README.md` |
-| 3 | Committed and pushed all changes to GitHub | `git push` — main branch |
-| 4 | Trimmed HANDOFF and fixed pipeline template table | `HANDOFF.md`, `pipeline/PIPELINE.md` |
+### What was done this session
 
-**Next session — start here:**
+| # | Task | Status | Location |
+|---|---|---|---|
+| 1 | Created `LESSON-RECAP-TEMPLATE.md` | ✅ Local only | `templates/` |
+| 2 | Created `RUST-SCHOOL-STUDY-GUIDE-TEMPLATE.md` | ✅ Local only | `templates/` |
+| 3 | Created `HOMEWORK-TEMPLATE.md` | ✅ Local only | `templates/` |
+| 4 | Trimmed `STUDY-GUIDE-TEMPLATE.md` — removed sections 10, 14, 15 | ✅ Local only | `templates/` |
+| 5 | Updated `PIPELINE.md` — new Rust School page set and templates | ✅ Local only | `pipeline/` |
+| 6 | Created public repo `1feems/rust-journey` | ✅ Pushed | `https://github.com/1feems/rust-journey` |
+| 7 | Built rust-journey: all 6 sessions (overview, lesson recap, study guide, homework, vocabulary) | ✅ Pushed | `rust-journey/` |
 
-**rust-for-solana:** Lessons 1–4 complete. Next: **Lesson 5 — Ownership Basics**.
-User will bring an ownership transcript — any source that covers it well. Drop it in `pipeline/transcripts/rust-solana/` and build from it. No transcript = do not build.
+---
 
-**Rust School:** User has class today (2026-05-30) — transcript for the next session coming after. Wait for it. Do not build without the transcript.
+### Next session — pick up here
+
+**Step 1 — Push buddy-tech changes**
+
+The following files were updated locally this session but not pushed:
+- `templates/LESSON-RECAP-TEMPLATE.md`
+- `templates/RUST-SCHOOL-STUDY-GUIDE-TEMPLATE.md`
+- `templates/HOMEWORK-TEMPLATE.md`
+- `templates/STUDY-GUIDE-TEMPLATE.md`
+- `pipeline/PIPELINE.md`
+
+Run: `cd "/Users/feems/Desktop/buddy tech" && git add -A && git commit -m "Session 21: new templates + updated pipeline" && git push`
+
+**Step 2 — New Rust School pipeline going forward**
+
+When user drops a new transcript, build 4 pages and push to `rust-journey`:
+
+| File | Template |
+|---|---|
+| `rust-school/lessons/session-N/01-overview.md` | `OVERVIEW-TEMPLATE.md` |
+| `rust-school/lessons/session-N/02-lesson-recap.md` | `LESSON-RECAP-TEMPLATE.md` |
+| `rust-school/lessons/session-N/03-study-guide.md` | `RUST-SCHOOL-STUDY-GUIDE-TEMPLATE.md` |
+| `rust-school/homework/session-N/homework.md` | `HOMEWORK-TEMPLATE.md` |
+
+Then update `rust-journey/rust-school/README.md` to add the new session link.
+
+---
+
+**rust-for-solana:** Lessons 1–4 complete. Next: **Lesson 5 — Ownership Basics**. User will bring a transcript. No transcript = do not build.
+
+**Rust School:** Next class transcript incoming. Follow the new pipeline above when it arrives.
 
 Lesson 5+ topic order (rust-for-solana):
 - Lesson 5: Ownership Basics

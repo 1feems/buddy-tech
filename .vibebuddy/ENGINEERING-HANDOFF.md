@@ -12,6 +12,33 @@ Rust School (Sessions 1–5) is fully built: each session has index, lesson, syn
 
 ## Completed
 
+### Session 21 (2026-06-01) — New templates, rust-journey repo, Rust School pipeline redesign
+
+**Templates:**
+- `templates/LESSON-RECAP-TEMPLATE.md` — new. Replaces synthesis + lesson.md for Rust School. Sections: Key Takeaways, Why This Matters, Important Rules, Key Terms, Key Concepts (with code), Step-by-Step Walkthrough, Common Confusions, Common Mistakes, Source
+- `templates/RUST-SCHOOL-STUDY-GUIDE-TEMPLATE.md` — new. Rust School only. Sections 1–9 (trimmed from general template which runs 0–12)
+- `templates/HOMEWORK-TEMPLATE.md` — new. Step-by-step homework format: Assigned, Goal, Final Outcome, Concepts Practiced, Step-by-Step Breakdown (per step: What/Why/Starter Code/Expected Result), Common Mistakes, Debugging Hints, Stretch Goals, Completion Checklist
+- `templates/STUDY-GUIDE-TEMPLATE.md` — trimmed. Removed sections 10 (Tiny Drills), 14 (Transcript Coverage Check), 15 (Final Study Checklist). Now runs sections 0–12
+
+**New public repo — `1feems/rust-journey`:**
+- Local path: `/Users/feems/Desktop/rust-journey`
+- GitHub: `https://github.com/1feems/rust-journey`
+- Separate from buddy-tech. Public learning portfolio for Rust School content
+- Structure: `rust-school/lessons/session-N/` (overview, lesson-recap, study-guide) + `rust-school/homework/session-N/` + `vocabulary/` + `exercises/` + `learning-notes/`
+- All 6 sessions populated (sessions 1–6)
+
+**Pipeline redesign — Rust School:**
+- Old: 6 pages (overview, synthesis, lesson, study-guide, homework, exercise) → buddy-tech
+- New: 4 pages (overview, lesson-recap, study-guide, homework) → rust-journey
+- `pipeline/PIPELINE.md` updated to reflect new page set, templates, and output repo
+- `HANDOFF.md` updated — buddy-tech changes from this session NOT yet pushed to GitHub
+
+**⚠️ Pending push to buddy-tech:**
+The following files are updated locally but not yet committed/pushed:
+`templates/LESSON-RECAP-TEMPLATE.md`, `templates/RUST-SCHOOL-STUDY-GUIDE-TEMPLATE.md`, `templates/HOMEWORK-TEMPLATE.md`, `templates/STUDY-GUIDE-TEMPLATE.md`, `pipeline/PIPELINE.md`, `HANDOFF.md`, `.vibebuddy/ENGINEERING-HANDOFF.md`
+
+---
+
 ### Session 13 (2026-05-22) — Synthesis pages for all 5 sessions
 
 - `synthesis.mdx` created for Sessions 1–5. Each file has: **Overview** (bullets, quick scan), **Summary** (3–4 paragraph narrative of the recording), Q&A from students, Key concepts, Moments worth remembering, Connections
@@ -192,16 +219,32 @@ Full plan: `docs/superpowers/plans/2026-05-19-architecture-pipeline-build.md`
 
 ## Templates
 
-| # | Template | File | Status |
-|---|---|---|---|
-| 1 | Session Landing | `templates/lesson-landing.mdx` | ✅ |
-| 2 | Synthesis Page | `templates/synthesis.mdx` | ✅ — Overview + Summary + Q&A structure |
-| 3 | Exercise Page | `templates/exercise.mdx` | ✅ |
-| 4 | Source Viewer | `templates/source-viewer.mdx` | ✅ |
-| 5 | YouTube Script | `templates/youtube-script.md` | ✅ |
-| 6 | Instagram | `templates/instagram.md` | ✅ |
-| 7 | Article | `templates/article.md` | ✅ |
-| — | Synthesis (pipeline) | `pipeline/SYNTHESIS-TEMPLATE.txt` | ✅ — internal pipeline template |
+**Rust School (output → rust-journey):**
+
+| Template | File | Pages it produces |
+|---|---|---|
+| Overview | `templates/OVERVIEW-TEMPLATE.md` | `01-overview.md` |
+| Lesson Recap | `templates/LESSON-RECAP-TEMPLATE.md` | `02-lesson-recap.md` |
+| Study Guide (Rust School) | `templates/RUST-SCHOOL-STUDY-GUIDE-TEMPLATE.md` | `03-study-guide.md` |
+| Homework | `templates/HOMEWORK-TEMPLATE.md` | `homework/session-N/homework.md` |
+
+**rust-for-solana + AI subjects (output → buddy-tech):**
+
+| Template | File | Pages it produces |
+|---|---|---|
+| Overview | `templates/OVERVIEW-TEMPLATE.md` | `01-overview.md` |
+| Synthesis | `pipeline/SYNTHESIS-TEMPLATE.md` | `02-synthesis.md` |
+| Lesson | `templates/PRACTITIONER-LESSON-TEMPLATE.md` | `03-lesson.md` |
+| Study Guide (general) | `templates/STUDY-GUIDE-TEMPLATE.md` | `04-study-guide.md` |
+| Exercise | `templates/EXERCISE-TEMPLATE.md` | `05-exercise.md` |
+
+**Content track:**
+
+| Template | File |
+|---|---|
+| YouTube Script | `templates/youtube-script.md` |
+| Instagram | `templates/instagram.md` |
+| Article | `templates/article.md` |
 
 **Voice (all templates):** 10th grade reading level. Smart friend over coffee. No jargon without defining it. Concept → Analogy → Code → Why it matters for Solana.
 
@@ -209,14 +252,17 @@ Full plan: `docs/superpowers/plans/2026-05-19-architecture-pipeline-build.md`
 
 ## Lesson Pipeline State
 
-### Rust School
-| Session | Transcript | Pages | Status |
+### Rust School (output → rust-journey, new 4-page format)
+
+| Session | Transcript | rust-journey pages | Status |
 |---|---|---|---|
-| Session 1 — Intro to Rust | ✅ cleaned | ✅ index, lesson, synthesis, exercise, learning-guide, notes | Complete |
-| Session 2 — Rust Basics | ✅ cleaned | ✅ index, lesson, synthesis, exercise, homework, learning-guide, notes | Complete |
-| Session 3 — Ownership | ✅ cleaned | ✅ index, lesson, synthesis, exercise, homework, learning-guide, notes | Complete |
-| Session 4 — Collections | ✅ cleaned | ✅ index, lesson, synthesis, exercise, homework, learning-guide, notes | Complete |
-| Session 5 — Structs | ✅ cleaned | ✅ index, lesson, synthesis, exercise, homework, learning-guide, notes | Lesson not yet reviewed against recording |
+| Session 1 — Intro to Rust | ✅ cleaned | ✅ overview, lesson-recap, study-guide (no homework — session 1) | Complete |
+| Session 2 — Rust Basics | ✅ cleaned | ✅ overview, lesson-recap, study-guide, homework | Complete |
+| Session 3 — Ownership | ✅ cleaned | ✅ overview, lesson-recap, study-guide, homework | Complete |
+| Session 4 — Collections | ✅ cleaned | ✅ overview, lesson-recap, study-guide, homework | Complete |
+| Session 5 — Structs | ✅ cleaned | ✅ overview, lesson-recap, study-guide, homework | Complete |
+| Session 6 — Error Handling | ⬜ not yet added | ✅ overview, lesson-recap, study-guide, homework | Built from existing buddy-tech content — transcript not yet in pipeline |
+| Session 7+ | ⬜ pending | ⬜ pending | Waiting for transcript |
 
 ### Learning Rust for Solana
 | Lesson | Source | Status |
