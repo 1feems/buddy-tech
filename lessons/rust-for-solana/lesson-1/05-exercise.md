@@ -59,7 +59,7 @@ Before going further, here is what each part of that print line does:
 
 ---
 
-## Steps
+### Exercise 1: Veriables
 
 ### Step 1: Try to change a variable without permission
 
@@ -147,7 +147,7 @@ Hit **Run**.
 
 ---
 
-### Step 4: See why decimal types matter
+### Exercise 2  on Numeric Types: See why decimal types matter
 
 Before introducing a new type, try this first. Replace everything with this:
 
