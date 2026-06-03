@@ -265,16 +265,32 @@ Before any agent touches a source, it must know which type it is. Each type has 
 
 ---
 
-### AI / Practitioner
-**What it is:** Talks, conference sessions, podcasts, articles, and research about AI tools, systems, patterns, or any topic outside of Rust. Sources like Sandy Bhaumik's multi-agent orchestration talk, a tool tutorial, a product strategy article.
+### Solana Ecosystem
+**What it is:** Solana Foundation videos, program launches, protocol updates, tooling walkthroughs, and production examples from the Solana ecosystem. Sources like the Solana subscriptions program launch, a new Anchor feature, a program security audit walkthrough.
+
+**What this means for agents:**
+- Directly informs the synthesis pages for rust-for-solana — this is the real-world destination the course is building toward
+- Can produce study pages, an Apply Note, or both — always ask first
+- Apply Note is common: "Solana just shipped X — how does it affect what we're building?"
+- Study pages are valid when the content teaches a pattern worth structured learning
+
+**Transcript folder:** `pipeline/transcripts/solana/`
+**Source format:** YouTube, RTF, PDF, article
+**Pages built:** Ask the user — Apply Note, study pages, or both
+
+---
+
+### Practitioner
+**What it is:** Talks, conference sessions, podcasts, and articles about AI tools, agent systems, product strategy, system design, or any topic outside of Rust and Solana. Sources like Sandy Bhaumik's multi-agent orchestration talk, a tool tutorial, a product strategy article.
 
 **What this means for agents:**
 - Can produce study pages, an Apply Note, content assets, or any combination
 - **Always ask the user what they want before building** — read the source first, then offer options
 - Apply Note is common: "what from this can we use on the project?" → `docs/applied/YYYY-MM-DD-topic.md`
-- Study pages are valid if the content is worth structured learning (overview, lesson recap, study guide)
+- Study pages are valid if the content is worth structured learning
 - Content assets are valid if the talk would make a good YouTube script, lesson plan, or post
 
+**Transcript folder:** `pipeline/transcripts/practitioner/`
 **Source format:** YouTube, RTF, PDF, article, podcast transcript
 **Pages built:** Ask the user — any combination of outputs is possible
 
@@ -308,8 +324,9 @@ Every source can produce any of these outputs. The source type and the user's de
 | Source | Default outputs | Ask about |
 |---|---|---|
 | Rust School class recording | Study pages (all 6) | Content assets for Hermes queue |
-| rust-for-solana YouTube/article | Study pages (overview, recap, study guide) | Content assets for Hermes queue |
-| AI/practitioner talk or article | Ask first | Study pages? Apply Note? Content assets? All three? |
+| rust-for-solana YouTube/article | Study pages (overview, synthesis, lesson, study guide, exercise) | Content assets for Hermes queue |
+| Solana Ecosystem video/article | Apply Note | Study pages? Both? |
+| Practitioner talk or article | Ask first | Study pages? Apply Note? Content assets? All three? |
 
 ---
 
