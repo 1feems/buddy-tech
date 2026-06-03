@@ -135,10 +135,11 @@ fn main() {
 
 ## Real Example
 
+# Real Example
+
 Scenario: A token program wants to check if a transfer amount is valid before sending tokens.
 
 ```rust
-```rust id="4yy0sq"
 fn validate_amount(amount: u64) {
     if amount == 0 {
         println!("Invalid transfer amount");
@@ -150,30 +151,135 @@ fn main() {
 }
 ```
 
-**What To Notice**
+# What To Notice
 
-* `fn validate_amount`
+## `fn validate_amount`
 
-  * creates a function named `validate_amount`
+Creates a function named `validate_amount`.
 
-* `(amount: u64)`
+A function is a reusable block of logic.
 
-  * the function expects a number input
+---
 
-* `validate_amount(100)`
+## `(amount: u64)`
 
-  * calls the function and passes data into it
+This function expects an input called `amount`.
 
-* `if amount == 0`
+* `amount` → the parameter name
+* `u64` → the type of value allowed
 
-  * checks if the value is invalid
+`u64` means:
 
-** Why This Matters **
+* positive whole numbers
+* no decimals
+* no negative numbers
 
-Instead of rewriting the same validation logic before every token transfer, programs can place the logic inside a reusable function and call it whenever needed.
+---
 
+## `validate_amount(100)`
 
-> **Note:** `pub`, `Context<T>`, `Result<()>`, and `?` are Anchor and error-handling concepts you will learn in later lessons. This shows the core pattern — a function with typed parameters and a return type, calling a helper function. That part you can read right now.
+Calls the function and passes in the value `100`.
+
+Here:
+
+* `100` is the argument
+* `amount` receives the value inside the function
+
+So during execution:
+
+```rust
+amount = 100
+```
+
+---
+
+## `if amount == 0`
+
+Checks whether the transfer amount is invalid.
+
+If the amount is `0`, the program prints:
+
+```rust
+Invalid transfer amount
+```
+
+---
+
+# Program Flow
+
+```text
+main()
+   ↓
+validate_amount(100)
+   ↓
+amount = 100
+   ↓
+is amount == 0?
+   ↓
+No
+   ↓
+do nothing
+```
+
+---
+
+# Why This Matters
+
+Without functions, programs would need to rewrite the same validation logic every time a transfer happens.
+
+Functions allow programs to:
+
+* reuse logic
+* organize code
+* reduce repetition
+* keep programs easier to maintain
+
+Instead of rewriting the check every time, the program can simply call:
+
+```rust
+validate_amount(amount);
+```
+
+whenever validation is needed.
+
+---
+
+# Important Concept
+
+A function usually follows this pattern:
+
+```text
+Input → Logic → Output
+```
+
+In this example:
+
+```text
+amount → check if zero → maybe print warning
+```
+
+---
+
+# Note
+
+Later lessons will introduce concepts like:
+
+* `pub`
+* `Context<T>`
+* `Result<()>`
+* `?`
+
+These are part of Anchor and Rust error handling.
+
+For now, focus on understanding the core structure:
+
+```rust
+fn function_name(parameter: type) {
+    // logic
+}
+```
+
+That pattern is the foundation used throughout Rust and Solana development.
 
 ---
 
