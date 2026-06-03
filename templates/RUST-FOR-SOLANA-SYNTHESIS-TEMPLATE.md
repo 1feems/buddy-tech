@@ -20,6 +20,18 @@ The learner is building toward agents that can be paid for work. Every
 concept in rust-for-solana maps somewhere into that architecture.
 Show them where.
 
+BEFORE WRITING THIS PAGE — CHECK SOLANA ECOSYSTEM CONTEXT
+Solana Ecosystem content directly informs synthesis pages. Before writing,
+check these folders for relevant production examples:
+- docs/applied/ — Apply Notes from Solana Foundation videos and program launches
+- lessons/solana/ — any Solana Ecosystem study pages already built
+
+For example: the Solana subscriptions program (docs/applied/ if processed)
+maps to nearly every lesson — u64 for payment amounts, bool for subscription
+status, structs for delegation accounts, PDAs for the subscription authority.
+Reference real programs when they apply. If none exist yet, note the
+connection as "coming — see Solana subscriptions program."
+
 WRITING STANDARD
 - Plain English, 10th grade
 - Be concrete — name the actual field, instruction, or pattern

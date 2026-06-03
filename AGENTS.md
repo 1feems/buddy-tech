@@ -269,12 +269,14 @@ Before any agent touches a source, it must know which type it is. Each type has 
 **What it is:** Solana Foundation videos, program launches, protocol updates, tooling walkthroughs, and production examples from the Solana ecosystem. Sources like the Solana subscriptions program launch, a new Anchor feature, a program security audit walkthrough.
 
 **What this means for agents:**
-- Directly informs the synthesis pages for rust-for-solana — this is the real-world destination the course is building toward
+- Solana Ecosystem content has two roles — its own outputs AND as reference context for rust-for-solana synthesis pages
+- When building a rust-for-solana synthesis page, check `docs/applied/` and `lessons/solana/` for Solana Ecosystem content relevant to that lesson's concept — the subscriptions program, for example, maps directly across all rust-for-solana lessons
 - Can produce study pages, an Apply Note, or both — always ask first
-- Apply Note is common: "Solana just shipped X — how does it affect what we're building?"
+- Apply Note is common: "Solana just shipped X — here's how it maps to what we're building"
 - Study pages are valid when the content teaches a pattern worth structured learning
 
 **Transcript folder:** `pipeline/transcripts/solana/`
+**Output folders:** Apply Notes → `docs/applied/` · Study pages → `lessons/solana/`
 **Source format:** YouTube, RTF, PDF, article
 **Pages built:** Ask the user — Apply Note, study pages, or both
 
