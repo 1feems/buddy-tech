@@ -129,6 +129,69 @@ rust-journey/
 
 ---
 
+## System Flow — How It All Works
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│                        USER                                  │
+│  Drops transcript into pipeline/transcripts/[course]/raw/   │
+└─────────────────────┬───────────────────────────────────────┘
+                      │
+                      ▼
+┌─────────────────────────────────────────────────────────────┐
+│                   LESSON DEV AGENT                           │
+│  1. Cleans transcript                                        │
+│  2. Updates inventory file                                   │
+│  3. Generates lesson pages from templates                    │
+│  4. Commits + pushes to output repo                         │
+│  5. Updates Supabase → lesson_dev_complete                  │
+└──────────────┬──────────────────────────────────────────────┘
+               │
+               │  Which course?
+               ├─────────────────────┬────────────────────────
+               ▼                     ▼                        ▼
+        rust-school           rust-for-solana                ai
+            │                       │                        │
+            ▼                       ▼                        ▼
+      rust-journey           buddy-tech/               buddy-tech/
+   /rust-school/              lessons/                  lessons/
+    session-N/              rust-for-solana/              ai/
+  (4 pages)                  lesson-N/                 lesson-N/
+                             (5 pages)                 (5 pages)
+               │
+               └──────────────────────────────────────────────
+                              │
+                 lesson_dev_complete in Supabase
+                              │
+               ┌──────────────┴──────────────────┐
+               │                                 │
+               ▼  (if track = content/all)        ▼  (if course = ai)
+┌──────────────────────────┐        ┌────────────────────────────┐
+│    ASSET DEV AGENT       │        │      APPLY AGENT           │
+│  Reads lesson pages      │        │  Reads lesson pages        │
+│  Generates content:      │        │  Reads ARCHITECTURE.md     │
+│  → YouTube script        │        │  + PRD                     │
+│  → Instagram post        │        │  Writes Apply Note →       │
+│  → Article               │        │  docs/applied/             │
+│  → content/scripts/      │        │  Updates Supabase →        │
+│     or articles/         │        │  apply_complete            │
+│  Updates Supabase →      │        └────────────────────────────┘
+│  asset_dev_complete      │                     │
+└──────────────────────────┘                     │
+               │                                 │
+               └──────────────┬──────────────────┘
+                              │
+                              ▼
+┌─────────────────────────────────────────────────────────────┐
+│                        USER                                  │
+│  Studies lesson pages on GitHub                             │
+│  Reviews Apply Notes → decides what gets built next        │
+│  Requests content assets from Asset Dev                     │
+└─────────────────────────────────────────────────────────────┘
+```
+
+---
+
 ## Three Learning Tracks
 
 | Track | Source | Output repo | Templates used |
