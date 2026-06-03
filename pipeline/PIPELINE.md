@@ -6,16 +6,32 @@
 
 ---
 
-## Two Output Tracks
+## Three Output Tracks
 
-Every piece of content that comes in can go to one or both tracks:
+Every piece of content that comes in can go to one or more tracks:
 
 | Track | What it produces | When to use it |
 |---|---|---|
 | **Study track** | Lesson pages on GitHub | Teaching and learning the material |
 | **Content track** | Video scripts, social posts, articles | Publishing or sharing the material |
+| **Apply track** | Recommendations doc → project decisions | AI-track content that can improve how this project is built |
 
-You tell Claude which track when you drop the content, or ask for both.
+You tell Claude which track when you drop the content, or ask for multiple.
+
+**Apply track runs automatically on all AI-track transcripts.** You do not need to ask for it.
+
+---
+
+## Apply Track — How It Works
+
+When a transcript comes in on the AI track:
+
+1. Study track runs first — lesson pages built and pushed as normal
+2. Claude reads the completed lesson + current project state (ARCHITECTURE.md, PIPELINE.md, PRD)
+3. Claude produces an Apply Note answering: "what from this can we use in buddy-tech or other projects?"
+4. Apply Note saved to `docs/applied/YYYY-MM-DD-topic.md` using `templates/APPLY-TEMPLATE.md`
+5. You review it — mark each recommendation as: apply now, apply later, or not applicable
+6. Approved items get added to the next session's build plan or folded into the PRD
 
 ---
 

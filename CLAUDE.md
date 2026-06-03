@@ -5,23 +5,24 @@
 ## Read Order (Every Session)
 
 1. `HANDOFF.md` — current state, constraints, decisions (single source of truth)
-2. `kanban-local.md` — fetch from Notion at session start
-3. `workflow-status.md` — phase checklist
-4. `step-completion-log.md` — verified completions with artifacts
-
-## Kanban Rule
-
-Do not move or update any Kanban card without first checking `step-completion-log.md`.
-If there is no artifact entry for a step, it is not done — do not mark it complete.
+2. `ARCHITECTURE.md` — repo structure and pipeline overview
+3. `docs/DOC-INVENTORY.md` — what every doc is for
 
 ## Session Defaults
 
 - Read before building. Scope before implementing.
 - 10th grade reading level on all lesson content — plain English, no jargon without defining it first
-- YouTube is the primary lesson source — do not generate lesson content without a transcript
-- One lesson at a time until Lesson 1 is validated by the learner
-- Update `HANDOFF.md` and `ENGINEERING-HANDOFF.md` at session end
-- Commit + push to GitHub at session end: `git add -A && git commit -m "..." && git push`
+- No transcript = no lesson pages. Do not generate content from memory.
+- Update `HANDOFF.md` at session end
+- Commit + push to GitHub at session end
+
+## Apply Track Rule
+
+When a transcript comes in on the **AI track**, always run both:
+1. Study track — build lesson pages as normal
+2. Apply track — after pages are built, produce an Apply Note at `docs/applied/YYYY-MM-DD-topic.md` using `templates/APPLY-TEMPLATE.md`
+
+The Apply Note answers: "what from this transcript can we use to improve how buddy-tech or other projects are built?" Be specific — name files, pipeline steps, and affected systems.
 
 ## Feature / Change Request Workflow
 

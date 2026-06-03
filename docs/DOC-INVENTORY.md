@@ -10,6 +10,8 @@ Use this when you are not sure what a file is for or whether you need to read it
 | `CLAUDE.md` | Shared agent instruction file | Start of a session | Gives agents the project rules before they touch files |
 | `.vibebuddy/HANDOFF-TEMPLATE.md` | Template for future handoff docs | When updating or creating handoff structure | Keeps handoffs consistent and PM-friendly |
 | `.vibebuddy/SCOPING-LEARNINGS.md` | Scoping log and workflow learning doc | When estimating work or recording actual task times | Helps Scoping Buddy learn task types and better estimates |
+| `templates/APPLY-TEMPLATE.md` | Template for Apply track output — maps AI learnings to project recommendations | When building an Apply Note from an AI-track lesson | Captures what to apply, what file it affects, and the decision (now / later / skip) |
+| `docs/applied/` | Folder for all Apply Notes — one per AI transcript | When reviewing what AI learnings have been captured and actioned | Bridges study content and project decisions |
 | `templates/EDUCATION-TEMPLATE-GUIDE.md` | Master guide for education templates | Before creating or changing lesson/study/exercise/homework templates | Explains reuse, optimize, or create rules so we do not start from scratch |
 | `templates/OVERVIEW-TEMPLATE.md` | Canonical overview page template | When creating a session/lesson overview page | Defines the structure: recording link, terms list, key questions, pages nav |
 | `pipeline/SYNTHESIS-TEMPLATE.md` | Canonical synthesis page template (13-section) | When creating a synthesis page from a transcript | Covers: overview, why it matters, key terms, summary, examples, Q&A, Solana connection |
