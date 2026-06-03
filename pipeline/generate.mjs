@@ -193,6 +193,7 @@ async function runLessonDev({ course, session, transcriptPath, title }) {
     course,
     lesson:          unitLabel,
     title:           title || `${route.unit.charAt(0).toUpperCase() + route.unit.slice(1)} ${session}`,
+    url:             transcriptPath || "",
     pipeline_status: "transcript_ready",
     track:           course === "ai" ? "all" : "study",
   });
