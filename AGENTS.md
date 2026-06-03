@@ -244,6 +244,80 @@ Every source can produce any of these outputs. The source type and the user's de
 
 ---
 
+## Asset Creation — Comms Flow
+
+Every asset is built from lesson pages — not from the raw transcript. This is the chain every agent must follow.
+
+### The Three Layers
+
+```
+Layer 1 — Source      Transcript (raw input)
+                ↓
+          Lesson Dev reads this. No other agent does.
+                ↓
+Layer 2 — Knowledge   Lesson pages (overview, synthesis, study guide, etc.)
+                ↓
+          Content queue task file bridges here → tells Hermes what to read
+                ↓
+Layer 3 — Assets      YouTube script, Instagram, article, lesson plan
+```
+
+No agent skips a layer. Hermes reads Layer 2. Lesson Dev reads Layer 1. Never cross them.
+
+---
+
+### What Each Page Type Is
+
+| Page | What it is | Lives in |
+|---|---|---|
+| Overview | 1-page summary — what the lesson covers and why it matters | All courses |
+| Lesson Recap | What actually happened in the class — live Rust School sessions only | Rust School |
+| Synthesis | Key ideas extracted and connected to a bigger picture or the project | All courses |
+| Study Guide | Deep dive — concepts, examples, key terms, practice questions | All courses |
+| Exercise | Practice problems built from the lesson content | All courses |
+| Homework | Assigned by the instructor in class — Rust School only | Rust School |
+| Apply Note | What from this can we use on the project? Decisions + recommendations | AI/practitioner |
+
+---
+
+### Which Pages Each Asset Reads
+
+Hermes reads the minimum pages needed — not the whole lesson folder.
+
+| Asset | Pages to read | Why |
+|---|---|---|
+| YouTube script | Overview + Synthesis | Big picture + connected ideas — enough for an 8–12 min video |
+| Instagram post | Overview only | Just the hook + 3 key points |
+| Article | Overview + Synthesis + Study Guide | Full depth — needs the concepts and examples |
+| Lesson plan | Study Guide + Exercise | The teachable structure — not the narrative |
+| Apply Note | All lesson pages (or transcript if pages not yet built) | Decisions require full context |
+
+---
+
+### The Comms Mechanism — Content Queue Task File
+
+The content queue task file is the bridge from Layer 2 to Layer 3. When lesson pages are done, a task file goes into `content/queue/pending/`. That file tells the next agent:
+
+- **Which pages to read** — listed explicitly, not "read the whole folder"
+- **What asset to produce** — asset type and output path
+- **The brief** — tone, length, key points to cover, what to skip
+
+Hermes reads the task file first, then reads only the pages listed. No transcript. No extra pages. No improvising.
+
+**Task file format:** `content/queue/QUEUE-FORMAT.md`
+
+### Who Creates Task Files
+
+| Who | When |
+|---|---|
+| Claude | End of Lesson Dev — immediately after pages are committed |
+| User | Anytime — drop a task file directly into `content/queue/pending/` |
+| Codex | If instructed to queue an asset after scaffolding |
+
+Hermes never creates its own task files — it processes them.
+
+---
+
 ## Pipeline Tools — Available to All Agents
 
 | Tool | What it does | Who uses it |

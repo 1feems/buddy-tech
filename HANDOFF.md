@@ -6,18 +6,21 @@
 
 ## START HERE NOW — Next Session
 
-**As of Session 22 (2026-06-03): Multi-agent pipeline fully wired and tested. ✅**
+**As of Session 23 (2026-06-03): Pipeline fully wired. Coordination docs complete. Asset comms flow designed. ✅**
 
 ### What was done this session
-- Session 8 (Traits and Abstractions) fully built and pushed — tested the dual-output pipeline
-- `generate.mjs` upgraded — `--template lesson-dev` scaffolds all 6 pages in one command
-- `watch.mjs` built — polls Supabase, auto-triggers Asset Dev when lesson is complete
-- Supabase writes live — `transcript_ready` and `lesson_dev_complete` status flow working
-- `docs/AGENT-COORDINATION.md` created — reusable agent coordination blueprint
-- `ARCHITECTURE.md` updated — run commands, agent table, output tracks all current
-- Full pipeline tested end to end: scaffold → fill → status update → watcher fires → assets created
+- Session 8 (Traits and Abstractions) exercise page built and pushed to both repos
+- `generate.mjs` rewritten — `--template lesson-dev` scaffolds all pages + writes to Supabase
+- `watch.mjs` hardened — circuit breaker, pre-flight check, compensation on failure
+- Sandy Bhaumik AI transcript cleaned → Apply Note written → Hermes queue task created
+- `SOUL.md` created — cross-project agent identity and values
+- `AGENTS.md` completely rewritten — cross-project, agent-agnostic coordination protocol
+- `content/queue/` created — Hermes task queue with format guide
+- Asset creation comms flow documented in `AGENTS.md` — three-layer model, which pages each asset reads, task file as the bridge
+- `CLAUDE.md` corrected — AI track is NOT apply-only; new source rule: read first, ask what outputs the user wants
 
-**As of Session 21 (2026-06-01): rust-journey public repo created. All templates and pipeline updated and pushed. ✅**
+**As of Session 22 (2026-06-03): Multi-agent pipeline wired and tested.**
+**As of Session 21 (2026-06-01): rust-journey public repo created.**
 
 ---
 
@@ -25,16 +28,20 @@
 
 **Rust School pipeline going forward**
 
-When user drops a new transcript, build 4 pages and push to `rust-journey`:
+When a transcript drops, run `generate.mjs --template lesson-dev` to scaffold stubs, then fill them:
 
-| File | Template |
-|---|---|
-| `rust-school/lessons/session-N/01-overview.md` | `OVERVIEW-TEMPLATE.md` |
-| `rust-school/lessons/session-N/02-lesson-recap.md` | `LESSON-RECAP-TEMPLATE.md` |
-| `rust-school/lessons/session-N/03-study-guide.md` | `RUST-SCHOOL-STUDY-GUIDE-TEMPLATE.md` |
-| `rust-school/homework/session-N/homework.md` | `HOMEWORK-TEMPLATE.md` |
+| File | Template | Repo |
+|---|---|---|
+| `session-N/01-overview.md` | `OVERVIEW-TEMPLATE.md` | rust-journey |
+| `session-N/02-lesson-recap.md` | `LESSON-RECAP-TEMPLATE.md` | rust-journey |
+| `session-N/03-study-guide.md` | `RUST-SCHOOL-STUDY-GUIDE-TEMPLATE.md` | rust-journey |
+| `homework/session-N/homework.md` | `HOMEWORK-TEMPLATE.md` | rust-journey |
+| `session-N/02-synthesis.md` | `SYNTHESIS-TEMPLATE.md` | buddy-tech |
+| `session-N/06-exercise.md` | `EXERCISE-TEMPLATE.md` | buddy-tech |
 
-Then update `rust-journey/rust-school/README.md` to add the new session link.
+After pages are done: update `rust-journey/rust-school/README.md`, mark `lesson_dev_complete` in Supabase, create a Hermes task file in `content/queue/pending/` if content assets are wanted.
+
+**Asset creation flow:** See `AGENTS.md → Asset Creation — Comms Flow`. The short version: Hermes reads Layer 2 (lesson pages) only — not the transcript. The task file in `content/queue/pending/` tells Hermes exactly which pages to read and what to produce.
 
 ---
 
