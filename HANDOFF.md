@@ -6,38 +6,13 @@
 
 ## START HERE NOW — Next Session
 
-**2026-06-01 — Session 21 in progress. rust-journey public repo created. Templates and pipeline updated locally but NOT yet pushed to buddy-tech.**
-
----
-
-### What was done this session
-
-| # | Task | Status | Location |
-|---|---|---|---|
-| 1 | Created `LESSON-RECAP-TEMPLATE.md` | ✅ Local only | `templates/` |
-| 2 | Created `RUST-SCHOOL-STUDY-GUIDE-TEMPLATE.md` | ✅ Local only | `templates/` |
-| 3 | Created `HOMEWORK-TEMPLATE.md` | ✅ Local only | `templates/` |
-| 4 | Trimmed `STUDY-GUIDE-TEMPLATE.md` — removed sections 10, 14, 15 | ✅ Local only | `templates/` |
-| 5 | Updated `PIPELINE.md` — new Rust School page set and templates | ✅ Local only | `pipeline/` |
-| 6 | Created public repo `1feems/rust-journey` | ✅ Pushed | `https://github.com/1feems/rust-journey` |
-| 7 | Built rust-journey: all 6 sessions (overview, lesson recap, study guide, homework, vocabulary) | ✅ Pushed | `rust-journey/` |
+**As of Session 21 (2026-06-01): rust-journey public repo created. All templates and pipeline updated and pushed. ✅**
 
 ---
 
 ### Next session — pick up here
 
-**Step 1 — Push buddy-tech changes**
-
-The following files were updated locally this session but not pushed:
-- `templates/LESSON-RECAP-TEMPLATE.md`
-- `templates/RUST-SCHOOL-STUDY-GUIDE-TEMPLATE.md`
-- `templates/HOMEWORK-TEMPLATE.md`
-- `templates/STUDY-GUIDE-TEMPLATE.md`
-- `pipeline/PIPELINE.md`
-
-Run: `cd "/Users/feems/Desktop/buddy tech" && git add -A && git commit -m "Session 21: new templates + updated pipeline" && git push`
-
-**Step 2 — New Rust School pipeline going forward**
+**Rust School pipeline going forward**
 
 When user drops a new transcript, build 4 pages and push to `rust-journey`:
 

@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// Usage: node pipeline/generate.mjs --transcript <path> --template <type> --course <course> [--title <title>] [--session <n>]
+// Usage: node pipeline/generate.mjs --transcript <path> --template <type> --course <course> [--title <title>] [--session <n>] [--lesson <n>]
 //
 // Templates: lesson | youtube-script | instagram | article
-// Courses:   rust-school | rust-solana | ai-tooling
+// Courses:   rust-school | rust-for-solana | ai
 //
 // Reads the transcript file and a template, then writes the output file to the
 // right content folder. Agents (e.g. Hermes) can call this the same way a human would.
@@ -13,26 +13,30 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
+const RUST_JOURNEY = path.resolve(ROOT, "../rust-journey");
 
 // ── Routing ───────────────────────────────────────────────────────────────────
+// rust-school → rust-journey repo (public, session-based)
+// rust-for-solana → buddy-tech/lessons/rust-for-solana/ (lesson-based)
+// ai → buddy-tech/lessons/ai/ (lesson-based)
 
-const COURSE_TO_DOC_PATH = {
-  "rust-school":  "docs/learn-rust/rust-school",
-  "rust-solana":  "docs/learn-rust/rust-solana",
-  "ai-tooling":   "docs/ai/ai-tooling",
+const COURSE_ROUTES = {
+  "rust-school":    { repo: RUST_JOURNEY, base: "rust-school/lessons", unit: "session" },
+  "rust-for-solana": { repo: ROOT,        base: "lessons/rust-for-solana", unit: "lesson" },
+  "ai":             { repo: ROOT,        base: "lessons/ai", unit: "lesson" },
 };
 
 const OUTPUT_DIRS = {
-  "lesson":         (course, session) =>
-    path.join(ROOT, COURSE_TO_DOC_PATH[course] || `docs/${course}`, sessionFolder(session)),
+  "lesson":         (course, session) => {
+    const route = COURSE_ROUTES[course];
+    if (!route) throw new Error(`Unknown course: ${course}. Choose: ${Object.keys(COURSE_ROUTES).join(", ")}`);
+    const unitFolder = session ? `${route.unit}-${session}` : "";
+    return path.join(route.repo, route.base, unitFolder);
+  },
   "youtube-script": () => path.join(ROOT, "content/scripts/youtube"),
   "instagram":      () => path.join(ROOT, "content/scripts/instagram"),
   "article":        () => path.join(ROOT, "content/articles"),
 };
-
-function sessionFolder(session) {
-  return session ? `session-${session}` : "";
-}
 
 function outputFilename(template, title, session) {
   const slug = (title || "output")
@@ -40,7 +44,7 @@ function outputFilename(template, title, session) {
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
 
-  if (template === "lesson") return "lesson.mdx";
+  if (template === "lesson") return "03-lesson.md";
   if (template === "youtube-script") return `${slug}-script.md`;
   if (template === "instagram") return `${slug}-instagram.md`;
   if (template === "article") return `${slug}-article.md`;
@@ -51,12 +55,7 @@ function outputFilename(template, title, session) {
 
 function buildLesson(transcript, title, course, session) {
   const displayTitle = title || `Session ${session || "?"}`;
-  return `---
-title: "${displayTitle} — Lesson Notes"
-description: "Lesson synthesis for ${displayTitle}."
----
-
-# ${displayTitle} — Lesson Notes
+  return `# ${displayTitle} — Lesson
 
 > Synthesized from transcript. Edit this file to refine the lesson.
 
@@ -274,7 +273,7 @@ async function main() {
 
   if (!args.transcript || !args.template || !args.course) {
     console.error(
-      "Usage: node pipeline/generate.mjs --transcript <path> --template <lesson|youtube-script|instagram|article> --course <rust-school|rust-solana|ai-tooling> [--title <title>] [--session <n>]"
+      "Usage: node pipeline/generate.mjs --transcript <path> --template <lesson|youtube-script|instagram|article> --course <rust-school|rust-for-solana|ai> [--title <title>] [--session <n>]"
     );
     process.exit(1);
   }
@@ -293,8 +292,8 @@ async function main() {
     process.exit(1);
   }
 
-  if (!COURSE_TO_DOC_PATH[course] && template === "lesson") {
-    console.error(`Unknown course: ${course}. Choose: ${Object.keys(COURSE_TO_DOC_PATH).join(", ")}`);
+  if (!COURSE_ROUTES[course] && template === "lesson") {
+    console.error(`Unknown course: ${course}. Choose: ${Object.keys(COURSE_ROUTES).join(", ")}`);
     process.exit(1);
   }
 

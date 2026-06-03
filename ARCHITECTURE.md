@@ -1,203 +1,249 @@
 # Buddy Tech — Repo Architecture
 
 > How this repo is laid out, what each part does, and how the pipeline works.
+> Last updated: 2026-06-03
 
 ---
 
-## Folder Map
+## Two Repos
+
+| Repo | Visibility | What lives here |
+|---|---|---|
+| `1feems/buddy-tech` | Private | Templates, pipeline, transcripts, rust-for-solana lessons, AI lessons |
+| `1feems/rust-journey` | Public | Rust School lesson pages (the learner-facing output) |
+
+Local paths:
+- buddy-tech: `/Users/feems/Desktop/buddy tech`
+- rust-journey: `/Users/feems/Desktop/rust-journey`
+
+---
+
+## Folder Map — buddy-tech
 
 ```
 buddy tech/
 │
-├── docs/                       Mintlify source — all course content lives here
-│   ├── learn-rust/
-│   │   ├── index.mdx               Learn Rust umbrella landing page
-│   │   ├── rust-school/
-│   │   │   ├── index.mdx           Rust School course landing
-│   │   │   └── session-N/
-│   │   │       ├── index.mdx       Session landing (recording link, topics, goal)
-│   │   │       ├── lesson.mdx      Lesson synthesis (requires transcript)
-│   │   │       └── exercise.mdx    Practice steps + outcome checks
-│   │   └── rust-solana/
-│   │       └── index.mdx           Learning Rust for Solana landing (coming soon)
-│   ├── ai/
-│   │   ├── index.mdx               AI umbrella landing
-│   │   └── ai-tooling/
-│   │       └── index.mdx           AI Tooling course landing
-│   └── sources/                    Source viewer pages (one per tracked source)
+├── lessons/
+│   ├── rust-for-solana/        Lessons 1–4 complete. Lesson 5 next.
+│   │   ├── lesson-1-data-types/
+│   │   ├── lesson-2-functions/
+│   │   ├── lesson-3-modules/
+│   │   └── lesson-4-module-system/
+│   └── rust-school/            Local copy of Rust School content (source: rust-journey)
+│       └── session-1/ ... session-6/
 │
-├── mint.json                   Mintlify nav config — controls sidebar structure
-│
-├── content/                    Generated content output
-│   ├── scripts/
-│   │   ├── youtube/            YouTube scripts (one .md per video)
-│   │   └── instagram/          Instagram carousel scripts
-│   └── articles/               Long-form articles
-│
-├── pipeline/                   Data processing — transcripts + generation
+├── pipeline/
+│   ├── PIPELINE.md             How content moves through the system — read this first
 │   ├── pull-transcript.mjs     Pull YouTube captions via yt-dlp
-│   ├── generate.mjs            Transcript + template → output file
-│   ├── PIPELINE.md             Pipeline stages explained end-to-end
-│   ├── SYNTHESIS-TEMPLATE.md   Template for writing synthesis docs manually
+│   ├── generate.mjs            File router: transcript + template → output file
+│   ├── SYNTHESIS-TEMPLATE.md   Template for synthesis pages
 │   ├── transcripts/
-│   │   ├── rust-school/        Raw transcripts — paste Google Drive recordings here
-│   │   ├── rust-solana/        Raw transcripts — YouTube via pull-transcript.mjs
-│   │   └── ai-tooling/         Raw transcripts — YouTube or paste
-│   └── synthesis/              Processed synthesis docs (one per source)
+│   │   ├── rust-school/
+│   │   │   ├── raw/            Paste raw RTF or txt recordings here
+│   │   │   ├── cleaned/        Cleaned txt files ready for page generation
+│   │   │   └── Sessions Inventory.txt
+│   │   ├── rust-for-solana/
+│   │   │   ├── raw/
+│   │   │   ├── cleaned/
+│   │   │   └── Sources Inventory.txt
+│   │   └── ai/
+│   │       ├── raw/
+│   │       ├── cleaned/
+│   │       └── Sources Inventory.txt
+│   ├── synthesis/              Processed synthesis docs (one per source)
+│   ├── qa/                     Post-video Q&A docs (optional supplement)
+│   └── roster.md               All sources across all topics: link → lesson → status
 │
-├── templates/                  Reusable MDX/MD templates for all content types
-│   ├── lesson-synthesis.mdx    Lesson notes structure (concept → analogy → code → Solana)
-│   ├── lesson-landing.mdx      Session/class landing page structure
-│   ├── exercise.mdx            Exercise page (steps + outcome checks)
-│   ├── source-viewer.mdx       Source viewer page (transcript status + generated content)
-│   ├── youtube-script.md       YouTube script (hook → sections → CTA)
-│   ├── instagram.md            Instagram carousel (6 slides + caption)
-│   └── article.md              Long-form article (headline → sections → takeaway)
+├── templates/                  Canonical templates for all content types
+│   ├── EDUCATION-TEMPLATE-GUIDE.md   Master guide — which template to use and when
+│   ├── OVERVIEW-TEMPLATE.md
+│   ├── LESSON-RECAP-TEMPLATE.md      Rust School only
+│   ├── RUST-SCHOOL-STUDY-GUIDE-TEMPLATE.md   Rust School only
+│   ├── HOMEWORK-TEMPLATE.md          Rust School only
+│   ├── STUDY-GUIDE-TEMPLATE.md       rust-for-solana + AI (12 sections)
+│   ├── PRACTITIONER-LESSON-TEMPLATE.md   rust-for-solana + AI
+│   ├── EXERCISE-TEMPLATE.md
+│   ├── LESSON-SUMMARY-TEMPLATE.md
+│   ├── youtube-script.md
+│   ├── instagram.md
+│   └── article.md
 │
-├── weblayout/                  Local web tools (port 4322)
+├── content/                    Generated content output (content track)
+│   ├── scripts/youtube/
+│   ├── scripts/instagram/
+│   └── articles/
+│
+├── docs/
+│   ├── DOC-INVENTORY.md        Index of all project docs — read when unsure what a file is for
+│   └── superpowers/
+│       ├── specs/              Design decisions and PRD
+│       ├── plans/              Implementation plans
+│       └── brainstorm/         Working brainstorm artifacts
+│
+├── weblayout/                  Local web server — port 4322
 │   ├── public/
-│   │   ├── index.html          Intake form — submit URLs to Supabase
+│   │   ├── index.html          Intake form
 │   │   ├── sources.html        Sources preview
 │   │   ├── architecture.html   System diagram
-│   │   ├── roles.html          PM view — roles + data flow
-│   │   ├── app.js              Intake form client JS
-│   │   └── styles.css          Shared styles
-│   ├── server.mjs              Express server — serves public/ + API endpoints
-│   └── README.md               Start command + URL table
+│   │   ├── app.js
+│   │   └── styles.css
+│   └── server.mjs
 │
-├── scoping-buddy/              Pomodoro scoping tool (port 4321)
-│   │                           Reads HANDOFF.md + ENGINEERING-HANDOFF.md
-│   │                           → generates scope card + pomodoro timer
-│   │                           NOT connected to Notion
-│   ├── public/                 UI
-│   ├── server.mjs              /api/context, /api/scope, /api/cards
-│   └── README.md               Start command + how it works
-│
-├── supabase/                   Database schema + migrations
+├── supabase/                   DB schema (not yet set up)
 │   ├── config.toml
-│   └── migrations/
-│       └── 20260519000000_init.sql   Creates sources + content tables
+│   └── migrations/20260519000000_init.sql
 │
-├── skills/                     Claude skills for specific pipeline tasks
-├── rust/                       Reference material (PDFs — not tracked in git)
-├── _archive/                   Stale files — kept for reference, not active (gitignored)
+├── skills/                     Claude skills for pipeline tasks
+├── rust-practice/              Cargo project for Rust exercises
+├── rust/                       Reference material (PDFs)
+├── _archive/                   Stale files — reference only
 │
-├── HANDOFF.md                  ← Read this first every session. Single source of truth.
+├── HANDOFF.md                  ← Read first every session. Session state + next steps.
 ├── ARCHITECTURE.md             This file
-├── CLAUDE.md                   Claude Code instructions (read at session start)
-├── COURSE.md                   17-lesson curriculum outline
-├── kanban-local.md             Local Kanban mirror (sync with Notion each session)
-├── workflow-status.md          Phase checklist
-└── step-completion-log.md      Verified completions with artifacts
+├── CLAUDE.md                   Claude Code instructions (auto-read at session start)
+├── AGENTS.md                   Agent instructions
+└── COURSE.md                   17-lesson rust-for-solana curriculum outline
 ```
 
 ---
 
-## Three User Journeys
-
-| Who | What they do | Where |
-|-----|-------------|-------|
-| **Content Curator** (you adding sources) | Drop a URL in the intake form → it lands in Supabase | `weblayout/` → port 4322 |
-| **Learner** (you studying) | Read session pages, do exercises | `docs/` → Mintlify (GitHub-synced) |
-| **Agent Creator** (you or Hermes generating output) | `node pipeline/generate.mjs` → outputs lesson/script/article | `pipeline/` → `content/` or `docs/` |
-
----
-
-## Pipeline — Five Stages
+## Folder Map — rust-journey
 
 ```
-INTAKE → STORED → PROCESSED → ORGANIZED → STUDIED
-```
-
-| Stage | What happens | Tool |
-|-------|-------------|------|
-| INTAKE | Submit URL + metadata | Intake form (`weblayout/`) |
-| STORED | Source row in Supabase `sources` table | Supabase |
-| PROCESSED | Transcript pulled or pasted → `pipeline/transcripts/` | `pull-transcript.mjs` (YouTube) or manual paste (Google Drive) |
-| ORGANIZED | `generate.mjs` reads transcript + template → writes output file | `pipeline/generate.mjs` |
-| STUDIED | Lesson, exercise, script live in `docs/` or `content/` | Mintlify |
-
-### Branch point: Video vs Text
-
-- **YouTube / Google Drive** → transcript required → `generate.mjs --template lesson`
-- **X Post / Article / PDF** → no transcript needed → `generate.mjs --template article` (reads source text directly)
-
-### Multi-output from one transcript
-
-One recording can generate multiple outputs:
-
-```bash
-node pipeline/generate.mjs --transcript pipeline/transcripts/rust-school/session-4.txt \
-  --template lesson --course rust-school --session 4
-
-node pipeline/generate.mjs --transcript pipeline/transcripts/rust-school/session-4.txt \
-  --template youtube-script --course rust-school --title "Rust Collections Explained"
+rust-journey/
+├── rust-school/
+│   ├── README.md               Landing page with links to all sessions
+│   ├── lessons/
+│   │   └── session-N/          Sessions 1–6 complete
+│   │       ├── 01-overview.md
+│   │       ├── 02-lesson-recap.md
+│   │       └── 03-study-guide.md
+│   └── homework/
+│       └── session-N/
+│           └── homework.md
+├── vocabulary/
+│   └── glossary.md             Master glossary — sessions 1–6 populated
+├── exercises/                  Placeholder
+└── learning-notes/             Placeholder
 ```
 
 ---
 
-## Course Hierarchy
+## Three Learning Tracks
+
+| Track | Source | Output repo | Templates used |
+|---|---|---|---|
+| Rust School | Class recordings (Google Drive) | `rust-journey` | OVERVIEW, LESSON-RECAP, RUST-SCHOOL-STUDY-GUIDE, HOMEWORK |
+| rust-for-solana | YouTube videos | `buddy-tech/lessons/rust-for-solana/` | OVERVIEW, SYNTHESIS, PRACTITIONER-LESSON, STUDY-GUIDE, EXERCISE |
+| AI | YouTube / articles / transcripts | `buddy-tech/lessons/ai/` | OVERVIEW, SYNTHESIS, PRACTITIONER-LESSON, STUDY-GUIDE, EXERCISE |
+
+---
+
+## Three Output Tracks
+
+| Track | What it produces | Status |
+|---|---|---|
+| Study track | Lesson pages pushed to GitHub | Active |
+| Content track | YouTube scripts, Instagram posts, articles | Templates exist — not yet automated |
+| Apply track | Recommendations from AI transcripts → project decisions | Not yet built |
+
+---
+
+## Pipeline Flow
+
+### Rust School
 
 ```
-Learn Rust (umbrella)
-├── Rust School           — foundation: variables → ownership → collections
-└── Learning Rust for Solana  — bridge: Rust concepts → Solana programs
-
-AI (umbrella)
-└── AI Tooling            — prompting, agents, workflows
+Drop transcript → pipeline/transcripts/rust-school/raw/
+    ↓
+Tell Claude: "Session N transcript is ready"
+    ↓
+Claude cleans → saves to cleaned/lesson-N-title.txt
+    ↓
+Claude updates Sessions Inventory.txt
+    ↓
+Claude generates 4 pages → rust-journey/rust-school/
+    ├── lessons/session-N/01-overview.md
+    ├── lessons/session-N/02-lesson-recap.md
+    ├── lessons/session-N/03-study-guide.md
+    └── homework/session-N/homework.md
+    ↓
+Claude commits + pushes to rust-journey
 ```
 
-Each session has three pages: `index.mdx` (landing) → `lesson.mdx` (synthesis, needs transcript) → `exercise.mdx` (practice).
+### rust-for-solana / AI
+
+```
+Drop transcript → pipeline/transcripts/[track]/raw/
+    ↓
+Tell Claude: topic + any context
+    ↓
+Claude reads transcript + existing lesson folders
+    ↓
+Claude generates 5 pages → buddy-tech/lessons/[track]/lesson-N/
+    ├── 01-overview.md
+    ├── 02-synthesis.md
+    ├── 03-lesson.md
+    ├── 04-study-guide.md
+    └── 05-exercise.md
+    ↓
+Claude commits + pushes to buddy-tech
+```
+
+---
+
+## Multi-Agent Vision
+
+Three agents — currently Claude does all of this manually:
+
+| Agent | Responsibility | Status |
+|---|---|---|
+| Lesson Dev | Transcript → lesson pages → push to output repo | Active (Claude) |
+| Asset Dev | Completed lessons → YouTube scripts, posts, articles | Not yet defined |
+| Apply Agent | AI lesson content → build recommendations | Not yet built |
+
+Prerequisite for all three working independently: **Supabase setup** — shared state so agents know what's done, queued, and ready to hand off.
 
 ---
 
 ## Key Rules
 
-- **One canonical file per thing.** Duplicates go to `_archive/`.
-- **`HANDOFF.md` is the source of truth** — not this file.
-- **`lesson.mdx` requires a transcript** — don't generate it without one.
-- **`docs/` is Mintlify's source** — what's here is what learners see on the docs site.
-- **`_archive/` is not deleted** — reference only, excluded by `.gitignore`.
+- **No content without a transcript** — do not generate lesson pages from memory
+- **One canonical file per thing** — duplicates go to `_archive/`
+- **HANDOFF.md is the session source of truth** — not this file
+- **rust-journey is public** — do not commit anything to it that shouldn't be public-facing
+- **Docs updated before implementation** — update HANDOFF.md / ARCHITECTURE.md first, then build
 
 ---
 
-## Starting the Tools
+## Run Commands
 
 ```bash
-# Intake form + sources preview
+# Local web server — intake form + sources preview
 node weblayout/server.mjs        # → http://127.0.0.1:4322
 
-# Scoping buddy
-node scoping-buddy/server.mjs   # → http://127.0.0.1:4321
+# Pull a YouTube transcript
+node pipeline/pull-transcript.mjs <youtube-url>
+# Requires: brew install yt-dlp
 
-# Mintlify docs preview (requires: npm install -g mintlify)
-mintlify dev                     # → http://localhost:3000
-```
-
-## Generate Content
-
-```bash
-# Pull YouTube transcript
-node pipeline/pull-transcript.mjs <youtube-url> pipeline/transcripts/rust-school/
-
-# Generate lesson from transcript
+# Generate content from transcript
 node pipeline/generate.mjs \
-  --transcript pipeline/transcripts/rust-school/session-4.txt \
+  --transcript pipeline/transcripts/rust-school/cleaned/lesson-7.txt \
   --template lesson \
   --course rust-school \
-  --session 4
-
-# Generate YouTube script
-node pipeline/generate.mjs \
-  --transcript pipeline/transcripts/rust-school/session-4.txt \
-  --template youtube-script \
-  --title "Rust Collections Explained"
+  --session 7
 ```
 
-## Supabase Setup (one-time)
+---
 
-```bash
-npx supabase login
-npx supabase link --project-ref sjpocroqycxdcwunuxch
-npx supabase db push
-```
+## Key Files
+
+| File | Purpose |
+|---|---|
+| `HANDOFF.md` | Session state + next steps — read first |
+| `CLAUDE.md` | Agent instructions — read at session start |
+| `pipeline/PIPELINE.md` | Full pipeline walkthrough |
+| `docs/DOC-INVENTORY.md` | What every doc is for and when to use it |
+| `docs/superpowers/specs/2026-06-03-product-requirements.md` | PRD — what's built, what's next, multi-agent vision |
+| `templates/EDUCATION-TEMPLATE-GUIDE.md` | Which template to use and when |
+| `supabase/migrations/20260519000000_init.sql` | DB schema |
