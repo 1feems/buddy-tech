@@ -10,6 +10,8 @@ Use this when you are not sure what a file is for or whether you need to read it
 | `CLAUDE.md` | Shared agent instruction file | Start of a session | Gives agents the project rules before they touch files |
 | `.vibebuddy/HANDOFF-TEMPLATE.md` | Template for future handoff docs | When updating or creating handoff structure | Keeps handoffs consistent and PM-friendly |
 | `.vibebuddy/SCOPING-LEARNINGS.md` | Scoping log and workflow learning doc | When estimating work or recording actual task times | Helps Scoping Buddy learn task types and better estimates |
+| `docs/SUPABASE.md` | Database reference — tables, columns, pipeline status values, how agents use it | When working with Supabase or building agent coordination | Single reference for the DB schema and status flow |
+| `pipeline/AGENT-HANDOFF.md` | Agent handoff protocol — how Lesson Dev, Asset Dev, and Apply Agent coordinate via Supabase | When building or debugging agent coordination | Defines triggers, handoff points, and status flow between agents |
 | `pipeline/ASSET-DEV.md` | Asset Dev workflow — how to turn lesson pages into YouTube scripts, Instagram posts, and articles | When generating content from a completed lesson | Defines trigger, source priority, file naming, and writing standard for the content track |
 | `templates/APPLY-TEMPLATE.md` | Template for Apply track output — maps AI learnings to project recommendations | When building an Apply Note from an AI-track lesson | Captures what to apply, what file it affects, and the decision (now / later / skip) |
 | `docs/applied/` | Folder for all Apply Notes — one per AI transcript | When reviewing what AI learnings have been captured and actioned | Bridges study content and project decisions |
