@@ -197,37 +197,50 @@ Before any agent touches a source, it must know which type it is. Each type has 
 
 ---
 
-### AI Track
-**What it is:** Talks, conference sessions, podcasts, and articles about AI tools, patterns, and systems. Sources like Sandy Bhaumik's multi-agent orchestration talk. These are not Rust lessons — they are intelligence about how to build better systems.
+### AI / Practitioner
+**What it is:** Talks, conference sessions, podcasts, articles, and research about AI tools, systems, patterns, or any topic outside of Rust. Sources like Sandy Bhaumik's multi-agent orchestration talk, a tool tutorial, a product strategy article.
 
 **What this means for agents:**
-- **No lesson pages** — ever. AI track is Apply only.
-- Agents read the source and ask: "what from this can we use on the project?"
-- Output is an Apply Note in `docs/applied/` — specific recommendations, named files, priorities
-- Content creation (YouTube scripts, lesson plans, social posts) IS valid — breaking down a good AI talk for a general audience is a separate Hermes task queued after the Apply Note
-- Sources can be talks, articles, podcast transcripts, or papers
+- Can produce study pages, an Apply Note, content assets, or any combination
+- **Always ask the user what they want before building** — read the source first, then offer options
+- Apply Note is common: "what from this can we use on the project?" → `docs/applied/YYYY-MM-DD-topic.md`
+- Study pages are valid if the content is worth structured learning (overview, lesson recap, study guide)
+- Content assets are valid if the talk would make a good YouTube script, lesson plan, or post
 
-**Source format:** YouTube, RTF, PDF, article
-**Who cleans it:** Claude (context required to clean AI content well)
-**Pages built:** None
-**Track:** `apply` (Apply Note only) or `all` (Apply Note + content assets for Hermes)
-**Apply Note is always written** — that is the point of this track.
+**Source format:** YouTube, RTF, PDF, article, podcast transcript
+**Pages built:** Ask the user — any combination of outputs is possible
 
 ---
 
-## Track Definitions — What Each Source Produces
+## Outputs — What Any Source Can Produce
 
-| Track | Agents that run | Output |
+Every source can produce any of these outputs. The source type and the user's decision determine which ones get built. Every output type has a template in `templates/`.
+
+| Output | Template | Destination | Who builds it |
+|---|---|---|---|
+| Overview | `OVERVIEW-TEMPLATE.md` | `lessons/[course]/[lesson]/01-overview.md` | Lesson Dev agent |
+| Lesson recap | `LESSON-RECAP-TEMPLATE.md` | `lessons/[course]/[lesson]/02-lesson-recap.md` | Lesson Dev agent |
+| Study guide | `STUDY-GUIDE-TEMPLATE.md` or `RUST-SCHOOL-STUDY-GUIDE-TEMPLATE.md` | `lessons/[course]/[lesson]/03-study-guide.md` | Lesson Dev agent |
+| Homework | `HOMEWORK-TEMPLATE.md` | `homework/[session]/homework.md` | Lesson Dev agent |
+| Synthesis | `SYNTHESIS-TEMPLATE.md` | `lessons/rust-school/[session]/02-synthesis.md` | Lesson Dev agent |
+| Exercise | `EXERCISE-TEMPLATE.md` | `lessons/[course]/[lesson]/06-exercise.md` | Lesson Dev agent |
+| Apply Note | `APPLY-TEMPLATE.md` | `docs/applied/YYYY-MM-DD-topic.md` | Any agent |
+| YouTube script | `templates/youtube-script.md` | `content/scripts/youtube/` | Hermes |
+| Instagram | `templates/instagram.md` | `content/scripts/instagram/` | Hermes |
+| Article | `templates/article.md` | `content/articles/` | Hermes |
+| Lesson plan | No template yet — ask user which sections | `content/lesson-plans/` | Hermes |
+
+**When something new comes in:** read the source, check `templates/` for what exists, ask the user which outputs they want. Never assume.
+
+---
+
+## Quick Rules by Source Type
+
+| Source | Default outputs | Ask about |
 |---|---|---|
-| `study` | Lesson Dev (Claude) | Lesson pages pushed to GitHub |
-| `content` | Lesson Dev (Claude) → Hermes (Asset Dev) | Lesson pages + YouTube script, Instagram, article, lesson plan |
-| `apply` | Claude (Apply Agent) | Apply Note in `docs/applied/` |
-| `all` | Claude → Hermes | Lesson pages + Apply Note + content assets |
-
-**Quick rule:**
-- Rust School → always `study`. Hermes content tasks are separate and queued manually.
-- rust-for-solana → `study` default. Add `content` if you want assets.
-- AI track → `apply` always. Add `content` if the talk is worth a YouTube script or lesson plan.
+| Rust School class recording | Study pages (all 6) | Content assets for Hermes queue |
+| rust-for-solana YouTube/article | Study pages (overview, recap, study guide) | Content assets for Hermes queue |
+| AI/practitioner talk or article | Ask first | Study pages? Apply Note? Content assets? All three? |
 
 ---
 

@@ -26,13 +26,16 @@ When the user asks for a YouTube script, Instagram post, or article from a lesso
 5. Commit + push
 6. Full workflow: `pipeline/ASSET-DEV.md`
 
-## Apply Track Rule
+## New Source Rule
 
-When a transcript comes in on the **AI track**:
-- Do NOT build lesson pages — AI track is Apply only
-- Read the transcript and write an Apply Note at `docs/applied/YYYY-MM-DD-topic.md` using `templates/APPLY-TEMPLATE.md`
+When any source comes in (transcript, video, article, talk), read it first, then ask the user which outputs they want before building anything. Every output type has a template in `templates/` — check what exists and offer the options.
 
-The Apply Note answers: "what from this transcript can we use to improve how buddy-tech or other projects are built?" Be specific — name files, pipeline steps, and affected systems.
+Possible outputs for any source:
+- Study pages (overview, lesson recap, study guide, homework, exercise, synthesis)
+- Apply Note (`docs/applied/`) — what can we use on the project?
+- Content assets (YouTube script, Instagram, article, lesson plan) — queued for Hermes
+
+For AI/practitioner sources, always ask — they may want study pages, an Apply Note, content assets, or all three. Do not assume Apply only.
 
 ## Feature / Change Request Workflow
 
