@@ -1,61 +1,45 @@
----
-title: "Session 2 — Exercise"
-description: "Guided coding exercise for variables, types, functions, and loops."
----
-
-# Session 2 — Exercise
-
----
+# Session 2 — Exercise (Rust Playground Version)
 
 ## Before You Start
 
-**Concept you are practising:** Variables, types, functions, and loops — the four building blocks of every Rust program
+**Concept you are practising:** Variables, types, functions, and loops — the building blocks of Rust programs.
 
 **What you need:**
-- A Rust project ready — run `cargo new session-2-exercise` in your terminal, then open `src/main.rs`
-- The lesson page open — use it if you get stuck
+
+* Open the Rust Playground: [Rust Playground](https://play.rust-lang.org/?version=stable&mode=debug&edition=2024&utm_source=chatgpt.com)
+* Keep the lesson notes open if you get stuck
 
 **This exercise should take:** 15–20 minutes
 
 ---
 
-## What you're building
+# What You're Building
 
-A small account summary tool: a function called `print_account` that takes a name and a balance, and a loop that calls it three times with different values.
+A small account summary program that:
 
----
+* stores account balances
+* loops through accounts
+* prints account information
+* warns if an account has zero balance
 
-# Session 2 — Exercise (Beginner Version)
+You will practise:
 
-## Goal
-
-Build a small Rust program that:
-
-- stores account balances
-- loops through accounts
-- prints account information
-- warns if an account has zero balance
-
-You are practising:
-
-- functions
-- variables
-- constants
-- vectors (`Vec`)
-- loops
-- `if` statements
+* functions
+* variables
+* constants
+* vectors (`Vec`)
+* loops
+* `if` statements
 
 ---
 
-# Step 1 — Open the Rust File
+# Step 1 — Open the Playground
 
-Open this file:
+Open the Rust Playground.
 
-```text
-src/main.rs
-```
+You will see some default code already there.
 
-Delete everything currently inside it.
+Delete everything inside the editor.
 
 Paste this:
 
@@ -65,13 +49,27 @@ fn main() {
 }
 ```
 
-Save the file.
+Then press:
 
-## What is happening
+```text
+Run
+```
 
-- `main` is where every Rust program starts
-- right now the program does nothing
-- we are creating a clean starting point
+You should see no errors.
+
+---
+
+# What Is Happening
+
+```rust
+fn main() {
+
+}
+```
+
+* `main` is where every Rust program starts
+* right now the program does nothing
+* we are creating a clean starting point
 
 ---
 
@@ -85,7 +83,7 @@ fn print_account(name: &str, balance: u64) {
 }
 ```
 
-Your full file should now look like:
+Your full program should now look like:
 
 ```rust
 fn print_account(name: &str, balance: u64) {
@@ -97,9 +95,19 @@ fn main() {
 }
 ```
 
-## What is happening
+Press:
 
-### `fn`
+```text
+Run
+```
+
+You still will not see output yet because the function exists, but nothing is calling it.
+
+---
+
+# What Is Happening
+
+## `fn`
 
 Means:
 
@@ -111,11 +119,11 @@ A function is reusable logic.
 
 ---
 
-### `print_account`
+## `print_account`
 
 The function name.
 
-Later we will use it like this:
+Later we will call it like this:
 
 ```rust
 print_account("alice", 5000);
@@ -123,7 +131,7 @@ print_account("alice", 5000);
 
 ---
 
-### `name: &str`
+## `name: &str`
 
 Means:
 
@@ -139,7 +147,7 @@ Example:
 
 ---
 
-### `balance: u64`
+## `balance: u64`
 
 Means:
 
@@ -155,20 +163,20 @@ Example:
 
 `u64` means:
 
-- `u` = unsigned (cannot be negative)
-- `64` = large integer type
+* `u` = unsigned (cannot be negative)
+* `64` = large integer type
 
-Good for balances and lamports.
-
----
-
-### `println!`
-
-Prints text to the terminal.
+Good for balances and token amounts.
 
 ---
 
-### `{}`
+## `println!`
+
+Prints text to the output panel.
+
+---
+
+## `{}`
 
 Placeholders.
 
@@ -188,15 +196,74 @@ Account: alice | Balance: 5000 lamports
 
 ---
 
-# Step 3 — Add a Constant
+# Step 3 — Call the Function
 
 Inside `main`, add:
+
+```rust
+print_account("alice", 5000);
+```
+
+Your program should now look like:
+
+```rust
+fn print_account(name: &str, balance: u64) {
+    println!("Account: {} | Balance: {} lamports", name, balance);
+}
+
+fn main() {
+    print_account("alice", 5000);
+}
+```
+
+Press:
+
+```text
+Run
+```
+
+Expected output:
+
+```text
+Account: alice | Balance: 5000 lamports
+```
+
+---
+
+# What Is Happening
+
+```rust
+print_account("alice", 5000);
+```
+
+calls the function.
+
+This means:
+
+```text
+name = "alice"
+balance = 5000
+```
+
+inside the function.
+
+Rust then runs:
+
+```rust
+println!("Account: {} | Balance: {} lamports", name, balance);
+```
+
+---
+
+# Step 4 — Add a Constant
+
+Inside `main`, ABOVE the function call, add:
 
 ```rust
 const LAMPORTS_PER_SOL: u64 = 1_000_000_000;
 ```
 
-Your file should now look like:
+Your program should now look like:
 
 ```rust
 fn print_account(name: &str, balance: u64) {
@@ -205,12 +272,24 @@ fn print_account(name: &str, balance: u64) {
 
 fn main() {
     const LAMPORTS_PER_SOL: u64 = 1_000_000_000;
+
+    print_account("alice", 5000);
 }
 ```
 
-## What is happening
+Press:
 
-### `const`
+```text
+Run
+```
+
+The output stays the same for now.
+
+---
+
+# What Is Happening
+
+## `const`
 
 Means:
 
@@ -220,7 +299,7 @@ This value never changes
 
 ---
 
-### `LAMPORTS_PER_SOL`
+## `LAMPORTS_PER_SOL`
 
 The constant name.
 
@@ -228,7 +307,7 @@ Rust constants usually use ALL CAPS.
 
 ---
 
-### `1_000_000_000`
+## `1_000_000_000`
 
 Rust allows `_` to make large numbers easier to read.
 
@@ -244,17 +323,17 @@ is the same as:
 1000000000
 ```
 
-On Solana:
-
-```text
-1 SOL = 1,000,000,000 lamports
-```
-
 ---
 
-# Step 4 — Create a Vec of Accounts
+# Step 5 — Create a Vector
 
-Inside `main`, BELOW the constant, add:
+Replace:
+
+```rust
+print_account("alice", 5000);
+```
+
+with:
 
 ```rust
 let accounts = vec![
@@ -264,7 +343,7 @@ let accounts = vec![
 ];
 ```
 
-Your file should now look like:
+Your program should now look like:
 
 ```rust
 fn print_account(name: &str, balance: u64) {
@@ -282,9 +361,19 @@ fn main() {
 }
 ```
 
-## What is happening
+Press:
 
-### `let`
+```text
+Run
+```
+
+No output appears yet because we still are not using the accounts.
+
+---
+
+# What Is Happening
+
+## `let`
 
 Means:
 
@@ -294,7 +383,7 @@ Create a variable
 
 ---
 
-### `vec![ ]`
+## `vec![ ]`
 
 Creates a vector (`Vec`).
 
@@ -302,7 +391,7 @@ A vector is a list.
 
 ---
 
-### Each item
+## Each item
 
 ```rust
 ("alice", 5000_u64)
@@ -314,12 +403,12 @@ A tuple groups values together.
 
 Each account contains:
 
-- a name
-- a balance
+* a name
+* a balance
 
 ---
 
-### `_u64`
+## `_u64`
 
 Means:
 
@@ -329,9 +418,9 @@ Treat this number as a u64 type
 
 ---
 
-# Step 5 — Loop Through the Accounts
+# Step 6 — Loop Through the Accounts
 
-Below the accounts list, add:
+Below the vector, add:
 
 ```rust
 for (name, balance) in accounts {
@@ -339,7 +428,7 @@ for (name, balance) in accounts {
 }
 ```
 
-Your full file should now look like:
+Your full program should now look like:
 
 ```rust
 fn print_account(name: &str, balance: u64) {
@@ -361,9 +450,25 @@ fn main() {
 }
 ```
 
-## What is happening
+Press:
 
-### `for`
+```text
+Run
+```
+
+Expected output:
+
+```text
+Account: alice | Balance: 5000 lamports
+Account: bob | Balance: 2500 lamports
+Account: carol | Balance: 0 lamports
+```
+
+---
+
+# What Is Happening
+
+## `for`
 
 Means:
 
@@ -371,11 +476,11 @@ Means:
 Repeat something
 ```
 
-Rust goes through the list one item at a time.
+Rust goes through the vector one item at a time.
 
 ---
 
-### `(name, balance)`
+## `(name, balance)`
 
 Rust unpacks each tuple.
 
@@ -394,11 +499,11 @@ balance = 5000
 
 ---
 
-### `print_account(name, balance)`
+## `print_account(name, balance)`
 
-Calls the function.
+Calls the function repeatedly.
 
-So Rust runs:
+Rust runs:
 
 ```rust
 print_account("alice", 5000);
@@ -414,24 +519,6 @@ then:
 
 ```rust
 print_account("carol", 0);
-```
-
----
-
-# Step 6 — Run the Program
-
-In terminal:
-
-```bash
-cargo run
-```
-
-Expected output:
-
-```text
-Account: alice | Balance: 5000 lamports
-Account: bob | Balance: 2500 lamports
-Account: carol | Balance: 0 lamports
 ```
 
 ---
@@ -464,15 +551,32 @@ for (name, balance) in accounts {
 }
 ```
 
-## What is happening
+Press:
 
-### `if`
+```text
+Run
+```
+
+Expected output:
+
+```text
+Account: alice | Balance: 5000 lamports
+Account: bob | Balance: 2500 lamports
+Account: carol | Balance: 0 lamports
+  ⚠ Zero balance
+```
+
+---
+
+# What Is Happening
+
+## `if`
 
 Checks a condition.
 
 ---
 
-### `==`
+## `==`
 
 Means:
 
@@ -484,7 +588,7 @@ NOT assignment.
 
 ---
 
-### `if balance == 0`
+## `if balance == 0`
 
 Means:
 
@@ -500,28 +604,24 @@ then print:
 
 ---
 
-# Final Output
+# Bonus Challenge
 
-```text
-Account: alice | Balance: 5000 lamports
-Account: bob | Balance: 2500 lamports
-Account: carol | Balance: 0 lamports
-  ⚠ Zero balance
+Try adding another account:
+
+```rust
+("david", 10000_u64)
 ```
----
 
-## Bonus Challenge
-
-Change the function to also print the balance in SOL (not lamports). Divide the `u64` lamport balance by `LAMPORTS_PER_SOL` to get the SOL amount.
-
-Why might this not work perfectly for all balances? What type would you need if you wanted decimal precision?
+Can you predict the output before pressing Run?
 
 ---
 
-## Outcome Check
+# Outcome Check
 
-You are ready to move on to Session 3 when you can check all three:
+You are ready to move on when you can explain:
 
-- [ ] I can write a function that takes typed parameters and returns nothing — from scratch, without notes
-- [ ] I can explain why `u64` is the right type for lamport balances — not `i32`
-- [ ] I can write a `for` loop over a list and use `if` inside it
+* what a function is
+* what a parameter is
+* what `u64` means
+* how a `for` loop works
+* how `if` checks conditions
