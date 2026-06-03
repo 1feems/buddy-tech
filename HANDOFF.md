@@ -6,17 +6,16 @@
 
 ## START HERE NOW — Next Session
 
-**As of Session 22 (2026-06-03): Full project audit and multi-agent foundation complete. ✅**
+**As of Session 22 (2026-06-03): Multi-agent pipeline fully wired and tested. ✅**
 
 ### What was done this session
-- PRD created: `docs/superpowers/specs/2026-06-03-product-requirements.md`
-- `ARCHITECTURE.md` rewritten — current, accurate, no Mintlify/scoping-buddy refs
-- `generate.mjs` routing fixed — rust-school → rust-journey, rust-for-solana/ai → lessons/
-- Docs audit — stale files archived, naming fixed, folder structure cleaned
-- Supabase live — schema pushed, pipeline_status migration applied
-- Apply track built — `templates/APPLY-TEMPLATE.md`, `docs/applied/`, PIPELINE.md + CLAUDE.md updated
-- Asset Dev workflow — `pipeline/ASSET-DEV.md`, CLAUDE.md rule added
-- Agent handoff protocol — `pipeline/AGENT-HANDOFF.md`, `docs/SUPABASE.md`, status migration
+- Session 8 (Traits and Abstractions) fully built and pushed — tested the dual-output pipeline
+- `generate.mjs` upgraded — `--template lesson-dev` scaffolds all 6 pages in one command
+- `watch.mjs` built — polls Supabase, auto-triggers Asset Dev when lesson is complete
+- Supabase writes live — `transcript_ready` and `lesson_dev_complete` status flow working
+- `docs/AGENT-COORDINATION.md` created — reusable agent coordination blueprint
+- `ARCHITECTURE.md` updated — run commands, agent table, output tracks all current
+- Full pipeline tested end to end: scaffold → fill → status update → watcher fires → assets created
 
 **As of Session 21 (2026-06-01): rust-journey public repo created. All templates and pipeline updated and pushed. ✅**
 

@@ -34,8 +34,11 @@ buddy tech/
 │
 ├── pipeline/
 │   ├── PIPELINE.md             How content moves through the system — read this first
+│   ├── AGENT-HANDOFF.md        Three-agent coordination protocol — status flow + handoff points
+│   ├── ASSET-DEV.md            Asset Dev workflow — YouTube, Instagram, article generation
 │   ├── pull-transcript.mjs     Pull YouTube captions via yt-dlp
-│   ├── generate.mjs            File router: transcript + template → output file
+│   ├── generate.mjs            Lesson Dev entry point: scaffold pages + Supabase write
+│   ├── watch.mjs               Pipeline watcher: polls Supabase, triggers Asset Dev
 │   ├── SYNTHESIS-TEMPLATE.md   Template for synthesis pages
 │   ├── transcripts/
 │   │   ├── rust-school/
@@ -207,8 +210,8 @@ rust-journey/
 | Track | What it produces | Status |
 |---|---|---|
 | Study track | Lesson pages pushed to GitHub | Active |
-| Content track | YouTube scripts, Instagram posts, articles | Templates exist — not yet automated |
-| Apply track | Recommendations from AI transcripts → project decisions | Not yet built |
+| Content track | YouTube scripts, Instagram posts, articles | Automated — `watch.mjs` triggers on `lesson_dev_complete` |
+| Apply track | Recommendations from AI transcripts → project decisions | Template + folder exist — Apply Agent not yet built |
 
 ---
 
@@ -255,17 +258,19 @@ Claude commits + pushes to buddy-tech
 
 ---
 
-## Multi-Agent Vision
+## Multi-Agent Coordination
 
-Three agents — currently Claude does all of this manually:
+Three agents coordinate via Supabase pipeline_status:
 
-| Agent | Responsibility | Status |
-|---|---|---|
-| Lesson Dev | Transcript → lesson pages → push to output repo | Active (Claude) |
-| Asset Dev | Completed lessons → YouTube scripts, posts, articles | Not yet defined |
-| Apply Agent | AI lesson content → build recommendations | Not yet built |
+| Agent | Trigger | Output | Status it sets |
+|---|---|---|---|
+| Lesson Dev | New transcript dropped | 6 page stubs scaffolded via `generate.mjs` | `transcript_ready` → `lesson_dev_complete` |
+| Asset Dev | `watch.mjs` detects `lesson_dev_complete` | YouTube script, Instagram, article stubs | `asset_dev_complete` |
+| Apply Agent | AI track lesson complete | Apply Note at `docs/applied/` | `apply_complete` |
 
-Prerequisite for all three working independently: **Supabase setup** — shared state so agents know what's done, queued, and ready to hand off.
+All three are wired. `watch.mjs` is the coordination layer — it runs in the background and fires Asset Dev automatically.
+
+See `docs/AGENT-COORDINATION.md` for the full agent blueprint and how to reuse this pattern on other projects.
 
 ---
 
@@ -289,12 +294,29 @@ node weblayout/server.mjs        # → http://127.0.0.1:4322
 node pipeline/pull-transcript.mjs <youtube-url>
 # Requires: brew install yt-dlp
 
-# Generate content from transcript
+# Lesson Dev — scaffold all pages for a new session (run this first when transcript drops)
 node pipeline/generate.mjs \
-  --transcript pipeline/transcripts/rust-school/cleaned/lesson-7.txt \
-  --template lesson \
+  --template lesson-dev \
   --course rust-school \
-  --session 7
+  --session 9 \
+  --transcript pipeline/transcripts/rust-school/cleaned/lesson-9-title.txt \
+  --title "Session Title"
+
+# Mark lesson pages complete (triggers Asset Dev via watcher)
+node pipeline/generate.mjs --status lesson_dev_complete --course rust-school --session 9
+
+# Start the pipeline watcher (runs in background, auto-triggers Asset Dev)
+export SUPABASE_URL="https://sjpocroqycxdcwunuxch.supabase.co"
+export SUPABASE_SERVICE_KEY="your-key"
+node pipeline/watch.mjs &
+
+# Generate a single content asset manually
+node pipeline/generate.mjs \
+  --template youtube-script \
+  --course rust-school \
+  --session 9 \
+  --transcript pipeline/transcripts/rust-school/cleaned/lesson-9-title.txt \
+  --title "Session Title"
 ```
 
 ---

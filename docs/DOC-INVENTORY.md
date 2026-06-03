@@ -10,6 +10,7 @@ Use this when you are not sure what a file is for or whether you need to read it
 | `CLAUDE.md` | Shared agent instruction file | Start of a session | Gives agents the project rules before they touch files |
 | `.vibebuddy/HANDOFF-TEMPLATE.md` | Template for future handoff docs | When updating or creating handoff structure | Keeps handoffs consistent and PM-friendly |
 | `.vibebuddy/SCOPING-LEARNINGS.md` | Scoping log and workflow learning doc | When estimating work or recording actual task times | Helps Scoping Buddy learn task types and better estimates |
+| `docs/AGENT-COORDINATION.md` | Full agent coordination blueprint — what each agent does, Supabase status flow, reuse guide for other projects | When building, debugging, or explaining the pipeline | The portable reference for the three-agent pattern |
 | `docs/SUPABASE.md` | Database reference — tables, columns, pipeline status values, how agents use it | When working with Supabase or building agent coordination | Single reference for the DB schema and status flow |
 | `pipeline/AGENT-HANDOFF.md` | Agent handoff protocol — how Lesson Dev, Asset Dev, and Apply Agent coordinate via Supabase | When building or debugging agent coordination | Defines triggers, handoff points, and status flow between agents |
 | `pipeline/ASSET-DEV.md` | Asset Dev workflow — how to turn lesson pages into YouTube scripts, Instagram posts, and articles | When generating content from a completed lesson | Defines trigger, source priority, file naming, and writing standard for the content track |
