@@ -21,6 +21,8 @@ Use this order:
 | Study guide / learning guide | `templates/LEARNING-GUIDE-TEMPLATE.md` | Tutor-built study-back page after a lesson |
 | Lesson summary | `templates/LESSON-SUMMARY-TEMPLATE.md` | Main lesson explanation page |
 | Lesson (practitioner) | `templates/PRACTITIONER-LESSON-TEMPLATE.md` | Concept taught in real-world context — rust-for-solana and ai-subject courses |
+| Synthesis (Rust School) | `pipeline/SYNTHESIS-TEMPLATE.md` | Full session synthesis — connects general Rust to Solana; 13-section format |
+| Synthesis (rust-for-solana) | `templates/RUST-FOR-SOLANA-SYNTHESIS-TEMPLATE.md` | Short synthesis — connects this lesson's concept to on-chain payable agent architecture |
 | Exercise | `templates/EXERCISE-TEMPLATE.md` | Hands-on coding practice — step-by-step, beginner-first |
 | Source / generation prompt | `templates/PROMPT.md` | AI generation prompt and source workflow |
 | Template inventory | `templates/TEMPLATE-INVENTORY.md` | Current template list and review notes |

@@ -253,9 +253,13 @@ Before any agent touches a source, it must know which type it is. Each type has 
 - Lessons are numbered (Lesson 1, 2, 3...)
 - Content creation (YouTube scripts, posts) is valid as a separate Hermes task
 
+**Synthesis rule:** The synthesis page is NOT a lesson recap — `03-lesson.md` already does that. Synthesis answers one question: where does this Rust concept appear in an agent that delivers a service and gets paid on-chain? Use `RUST-FOR-SOLANA-SYNTHESIS-TEMPLATE.md`. Keep it short and concrete.
+
+**Exercise rule:** Exercises must include a Rust practice component AND a practical connection — "how would you use this in a payable agent?" Not abstract drills only.
+
 **Source format:** YouTube video (yt-dlp), or article
 **Who cleans it:** Hermes (YouTube captions are usually clean enough)
-**Pages built:** 3 (overview, lesson recap, lesson)
+**Pages built:** 5 (overview, synthesis, lesson, study guide, exercise)
 **Track:** `study` default. Can be `content` if you want assets made from it.
 **No Apply Notes** — this is a course, not project intelligence.
 
@@ -286,7 +290,8 @@ Every source can produce any of these outputs. The source type and the user's de
 | Lesson recap | `LESSON-RECAP-TEMPLATE.md` | `lessons/[course]/[lesson]/02-lesson-recap.md` | Lesson Dev agent |
 | Study guide | `STUDY-GUIDE-TEMPLATE.md` or `RUST-SCHOOL-STUDY-GUIDE-TEMPLATE.md` | `lessons/[course]/[lesson]/03-study-guide.md` | Lesson Dev agent |
 | Homework | `HOMEWORK-TEMPLATE.md` | `homework/[session]/homework.md` | Lesson Dev agent |
-| Synthesis | `SYNTHESIS-TEMPLATE.md` | `lessons/rust-school/[session]/02-synthesis.md` | Lesson Dev agent |
+| Synthesis (Rust School) | `pipeline/SYNTHESIS-TEMPLATE.md` | `lessons/rust-school/[session]/02-synthesis.md` | Lesson Dev agent |
+| Synthesis (rust-for-solana) | `templates/RUST-FOR-SOLANA-SYNTHESIS-TEMPLATE.md` | `lessons/rust-for-solana/[lesson]/02-synthesis.md` | Lesson Dev agent |
 | Exercise | `EXERCISE-TEMPLATE.md` | `lessons/[course]/[lesson]/06-exercise.md` | Lesson Dev agent |
 | Apply Note | `APPLY-TEMPLATE.md` | `docs/applied/YYYY-MM-DD-topic.md` | Any agent |
 | YouTube script | `templates/youtube-script.md` | `content/scripts/youtube/` | Hermes |
