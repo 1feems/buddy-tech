@@ -249,7 +249,7 @@ Before any agent touches a source, it must know which type it is. Each type has 
 **What this means for agents:**
 - Transcripts come from YouTube via yt-dlp — usually clean already
 - No instructor-assigned homework — agents write exercises based on the content
-- All pages go to `buddy-tech/lessons/rust-for-solana/`
+- All pages go to `buddy-tech/lessons/solana/rust-for-solana/`
 - Lessons are numbered (Lesson 1, 2, 3...)
 - Content creation (YouTube scripts, posts) is valid as a separate Hermes task
 
@@ -309,7 +309,7 @@ Every source can produce any of these outputs. The source type and the user's de
 | Study guide | `STUDY-GUIDE-TEMPLATE.md` or `RUST-SCHOOL-STUDY-GUIDE-TEMPLATE.md` | `lessons/[course]/[lesson]/03-study-guide.md` | Lesson Dev agent |
 | Homework | `HOMEWORK-TEMPLATE.md` | `homework/[session]/homework.md` | Lesson Dev agent |
 | Synthesis (Rust School) | `pipeline/SYNTHESIS-TEMPLATE.md` | `lessons/rust-school/[session]/02-synthesis.md` | Lesson Dev agent |
-| Synthesis (rust-for-solana) | `templates/RUST-FOR-SOLANA-SYNTHESIS-TEMPLATE.md` | `lessons/rust-for-solana/[lesson]/02-synthesis.md` | Lesson Dev agent |
+| Synthesis (rust-for-solana) | `templates/RUST-FOR-SOLANA-SYNTHESIS-TEMPLATE.md` | `lessons/solana/rust-for-solana/[lesson]/02-synthesis.md` | Lesson Dev agent |
 | Exercise | `EXERCISE-TEMPLATE.md` | `lessons/[course]/[lesson]/06-exercise.md` | Lesson Dev agent |
 | Apply Note | `APPLY-TEMPLATE.md` | `docs/applied/YYYY-MM-DD-topic.md` | Any agent |
 | YouTube script | `templates/youtube-script.md` | `content/scripts/youtube/` | Hermes |

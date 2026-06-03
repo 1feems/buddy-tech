@@ -71,7 +71,7 @@ Lesson 5+ topic order (rust-for-solana):
 
 **Two parallel courses:**
 - 🏫 **Rust School** — instructor-led (Sanjay), Sessions 1–6 built. `lessons/rust-school/`. Has homework. Session 7 transcript incoming.
-- 🦀 **rust-for-solana** — 17-lesson YouTube course (Trevor Sullivan + Let's Get Rusty). Lessons 1–4 built. `lessons/rust-for-solana/`. No homework. Ownership transcript TBD.
+- 🦀 **rust-for-solana** — 17-lesson YouTube course (Trevor Sullivan + Let's Get Rusty). Lessons 1–4 built. `lessons/solana/rust-for-solana/`. No homework. Ownership transcript TBD.
 
 **Topic overlap between the two courses:**
 

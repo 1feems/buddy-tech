@@ -24,13 +24,16 @@ Local paths:
 buddy tech/
 │
 ├── lessons/
-│   ├── rust-for-solana/        Lessons 1–4 complete. Lesson 5 next.
-│   │   ├── lesson-1-data-types/
-│   │   ├── lesson-2-functions/
-│   │   ├── lesson-3-modules/
-│   │   └── lesson-4-module-system/
-│   └── rust-school/            Local copy of Rust School content (source: rust-journey)
-│       └── session-1/ ... session-6/
+│   ├── solana/                 Everything Solana — the ecosystem is the subject
+│   │   ├── rust-for-solana/    Rust concepts applied to Solana. Lessons 1–4 complete. Lesson 5 next.
+│   │   │   ├── lesson-1-data-types/
+│   │   │   ├── lesson-2-functions/
+│   │   │   ├── lesson-3-modules/
+│   │   │   └── lesson-4-module-system/
+│   │   └── [ecosystem pages]   Solana Foundation content, program walkthroughs, protocol docs
+│   ├── rust-school/            Local copy of Rust School content (source: rust-journey)
+│   │   └── session-1/ ... session-8/
+│   └── ai/                     AI/practitioner lesson pages
 │
 ├── pipeline/
 │   ├── PIPELINE.md             How content moves through the system — read this first
@@ -200,7 +203,7 @@ rust-journey/
 | Track | Source | Output repo | Templates used |
 |---|---|---|---|
 | Rust School | Class recordings (Google Drive) | `rust-journey` | OVERVIEW, LESSON-RECAP, RUST-SCHOOL-STUDY-GUIDE, HOMEWORK |
-| rust-for-solana | YouTube videos | `buddy-tech/lessons/rust-for-solana/` | OVERVIEW, SYNTHESIS, PRACTITIONER-LESSON, STUDY-GUIDE, EXERCISE |
+| rust-for-solana | YouTube videos | `buddy-tech/lessons/solana/rust-for-solana/` | OVERVIEW, SYNTHESIS, PRACTITIONER-LESSON, STUDY-GUIDE, EXERCISE |
 | AI | YouTube / articles / transcripts | `buddy-tech/lessons/ai/` | OVERVIEW, SYNTHESIS, PRACTITIONER-LESSON, STUDY-GUIDE, EXERCISE |
 
 ---

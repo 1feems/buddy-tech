@@ -32,7 +32,7 @@ const TODAY = new Date().toISOString().slice(0, 10);
 
 const COURSE_ROUTES = {
   "rust-school":     { repo: RUST_JOURNEY, base: "rust-school/lessons", unit: "session" },
-  "rust-for-solana": { repo: ROOT,         base: "lessons/rust-for-solana", unit: "lesson" },
+  "rust-for-solana": { repo: ROOT,         base: "lessons/solana/rust-for-solana", unit: "lesson" },
   "ai":              { repo: ROOT,         base: "lessons/ai",           unit: "lesson" },
 };
 
