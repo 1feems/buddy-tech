@@ -28,9 +28,9 @@ When the user asks for a YouTube script, Instagram post, or article from a lesso
 
 ## Apply Track Rule
 
-When a transcript comes in on the **AI track**, always run both:
-1. Study track — build lesson pages as normal
-2. Apply track — after pages are built, produce an Apply Note at `docs/applied/YYYY-MM-DD-topic.md` using `templates/APPLY-TEMPLATE.md`
+When a transcript comes in on the **AI track**:
+- Do NOT build lesson pages — AI track is Apply only
+- Read the transcript and write an Apply Note at `docs/applied/YYYY-MM-DD-topic.md` using `templates/APPLY-TEMPLATE.md`
 
 The Apply Note answers: "what from this transcript can we use to improve how buddy-tech or other projects are built?" Be specific — name files, pipeline steps, and affected systems.
 

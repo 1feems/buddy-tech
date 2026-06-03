@@ -1,0 +1,1302 @@
+
+
+
+
+0:00
+Hi everyone, I'm Sandy. I have spent 18
+0:02
+years building data systems. A major
+0:04
+part of it focusing on building and
+0:06
+scaling distributed data systems in the
+0:08
+cloud. I've done it for multi-tenant
+0:11
+systems for software and SAS companies
+0:14
+and then for scaling data and AI
+0:15
+platforms in regulated industries like
+0:17
+financial services and healthcare. I've
+0:19
+learned a great deal about production
+0:21
+grade distributed systems while I have
+0:23
+been working at AWS and now in data
+0:25
+bricks. For the last two years, I've
+0:27
+been deploying multi-agent AI systems in
+0:30
+production. And I have watched brilliant
+0:32
+engineers make the same mistakes over
+0:35
+and over. They think adding more agents
+0:38
+is just like adding more features. It's
+0:40
+not. It's building a distributed system.
+0:43
+And today I'm going to show you the
+0:45
+patterns that actually work when you
+0:47
+make that transition. These are lessons
+0:49
+that I have learned working in the
+0:51
+trenches. And today I'm here to share it
+0:53
+with you. Here's what we are covering
+0:54
+today. First the problem. I'll share you
+0:57
+a very basic production war story about
+1:00
+race conditions and why complexity
+1:03
+explodes when you go from one agent to
+1:06
+five agents. Um I'll I'll talk about the
+1:09
+patterns choreography and orchestration
+1:11
+patterns for coordination of agents.
+1:13
+I'll talk about state management. Uh
+1:16
+talk about failure recovery and how we
+1:17
+can um design for failure in production
+1:21
+systems. and then I'll I'll share how a
+1:23
+production grade architecture would look
+1:25
+like uh in as simple way possible and
+1:28
+I'll also show you an example on how we
+1:30
+build this on data bricks. So let's dive
+1:32
+into it. You see one agent works
+1:35
+beautifully. You have got your LLM some
+1:37
+prompts maybe a retrieval augmented
+1:40
+generation pipeline maybe some tool
+1:43
+calls it demos great leadership loves
+1:46
+it. You feel happy and your team is
+1:48
+happy and then product comes back with a
+1:52
+request that changes everything. They
+1:54
+want five more agents and here's what
+1:56
+happens. You think okay I know how to
+1:59
+build agents and I will add five more.
+2:01
+Except now you have coordination
+2:03
+problems. Agent A produces data that
+2:07
+agent B needs. Agent C is waiting on
+2:09
+both agent A and agent B. Agent D just
+2:12
+updated the shared state that agent B
+2:15
+was reading and agent E just crashed and
+2:18
+took down this entire workflow. This is
+2:21
+no longer an AI problem. This is a
+2:24
+distributed system problem and most of
+2:26
+you didn't sign up to be distributed
+2:29
+systems engineer. Let me tell you about
+2:31
+a production deployment where this went
+2:33
+very wrong. We built a credit
+2:35
+decisioning system for a financial
+2:36
+services company. The first agent credit
+2:39
+score calculation worked perfectly. It
+2:41
+worked great in demos. Two weeks in
+2:43
+production, zero issues. Then we added
+2:45
+four more agents. Income verification,
+2:48
+risk assessment, fraud detection, and
+2:50
+final approval. Uh we deployed all five.
+2:53
+In 3 days time, we started seeing weird
+2:56
+approvals. Uh 20% of the decisions had
+2:59
+incorrect risk ratings. Customers who
+3:02
+should have been flagged were getting
+3:03
+approved. The business team was
+3:05
+panicking. It took us 2 days to find out
+3:08
+what was happening. A credit score agent
+3:10
+calculated a score of 750 and wrote to
+3:13
+the database. The risk assessment agent
+3:15
+on the other hand read from the database
+3:18
+500 milliseconds later and got a score
+3:21
+of 680 for the same customer. Why did it
+3:24
+happen? Because we had a caching layer
+3:26
+for customer records. The right to
+3:28
+postgress SQL succeeded but the cache
+3:31
+was not invalidated. The risk agent read
+3:35
+from the cache and it got stale data.
+3:40
+used it used the wrong score and made
+3:43
+the wrong decision. This is a classic
+3:45
+distributed systems problem. We had
+3:47
+caching layer between the agents and the
+3:50
+database. Cache invalidation failed and
+3:53
+the agent was reading stale values. The
+3:56
+race condition wasn't in the database.
+3:58
+It was in the architecture. Multiple
+4:01
+agents shared cash. No coordination on
+4:05
+cash invalidation. This took us quite a
+4:07
+while to find the pattern. It created
+4:10
+delays in delivery and led to wrong
+4:13
+decisions. And here's the lesson we
+4:15
+learned. The problem was, of course, not
+4:17
+with the model. The problem wasn't with
+4:19
+the prompts. The problem was we built a
+4:22
+distributed system without distributed
+4:24
+system thinking. And that's what kills
+4:27
+multi- aent projects. Not bad AI, but
+4:30
+bad architecture. Now, I will show you
+4:33
+the architecture that works. We will
+4:35
+also look into a production grade
+4:36
+architecture. But first let's understand
+4:40
+why this complexity explodes so quickly.
+4:43
+Now when you move from uh a one agent
+4:45
+system to a multi- aent let's say five
+4:47
+agent systems it doesn't get just five
+4:50
+times harder. It gets 25 times more
+4:52
+complex. Coordination comp complexity
+4:55
+grows exponentially. One agent has got
+4:57
+zero coordination problems. Two agents
+5:00
+have got at least one connection. Five
+5:02
+agents have got at least 10 potential
+5:05
+connections and coordination. Each
+5:07
+connection is a failure point, a race
+5:09
+condition, a state synchronization
+5:11
+problem. You are not just building five
+5:13
+agents. You are building a coordination
+5:16
+problem across multiple relationships
+5:19
+and across and and possibility to have
+5:22
+multiple failure modes and that's why
+5:25
+the complexity increases very very
+5:28
+quickly. Now I'm going to show you two
+5:30
+critical patterns. First pattern is
+5:32
+about how to coordinate multiple agents.
+5:35
+Then we will talk about how you can
+5:37
+manage state and then we'll talk about
+5:38
+how we can recover and design for
+5:40
+failure. Now these patterns come from
+5:42
+multiple years of distributed systems
+5:44
+work and I can directly apply them on
+5:46
+multi- aent AI system. Once you get the
+5:48
+basics, it's really hard to miss these
+5:51
+patterns when you build multi- aent AI
+5:54
+architecture. The first decision you
+5:55
+need to make is about choreography or
+5:58
+orchestration. These are the two
+5:59
+fundamental patterns for distributed
+6:02
+coordination. Choreography means agents
+6:04
+coordinate through events. They are
+6:06
+decentralized. They are autonomous.
+6:08
+Orchestration means a central
+6:10
+coordinator manages the workflow. This
+6:13
+is centralized and controlled. Most
+6:15
+teams pick one instinctively and regret
+6:18
+it. Let me show you when to use each.
+6:21
+Let's start with choreography.
+6:23
+Choreography is event driven. Um the
+6:26
+research agent finishes uh research and
+6:29
+publishes a research completed event to
+6:31
+an message bus. Even B subscribe to that
+6:35
+message bus and listens for the event
+6:37
+type it is interested in. The analysis
+6:40
+agent subscribes to that event type
+6:42
+picks it up does analysis and publishes
+6:45
+analysis ready. Then the report agent
+6:48
+picks that analysis ready event
+6:51
+generates the report. There is no
+6:52
+central coordinator here. Each agent is
+6:55
+autonomous listening for events it cares
+6:58
+about. Publishing when it is done. This
+7:00
+is the beauty of choreography. Agents
+7:02
+are loosely coupled. It's easy to add
+7:06
+add new agents and make them subscribe
+7:08
+to the events that they're interested
+7:09
+in. This drives high autonomy and scales
+7:12
+really well. However, the nightmare of
+7:15
+choreography is debugging. When
+7:17
+something fails, you're playing
+7:19
+detective with no real clue. Which agent
+7:21
+failed to publish? Did the event get
+7:24
+consumed? Did the event get consumed
+7:26
+twice? You need bulletproof
+7:28
+observability to make choreography work?
+7:31
+Even with the event propagation, you
+7:33
+need strong uh guarantees across
+7:37
+delivery of these events. Without this,
+7:39
+debugging is really hard. So when should
+7:41
+you use choreography? You use
+7:43
+choreography when your workflow is
+7:45
+naturally event driven. when agents need
+7:47
+to operate independently. When you are
+7:50
+adding agents frequently and don't want
+7:52
+to update a central coordinator but it
+7:55
+is important to understand it is
+7:58
+possible only if you have strong
+8:00
+observability. If you can't trace events
+8:03
+through your system choreography will
+8:05
+destroy you. I've seen teams choose
+8:07
+choreography because it feels more
+8:09
+agentic more autonomous. Then they fi
+8:11
+spend months firefighting because they
+8:14
+can't debug distributed event flows.
+8:16
+Don't make that mistake. Now let's look
+8:18
+at the alternative orchestration.
+8:21
+Orchestration is centralized. You have a
+8:23
+workflow orchestrator that calls each
+8:25
+agent directly. Agent A runs first. The
+8:29
+orchestrator calls agent A, waits for
+8:31
+the result, cats the result back. Then
+8:34
+the orchestrator calls agent B and C in
+8:37
+parallel. If there are agents that need
+8:38
+to run in parallel, the orchestrator
+8:40
+manages the parallelism not the agents.
+8:43
+B and C return their results to the
+8:45
+orchestrator. Then the orchestrator
+8:46
+calls agent D with the combined results
+8:49
+from B and C. Every call goes through
+8:51
+the orchestrator. Agents never call each
+8:53
+other. The orchestrator is the single
+8:55
+source of truth. It knows the entire
+8:58
+execution graph. It manages state. It
+9:01
+handles retries. It logs every step.
+9:04
+Agents are dumb. They just take the
+9:07
+input, they do the work, they return the
+9:09
+output. The orchestrator does all the
+9:12
+smart coordination. In data bricks, one
+9:14
+way to implement this pattern would be
+9:16
+with langraph wired into AI agent
+9:19
+framework as the orchestrator. But any
+9:22
+workflow that gives you DAGs, direct a
+9:25
+cyclic graphs and proper retry
+9:28
+mechanisms would fit in this kind of
+9:31
+orchestrator patterns. You use
+9:33
+orchestration when you have complex
+9:35
+dependencies that need central
+9:37
+management. When you need to roll back,
+9:39
+compensate for failures. When you want
+9:42
+one dashboard showing the entire system
+9:44
+state, when your workflow is relatively
+9:46
+stable. In financial services, for
+9:48
+example, we use orchestration almost
+9:51
+exclusively. Why? Because it provides
+9:54
+easy debugging and the ability to roll
+9:56
+back and that matters more than autonomy
+9:59
+in these kind of industries. When
+10:01
+something goes wrong with a credit
+10:03
+decision, for example, we need to know
+10:05
+exactly which agent made that call in
+10:08
+what order and with what data.
+10:10
+Orchestration gives us that.
+10:12
+Choreography doesn't. So, how do you
+10:14
+choose? Here's your decision framework.
+10:16
+Two access.
+10:18
+Workflow complexity simple to complex.
+10:21
+Autonomy requirements low to high.
+10:24
+Simple workflow, high autonomy, you go
+10:26
+with choreography. You need complex
+10:28
+workflow with low autonomy. tolerance
+10:31
+you go with orchestration. The
+10:33
+interesting quadrant is the top right
+10:35
+where you need complex workflow but
+10:36
+agents need autonomy. This is where you
+10:39
+use hybrid patterns choreography with
+10:42
+saga patterns for compensation. I'll
+10:44
+talk about this pattern later in this uh
+10:47
+session as well.
+10:49
+Uh tools like agent brakes on data
+10:52
+bricks are starting to package these
+10:54
+orchestration patterns for common multi-
+10:57
+aent use cases. So you don't need to
+11:00
+rebuild them every time. It makes
+11:02
+building these patterns really easy in
+11:04
+production environments. Now I use the
+11:06
+decision metrics uh every time to make
+11:09
+decisions with customers based on their
+11:11
+use cases. Uh it's worth you take a
+11:13
+screenshot. I'm sure you will reference
+11:15
+it. Let me show you what a production
+11:17
+orchestration actually looks like at the
+11:19
+tail end of this session. All right. Now
+11:21
+we have chosen a co coordination uh
+11:23
+pattern. Now let's talk about the thing
+11:25
+that actually breaks when you scale
+11:27
+state. How do agents share data without
+11:30
+race conditions, without stale reads,
+11:33
+without mystery bugs? Here's what most
+11:36
+people do first, and it's wrong. Shared
+11:38
+mutable stage. Multiple agents writing
+11:42
+at the same database records at the same
+11:44
+time. Agent A reads credit score,
+11:46
+calculates the value, writes it back.
+11:48
+Agent B does the same thing at the same
+11:50
+time. Both reads 680. Agent A writes
+11:55
+750. Agent B writes 720. Last right
+12:00
+wins. Agent A's update disappears. Lost
+12:03
+update. Uh I understand yes modern
+12:06
+databases have protections in place. RO
+12:08
+logs isolation levels etc. But you have
+12:11
+to use them correctly. Explicit
+12:13
+transactions. Um you have to build uh
+12:16
+serializable isolation. uh you have to
+12:20
+make sure that you select for update uh
+12:22
+and and many teams don't uh they use
+12:25
+default isolation they don't use
+12:28
+explicit locks and they ship race
+12:30
+condition to production we did it we did
+12:32
+that mistake and that resulted in
+12:34
+delayed value to the business we just
+12:36
+assume that the database would handle
+12:38
+these conditions but they don't when it
+12:40
+gets really complex you have to handle
+12:42
+them explicitly in the code now here's
+12:44
+what works immutable state snapshots
+12:47
+with versioning agent AP produces a
+12:49
+state version let's say version one it's
+12:52
+sealed it's immutable nobody can modify
+12:55
+it state is stored in the orchestrator
+12:58
+database as an append only log these are
+13:00
+insert operations not not any update
+13:03
+agent A hands state version one to agent
+13:06
+B agent B validates the schema checks
+13:09
+that the data contract matches with its
+13:11
+expectations it processes it produces
+13:14
+state version two also immutable agent B
+13:17
+inserts version two as the new row. It
+13:20
+doesn't update version one and then
+13:22
+hands it to agency. Same thing, schema
+13:24
+validation, version tracking, immutable
+13:27
+lity guarantee at each handoff. Agency
+13:30
+fails. Now, if agency fails, you roll
+13:33
+back to version two. If you need to
+13:34
+debug, you replace state evolution
+13:38
+uh from version one through version N.
+13:40
+You can see exactly what each agent
+13:43
+received and produced. This eliminates
+13:46
+race conditions. no concurrent
+13:48
+modification to the same record. Each
+13:50
+agent appends a new version instead of
+13:54
+updating the shared state. Now, of
+13:56
+course, if you wanted to uh save the
+13:58
+state snapshots, they can be logged uh
+14:01
+in any sort of appendon storage for
+14:04
+audit replay, but they are never shared
+14:06
+for read or write. Now, here's how it
+14:08
+looks like in code. Agent state class,
+14:10
+the frozen means immutable in Python. It
+14:13
+has a version number, the data payload
+14:15
+and who created it. The handoff function
+14:18
+does three things. First, it validates
+14:20
+the schema. Uh this is the contract
+14:23
+enforcement. We are checking that agent
+14:25
+A's output matches agent B's input
+14:28
+contract. This is critical and we will
+14:31
+come back to this. Second, increment
+14:33
+version. Create a new immutable state
+14:36
+object with version N + one. Third,
+14:39
+execute the next agent with that
+14:42
+immutable state. The agent can't modify
+14:44
+the input state. It can only produce a
+14:47
+new state. This prevents an entire class
+14:50
+of bugs. It prevents race conditions on
+14:53
+shared state. No stale rates. It
+14:56
+provides a clear lineage. Every state
+14:58
+has a version and you know who has
+15:00
+created it. When something goes wrong,
+15:02
+you can trace back through state
+15:04
+evolution. Version 7 produced bad
+15:06
+output. Look into version six. that went
+15:08
+into the agent. Look at version five
+15:10
+before that. You can binary search
+15:13
+through your state history to find where
+15:15
+things went wrong. And this becomes
+15:18
+really, really powerful. Now, state
+15:20
+management is half the battle. Data
+15:22
+contracts are the other half. Agent A
+15:24
+can just throw um arbitrary data at
+15:27
+agent B and hope it works. This doesn't
+15:30
+work that way. They need a contract in
+15:33
+place. In this example, research agent
+15:35
+pro promises to output findings,
+15:38
+confident score, sources, time stamp,
+15:41
+etc. Analysis agent declares it requires
+15:44
+research agent output with type and
+15:46
+first
+15:48
+uh and it validates if confidence is
+15:50
+below 0.7 it will reject the handoff.
+15:55
+This is the contract. If the research uh
+15:57
+if the research agent tries to hand off
+16:00
+lowquality data, the contract catches it
+16:04
+at the boundary. You find out
+16:06
+immediately, not three agents down the
+16:08
+stream when it produces a report in
+16:10
+garbage. When we work with our customers
+16:12
+um using data bricks, one way of doing
+16:15
+it is uh registering these input output
+16:18
+schemas in unity catalog. Uh so every
+16:20
+agent's contract is versioned and
+16:22
+governed in one place. All right, we
+16:24
+talked about coordination patterns. We
+16:26
+talked about state management. Now talk
+16:28
+about now now let's talk about another
+16:30
+thing that you need to keep in mind and
+16:32
+that's failure and recovery. And and the
+16:34
+reason this is important is because
+16:36
+agents will fail. That's inevitable. The
+16:38
+LLM will time out. The API will rate
+16:41
+limit you. The agent will crash mid
+16:43
+workflow. What happens then? What
+16:45
+happens then is what you need to plan
+16:47
+for and design in the system. Let's talk
+16:50
+about few patterns. Let's talk about the
+16:51
+first p pattern which is a circuit
+16:53
+breaker pattern and this comes straight
+16:55
+from distributed system. When agent A
+16:58
+calls agent B, it wraps that call in a
+17:01
+circuit breaker. If agent B fails
+17:03
+repeatedly, say five times in a row, the
+17:06
+circuit breaker opens. Now instead of
+17:08
+waiting for a timeout every single time,
+17:11
+you basically fail fast. Circuit open.
+17:13
+Agent B is down. You just try again
+17:15
+later. You are not bombarding agent B
+17:18
+with requests. You're protecting your
+17:20
+system. After a tape timeout period,
+17:23
+let's say 60 seconds, it the circuit
+17:25
+goes half open. Then you test agent B
+17:28
+again with one request. If it succeeds,
+17:30
+the start circuit closes and normal
+17:32
+operation resumes. If it fails, the
+17:35
+circuit opens again and it resets the
+17:37
+timer. This prevents you from cascading
+17:40
+failures into the system. One agent
+17:43
+going down doesn't bring your entire
+17:46
+workflow down. You gracefully degrade.
+17:49
+Maybe you skip that agent and continue
+17:52
+with a reduced functionality. Maybe you
+17:55
+use cache results. Maybe you alert a
+17:58
+human, but you don't crash the entire
+18:00
+workflow. Circuit breakers are the
+18:02
+single most important failure recovery
+18:04
+pattern for multi-agent systems. Every
+18:06
+agent call should be wrapped with the
+18:08
+circuit breaker. We enforce these
+18:10
+circuit breaker policies at the serving
+18:12
+layer on data bricks through model
+18:13
+serving or through AI gateway. Here's
+18:15
+how it looks like in code. You track the
+18:17
+failure count and you track the state.
+18:19
+When you call an agent, you check the
+18:21
+state first. If it is open, you fail
+18:24
+fast. You don't even try. If it is
+18:26
+closed, you make the call. If the call
+18:28
+succeeds, you reset the failure count
+18:30
+and stay closed. If it fails, you
+18:32
+increment the failure count. If you hit
+18:34
+the threshold, you open the circuit.
+18:36
+After the timeout period, you transition
+18:39
+to half open. You test one request. If
+18:42
+it succeeds, you close the circuit. If
+18:44
+it fails, you open it again. This is a
+18:46
+simple pattern but it has got a massive
+18:48
+impact and in data bricks you can log
+18:51
+every open close transition in MLflow.
+18:54
+So you can see when an agent started
+18:57
+flaking out. Now let's talk about an
+18:59
+another pattern. We call it the
+19:01
+compensation pattern also called saga
+19:03
+pattern. Every agent has two methods
+19:06
+execute and compensate. Execute does the
+19:10
+work compensate rolls it back undoes it.
+19:13
+The orchestrator tracks which agents
+19:15
+have executed. If the execution agent
+19:18
+fails, the orchestrator work walks
+19:21
+backward through the executed agents and
+19:25
+it calls compensate for each one.
+19:28
+Analysis agent compensates. It deletes
+19:30
+the draft recommendation from the system
+19:32
+that it has written originally and then
+19:34
+the research agent compensates by
+19:36
+clearing the cached research data that
+19:38
+it gathered previously. So you're back
+19:41
+to the initial state. No partial
+19:43
+transactions, no stuck workflows. This
+19:46
+is a simple roll back pattern that you
+19:48
+can implement in multi- aent system.
+19:50
+Compensation gives you transactional
+19:52
+semantics across distributed agents. It
+19:55
+is not sexy, but it's how production
+19:57
+systems handle partial failures. Every
+20:00
+orchestrated workflow needs this kind of
+20:02
+compensation pattern, and you need to
+20:04
+plan for it depending on what you're
+20:05
+doing with your workflows. Here's how
+20:07
+compensation looks in code. Every agent
+20:10
+as I mentioned earlier has got two
+20:12
+methods. The execution method and the
+20:15
+compensate method. The execution does
+20:18
+the work. The compensate undo does it.
+20:20
+Uh that's the contract. Every operation
+20:23
+must be reversible. The orchestration
+20:25
+tracks which uh the orchestrator tracks
+20:28
+which agents have run successfully and
+20:30
+then it keeps a list. Agent A ex
+20:32
+executes gets added. Agent B executes
+20:35
+gets added. Agent C fails. Now we walk
+20:38
+backward through the list in reverse
+20:40
+order. Agent B compensates first is it
+20:43
+undoes the work that it has done. Agent
+20:45
+A compensates next. It unders the work
+20:47
+that agent A has done and it goes back
+20:50
+to the initial state. This is saga
+20:52
+pattern from distributed databases.
+20:54
+Financial services requires this. Now
+20:56
+that we have covered these different
+20:58
+patterns, I wanted to show you what a
+21:00
+production architecture would look like.
+21:01
+When you bring these things together,
+21:03
+you have got the orchestrator at the
+21:04
+left hand side. Um it's the brain of the
+21:08
+workflow. It contains the workflow
+21:10
+engine. It contains the state store uh
+21:13
+holding versions through zero to n and
+21:16
+it has uh it it it can look into the
+21:18
+observability layer. It handles the
+21:20
+observability data. Every call goes to
+21:22
+the orchestrator. Orchestrator calls
+21:24
+agent A. Agent B agent A returns state
+21:28
+version one to the orchestrator.
+21:30
+Orchestrator then calls agent B and C in
+21:32
+parallel. If they need to run in
+21:33
+parallel both receives V state version
+21:37
+one from the orchestrator they return
+21:39
+results. Orchestrator stores as version
+21:41
+three two and three. Finally
+21:43
+orchestrator calls D with these combined
+21:45
+results. Agents never call each other.
+21:47
+All coordination happens through the
+21:49
+orchestrator and this is what gives us
+21:52
+control observability capability to roll
+21:55
+back. This runs 24 cross 7 across
+21:58
+billions of transactions because the
+22:00
+orchestrator is the single source of
+22:02
+truth. All right, here's a production
+22:05
+architecture that you could implement
+22:07
+with the data bricks data intelligence
+22:09
+platform. In the orchestration layer,
+22:11
+you can have langraph wired into mosaic
+22:14
+AI agent framework. It handles multi-
+22:16
+aent orchestration. It manages the
+22:19
+workflow graph and knows which agents to
+22:21
+call in what order. Each agent is
+22:24
+implemented as a unity catalog function.
+22:26
+It could be written in SQL or Python or
+22:29
+it could be a model registered in Unity
+22:31
+catalog. Um they are when you register
+22:35
+these assets in Unity catalog they are
+22:38
+discoverable centrally within the
+22:40
+organization uh they can be governed in
+22:42
+one place and they can be versioned
+22:44
+which is really critical in terms of
+22:46
+operating these uh workflows in
+22:49
+production. We expose these agents
+22:52
+through a databris model serving or
+22:54
+function serving and that's where we
+22:55
+enforce these circuit breaker style
+22:58
+policies like retries or timeouts or
+23:00
+rate limits uh at the serving layer
+23:02
+typically via AI gateway configuration.
+23:05
+Now when we talk about the data layer,
+23:07
+Delta Lake stores everything. It not
+23:09
+only stores the state versions from the
+23:12
+agent, it also stores customer data and
+23:15
+you know all all the data that you need
+23:18
+for your workflows to work. Um
+23:23
+talking about the SN state snapshots,
+23:26
+delta table uh is immutable and
+23:29
+versioned for us. Those state versions
+23:31
+are just rows in a delta table. uh we
+23:34
+never update them in place. Each agent
+23:36
+run is tied to a state version via
+23:38
+MLflow traces. So we can step through
+23:41
+the evolution when something breaks. Now
+23:44
+uh I just wanted to touch upon uh Unity
+23:47
+catalog. It it it governs everything
+23:49
+access control lineage audit trail for
+23:52
+both data and agents. MLflow gives us
+23:55
+per agent tracing evaluation
+23:57
+capabilities with out of the box LLM as
+24:00
+judges and
+24:03
+and metrics on every call and as I
+24:05
+mentioned earlier um tools like agent
+24:08
+brakes is the higher level way of data
+24:11
+bricks packaging these orchestration
+24:13
+patterns for common multi- aent use
+24:16
+cases so you don't need to rebuild them
+24:18
+every time. So just to wrap up this
+24:20
+workflow you see rang uh the langraph
+24:23
+orchestrator calls agent A unity catalog
+24:26
+function or model. It gets a result
+24:28
+writes version one state to delta. It
+24:32
+then calls agent B with state version
+24:34
+one writes version two and so on. MLflow
+24:38
+traces every call latency inputs outputs
+24:41
+token usage. A circuit breaker at the
+24:44
+serving layer guards each call. If
+24:46
+agency fails, Langraph triggers
+24:49
+compensation logic and walks backward
+24:52
+calling the compensate functions for
+24:53
+previous successful steps. These kind of
+24:56
+patterns run in production day in and
+24:58
+day out. So, thank you for hearing me
+25:00
+out. Uh you can reach out to me over
+25:02
+LinkedIn. You can scan this keyword that
+25:03
+will take you directly to my LinkedIn
+25:05
+profile. Uh I I would like like to three
+25:09
+leave you with three final thoughts.
+25:11
+First of all, agent chaos is inevitable.
+25:14
+When you scale past one agent, you will
+25:17
+you will hit coordination problems, race
+25:20
+conditions, cascading failures. That's
+25:23
+guaranteed. The complexity curve doesn't
+25:25
+lie. Your agent choreography is a
+25:27
+choice. You can build systems with
+25:30
+proper patterns, orchestration,
+25:32
+choreography, immutable state, circuit
+25:35
+breakers, compensation patterns, data
+25:38
+contracts. Make sure you understand
+25:40
+these patterns and bring them to your
+25:42
+production architecture. Doing so will
+25:44
+help you build systems, not demos. Demos
+25:48
+are easy. You use an LLM to show
+25:50
+something cool, everyone can do it.
+25:52
+These things don't work in production.
+25:54
+In production, you have to build systems
+25:57
+and systems are hard. Systems are what
+25:59
+create value for businesses.
+26:02
+Everything I showed you today,
+26:03
+choreography versus orchestration,
+26:05
+immutable state, circuit breakers, these
+26:08
+are all unsexy infrastructure work. You
+26:10
+don't get applause for implementing a
+26:12
+circuit breaker. But you make your
+26:14
+systems more reliable. They don't fail
+26:16
+at 2:00 a.m. in the night. That is what
+26:18
+people notice over time. Be a systems
+26:20
+engineer. The patterns here, they work.
+26:23
+Apply these patterns in your production
+26:25
+architecture. Thank you very much for
+26:27
+watching. But

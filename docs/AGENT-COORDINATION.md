@@ -2,6 +2,80 @@
 
 > How the three-agent pipeline works, what each agent does, and how to reuse this pattern on other projects.
 > Last updated: 2026-06-03
+> Apply Note: `docs/applied/2026-06-03-multi-agent-orchestration.md`
+
+---
+
+## Agent Roles — Any Project
+
+Every multi-agent system has the same core roles regardless of what it does. This is the general pattern:
+
+```
+┌─────────────────────────────────────────────────────────────────┐
+│                        ORCHESTRATOR                              │
+│  The brain. Calls agents in order. Manages state. Handles       │
+│  retries and rollback. Knows the entire execution graph.         │
+│  Agents never call each other — everything goes through here.   │
+└───────────────────────────┬─────────────────────────────────────┘
+                            │ calls directly
+            ┌───────────────┼────────────────┐
+            ▼               ▼                ▼
+   ┌──────────────┐ ┌──────────────┐ ┌──────────────┐
+   │   AGENT A    │ │   AGENT B    │ │   AGENT C    │
+   │              │ │              │ │              │
+   │ One job only │ │ One job only │ │ One job only │
+   │ Takes input  │ │ Takes input  │ │ Takes input  │
+   │ Does work    │ │ Does work    │ │ Does work    │
+   │ Returns out  │ │ Returns out  │ │ Returns out  │
+   │              │ │              │ │              │
+   │ execute()    │ │ execute()    │ │ execute()    │
+   │ compensate() │ │ compensate() │ │ compensate() │
+   └──────┬───────┘ └──────┬───────┘ └──────┬───────┘
+          │                │                │
+          └────────────────┴────────────────┘
+                           │ all write to
+              ┌────────────▼─────────────┐
+              │       STATE STORE         │
+              │  Append-only. Versioned.  │
+              │  Each agent adds a new    │
+              │  row — never updates old  │
+              │  ones. Full audit trail.  │
+              └───────────────────────────┘
+```
+
+**Key rules from production (Sandy Bhaumik, Databricks):**
+- Agents are dumb — they take input, do work, return output. The orchestrator is smart.
+- Every agent needs two methods: `execute` (do the work) and `compensate` (undo it if something fails downstream)
+- State is append-only — write a new row per state change, never update in place
+- Every agent call gets a circuit breaker — fail fast instead of cascading failures
+- Going from 1 agent to 5 is not 5x harder. It is 25x harder. Plan for it.
+
+---
+
+## Choreography vs Orchestration
+
+Two ways to coordinate agents. Most projects need one or the other. Choose before you build.
+
+```
+CHOREOGRAPHY                          ORCHESTRATION
+─────────────────────────────         ─────────────────────────────
+Agents talk through events            One coordinator runs the show
+No central coordinator                Agents never talk to each other
+Each agent is autonomous              Coordinator manages all state
+Easy to add new agents                Easy to debug and audit
+Hard to debug when broken             Easy to roll back on failure
+
+Use when:                             Use when:
+• Workflow is naturally event-driven  • You need an audit trail
+• Agents operate independently        • Failures need clean rollback
+• You add agents frequently           • Workflow has complex dependencies
+• You have strong observability       • You need one dashboard for state
+
+WARNING: Without observability,       This is what buddy-tech uses.
+choreography will destroy you.        Correct choice for this stage.
+```
+
+**Decision rule:** If you need to know exactly which agent ran which step with what data — use orchestration. If you can't trace events through the system, choreography will make debugging impossible.
 
 ---
 
