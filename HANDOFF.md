@@ -6,16 +6,17 @@
 
 ## START HERE NOW — Next Session
 
-**As of Session 22 (2026-06-03): PRD written, docs audit complete, repo cleaned up, architecture updated. ✅**
+**As of Session 22 (2026-06-03): Full project audit and multi-agent foundation complete. ✅**
 
 ### What was done this session
 - PRD created: `docs/superpowers/specs/2026-06-03-product-requirements.md`
 - `ARCHITECTURE.md` rewritten — current, accurate, no Mintlify/scoping-buddy refs
 - `generate.mjs` routing fixed — rust-school → rust-journey, rust-for-solana/ai → lessons/
-- Docs audit complete — stale files archived, naming fixed, folder structure cleaned
-- Removed: export-site, mintlify-community-docs, kanban-local.md, workflow-status.md, step-completion-log.md, SYNTHESIS-TEMPLATE.txt, LESSON-SUMMARY-TEMPLATE.md, TEMPLATE-INVENTORY.md
-- Renamed: `session-5/02-Lesson Recap.md` → `02-lesson-recap.md`
-- Moved: `lessons/rust-school/docs/superpowers/` → `docs/superpowers/`
+- Docs audit — stale files archived, naming fixed, folder structure cleaned
+- Supabase live — schema pushed, pipeline_status migration applied
+- Apply track built — `templates/APPLY-TEMPLATE.md`, `docs/applied/`, PIPELINE.md + CLAUDE.md updated
+- Asset Dev workflow — `pipeline/ASSET-DEV.md`, CLAUDE.md rule added
+- Agent handoff protocol — `pipeline/AGENT-HANDOFF.md`, `docs/SUPABASE.md`, status migration
 
 **As of Session 21 (2026-06-01): rust-journey public repo created. All templates and pipeline updated and pushed. ✅**
 
