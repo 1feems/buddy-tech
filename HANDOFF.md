@@ -6,27 +6,43 @@
 
 ## START HERE NOW — Next Session
 
-**As of Session 23 (2026-06-03): Pipeline fully wired. Coordination docs complete. Asset comms flow designed. ✅**
+**As of Session 24 (2026-06-03): Source taxonomy rebuilt. Synthesis redefined. Subscriptions map written. Folder restructure complete. ✅**
 
 ### What was done this session
-- Session 8 (Traits and Abstractions) exercise page built and pushed to both repos
-- `generate.mjs` rewritten — `--template lesson-dev` scaffolds all pages + writes to Supabase
-- `watch.mjs` hardened — circuit breaker, pre-flight check, compensation on failure
-- Sandy Bhaumik AI transcript cleaned → Apply Note written → Hermes queue task created
-- `SOUL.md` created — cross-project agent identity and values
-- `AGENTS.md` completely rewritten — cross-project, agent-agnostic coordination protocol
-- `content/queue/` created — Hermes task queue with format guide
-- Asset creation comms flow documented in `AGENTS.md` — three-layer model, which pages each asset reads, task file as the bridge
-- `CLAUDE.md` corrected — AI track is NOT apply-only; new source rule: read first, ask what outputs the user wants
+- Synthesis for rust-for-solana redefined — no longer a lesson recap, now maps each Rust concept to the payable agent architecture
+- New `RUST-FOR-SOLANA-SYNTHESIS-TEMPLATE.md` created — short, focused, project-connected
+- Exercise rule updated — every exercise must include a "your agent" component, not just abstract Rust drills
+- Source type taxonomy split into four: Rust School, rust-for-solana, Solana Ecosystem, Practitioner
+- New transcript folders: `pipeline/transcripts/solana/` and `pipeline/transcripts/practitioner/`
+- `lessons/rust-for-solana/` moved to `lessons/solana/rust-for-solana/` — Solana is the top-level subject
+- `generate.mjs` COURSE_ROUTES updated to match new path
+- Subscriptions video (`subscriptions-solana.rtf`) placed in `pipeline/transcripts/solana/raw/`
+- Apply Note written: `docs/applied/2026-06-03-solana-subscriptions-synthesis-map.md` — maps subscriptions architecture to Lessons 1–4 synthesis + exercise anchors
+- Starter prompts added to `AGENTS.md` for Hermes and Codex
+- Asset creation comms flow documented in `AGENTS.md` — three-layer model, task file as bridge
 
-**As of Session 22 (2026-06-03): Multi-agent pipeline wired and tested.**
+**As of Session 23 (2026-06-03): Pipeline wired, coordination docs complete.**
 **As of Session 21 (2026-06-01): rust-journey public repo created.**
 
 ---
 
 ### Next session — pick up here
 
-**Rust School pipeline going forward**
+**Priority 1 — Update Lessons 1–4 synthesis and exercises**
+
+Read `docs/applied/2026-06-03-solana-subscriptions-synthesis-map.md` first — it has the full mapping.
+
+For each of Lessons 1–4 in `lessons/solana/rust-for-solana/`:
+- Rewrite `02-synthesis.md` using `RUST-FOR-SOLANA-SYNTHESIS-TEMPLATE.md` — connect the lesson's concept to the subscriptions payment architecture
+- Update `05-exercise.md` to add a "your agent" component — each exercise should end with a practical question tied to building a payable study guide agent
+
+**Priority 2 — Explore illustrative lessons**
+
+User wants to explore making illustrative versions of lesson pages or synthesis pages — visual, diagram-based. Reference style: `https://github.com/helloianneo/ian-xiaohei-illustrations`
+
+Read that repo first to understand the illustration style, then ask the user: what do they want illustrated? A single lesson? The subscription payment flow? The agent coordination diagram? Offer options before building anything.
+
+**Priority 3 — Rust School pipeline (when transcript arrives)**
 
 When a transcript drops, run `generate.mjs --template lesson-dev` to scaffold stubs, then fill them:
 
@@ -41,7 +57,7 @@ When a transcript drops, run `generate.mjs --template lesson-dev` to scaffold st
 
 After pages are done: update `rust-journey/rust-school/README.md`, mark `lesson_dev_complete` in Supabase, create a Hermes task file in `content/queue/pending/` if content assets are wanted.
 
-**Asset creation flow:** See `AGENTS.md → Asset Creation — Comms Flow`. The short version: Hermes reads Layer 2 (lesson pages) only — not the transcript. The task file in `content/queue/pending/` tells Hermes exactly which pages to read and what to produce.
+**Asset creation flow:** See `AGENTS.md → Asset Creation — Comms Flow`. Hermes reads lesson pages only — not transcripts. The task file in `content/queue/pending/` tells Hermes exactly which pages to read.
 
 ---
 
