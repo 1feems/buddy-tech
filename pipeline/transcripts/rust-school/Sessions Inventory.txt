@@ -534,3 +534,82 @@ cleaned/lesson-6-error-handling.txt
 Notes
 
 
+
+--------------------------------------------------------------------------------
+Lesson 8 — Traits and Abstractions
+--------------------------------------------------------------------------------
+
+Overview
+
+Learn how Rust defines shared behavior across different types using traits.
+This session covers what a trait is, how to implement one on multiple structs,
+and the difference between static dispatch and dynamic dispatch. A practical
+example using animals (Cat, Dog) is used throughout, closing with how to store
+mixed types in one vector.
+
+Topics Covered
+
+- Traits as contracts
+- impl TraitName for StructName
+- Static dispatch with impl Trait
+- Dynamic dispatch with Box<dyn Trait>
+- Stack vs heap memory
+- Box smart pointer
+- V-table for runtime dispatch
+- Vec<Box<dyn Trait>> for mixed-type collections
+
+Key Concepts
+
+Traits as Contracts
+
+A trait lists the function signatures a type must have — without saying how
+the functions work. Each struct that implements the trait decides that on its own.
+
+Static Dispatch
+
+impl Trait in a function signature resolves the type at compile time. The
+function pointer lives on the stack. Fast.
+
+Dynamic Dispatch
+
+Box<dyn Trait> resolves the type at runtime via a V-table in the heap.
+Required when you don't know the type at compile time or need mixed types
+in one collection.
+
+Stack vs Heap
+
+Stack memory requires known sizes at compile time. Heap memory is flexible.
+Box puts a value in the heap so its size does not need to be known upfront.
+
+Homework
+
+Build the Animal Kingdom program: Animal trait, Cat and Dog structs, greet
+function with impl Trait, and Vec<Box<dyn Animal>> with both types.
+
+Exercises
+
+- Define a trait called Account with address and balance functions
+- Implement Account on SolAccount and UsdcAccount
+- Write a function using impl Account (static dispatch)
+- Store both types in a Vec<Box<dyn Account>> and loop over it
+
+Key Takeaways
+
+- Traits let different types share the same function interface
+- impl Trait is faster — type resolved at compile time
+- Box<dyn Trait> is flexible — type resolved at runtime
+- Box is required with dyn because heap memory supports unknown-size types
+- Vec<Box<dyn Trait>> is the only way to store mixed types in one Rust vector
+- Traits are foundational to Anchor and Solana program development
+
+Relevant Links
+
+Recording: Check Telegram group for session resources
+Instructor: Sanjay
+
+Cleaned Transcript
+
+cleaned/lesson-8-traits-and-abstractions.txt
+
+Notes
+

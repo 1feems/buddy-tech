@@ -1,0 +1,86 @@
+Session 8 — Traits and Abstractions
+Rust School (Cleaned Transcript)
+
+---
+
+[15:06] So in today's session we will be exploring traits and abstractions.
+
+[15:24] These concepts are used everywhere in real applications. Understanding them will help you write cleaner, more expressive Rust code. Let's dive in and get started.
+
+[16:16] So in this session we will learn about traits and abstractions. Traits are generally like a contract which defines the behavior of every struct. We can think of an animal — could be a dog, could be a cat — which needs a function called speak.
+
+[16:51] We can define traits by using the trait keyword and then the name. Let's say we define it as Animal. And we can define functions which every type that uses this trait will be expected to have — for example a name function and a speak function.
+
+[20:57] So a cat can speak and a dog can speak. They both share a common function. But if we try to define a function where it takes either a cat or a dog, we'd have to define it for each one separately — which we don't want. What we want is something shareable which both dog and cat can use.
+
+[21:44] This is how we use traits in functions. The speak function takes a single parameter called animal which implements the Animal trait. Inside the function we can access the trait's functions — like animal.name() and animal.speak().
+
+[23:07] To implement a trait in a struct, we write: impl TraitName for StructName — in our case, impl Animal for Cat. Then we write the function bodies.
+
+[35:45] Let's define a Dog struct with the same speak function. We implement the trait for Dog too — impl Animal for Dog — and define the speak function.
+
+[37:54] We cannot use multiple types in vectors. If we have a vector of animals, we can't just store both Cat and Dog in it because Rust requires all elements to be the same type. Traits solve this.
+
+[38:38] We can define animals as a vector of Box<dyn Animal>. Then we can push both Cat and Dog into it — as they both implement the Animal trait.
+
+[40:02] We can loop over the animals vector and call speak on each one. Both will run their own implementation of speak.
+
+[41:41] There are two methods of accessing trait types — abstractions. One is impl Trait. The other is Box<dyn Trait>.
+
+[42:05] Traits can be dispatched two ways. The first is static dispatch — we say the animal should implement the Animal trait. We know the type at compile time.
+
+[42:56] For cases where we don't know the type at compile time — like when it comes from an API — we use dynamic dispatch with the dyn keyword. But dynamic cannot be used without a smart pointer. That's where Box comes in.
+
+[43:46] Box is a smart pointer that allows you to store data in the heap rather than the stack. Stack is very fast but requires the size to be known at compile time. Heap is dynamic — size can be unknown until runtime.
+
+[44:54] So stack stores things whose size is known at compile time. Heap stores things whose size we may not know until the program is running. Box explicitly puts the value in the heap.
+
+[45:15] For example: string slices live on the stack because their size is fixed. But String lives on the heap because it can grow — you can push onto it at runtime.
+
+[48:16] Student question: Can you explain Box again?
+
+[48:36] The difference between storing Cat normally vs storing Box<Cat> is about memory location. When you use Box, you're explicitly storing the struct in the heap, not the stack.
+
+[49:12] When we use Box we are not stating that the cat object's size is already known. We are defining it afterwards and making it explicit that it lives in the heap.
+
+[50:41] Student question: What is the actual benefit of Box? Why should we use it?
+
+[50:54] Boxes are used in code where you don't know the object type or size at compile time. If you know the size at compile time, it stores on the stack. If you don't — like when you get data from an API — you use Box so there's enough space and you don't fill the stack.
+
+[54:25] In vectors, the data is stored in the heap and just the pointers are in the stack. The variable itself is in the stack and the actual value is in the heap. Box works the same way.
+
+[55:15] So when we say Box<dyn Animal> — dyn cannot be used without a smart pointer like Box. We use it when we don't know the type at runtime.
+
+[1:03:00] The difference between impl Trait and Box<dyn Trait>:
+- impl Trait (static dispatch): type is known at compile time. Function pointer is on the stack. Faster.
+- Box<dyn Trait> (dynamic dispatch): type is verified at runtime. Function pointer is in the heap in a V-table. Slightly slower.
+
+[1:04:30] When you build the binary with impl Trait, the struct and its functions are included in the binary at compile time — making the binary slightly larger. With Box<dyn Trait>, you only include what's needed at runtime — making the binary smaller.
+
+[1:05:31] With static dispatch (impl Trait): the speak function pointer is on the stack, so it's fast to access.
+
+[1:06:07] With dynamic dispatch (Box<dyn Trait>): the function pointer is in the heap in a V-table. There's one more step to access it — go to the object in the heap, then find the function in the V-table, then execute. Slightly slower.
+
+[1:10:04] We can store different types in the same collection using Box<dyn Trait>:
+let animals: Vec<Box<dyn Animal>> = vec![
+    Box::new(Cat { name: String::from("Amy") }),
+    Box::new(Dog { name: String::from("Talk") }),
+];
+for animal in &animals {
+    animal.speak();
+}
+
+[1:13:10] Instructor closing: This is it for traits. Practice this concept daily and experiment with different methods to become more comfortable with Rust. Explore the Ironclaw repository and observe how different models interact with each other.
+
+---
+
+Key concepts:
+- trait defines the behavior (contract) a struct must implement
+- impl TraitName for StructName — how you implement a trait
+- impl Trait in function signatures — static dispatch, type known at compile time
+- Box<dyn Trait> — dynamic dispatch, type verified at runtime
+- Stack: fast, fixed size at compile time
+- Heap: dynamic, used for data whose size is unknown or can grow
+- V-table: where dynamic dispatch stores function pointers in the heap
+- Static dispatch: faster, larger binary
+- Dynamic dispatch: slightly slower, smaller binary, needed for mixed-type collections
