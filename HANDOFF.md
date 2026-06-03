@@ -28,21 +28,34 @@
 
 ### Next session — pick up here
 
-**Priority 1 — Update Lessons 1–4 synthesis and exercises**
+**Step 1 — Read the subscriptions map before doing anything else**
+`docs/applied/2026-06-03-solana-subscriptions-synthesis-map.md`
+This has every Rust concept mapped to the Solana subscriptions payment architecture, plus exercise anchors for each lesson. This is the context for all of Priority 1.
 
-Read `docs/applied/2026-06-03-solana-subscriptions-synthesis-map.md` first — it has the full mapping.
+---
 
-For each of Lessons 1–4 in `lessons/solana/rust-for-solana/`:
-- Rewrite `02-synthesis.md` using `RUST-FOR-SOLANA-SYNTHESIS-TEMPLATE.md` — connect the lesson's concept to the subscriptions payment architecture
-- Update `05-exercise.md` to add a "your agent" component — each exercise should end with a practical question tied to building a payable study guide agent
+**Priority 1 — Rewrite synthesis + exercises for Lessons 1–4**
+
+Each lesson lives in `lessons/solana/rust-for-solana/lesson-N-*/`
+
+For each lesson do two things:
+1. Rewrite `02-synthesis.md` — use `templates/RUST-FOR-SOLANA-SYNTHESIS-TEMPLATE.md`. The subscriptions map has the exact content for each lesson. Keep it short and concrete.
+2. Update `05-exercise.md` — add a "your agent" section at the end. The exercise should end with a practical question tied to building a payable study guide agent. The subscriptions map has an exercise anchor for each lesson.
+
+Do Lesson 1 first, show the user, get feedback, then do 2–4.
+
+---
 
 **Priority 2 — Explore illustrative lessons**
 
-User wants to explore making illustrative versions of lesson pages or synthesis pages — visual, diagram-based. Reference style: `https://github.com/helloianneo/ian-xiaohei-illustrations`
+User wants to explore making visual/illustrated versions of lesson pages or synthesis pages.
+Reference: `https://github.com/helloianneo/ian-xiaohei-illustrations`
 
-Read that repo first to understand the illustration style, then ask the user: what do they want illustrated? A single lesson? The subscription payment flow? The agent coordination diagram? Offer options before building anything.
+Read the repo first. Then ask the user what they want illustrated — a lesson? The payment flow? The agent coordination diagram? Do not build until they choose.
 
-**Priority 3 — Rust School pipeline (when transcript arrives)**
+---
+
+**Priority 3 — Rust School (when transcript arrives)**
 
 When a transcript drops, run `generate.mjs --template lesson-dev` to scaffold stubs, then fill them:
 
