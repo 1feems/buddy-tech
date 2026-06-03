@@ -16,6 +16,16 @@
 - Update `HANDOFF.md` at session end
 - Commit + push to GitHub at session end
 
+## Asset Dev Rule
+
+When the user asks for a YouTube script, Instagram post, or article from a lesson:
+1. Confirm the lesson pages exist before starting
+2. Read the finished lesson pages — do not pull from transcripts directly
+3. Generate content using the relevant template in `templates/`
+4. Save to `content/scripts/youtube/`, `content/scripts/instagram/`, or `content/articles/`
+5. Commit + push
+6. Full workflow: `pipeline/ASSET-DEV.md`
+
 ## Apply Track Rule
 
 When a transcript comes in on the **AI track**, always run both:
