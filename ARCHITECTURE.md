@@ -146,62 +146,57 @@ rust-journey/
 ## System Flow — How It All Works
 
 ```
-┌─────────────────────────────────────────────────────────────┐
-│                        USER                                  │
-│  Drops a written asset (transcript, article, doc)           │
-│  States intent in plain English:                            │
-│  "Education for rust-for-solana + a tweet for builders"     │
-└─────────────────────┬───────────────────────────────────────┘
-                      │
-                      ▼
-┌─────────────────────────────────────────────────────────────┐
-│                   ORCHESTRATOR (Claude)                      │
-│  1. Reads the topic profile (rust-for-solana, Rust School,  │
-│     Solana ecosystem, AI)                                   │
-│  2. Matches agent card(s) to the stated intent             │
-│  3. Routes — one or more specialist agents run             │
-└──────────────┬──────────────────────────────────────────────┘
-               │
-               ▼
-┌─────────────────────────────────────────────────────────────┐
-│             SPECIALIST AGENTS (run per intent)              │
-│                                                             │
-│  ┌─────────────────────────────────────────────────────┐   │
-│  │ Education Agent → study pages (overview, lesson,    │   │
-│  │   synthesis, study guide, exercise, homework)       │   │
-│  └─────────────────────────────────────────────────────┘   │
-│                                                             │
-│  ┌─────────────────────────────────────────────────────┐   │
-│  │ Social Agent → tweet, thread, Instagram post        │   │
-│  └─────────────────────────────────────────────────────┘   │
-│                                                             │
-│  ┌─────────────────────────────────────────────────────┐   │
-│  │ Video Agent → YouTube script, illustration brief,   │   │
-│  │   short video outline                               │   │
-│  └─────────────────────────────────────────────────────┘   │
-│                                                             │
-│  One asset can trigger multiple agents in the same session. │
-│  Agents don't know about each other — orchestrator routes. │
-└──────────────┬──────────────────────────────────────────────┘
-               │
-               ▼
-┌─────────────────────────────────────────────────────────────┐
-│                       OUTPUT                                 │
-│  Committed to the right folder / repo per topic profile     │
-│  Education → lessons/ or rust-journey/                      │
-│  Social + Video → content/                                  │
-└──────────────┬──────────────────────────────────────────────┘
-               │
-               ▼
-┌─────────────────────────────────────────────────────────────┐
-│                    FEEDBACK LAYER                            │
-│  • Tell Claude directly → agent card or profile updated     │
-│  • Drop performance data → tone/format adjusted             │
-│  • Flag bad output in the moment → template issue logged    │
-│                                                             │
-│  Writes to: topic profiles · agent cards · templates        │
-└─────────────────────────────────────────────────────────────┘
+                              USER
+              Drop a written asset · State intent in plain English
+              "Education for rust-for-solana + tweet for builders"
+                                │
+                                ▼
+                      ORCHESTRATOR (Claude)
+               Read topic profile · Match agent cards · Route
+                                │
+          ┌─────────────────────┼─────────────────────┐
+          ▼                     ▼                     ▼
+  ┌───────────────┐   ┌───────────────┐   ┌───────────────┐
+  │   EDUCATION   │   │    SOCIAL     │   │     VIDEO     │
+  │     AGENT     │   │     AGENT     │   │     AGENT     │
+  │               │   │               │   │               │
+  │ Overview      │   │ Tweet         │   │ YouTube script│
+  │ Lesson        │   │ Thread        │   │ Illustration  │
+  │ Synthesis     │   │ Instagram     │   │   brief       │
+  │ Study guide   │   │               │   │ Short outline │
+  │ Exercise      │   │               │   │               │
+  │ Homework      │   │               │   │               │
+  └───────┬───────┘   └───────┬───────┘   └───────┬───────┘
+          │                   │                   │
+          └─────────────────────────────────────────────┘
+                                │
+                                ▼
+  ┌─────────────────────────────────────────────────────────┐
+  │                  INFRASTRUCTURE LAYER                    │
+  │                                                         │
+  │  Topic Profiles          Agent Cards       Templates    │
+  │  docs/profiles/          docs/agent-cards/ templates/   │
+  │  tone · audience ·       rules · outputs · canonical    │
+  │  frame per topic         what each agent   page formats │
+  │                          produces                       │
+  │                                                         │
+  │  Apply Notes             Feedback                       │
+  │  docs/applied/           direct notes · analytics ·     │
+  │  AI info → system        in-session flags               │
+  │  decisions · pipeline    writes back to profiles,       │
+  │  improvements            cards, and templates           │
+  └─────────────────────────────────────────────────────────┘
+                                │
+                                ▼
+                            OUTPUT
+               Committed to the right folder / repo
+          Education → lessons/ or rust-journey/
+          Social + Video → content/
+          Apply Notes → docs/applied/
 ```
+
+**Specialists run per intent — one asset can trigger multiple agents in the same session.**
+**Apply Notes are how AI content improves the system itself, not just what users learn.**
 
 **Agent cards:** `docs/agent-cards/` — what each specialist does and produces
 **Topic profiles:** `docs/profiles/` — tone, audience, templates, output location per topic
