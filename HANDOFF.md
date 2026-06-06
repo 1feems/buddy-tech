@@ -40,6 +40,9 @@
 
 **The system flow redesign is done. The agent cards and profiles exist. Next step is to use the new system.**
 
+**Commercial direction (capture — not building yet):**
+Agents are the product. Buddy Tech is Client 0 (proof of concept). Solana Foundation = Client 1, Rust School Season 2 = Client 2 (example). Payment can be on-chain (Solana) or Stripe. Do NOT design the commercial layer yet — strategy is to run the agents independently, deliver real assets, and find market fit first. Spec 2 gets written once there's signal on what clients actually want.
+
 **Step 1 — Read the subscriptions map before doing anything else**
 `docs/applied/2026-06-03-solana-subscriptions-synthesis-map.md`
 This has every Rust concept mapped to the Solana subscriptions payment architecture, plus exercise anchors for each lesson. This is the context for all of Priority 1.
