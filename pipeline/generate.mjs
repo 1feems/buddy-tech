@@ -141,6 +141,18 @@ function supabaseHeaders() {
   };
 }
 
+async function logEvent(sourceId, toStatus, notes = "") {
+  const url = process.env.SUPABASE_URL;
+  const key = process.env.SUPABASE_SERVICE_KEY;
+  if (!url || !key || !sourceId) return;
+  const res = await fetch(`${url}/rest/v1/pipeline_events`, {
+    method:  "POST",
+    headers: { ...supabaseHeaders(), Prefer: "return=minimal" },
+    body:    JSON.stringify({ source_id: sourceId, agent: "generate.mjs", to_status: toStatus, notes: notes || null }),
+  });
+  if (!res.ok) console.warn(`  Event log failed: ${res.status}`);
+}
+
 async function supabaseInsert(row) {
   const url = process.env.SUPABASE_URL;
   const key = process.env.SUPABASE_SERVICE_KEY;
@@ -158,13 +170,22 @@ async function supabaseInsert(row) {
     return null;
   }
   const data = await res.json();
-  return data[0]?.id ?? null;
+  const id = data[0]?.id ?? null;
+  if (id) await logEvent(id, row.pipeline_status || "pending", "Source created");
+  return id;
 }
 
 async function supabaseUpdateStatus(course, lesson, status, extra = {}) {
   const url = process.env.SUPABASE_URL;
   const key = process.env.SUPABASE_SERVICE_KEY;
   if (!url || !key) return;
+
+  // Fetch source ID first so we can log the event
+  const selectRes = await fetch(
+    `${url}/rest/v1/sources?course=eq.${encodeURIComponent(course)}&lesson=eq.${encodeURIComponent(lesson)}&select=id`,
+    { headers: supabaseHeaders() }
+  );
+  const sourceId = selectRes.ok ? (await selectRes.json())[0]?.id ?? null : null;
 
   const filter = `course=eq.${encodeURIComponent(course)}&lesson=eq.${encodeURIComponent(lesson)}`;
   const res = await fetch(`${url}/rest/v1/sources?${filter}`, {
@@ -175,6 +196,8 @@ async function supabaseUpdateStatus(course, lesson, status, extra = {}) {
   if (!res.ok) {
     console.warn(`  Supabase status update failed: ${res.status}`);
   }
+
+  await logEvent(sourceId, status, extra.output_path ? `output_path: ${extra.output_path}` : "");
 }
 
 // ── Lesson Dev runner ──────────────────────────────────────────────────────────

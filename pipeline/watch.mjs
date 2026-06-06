@@ -45,13 +45,24 @@ async function getReadySources(url, key) {
   return res.json();
 }
 
-async function setStatus(url, key, id, status) {
+async function setStatus(url, key, id, status, notes = "") {
   const res = await fetch(`${url}/rest/v1/sources?id=eq.${id}`, {
     method:  "PATCH",
     headers: headers(key),
     body:    JSON.stringify({ pipeline_status: status }),
   });
   if (!res.ok) console.warn(`  Status update failed: ${res.status}`);
+  await logEvent(url, key, id, status, notes);
+}
+
+async function logEvent(url, key, sourceId, toStatus, notes = "") {
+  if (!sourceId) return;
+  const res = await fetch(`${url}/rest/v1/pipeline_events`, {
+    method:  "POST",
+    headers: { ...headers(key), Prefer: "return=minimal" },
+    body:    JSON.stringify({ source_id: sourceId, agent: "watch.mjs", to_status: toStatus, notes: notes || null }),
+  });
+  if (!res.ok) console.warn(`  Event log failed: ${res.status}`);
 }
 
 // ── Pre-flight check ───────────────────────────────────────────────────────────
@@ -146,7 +157,7 @@ async function poll(url, key) {
     const failures = failureCounts.get(id) || 0;
     if (failures >= MAX_FAILURES) {
       console.log(`  SKIP  ${label} — circuit open (${failures} failures). Marking failed.`);
-      await setStatus(url, key, id, "asset_dev_failed");
+      await setStatus(url, key, id, "asset_dev_failed", `Circuit breaker open after ${failures} failures`);
       failureCounts.delete(id);
       continue;
     }
@@ -158,7 +169,7 @@ async function poll(url, key) {
     if (!check.ok) {
       console.warn(`  PREFLIGHT FAILED: ${check.reason}`);
       console.warn(`  Resetting to lesson_dev_complete — pages must be built first.`);
-      await setStatus(url, key, id, "lesson_dev_complete");
+      await setStatus(url, key, id, "lesson_dev_complete", `Pre-flight failed: ${check.reason}`);
       failureCounts.set(id, failures + 1);
       continue;
     }
@@ -181,10 +192,10 @@ async function poll(url, key) {
       const remaining = MAX_FAILURES - (failures + 1);
       if (remaining > 0) {
         console.warn(`  Resetting to lesson_dev_complete — will retry (${remaining} attempt(s) left)\n`);
-        await setStatus(url, key, id, "lesson_dev_complete");
+        await setStatus(url, key, id, "lesson_dev_complete", `Asset Dev failed (attempt ${failures + 1}): ${e.message}`);
       } else {
         console.warn(`  Max failures reached. Marking asset_dev_failed.\n`);
-        await setStatus(url, key, id, "asset_dev_failed");
+        await setStatus(url, key, id, "asset_dev_failed", `Max failures reached: ${e.message}`);
         failureCounts.delete(id);
       }
     }
