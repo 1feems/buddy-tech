@@ -6,9 +6,19 @@
 
 ## START HERE NOW — Next Session
 
-**As of Session 24 (2026-06-03): Source taxonomy rebuilt. Synthesis redefined. Subscriptions map written. Folder restructure complete. ✅**
+**As of Session 25 (2026-06-06): System flow redesign implemented. Agent cards + topic profiles live. ✅**
 
 ### What was done this session
+- System flow redesign spec (`docs/superpowers/specs/2026-06-06-system-flow-redesign.md`) implemented
+- Three agent cards created: `docs/agent-cards/education-agent.md`, `social-agent.md`, `video-agent.md`
+- Three topic profiles created: `docs/profiles/rust-school.md`, `solana.md`, `ai.md`
+- `ARCHITECTURE.md` System Flow diagram updated — now shows intent-led orchestrator model
+- `AGENTS.md` updated — new orchestrator layer, specialist agent roles, pointers to agent cards and profiles
+- The pipeline is now intent-led: drop a written asset + state intent → orchestrator routes to the right agents
+
+**As of Session 24 (2026-06-03): Source taxonomy rebuilt. Synthesis redefined. Subscriptions map written. Folder restructure complete. ✅**
+
+### What was done in Session 24
 - Synthesis for rust-for-solana redefined — no longer a lesson recap, now maps each Rust concept to the payable agent architecture
 - New `RUST-FOR-SOLANA-SYNTHESIS-TEMPLATE.md` created — short, focused, project-connected
 - Exercise rule updated — every exercise must include a "your agent" component, not just abstract Rust drills
@@ -27,6 +37,8 @@
 ---
 
 ### Next session — pick up here
+
+**The system flow redesign is done. The agent cards and profiles exist. Next step is to use the new system.**
 
 **Step 1 — Read the subscriptions map before doing anything else**
 `docs/applied/2026-06-03-solana-subscriptions-synthesis-map.md`

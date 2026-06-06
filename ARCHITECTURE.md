@@ -1,7 +1,7 @@
 # Buddy Tech — Repo Architecture
 
 > How this repo is laid out, what each part does, and how the pipeline works.
-> Last updated: 2026-06-03
+> Last updated: 2026-06-06
 
 ---
 
@@ -81,6 +81,14 @@ buddy tech/
 │
 ├── docs/
 │   ├── DOC-INVENTORY.md        Index of all project docs — read when unsure what a file is for
+│   ├── agent-cards/            What each specialist agent does, produces, and responds to
+│   │   ├── education-agent.md
+│   │   ├── social-agent.md
+│   │   └── video-agent.md
+│   ├── profiles/               Tone, audience, templates, output location per topic
+│   │   ├── rust-school.md
+│   │   ├── solana.md
+│   │   └── ai.md
 │   └── superpowers/
 │       ├── specs/              Design decisions and PRD
 │       ├── plans/              Implementation plans
@@ -140,61 +148,63 @@ rust-journey/
 ```
 ┌─────────────────────────────────────────────────────────────┐
 │                        USER                                  │
-│  Drops transcript into pipeline/transcripts/[course]/raw/   │
+│  Drops a written asset (transcript, article, doc)           │
+│  States intent in plain English:                            │
+│  "Education for rust-for-solana + a tweet for builders"     │
 └─────────────────────┬───────────────────────────────────────┘
                       │
                       ▼
 ┌─────────────────────────────────────────────────────────────┐
-│                   LESSON DEV AGENT                           │
-│  1. Cleans transcript                                        │
-│  2. Updates inventory file                                   │
-│  3. Generates lesson pages from templates                    │
-│  4. Commits + pushes to output repo                         │
-│  5. Updates Supabase → lesson_dev_complete                  │
+│                   ORCHESTRATOR (Claude)                      │
+│  1. Reads the topic profile (rust-for-solana, Rust School,  │
+│     Solana ecosystem, AI)                                   │
+│  2. Matches agent card(s) to the stated intent             │
+│  3. Routes — one or more specialist agents run             │
 └──────────────┬──────────────────────────────────────────────┘
                │
-               │  Which course?
-               ├─────────────────────┬────────────────────────
-               ▼                     ▼                        ▼
-        rust-school           rust-for-solana                ai
-            │                       │                        │
-            ▼                       ▼                        ▼
-      rust-journey           buddy-tech/               buddy-tech/
-   /rust-school/              lessons/                  lessons/
-    session-N/              rust-for-solana/              ai/
-  (4 pages)                  lesson-N/                 lesson-N/
-                             (5 pages)                 (5 pages)
-               │
-               └──────────────────────────────────────────────
-                              │
-                 lesson_dev_complete in Supabase
-                              │
-               ┌──────────────┴──────────────────┐
-               │                                 │
-               ▼  (if track = content/all)        ▼  (if course = ai)
-┌──────────────────────────┐        ┌────────────────────────────┐
-│    ASSET DEV AGENT       │        │      APPLY AGENT           │
-│  Reads lesson pages      │        │  Reads lesson pages        │
-│  Generates content:      │        │  Reads ARCHITECTURE.md     │
-│  → YouTube script        │        │  + PRD                     │
-│  → Instagram post        │        │  Writes Apply Note →       │
-│  → Article               │        │  docs/applied/             │
-│  → content/scripts/      │        │  Updates Supabase →        │
-│     or articles/         │        │  apply_complete            │
-│  Updates Supabase →      │        └────────────────────────────┘
-│  asset_dev_complete      │                     │
-└──────────────────────────┘                     │
-               │                                 │
-               └──────────────┬──────────────────┘
-                              │
-                              ▼
+               ▼
 ┌─────────────────────────────────────────────────────────────┐
-│                        USER                                  │
-│  Studies lesson pages on GitHub                             │
-│  Reviews Apply Notes → decides what gets built next        │
-│  Requests content assets from Asset Dev                     │
+│             SPECIALIST AGENTS (run per intent)              │
+│                                                             │
+│  ┌─────────────────────────────────────────────────────┐   │
+│  │ Education Agent → study pages (overview, lesson,    │   │
+│  │   synthesis, study guide, exercise, homework)       │   │
+│  └─────────────────────────────────────────────────────┘   │
+│                                                             │
+│  ┌─────────────────────────────────────────────────────┐   │
+│  │ Social Agent → tweet, thread, Instagram post        │   │
+│  └─────────────────────────────────────────────────────┘   │
+│                                                             │
+│  ┌─────────────────────────────────────────────────────┐   │
+│  │ Video Agent → YouTube script, illustration brief,   │   │
+│  │   short video outline                               │   │
+│  └─────────────────────────────────────────────────────┘   │
+│                                                             │
+│  One asset can trigger multiple agents in the same session. │
+│  Agents don't know about each other — orchestrator routes. │
+└──────────────┬──────────────────────────────────────────────┘
+               │
+               ▼
+┌─────────────────────────────────────────────────────────────┐
+│                       OUTPUT                                 │
+│  Committed to the right folder / repo per topic profile     │
+│  Education → lessons/ or rust-journey/                      │
+│  Social + Video → content/                                  │
+└──────────────┬──────────────────────────────────────────────┘
+               │
+               ▼
+┌─────────────────────────────────────────────────────────────┐
+│                    FEEDBACK LAYER                            │
+│  • Tell Claude directly → agent card or profile updated     │
+│  • Drop performance data → tone/format adjusted             │
+│  • Flag bad output in the moment → template issue logged    │
+│                                                             │
+│  Writes to: topic profiles · agent cards · templates        │
 └─────────────────────────────────────────────────────────────┘
 ```
+
+**Agent cards:** `docs/agent-cards/` — what each specialist does and produces
+**Topic profiles:** `docs/profiles/` — tone, audience, templates, output location per topic
 
 ---
 

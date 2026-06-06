@@ -8,9 +8,30 @@
 
 ## The Model
 
-Agents are **manually invoked and context-driven**. There are no automatic API calls between agents. When you start a session, the agent reads shared state (HANDOFF.md + Supabase) and immediately knows its role, what is pending, and what to do next.
+The system is **intent-led**. You bring a written asset and tell Claude what you want. Claude (the Orchestrator) reads the right topic profile, matches the right specialist agent cards, and routes. One asset can produce multiple outputs across multiple tracks in one session.
 
-Coordination happens through:
+### Two Layers
+
+**Layer 1 — Orchestrator (Claude)**
+Receives the written asset + user intent stated in plain English. Reads the topic profile, matches agent cards, routes to one or more specialist agents. Does not produce content directly — delegates.
+
+**Layer 2 — Specialist Agents**
+Three agents, each with one role. They don't know about each other. The orchestrator decides which ones run.
+
+| Agent | Role | Card |
+|---|---|---|
+| Education Agent | Turns written assets into study and learning pages | `docs/agent-cards/education-agent.md` |
+| Social Agent | Turns any asset or finished lesson into short-form content | `docs/agent-cards/social-agent.md` |
+| Video Agent | Turns any asset or finished lesson into video-ready content | `docs/agent-cards/video-agent.md` |
+
+**Topic profiles** shape HOW agents write — tone, audience, frame, templates:
+- `docs/profiles/rust-school.md`
+- `docs/profiles/solana.md`
+- `docs/profiles/ai.md`
+
+### How Sessions Are Coordinated
+
+Agents are manually invoked and context-driven. No automatic API calls between agents. Coordination happens through:
 1. **HANDOFF.md** — session state, what was done, what is next
 2. **Supabase** — pipeline state, what status every source is at
 3. **AGENTS.md** — who does what (this file)
@@ -111,10 +132,12 @@ No agent talks to another agent directly. They share state and pick up from wher
 
 | Task | Agent | Why |
 |---|---|---|
+| Orchestrate asset → output routing | Claude (Orchestrator) | Reads intent, matches profile + agent cards, routes |
+| Write lesson pages from transcript | Education Agent (Claude) | Requires synthesis and judgment — see `docs/agent-cards/education-agent.md` |
+| Write Apply Note from AI transcript | Education Agent (Claude) | Requires connecting learnings to project context |
+| Write tweet, thread, or Instagram post | Social Agent (Claude or Hermes) | See `docs/agent-cards/social-agent.md` |
+| Write YouTube script or illustration brief | Video Agent (Claude or Hermes) | See `docs/agent-cards/video-agent.md` |
 | Build or update pipeline infrastructure | Claude | Requires reasoning and system context |
-| Write lesson pages from transcript | Claude | Requires synthesis and judgment |
-| Write Apply Note from AI transcript | Claude | Requires connecting learnings to project context |
-| Generate content stubs (YouTube, Instagram, article) | Claude or Codex | Claude for quality; Codex for mechanical execution |
 | Clean a raw transcript | Hermes or Claude | Hermes if straightforward; Claude if complex |
 | Run `generate.mjs` or `watch.mjs` | Codex or Claude | Either — these are just commands |
 | Update HANDOFF.md | Claude | Session state is Claude's responsibility |
