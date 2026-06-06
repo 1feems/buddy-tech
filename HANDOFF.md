@@ -12,9 +12,12 @@
 - System flow redesign spec (`docs/superpowers/specs/2026-06-06-system-flow-redesign.md`) implemented
 - Three agent cards created: `docs/agent-cards/education-agent.md`, `social-agent.md`, `video-agent.md`
 - Three topic profiles created: `docs/profiles/rust-school.md`, `solana.md`, `ai.md`
-- `ARCHITECTURE.md` System Flow diagram updated — now shows intent-led orchestrator model
+- `ARCHITECTURE.md` System Flow diagram updated — now shows intent-led orchestrator model with specialists horizontal and infrastructure layer below
 - `AGENTS.md` updated — new orchestrator layer, specialist agent roles, pointers to agent cards and profiles
+- `architecture.html` rewritten — simple static visual matching the new system (open at http://127.0.0.1:4322/architecture.html)
 - The pipeline is now intent-led: drop a written asset + state intent → orchestrator routes to the right agents
+- **Optimization Agent** identified as a 4th specialist — extracts build plan items and reusable patterns from any source. Not yet built — agent card pending.
+- **Commercial direction captured:** agents are the product, Buddy Tech is Client 0. Solana Foundation = Client 1, Rust School Season 2 = Client 2 (example). Payment: on-chain or Stripe. Strategy: test agents independently first, find market fit, then build commercial layer (Spec 2).
 
 **As of Session 24 (2026-06-03): Source taxonomy rebuilt. Synthesis redefined. Subscriptions map written. Folder restructure complete. ✅**
 

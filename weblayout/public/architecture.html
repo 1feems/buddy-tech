@@ -11,313 +11,193 @@
     background: #0e0e0e;
     color: #c8b97a;
     font-family: "Courier New", Courier, monospace;
-    padding: 48px 24px 64px;
+    padding: 48px 24px 80px;
     min-height: 100vh;
   }
 
-  #app { max-width: 900px; margin: 0 auto; }
+  .wrap { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 0; }
 
-  /* ── Header ── */
-  .hdr { text-align: center; margin-bottom: 40px; }
-  .hdr h1 { font-size: 20px; letter-spacing: 4px; text-transform: uppercase; margin-bottom: 6px; }
-  .hdr .dot { margin-right: 10px; }
-  .hdr p { font-size: 10px; letter-spacing: 2px; color: #5a5035; text-transform: uppercase; }
-  .hdr .ver { display: inline-block; margin-top: 10px; font-size: 9px; border: 1px solid #2a2a2a; padding: 2px 8px; color: #3a3020; letter-spacing: 1px; }
+  /* header */
+  .title { text-align: center; margin-bottom: 40px; }
+  .title h1 { font-size: 18px; letter-spacing: 4px; text-transform: uppercase; margin-bottom: 6px; }
+  .title p { font-size: 9px; letter-spacing: 2px; color: #5a5035; text-transform: uppercase; }
 
-  hr { border: none; border-top: 1px solid #1e1e1e; margin: 36px 0; }
+  /* nav */
+  .nav { display: flex; gap: 24px; margin-bottom: 40px; }
+  .nav a { font-size: 9px; letter-spacing: 2px; color: #4a4028; text-decoration: none; text-transform: uppercase; border-bottom: 1px solid #2a2218; padding-bottom: 2px; }
+  .nav a:hover { color: #c8b97a; }
 
-  .section-title { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: #4a4028; margin-bottom: 20px; }
-
-  /* ── Flow ── */
-  .flow { display: flex; flex-direction: column; align-items: center; }
-
-  .node { border: 1px solid #c8b97a; padding: 14px 22px; text-align: center; width: 300px; }
-  .node.wide { width: 460px; }
-  .node-label { font-size: 12px; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 5px; }
-  .node-sub { font-size: 10px; color: #7a6e4a; letter-spacing: 0.5px; line-height: 1.9; white-space: pre-line; }
-  .tag { display: inline-block; border: 1px solid #2a2218; padding: 1px 6px; font-size: 8px; letter-spacing: 1px; color: #4a4028; text-transform: uppercase; margin-left: 6px; vertical-align: middle; }
-
-  .arrow-wrap { display: flex; flex-direction: column; align-items: center; height: 38px; position: relative; }
-  .arrow-line { width: 1px; flex: 1; background: #c8b97a; }
-  .arrow-label { position: absolute; right: calc(50% + 8px); top: 50%; transform: translateY(-50%); font-size: 9px; color: #4a4028; letter-spacing: 1px; white-space: nowrap; }
-  .arrow-head { width: 0; height: 0; border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 7px solid #c8b97a; }
-
-  .split-wrap { width: 460px; }
-  .split-top { display: flex; height: 28px; }
-  .split-top svg { width: 100%; height: 100%; }
-  .split-nodes { display: flex; justify-content: space-between; gap: 12px; }
-  .split-nodes .node { width: 220px; }
-  .merge-wrap { width: 460px; }
-  .merge-bot { display: flex; height: 28px; }
-  .merge-bot svg { width: 100%; height: 100%; }
-
-  /* ── Org Chart ── */
-  .org { display: flex; flex-direction: column; align-items: center; gap: 0; }
-
-  .org-box {
+  /* boxes */
+  .box {
     border: 1px solid #c8b97a;
-    padding: 14px 18px;
+    padding: 16px 24px;
     text-align: center;
-    position: relative;
+    width: 280px;
   }
-  .org-box.top-box { width: 240px; }
-  .org-box.orch-box { width: 360px; border-color: #c8b97a; }
-  .org-box.spec-box { width: 240px; border-color: #7a6e4a55; }
-  .org-box.support-box { width: 240px; border-color: #3a3020; }
+  .box.wide { width: 680px; }
+  .box.orch { width: 420px; border-color: #c8b97a; }
+  .box.dim { border-color: #3a3020; }
 
-  .org-label { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 4px; }
-  .org-role { font-size: 9px; color: #c8b97a88; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px; border-bottom: 1px solid #2a2218; padding-bottom: 6px; }
-  .org-tasks { font-size: 9px; color: #7a6e4a; letter-spacing: 0.5px; line-height: 1.8; margin-bottom: 6px; }
-  .org-output-label { font-size: 8px; letter-spacing: 2px; text-transform: uppercase; color: #3a3020; margin-bottom: 3px; }
-  .org-output { font-size: 9px; color: #5a5035; letter-spacing: 0.5px; line-height: 1.7; font-style: italic; }
+  .box-label { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 4px; }
+  .box-sub { font-size: 9px; color: #7a6e4a; letter-spacing: 0.5px; line-height: 1.9; }
 
-  .org-arrow { width: 1px; height: 24px; background: #c8b97a44; margin: 0 auto; position: relative; }
-  .org-arrow::after { content: "▼"; position: absolute; bottom: -8px; left: 50%; transform: translateX(-50%); font-size: 8px; color: #c8b97a44; }
+  /* arrows */
+  .arrow { display: flex; flex-direction: column; align-items: center; height: 36px; }
+  .arrow-line { width: 1px; flex: 1; background: #c8b97a66; }
+  .arrow-head { width: 0; height: 0; border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 7px solid #c8b97a66; }
+
+  /* fork — lines from orchestrator down to 3 specialists */
+  .fork { width: 680px; height: 36px; }
+  .fork svg { width: 100%; height: 100%; }
+
+  /* merge — lines from 3 specialists down to infra */
+  .merge { width: 680px; height: 36px; }
+  .merge svg { width: 100%; height: 100%; }
 
   /* specialist row */
-  .spec-row { display: flex; justify-content: center; gap: 16px; width: 100%; }
+  .spec-row { display: flex; gap: 20px; width: 680px; }
+  .spec-row .box { flex: 1; width: auto; border-color: #7a6e4a66; }
 
-  .spec-connector { width: 752px; height: 28px; position: relative; }
-  .spec-connector svg { width: 100%; height: 100%; }
+  /* infra row inside infra box */
+  .infra-outer { width: 680px; border: 1px solid #3a3020; padding: 16px; }
+  .infra-label { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: #4a4028; margin-bottom: 14px; text-align: center; }
+  .infra-row { display: flex; gap: 12px; margin-bottom: 12px; }
+  .infra-box { flex: 1; border: 1px solid #2a2218; padding: 12px 10px; text-align: center; }
+  .infra-box-label { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: #c8b97a88; margin-bottom: 4px; }
+  .infra-box-sub { font-size: 8px; color: #4a4028; letter-spacing: 0.5px; line-height: 1.8; }
+  .infra-memory { border: 1px solid #2a2218; padding: 12px 14px; }
+  .infra-memory-label { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: #c8b97a66; margin-bottom: 4px; }
+  .infra-memory-sub { font-size: 8px; color: #4a4028; letter-spacing: 0.5px; line-height: 1.8; }
 
-  .merge-spec { width: 752px; height: 24px; }
-  .merge-spec svg { width: 100%; height: 100%; }
+  /* output */
+  .output-row { display: flex; gap: 20px; width: 680px; margin-top: 0; }
+  .output-row .box { flex: 1; width: auto; border-color: #2a2218; }
 
-  /* support row */
-  .support-row { display: flex; justify-content: center; gap: 16px; }
-  .support-connector { height: 28px; display: flex; justify-content: center; }
-  .support-connector svg { height: 100%; }
+  /* footer */
+  .footer { margin-top: 56px; font-size: 9px; color: #2a2010; letter-spacing: 2px; text-transform: uppercase; text-align: center; }
 
-  /* ── Tables ── */
-  table { width: 100%; border-collapse: collapse; font-size: 10px; }
-  th { text-align: left; padding: 7px 10px; border-bottom: 1px solid #c8b97a44; letter-spacing: 2px; font-size: 9px; text-transform: uppercase; color: #c8b97a88; }
-  td { padding: 8px 10px; border-bottom: 1px solid #1a1a1a; color: #8a7e50; line-height: 1.7; vertical-align: top; }
-  td:first-child { color: #c8b97a; }
-  tr:last-child td { border-bottom: none; }
-
-  .rule { border: 1px dashed #2a2218; padding: 14px 18px; font-size: 10px; color: #5a5035; letter-spacing: 0.5px; line-height: 1.8; }
-  .rule strong { color: #c8b97a; }
-
-  .footer { text-align: center; font-size: 9px; color: #2a2010; letter-spacing: 2px; margin-top: 48px; text-transform: uppercase; }
-
-  .reload-btn { position: fixed; top: 16px; right: 16px; background: none; border: 1px solid #2a2218; color: #4a4028; font-family: inherit; font-size: 9px; letter-spacing: 2px; padding: 5px 10px; cursor: pointer; text-transform: uppercase; }
-  .reload-btn:hover { border-color: #c8b97a44; color: #7a6e4a; }
-
-  .nav { display: flex; justify-content: center; gap: 24px; margin-bottom: 32px; }
-  .nav a { font-size: 9px; letter-spacing: 2px; color: #4a4028; text-decoration: none; text-transform: uppercase; border-bottom: 1px solid #2a2218; padding-bottom: 2px; }
-  .nav a:hover { color: #7a6e4a; }
+  hr { border: none; border-top: 1px solid #1e1e1e; width: 680px; margin: 40px 0; }
 </style>
 </head>
 <body>
+<div class="wrap">
 
-<button class="reload-btn" onclick="load()">↺ Reload</button>
-<div id="app"></div>
+  <div class="title">
+    <h1>• Buddy Tech — Multi-Agent System</h1>
+    <p>Orchestrator · Specialists · Infrastructure · Output</p>
+  </div>
 
-<script>
-async function load() {
-  let data;
-  try {
-    const res = await fetch('./architecture.json?t=' + Date.now());
-    data = await res.json();
-  } catch {
-    data = EMBEDDED;
-  }
-  render(data);
-}
+  <div class="nav">
+    <a href="index.html">Intake</a>
+    <a href="sources.html">Sources</a>
+    <a href="architecture.html">Architecture</a>
+  </div>
 
-function el(tag, cls, html) {
-  const e = document.createElement(tag);
-  if (cls) e.className = cls;
-  if (html !== undefined) e.innerHTML = html;
-  return e;
-}
+  <!-- USER -->
+  <div class="box">
+    <div class="box-label">User</div>
+    <div class="box-sub">Drop a written asset · State intent in plain English</div>
+  </div>
 
-function makeArrow(label) {
-  const wrap = el('div', 'arrow-wrap');
-  wrap.appendChild(el('div', 'arrow-line'));
-  if (label) wrap.appendChild(el('span', 'arrow-label', label));
-  wrap.appendChild(el('div', 'arrow-head'));
-  return wrap;
-}
+  <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
 
-function makeNode(item) {
-  const node = el('div', 'node' + (item.wide ? ' wide' : ''));
-  let labelHtml = item.label;
-  if (item.tag) labelHtml += `<span class="tag">${item.tag}</span>`;
-  node.appendChild(el('div', 'node-label', labelHtml));
-  if (item.sub) node.appendChild(el('div', 'node-sub', item.sub));
-  return node;
-}
+  <!-- ORCHESTRATOR -->
+  <div class="box orch">
+    <div class="box-label">✦ Orchestrator (Claude)</div>
+    <div class="box-sub">Read topic profile · Match agent cards · Route</div>
+  </div>
 
-function makeSplit(item) {
-  const wrap = el('div', 'split-wrap');
-  const topDiv = el('div', 'split-top');
-  topDiv.innerHTML = `<svg viewBox="0 0 460 28" fill="none">
-    <line x1="230" y1="0" x2="110" y2="28" stroke="#c8b97a" stroke-width="1"/>
-    <line x1="230" y1="0" x2="350" y2="28" stroke="#c8b97a" stroke-width="1"/>
-    <polygon points="106,22 110,28 114,22" fill="#c8b97a"/>
-    <polygon points="346,22 350,28 354,22" fill="#c8b97a"/>
-  </svg>`;
-  wrap.appendChild(topDiv);
-  const row = el('div', 'split-nodes');
-  item.nodes.forEach(n => row.appendChild(makeNode(n)));
-  wrap.appendChild(row);
-  const mergeWrap = el('div', 'merge-wrap');
-  const botDiv = el('div', 'merge-bot');
-  botDiv.innerHTML = `<svg viewBox="0 0 460 28" fill="none">
-    <line x1="110" y1="0" x2="230" y2="28" stroke="#c8b97a" stroke-width="1"/>
-    <line x1="350" y1="0" x2="230" y2="28" stroke="#c8b97a" stroke-width="1"/>
-    <polygon points="226,22 230,28 234,22" fill="#c8b97a"/>
-  </svg>`;
-  mergeWrap.appendChild(botDiv);
-  wrap.appendChild(mergeWrap);
-  return wrap;
-}
+  <!-- FORK -->
+  <div class="fork">
+    <svg viewBox="0 0 680 36" fill="none">
+      <line x1="340" y1="0" x2="110" y2="36" stroke="#c8b97a44" stroke-width="1"/>
+      <line x1="340" y1="0" x2="340" y2="36" stroke="#c8b97a44" stroke-width="1"/>
+      <line x1="340" y1="0" x2="570" y2="36" stroke="#c8b97a44" stroke-width="1"/>
+      <polygon points="106,30 110,36 114,30" fill="#c8b97a44"/>
+      <polygon points="336,30 340,36 344,30" fill="#c8b97a44"/>
+      <polygon points="566,30 570,36 574,30" fill="#c8b97a44"/>
+    </svg>
+  </div>
 
-function makeOrgBox(item, cls) {
-  const box = el('div', `org-box ${cls}`);
-  box.appendChild(el('div', 'org-label', item.label));
-  box.appendChild(el('div', 'org-role', item.role));
-  box.appendChild(el('div', 'org-tasks', item.tasks));
-  box.appendChild(el('div', 'org-output-label', 'Output'));
-  box.appendChild(el('div', 'org-output', item.output));
-  return box;
-}
+  <!-- SPECIALISTS -->
+  <div class="spec-row">
+    <div class="box">
+      <div class="box-label">Education Agent</div>
+      <div class="box-sub">Overview · Lesson · Synthesis
+Study Guide · Exercise · Homework</div>
+    </div>
+    <div class="box">
+      <div class="box-label">Social Agent</div>
+      <div class="box-sub">Tweet · Thread
+Instagram Post</div>
+    </div>
+    <div class="box">
+      <div class="box-label">Video Agent</div>
+      <div class="box-sub">YouTube Script
+Illustration Brief · Short Outline</div>
+    </div>
+  </div>
 
-function makeOrgChart(org) {
-  const wrap = el('div', 'org');
+  <!-- MERGE -->
+  <div class="merge">
+    <svg viewBox="0 0 680 36" fill="none">
+      <line x1="110" y1="0" x2="340" y2="36" stroke="#c8b97a44" stroke-width="1"/>
+      <line x1="340" y1="0" x2="340" y2="36" stroke="#c8b97a44" stroke-width="1"/>
+      <line x1="570" y1="0" x2="340" y2="36" stroke="#c8b97a44" stroke-width="1"/>
+      <polygon points="336,30 340,36 344,30" fill="#c8b97a44"/>
+    </svg>
+  </div>
 
-  // YOU (top)
-  wrap.appendChild(makeOrgBox(org.top, 'top-box'));
+  <!-- INFRASTRUCTURE -->
+  <div class="infra-outer">
+    <div class="infra-label">Infrastructure Layer</div>
+    <div class="infra-row">
+      <div class="infra-box">
+        <div class="infra-box-label">Supabase</div>
+        <div class="infra-box-sub">Pipeline state
+Source tracking
+Lesson status</div>
+      </div>
+      <div class="infra-box">
+        <div class="infra-box-label">Scripts</div>
+        <div class="infra-box-sub">generate.mjs
+watch.mjs
+pull-transcript</div>
+      </div>
+      <div class="infra-box">
+        <div class="infra-box-label">Skills</div>
+        <div class="infra-box-sub">Claude skills
+skills/ folder</div>
+      </div>
+    </div>
+    <div class="infra-memory">
+      <div class="infra-memory-label">System Memory</div>
+      <div class="infra-memory-sub">Topic Profiles (docs/profiles/) · Agent Cards (docs/agent-cards/) · Apply Notes (docs/applied/)
+Persists across sessions · feeds the orchestrator</div>
+    </div>
+  </div>
 
-  // Arrow down to Claude
-  const a1 = el('div', 'org-arrow');
-  wrap.appendChild(a1);
+  <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
 
-  // CLAUDE (orchestrator)
-  wrap.appendChild(makeOrgBox(org.orchestrator, 'orch-box'));
+  <!-- OUTPUT -->
+  <div class="output-row">
+    <div class="box">
+      <div class="box-label">Lessons</div>
+      <div class="box-sub">lessons/ · rust-journey/</div>
+    </div>
+    <div class="box">
+      <div class="box-label">Content</div>
+      <div class="box-sub">content/ scripts + articles</div>
+    </div>
+    <div class="box">
+      <div class="box-label">Apply Notes</div>
+      <div class="box-sub">docs/applied/
+feeds system memory</div>
+    </div>
+  </div>
 
-  // Fork to specialists
-  const specCount = org.specialists.length;
-  const totalWidth = specCount * 240 + (specCount - 1) * 16;
-  const cx = totalWidth / 2;
-  const connTop = el('div', 'spec-connector');
-  connTop.style.width = totalWidth + 'px';
+  <div class="footer">Buddy Tech · v1.0 · 2026-06-06</div>
 
-  // build SVG fork lines
-  const pts = org.specialists.map((_, i) => 20 + i * 256);
-  let svgLines = pts.map(x => `<line x1="${cx}" y1="0" x2="${x}" y2="28" stroke="#c8b97a44" stroke-width="1"/>`).join('');
-  let svgArrows = pts.map(x => `<polygon points="${x-4},22 ${x},28 ${x+4},22" fill="#c8b97a44"/>`).join('');
-  connTop.innerHTML = `<svg viewBox="0 0 ${totalWidth} 28" fill="none">${svgLines}${svgArrows}</svg>`;
-  wrap.appendChild(connTop);
-
-  // Specialist row
-  const specRow = el('div', 'spec-row');
-  org.specialists.forEach(s => specRow.appendChild(makeOrgBox(s, 'spec-box')));
-  wrap.appendChild(specRow);
-
-  // Support tools row
-  if (org.support && org.support.length) {
-    const supGap = el('div', 'org-arrow');
-    wrap.appendChild(supGap);
-    const supRow = el('div', 'support-row');
-    org.support.forEach(s => supRow.appendChild(makeOrgBox(s, 'support-box')));
-    wrap.appendChild(supRow);
-  }
-
-  return wrap;
-}
-
-function makeTable(headers, rows, cols) {
-  const tbl = document.createElement('table');
-  const thead = document.createElement('thead');
-  const hrow = document.createElement('tr');
-  headers.forEach(h => { const th = document.createElement('th'); th.textContent = h; hrow.appendChild(th); });
-  thead.appendChild(hrow);
-  tbl.appendChild(thead);
-  const tbody = document.createElement('tbody');
-  rows.forEach(r => {
-    const tr = document.createElement('tr');
-    cols.forEach(c => { const td = document.createElement('td'); td.textContent = r[c] || ''; tr.appendChild(td); });
-    tbody.appendChild(tr);
-  });
-  tbl.appendChild(tbody);
-  return tbl;
-}
-
-function render(data) {
-  const app = document.getElementById('app');
-  app.innerHTML = '';
-
-  // Header
-  const hdr = el('div', 'hdr');
-  hdr.innerHTML = `
-    <h1><span class="dot">•</span>${data.meta.title}</h1>
-    <p>${data.meta.subtitle}</p>
-    <span class="ver">${data.meta.version} &nbsp;·&nbsp; ${data.meta.date}</span>
-  `;
-  app.appendChild(hdr);
-
-  // Nav
-  const nav = el('div', 'nav');
-  nav.innerHTML = `
-    <a href="#flow">System Flow</a>
-    <a href="#org">Roles & Outputs</a>
-    <a href="#data">Data Layer</a>
-  `;
-  app.appendChild(nav);
-
-  app.appendChild(el('hr'));
-
-  // ── SYSTEM FLOW ──
-  const flowTitle = el('div', 'section-title', 'System Flow');
-  flowTitle.id = 'flow';
-  app.appendChild(flowTitle);
-
-  const flow = el('div', 'flow');
-  data.flow.forEach(item => {
-    if (item.type === 'node') flow.appendChild(makeNode(item));
-    else if (item.type === 'arrow') flow.appendChild(makeArrow(item.label || ''));
-    else if (item.type === 'split') flow.appendChild(makeSplit(item));
-  });
-  app.appendChild(flow);
-
-  app.appendChild(el('hr'));
-
-  // ── ORG CHART ──
-  const orgTitle = el('div', 'section-title', 'Roles & Outputs');
-  orgTitle.id = 'org';
-  app.appendChild(orgTitle);
-  app.appendChild(makeOrgChart(data.org));
-
-  app.appendChild(el('hr'));
-
-  // ── DATA LAYER ──
-  const dbTitle = el('div', 'section-title', 'Data Layer');
-  dbTitle.id = 'data';
-  app.appendChild(dbTitle);
-  app.appendChild(makeTable(
-    ['Database', 'Location', 'Purpose'],
-    data.databases,
-    ['name', 'location', 'purpose']
-  ));
-
-  app.appendChild(el('hr'));
-
-  // Rule
-  const ruleDiv = el('div', 'rule');
-  ruleDiv.innerHTML = `<strong>One Rule —</strong> ${data.rule}`;
-  app.appendChild(ruleDiv);
-
-  app.appendChild(el('div', 'footer',
-    `${data.meta.title} &nbsp;·&nbsp; ${data.meta.version} &nbsp;·&nbsp; ${data.meta.date}`
-  ));
-}
-
-// ── Embedded fallback (mirrors architecture.json) ──
-const EMBEDDED = {"meta":{"title":"Buddy Tech — System Architecture","subtitle":"Learning OS · Intake + Process + Organize + Study","version":"v0.3","date":"2026-05-18"},"flow":[{"type":"node","id":"you","label":"You","sub":"Drop a link · any source"},{"type":"arrow"},{"type":"node","id":"intake","label":"Intake Form","wide":true,"sub":"weblayout/public/index.html\nURL · Type · Course · Theme · What is it · Content · Notes"},{"type":"arrow","label":"paste to Claude"},{"type":"node","id":"claude","label":"✦ Claude","sub":"Reads form output\nLogs rows to Notion via MCP"},{"type":"arrow"},{"type":"node","id":"sources","label":"Sources Database","wide":true,"sub":"Notion — Development\nAll links queue here first · single intake point"},{"type":"split","nodes":[{"id":"video","label":"Video / URL","sub":"Hermes\npulls transcript\nlow token cost"},{"id":"article","label":"Article / PDF","sub":"Hermes\nreads + summarizes\nlow token cost"}]},{"type":"node","id":"themes","label":"Theme Pages","wide":true,"tag":"Notion","sub":"Content grouped by theme — not by sequence\n\n🦀 Rust + Solana · Theme 1, 2, 3...\n🤖 AI Tooling · Theme 1, 2, 3..."},{"type":"arrow"},{"type":"node","id":"output","label":"Output","wide":true,"tag":"optional","sub":"✍️ Articles  ·  🎬 Scripts & Social  ·  🏗️ Build something"}],"org":{"title":"Roles & Outputs","top":{"id":"you","label":"You","role":"Decision Maker · Learner","tasks":"Drop links · study content · give feedback · approve lessons","output":"Links queued · lessons marked done · direction set"},"orchestrator":{"id":"claude","label":"✦ Claude","role":"PM · Lesson Creator · Notion Builder","tasks":"Log links to Notion · write lesson content · manage workspace · coordinate roles","output":"Logged sources · lesson pages · clean organized workspace"},"specialists":[{"id":"hermes","label":"Hermes","role":"Source Researcher","tasks":"Pull transcripts from videos · summarize articles · extract PDFs","output":"Raw text ready for lesson writing"},{"id":"notion","label":"Notion","role":"Study Environment","tasks":"Host theme pages · run PM boards · store source databases","output":"Organized knowledge · progress tracking · one-click access"},{"id":"codex","label":"Codex","role":"Platform Developer","tasks":"Build VibeBuddy · code Rust exercises · deploy Solana programs","output":"Working software · hands-on exercises · deployed programs"}],"support":[{"id":"vibebuddy","label":"VibeBuddy","role":"Session Scope Manager","tasks":"Read Kanban · scope a 2hr block · run Pomodoro timer","output":"Focused session · one card at a time · no drifting"}]},"databases":[{"name":"Sources","location":"Development","purpose":"Master intake table — every link logged here first"},{"name":"Rust + Solana — Sources","location":"Learning Rust for Solana","purpose":"Processed Rust/Solana content by theme"},{"name":"AI Tooling — Sources","location":"AI Tooling","purpose":"Processed AI tool content by theme"},{"name":"Production Board","location":"Learning Rust for Solana","purpose":"16 theme buckets — lesson production tracking"},{"name":"Project Build Board","location":"Development","purpose":"Platform build task Kanban"}],"rule":"Themes are not a sequence. Lesson 1, 2, 3... are just buckets. Drop content into whichever theme it belongs to. Study in any order. The number is only a label."};
-
-load();
-</script>
+</div>
 </body>
 </html>
