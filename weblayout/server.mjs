@@ -14,8 +14,8 @@ const TRANSCRIPTS_SOL  = path.join(__dirname, "../pipeline/transcripts/rust-sola
 const port = Number(process.env.PORT || 4322);
 
 // ── Supabase config ──────────────────────────────────────────────────────────
-const SB_URL = process.env.SUPABASE_URL || "https://sjpocroqycxdcwunuxch.supabase.co";
-const SB_KEY = process.env.SUPABASE_SERVICE_KEY || process.env.SUPABASE_ANON_KEY || "";
+const SB_URL = "https://sjpocroqycxdcwunuxch.supabase.co";
+const SB_KEY = "sb_publishable_2XY0lToOEsNc0shBt_UI_Q_gcFZo-N-";
 const SB_HEADERS = {
   "apikey": SB_KEY,
   "Authorization": `Bearer ${SB_KEY}`,
