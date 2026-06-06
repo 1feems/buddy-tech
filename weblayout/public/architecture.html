@@ -91,15 +91,22 @@
 
   /* ── Use Cases ── */
   .section-title { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: #4a4028; margin-bottom: 20px; }
-  .cases { display: flex; flex-direction: column; gap: 16px; }
-  .case { border: 1px solid #1e1e1e; padding: 16px 20px; }
-  .case-header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 10px; }
+  .cases { display: flex; flex-direction: column; gap: 24px; }
+  .case { border: 1px solid #1e1e1e; padding: 20px; }
+  .case-header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 16px; }
   .case-name { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: #c8b97a; }
   .case-tag { font-size: 8px; letter-spacing: 1px; color: #4a4028; border: 1px solid #2a2218; padding: 1px 6px; text-transform: uppercase; }
-  .case-flow { font-size: 9px; color: #5a5035; line-height: 2; }
-  .case-flow span { color: #7a6e4a; }
-  .case-outputs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-  .case-output { font-size: 8px; color: #4a4028; border: 1px solid #2a2218; padding: 2px 8px; letter-spacing: 0.5px; }
+
+  .flow-row { display: flex; align-items: flex-start; gap: 0; }
+  .flow-cell { flex: 1; }
+  .flow-cell-label { font-size: 8px; letter-spacing: 2px; text-transform: uppercase; color: #3a3020; margin-bottom: 6px; }
+  .flow-cell-content { font-size: 9px; color: #5a5035; line-height: 1.8; }
+  .flow-cell-content em { color: #7a6e4a; font-style: normal; }
+  .flow-arrow { display: flex; align-items: center; padding: 0 12px; padding-top: 20px; color: #3a3020; font-size: 14px; }
+
+  .case-outputs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; padding-top: 14px; border-top: 1px solid #1e1e1e; }
+  .case-output { font-size: 8px; color: #4a4028; border: 1px solid #2a2218; padding: 3px 10px; letter-spacing: 0.5px; font-family: "Courier New", monospace; }
+  .case-output.real { color: #5a5035; border-color: #2a2a1a; }
 
   .footer { text-align: center; font-size: 9px; color: #2a2010; letter-spacing: 2px; margin-top: 56px; text-transform: uppercase; }
 </style>
@@ -281,56 +288,107 @@
   <div class="section-title">Use Cases — How Real Sources Flow Through</div>
   <div class="cases">
 
+    <!-- Rust School -->
     <div class="case">
       <div class="case-header">
         <div class="case-name">Rust School</div>
         <div class="case-tag">Education Agent</div>
       </div>
-      <div class="case-flow">
-        <span>Source:</span> Sanjay's class recording (Google Drive / RTF)<br>
-        <span>Intent:</span> "Session 7 transcript — education for Rust School"<br>
-        <span>Profile:</span> Rust School — beginner learners, 10th grade plain English, instructor-led
+      <div class="flow-row">
+        <div class="flow-cell">
+          <div class="flow-cell-label">Source</div>
+          <div class="flow-cell-content">Sanjay's class recording<br><em>RTF / Google Drive</em></div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-cell">
+          <div class="flow-cell-label">Intent</div>
+          <div class="flow-cell-content">"Session 8 transcript —<br>education for Rust School"</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-cell">
+          <div class="flow-cell-label">Profile</div>
+          <div class="flow-cell-content">Beginner learners<br>10th grade · instructor-led</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-cell">
+          <div class="flow-cell-label">Templates Used</div>
+          <div class="flow-cell-content">OVERVIEW<br>LESSON-RECAP<br>RUST-SCHOOL-STUDY-GUIDE<br>HOMEWORK</div>
+        </div>
       </div>
       <div class="case-outputs">
-        <div class="case-output">01 Overview</div>
-        <div class="case-output">02 Lesson Recap</div>
-        <div class="case-output">03 Study Guide</div>
-        <div class="case-output">04 Homework</div>
+        <div class="case-output real">session-8/01-overview.md</div>
+        <div class="case-output real">session-8/02-lesson-recap.md</div>
+        <div class="case-output real">session-8/03-study-guide.md</div>
+        <div class="case-output real">homework/session-8/homework.md</div>
       </div>
     </div>
 
+    <!-- rust-for-solana -->
     <div class="case">
       <div class="case-header">
         <div class="case-name">rust-for-solana</div>
         <div class="case-tag">Education Agent</div>
       </div>
-      <div class="case-flow">
-        <span>Source:</span> YouTube video (Trevor Sullivan / Let's Get Rusty)<br>
-        <span>Intent:</span> "Lesson 5 — ownership — education for rust-for-solana"<br>
-        <span>Profile:</span> Solana builder — Rust learned to build payable agents on-chain
+      <div class="flow-row">
+        <div class="flow-cell">
+          <div class="flow-cell-label">Source</div>
+          <div class="flow-cell-content">YouTube video<br><em>Trevor Sullivan · Let's Get Rusty</em></div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-cell">
+          <div class="flow-cell-label">Intent</div>
+          <div class="flow-cell-content">"Lesson 1 — data types —<br>education for rust-for-solana"</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-cell">
+          <div class="flow-cell-label">Profile</div>
+          <div class="flow-cell-content">Solana builder<br>Rust → payable agents on-chain</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-cell">
+          <div class="flow-cell-label">Templates Used</div>
+          <div class="flow-cell-content">OVERVIEW<br>RUST-FOR-SOLANA-SYNTHESIS<br>PRACTITIONER-LESSON<br>STUDY-GUIDE · EXERCISE</div>
+        </div>
       </div>
       <div class="case-outputs">
-        <div class="case-output">01 Overview</div>
-        <div class="case-output">02 Synthesis → Rust concept mapped to Solana use case</div>
-        <div class="case-output">03 Practitioner Lesson</div>
-        <div class="case-output">04 Study Guide</div>
-        <div class="case-output">05 Exercise + Your Agent</div>
+        <div class="case-output real">lesson-1-data-types/01-overview.md</div>
+        <div class="case-output real">lesson-1-data-types/02-synthesis.md</div>
+        <div class="case-output real">lesson-1-data-types/03-lesson.md</div>
+        <div class="case-output real">lesson-1-data-types/04-study-guide.md</div>
+        <div class="case-output real">lesson-1-data-types/05-exercise.md</div>
       </div>
     </div>
 
+    <!-- Solana Ecosystem -->
     <div class="case">
       <div class="case-header">
         <div class="case-name">Solana Ecosystem</div>
         <div class="case-tag">Social Agent · Video Agent</div>
       </div>
-      <div class="case-flow">
-        <span>Source:</span> Solana Foundation article or protocol update<br>
-        <span>Intent:</span> "Ecosystem article — tweet for builders + YouTube script"<br>
-        <span>Profile:</span> Builder audience — crypto + AI + agents intersection
+      <div class="flow-row">
+        <div class="flow-cell">
+          <div class="flow-cell-label">Source</div>
+          <div class="flow-cell-content">Solana Foundation article<br><em>Protocol update or launch</em></div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-cell">
+          <div class="flow-cell-label">Intent</div>
+          <div class="flow-cell-content">"Ecosystem article — tweet<br>for builders + YouTube script"</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-cell">
+          <div class="flow-cell-label">Profile</div>
+          <div class="flow-cell-content">Builder audience<br>Crypto · AI · agents intersection</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-cell">
+          <div class="flow-cell-label">Templates Used</div>
+          <div class="flow-cell-content">instagram.md<br>youtube-script.md</div>
+        </div>
       </div>
       <div class="case-outputs">
-        <div class="case-output">Tweet / Thread</div>
-        <div class="case-output">YouTube Script</div>
+        <div class="case-output real">content/scripts/instagram/[topic]-instagram.md</div>
+        <div class="case-output real">content/scripts/youtube/[topic]-script.md</div>
       </div>
     </div>
 
