@@ -168,23 +168,20 @@ rust-journey/
   │ Homework      │   │               │   │               │
   └───────┬───────┘   └───────┬───────┘   └───────┬───────┘
           │                   │                   │
-          └─────────────────────────────────────────────┘
+          └───────────────────┴───────────────────┘
                                 │
                                 ▼
   ┌─────────────────────────────────────────────────────────┐
   │                  INFRASTRUCTURE LAYER                    │
   │                                                         │
-  │  Topic Profiles          Agent Cards       Templates    │
-  │  docs/profiles/          docs/agent-cards/ templates/   │
-  │  tone · audience ·       rules · outputs · canonical    │
-  │  frame per topic         what each agent   page formats │
-  │                          produces                       │
+  │  Supabase                 Pipeline Scripts   Skills     │
+  │  pipeline_status ·        generate.mjs ·     Claude     │
+  │  source tracking ·        watch.mjs ·        skills/    │
+  │  lesson state             pull-transcript    folder     │
   │                                                         │
-  │  Apply Notes             Feedback                       │
-  │  docs/applied/           direct notes · analytics ·     │
-  │  AI info → system        in-session flags               │
-  │  decisions · pipeline    writes back to profiles,       │
-  │  improvements            cards, and templates           │
+  │  Local Web Server         GitHub Repos                  │
+  │  weblayout/server.mjs     buddy-tech (private)          │
+  │  port 4322                rust-journey (public)         │
   └─────────────────────────────────────────────────────────┘
                                 │
                                 ▼
@@ -196,7 +193,6 @@ rust-journey/
 ```
 
 **Specialists run per intent — one asset can trigger multiple agents in the same session.**
-**Apply Notes are how AI content improves the system itself, not just what users learn.**
 
 **Agent cards:** `docs/agent-cards/` — what each specialist does and produces
 **Topic profiles:** `docs/profiles/` — tone, audience, templates, output location per topic
