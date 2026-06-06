@@ -174,14 +174,19 @@ rust-journey/
   ┌─────────────────────────────────────────────────────────┐
   │                  INFRASTRUCTURE LAYER                    │
   │                                                         │
-  │  Supabase                 Pipeline Scripts   Skills     │
-  │  pipeline_status ·        generate.mjs ·     Claude     │
-  │  source tracking ·        watch.mjs ·        skills/    │
-  │  lesson state             pull-transcript    folder     │
+  │  ┌───────────────┐  ┌──────────────┐  ┌─────────────┐  │
+  │  │   Supabase    │  │   Scripts    │  │   Skills    │  │
+  │  │ pipeline state│  │ generate.mjs │  │  skills/    │  │
+  │  │ source status │  │ watch.mjs    │  │  Claude     │  │
+  │  │ lesson state  │  │ pull-trans.. │  │  skills     │  │
+  │  └───────────────┘  └──────────────┘  └─────────────┘  │
   │                                                         │
-  │  Local Web Server         GitHub Repos                  │
-  │  weblayout/server.mjs     buddy-tech (private)          │
-  │  port 4322                rust-journey (public)         │
+  │  ┌───────────────────────────────────────────────────┐  │
+  │  │               System Memory                       │  │
+  │  │  Topic profiles · Agent cards · Apply Notes       │  │
+  │  │  docs/profiles/  docs/agent-cards/  docs/applied/ │  │
+  │  │  Persists across sessions · feeds orchestrator    │  │
+  │  └───────────────────────────────────────────────────┘  │
   └─────────────────────────────────────────────────────────┘
                                 │
                                 ▼
