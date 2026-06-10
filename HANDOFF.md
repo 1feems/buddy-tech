@@ -6,7 +6,7 @@
 
 ## START HERE NOW — Next Session
 
-**As of Session 28 (2026-06-10): All 15 rust-for-solana lessons now have content. Lesson 15 (Anchor) full 5 pages built. ✅**
+**As of Session 29 (2026-06-10): Doc alignment, lesson renames, vocabulary doc, and interactive learning brainstorm in progress. ✅**
 
 ---
 
@@ -54,7 +54,43 @@ Only pull new YouTube videos if a gap concept is actually blocking progress on t
 
 ---
 
-### What was done this session (Session 28)
+### What was done this session (Session 29 — 2026-06-10)
+
+- **AGENTS.md** — updated: Codex role expanded (UI + components), practitioner transcript path corrected to `pipeline/transcripts/ai/`, exercise numbering fixed (05 vs 06), AI track synthesis path added, `docs/tasks/` added as coordination tool
+- **rust-for-solana lesson folders renamed** — lesson-1 through lesson-9 → lesson-01 through lesson-09 (zero-padded so GitHub sidebar sorts correctly)
+- **Lesson 05 (Ownership + Borrowing)** — 03-lesson, 04-study-guide, 05-exercise built from Ackee Lesson 2 source
+- **VOCABULARY.md** — created at `lessons/solana/rust-for-solana/VOCABULARY.md` — all key terms from lessons 01–11 and 15 in one table (term, what it is, when it's used). Lessons 08, 12, 13 pending source videos.
+- **BDD/ADR/PRD talk** — transcript cleaned and saved to `pipeline/transcripts/ai/cleaned/bdd-adr-prd-wtf-decisions.txt`. Synthesis and Apply Note not yet written.
+- **Interactive learning brainstorm** — in progress. User finds static exercises hard to retain. Exploring game-based or contract-building approach.
+
+---
+
+### Next session — pick up here
+
+**Priority 1 — Interactive learning design (active brainstorm)**
+User cannot retain from static exercises. Goal: make practice more interactive and memorable.
+Two directions being explored:
+1. Build a game using the VOCABULARY.md terms and lesson concepts (Codex is already building flashcards in `game/`)
+2. Build toward the subscription contract directly — learning by doing the real thing
+Decision not made yet — pick up the brainstorm first.
+See: `game/` folder and `docs/superpowers/specs/2026-06-10-rust-vocabulary-flashcards-prd.md` for what Codex built.
+
+**Priority 2 — Complete remaining rust-for-solana lesson pages (lessons 06–07, 09–11, 14)**
+These lessons need 03-lesson, 04-study-guide, 05-exercise built from Ackee source.
+Lesson 05 is done — use it as the format template.
+Source: `lessons/solana/ackee-school/lesson-2-rust-101/` (lessons 06, 07, 09, 10, 11) and `lesson-5-dev-debug/` (lesson 14).
+
+**Priority 3 — BDD/ADR/PRD talk: synthesis + Apply Note**
+Cleaned transcript exists. Still need:
+- `lessons/ai/bdd-adr-prd-wtf/02-synthesis.md`
+- `docs/applied/2026-06-10-decisions-for-ai-apply-note.md`
+Task doc: `docs/tasks/bdd-adr-prd-wtf-task.md`
+
+**Lessons 08, 12, 13 (Collections, Closures, Smart Pointers)** — still need YouTube sources from user before pages can be built.
+
+---
+
+### What was done in Session 28 (2026-06-10)
 
 - **rust-for-solana Lessons 5–14** — overview + synthesis built for all. Covered lessons reference Ackee School. Gap lessons (8, 12, 13) have stub pages noting no source yet.
 - **Lesson 15 (Anchor)** — full 5 pages built from transcript: overview, synthesis, lesson, study guide, exercise
@@ -62,10 +98,7 @@ Only pull new YouTube videos if a gap concept is actually blocking progress on t
 
 ---
 
-### Next session — pick up here
-
-**Priority 1 — Deploy updated architecture.html to Netlify**
-Drag `weblayout/public/architecture.html` to https://app.netlify.com/sites/cute-cheesecake-e12dad
+### Previously (sessions 25–28) — pick up here
 
 **Priority 2 — Start writing the subscription contract**
 All prerequisite lessons are built. The next step is to actually write the Anchor program.
