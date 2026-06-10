@@ -6,7 +6,7 @@
 
 ## START HERE NOW — Next Session
 
-**As of Session 27 (2026-06-10): Ackee School of Solana lessons built. Course structure clarified. ✅**
+**As of Session 28 (2026-06-10): All 15 rust-for-solana lessons now have content. Lesson 15 (Anchor) full 5 pages built. ✅**
 
 ---
 
@@ -48,30 +48,29 @@ A topic map, not the curriculum. Shows every Rust concept needed for the subscri
 | Lesson 12 (closures + iterators) | ❌ Needs source |
 | Lesson 13 (smart pointers) | ❌ Needs source (low priority) |
 | Lesson 14 (testing) | ✅ Ackee Lesson 5 |
-| Lesson 15 (Anchor + Solana) | ✅ Transcript pulled, not yet built |
+| Lesson 15 (Anchor + Solana) | ✅ Full 5 pages built |
 
 Only pull new YouTube videos if a gap concept is actually blocking progress on the contract.
 
 ---
 
-### What was done this session (Session 27)
+### What was done this session (Session 28)
 
-- **6 Ackee transcripts pulled** — all saved to `pipeline/transcripts/solana/rust-for-solana/raw/`
-- **Ackee School lessons built** — full 5 pages for Lessons 2–5, overview + synthesis for Lesson 1 and Bonus
-- **Module 0 built** — 3 context pages in `lessons/solana/rust-for-solana/module-0-intro/`
-- **Course structure clarified** — Ackee is primary, rust-for-solana is reference map, Module 0 is project context
-- **Why Rust transcript pulled** — `why-rust-2025-overview.txt`
+- **rust-for-solana Lessons 5–14** — overview + synthesis built for all. Covered lessons reference Ackee School. Gap lessons (8, 12, 13) have stub pages noting no source yet.
+- **Lesson 15 (Anchor)** — full 5 pages built from transcript: overview, synthesis, lesson, study guide, exercise
+- **rust-for-solana README** — updated to show all 15 lessons with status (✅, ⚠️) and source links
 
 ---
 
 ### Next session — pick up here
 
-**Priority 1 — Build Lesson 15 (Anchor + Solana)**
-Transcript is ready: `pipeline/transcripts/solana/rust-for-solana/raw/lesson-15-anchor-introduction.txt`
-Build full 5 pages in `lessons/solana/ackee-school/` (or as a capstone lesson). This is the final step before deploying the contract.
-
-**Priority 2 — Deploy updated architecture.html to Netlify**
+**Priority 1 — Deploy updated architecture.html to Netlify**
 Drag `weblayout/public/architecture.html` to https://app.netlify.com/sites/cute-cheesecake-e12dad
+
+**Priority 2 — Start writing the subscription contract**
+All prerequisite lessons are built. The next step is to actually write the Anchor program.
+Start with Lesson 15 Exercise — that scaffolds the account structs and instruction stubs.
+Contract lives in its own folder: create `/Users/feems/Desktop/buddy tech/contract/` or a separate repo.
 
 **Priority 3 — Rust School: Session 7 transcript incoming**
 When transcript arrives, build 4 pages → push to both repos (buddy-tech + RustSchool-xyz).
