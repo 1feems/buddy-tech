@@ -6,7 +6,7 @@
 
 ## START HERE NOW — Next Session
 
-**As of Session 29 (2026-06-10): Doc alignment, lesson renames, vocabulary doc, and interactive learning brainstorm in progress. ✅**
+**As of Session 29 (2026-06-10): Doc alignment complete. Lessons renamed. Vocabulary doc live. BDD/ADR talk fully processed. Interactive learning brainstorm open. ✅**
 
 ---
 
@@ -60,8 +60,8 @@ Only pull new YouTube videos if a gap concept is actually blocking progress on t
 - **rust-for-solana lesson folders renamed** — lesson-1 through lesson-9 → lesson-01 through lesson-09 (zero-padded so GitHub sidebar sorts correctly)
 - **Lesson 05 (Ownership + Borrowing)** — 03-lesson, 04-study-guide, 05-exercise built from Ackee Lesson 2 source
 - **VOCABULARY.md** — created at `lessons/solana/rust-for-solana/VOCABULARY.md` — all key terms from lessons 01–11 and 15 in one table (term, what it is, when it's used). Lessons 08, 12, 13 pending source videos.
-- **BDD/ADR/PRD talk** — transcript cleaned and saved to `pipeline/transcripts/ai/cleaned/bdd-adr-prd-wtf-decisions.txt`. Synthesis and Apply Note not yet written.
-- **Interactive learning brainstorm** — in progress. User finds static exercises hard to retain. Exploring game-based or contract-building approach.
+- **BDD/ADR/PRD talk** — fully processed: transcript cleaned, synthesis written (`lessons/ai/bdd-adr-prd-wtf/02-synthesis.md`), Apply Note written (`docs/applied/2026-06-10-decisions-for-ai-apply-note.md`), AI Sources Inventory updated
+- **Interactive learning brainstorm** — open. User finds static exercises hard to retain. Exploring game-based or contract-building approach. Codex building flashcards in `game/`.
 
 ---
 
@@ -79,12 +79,6 @@ See: `game/` folder and `docs/superpowers/specs/2026-06-10-rust-vocabulary-flash
 These lessons need 03-lesson, 04-study-guide, 05-exercise built from Ackee source.
 Lesson 05 is done — use it as the format template.
 Source: `lessons/solana/ackee-school/lesson-2-rust-101/` (lessons 06, 07, 09, 10, 11) and `lesson-5-dev-debug/` (lesson 14).
-
-**Priority 3 — BDD/ADR/PRD talk: synthesis + Apply Note**
-Cleaned transcript exists. Still need:
-- `lessons/ai/bdd-adr-prd-wtf/02-synthesis.md`
-- `docs/applied/2026-06-10-decisions-for-ai-apply-note.md`
-Task doc: `docs/tasks/bdd-adr-prd-wtf-task.md`
 
 **Lessons 08, 12, 13 (Collections, Closures, Smart Pointers)** — still need YouTube sources from user before pages can be built.
 
