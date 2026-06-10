@@ -6,21 +6,44 @@ Cleaned Transcript Folder: pipeline/transcripts/ai/cleaned
 
 Purpose
 -------
-AI content is not an education track — it produces social and video
-assets. Sources here are used to generate YouTube scripts, Instagram
-posts, and slide decks about AI topics. See docs/profiles/ai.md for
-the full profile.
+AI practitioner talks, conference sessions, and tools content.
+Each source can produce: synthesis page (lessons/ai/), Apply Note (docs/applied/),
+and/or content assets (YouTube script, Instagram, article).
+Always ask the user which outputs they want before building.
 
-Output types: YouTube script, Instagram post, slide deck
-Agent: Social Agent, Video Agent
-Templates: instagram.md, youtube-script.md
-
-Note: AI practitioner education (study pages, exercises) is not
-currently a track. If added, create a separate sub-folder and
-inventory for that content.
+Output types: Synthesis, Apply Note, YouTube script, Instagram, article
+Agent: Education Agent (synthesis + Apply Note), Social/Video Agent (content assets)
 
 --------------------------------------------------------------------------------
-No sources added yet.
+
+BDD, ADR, PRD, WTF: Capturing Decisions for Humans and AI Alike
+------------
+URL: (conference talk — no YouTube URL)
+Type: Talk / RTF transcript
+Speaker: Michal Cichra, Safe Intelligence
+Added: 2026-06-10
+Transcript file: raw/BDD, ADR, PRD, WTF: Capturing Decisions for Humans and AI Alike — Michal Cichra, Safe Intelligence .rtf
+Cleaned file: cleaned/bdd-adr-prd-wtf-decisions.txt
+Outputs built: Synthesis · Apply Note
+Synthesis: lessons/ai/bdd-adr-prd-wtf/02-synthesis.md
+Apply Note: docs/applied/2026-06-10-decisions-for-ai-apply-note.md
+Status: Assets Built
+
+--------------------------------------------------------------------------------
+
+Multi-Agent Orchestration
+------------
+URL: (conference talk — no YouTube URL)
+Type: Talk / RTF transcript
+Speaker: Sandipan Bhaumik
+Added: 2026-06-03
+Transcript file: raw/Multi-Agent Orchestration— Sandipan Bhaumik.rtf
+Cleaned file: cleaned/lesson-1-multi-agent-orchestration.txt
+Outputs built: Apply Note
+Apply Note: docs/applied/2026-06-03-multi-agent-orchestration.md
+Status: Apply Note built — synthesis not yet written
+
+--------------------------------------------------------------------------------
 
 When adding a source, use this format:
 
@@ -28,11 +51,11 @@ Source Title
 ------------
 URL:
 Type: YouTube Video / Article / Talk
+Speaker:
 Added: YYYY-MM-DD
 Transcript file: raw/<filename>
 Cleaned file: cleaned/<filename>
-Outputs requested: YouTube script / Instagram / Slide deck
+Outputs built:
 Status: Not Pulled / Pulled / Assets Built
-Notes:
 
 --------------------------------------------------------------------------------
