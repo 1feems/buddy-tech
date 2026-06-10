@@ -1,7 +1,8 @@
 ---
 title: "Module 0.2 — Why Rust"
-description: "Synthesis of the Why Rust 2025 video. Source for slide decks and explainer content."
+description: "Content synthesis from the Why Rust 2025 video. Full content pulled from transcript for slide decks and video assets."
 source: "Why Rust in 2025 — YouTube"
+url: "https://www.youtube.com/watch?v=meEXag1XCFw"
 transcript: "pipeline/transcripts/solana/rust-for-solana/raw/why-rust-2025-overview.txt"
 ---
 
@@ -9,59 +10,115 @@ transcript: "pipeline/transcripts/solana/rust-for-solana/raw/why-rust-2025-overv
 
 ---
 
-## The Problem
+## The Problem Every Language Has
 
-Most programming languages have memory bugs. You write code, it compiles, it ships — and then somewhere in production it crashes. Or worse, it does not crash. It silently corrupts data.
+In C and C++, you can do this:
 
-- **70% of Microsoft security vulnerabilities** come from memory errors
-- These are not logic bugs — they are the language allowing unsafe behavior
-- Languages like Java and Python use a garbage collector to manage memory automatically — but that causes unpredictable performance pauses
+```
+pointer = malloc(...)   // create memory
+free(pointer)           // delete it
+use(pointer)            // use it again anyway
+```
 
----
+This compiles fine. It runs sometimes. It crashes or corrupts data other times. It is a security vulnerability waiting to happen.
 
-## What Rust Does Differently
+**70% of Microsoft security bugs come from memory safety issues exactly like this.**
 
-Rust catches memory bugs **before your code runs** — at compile time, not runtime.
+Languages like Java and Python solve this with a **garbage collector** — a background process that tracks what memory is still needed and cleans up the rest automatically. That works, but it costs performance and causes unpredictable pauses.
 
-- It has a built-in **borrow checker** — part of the compiler that tracks every piece of data
-- If you try to use data after it has been freed, the compiler refuses to build
-- No garbage collector = no performance pauses
-- No runtime errors from memory = no silent security holes
-
-**The result:** As fast as C. As safe as Java. Nothing running in the background.
+Discord had a service written in Go. The garbage collector would freeze it for **2 full minutes** at a time. Users saw Discord hang. There was no quick fix — that is the nature of garbage collection pauses.
 
 ---
 
-## Real-World Proof
+## What Rust Does
 
-**Discord** — Had 2-minute freezes in their Go service from garbage collection pauses. Rewrote in Rust. Freezes gone. **10x performance improvement.**
+Rust promises something that sounds impossible: **memory safety without a garbage collector.**
 
-**Dropbox** — Spent 4 years rewriting their entire desktop sync engine in Rust (hundreds of billions of files). Verdict: *"Rust has been a force multiplier for our team."*
+It does this with the **borrow checker** — a part of the Rust compiler that tracks every piece of data in your program.
 
-**Microsoft** — Rewriting core Windows components in Rust. 152,000 lines of font rendering code moved to Rust. 5–15% performance gain. Memory security vulnerabilities eliminated.
+Here is the same example in Rust:
+
+```rust
+let b = Box::new(5);   // create it
+drop(b);               // drop it
+println!("{}", b);     // try to use it
+```
+
+This does not compile. The compiler catches the bug before your code ever runs. No runtime crash. No security hole. It simply refuses to build.
+
+**The result:** As fast as C. As safe as Java. No background process managing memory. No surprise pauses.
+
+---
+
+## How Rust Compares to Other Languages
+
+| Language | Speed | Memory Safety | Complexity |
+|---|---|---|---|
+| C | Fastest | Manual — bugs are your problem | Low syntax, high risk |
+| C++ | Very fast | Manual + modern helpers | Very high — 6 ways to do everything |
+| Go | Fast | Garbage collected | Simple, but less control |
+| Zig | Very fast | Manual + compile-time checks | Low-level, tiny ecosystem |
+| **Rust** | **Fastest** | **Compiler-enforced at compile time** | **Steep learning curve, no runtime cost** |
+
+Go strips away complexity for simplicity, but you lose low-level control. Zig is like C with better tooling but has been in beta for 8–9 years with a tiny ecosystem. Rust sits in a unique spot: C-level performance, compiler-enforced safety, no compromises at runtime.
+
+---
+
+## Real Success Stories
+
+**Discord** — Go service had 2-minute garbage collection freezes. Users saw Discord hang. Rewrote in Rust. **Freezes eliminated. 10x performance improvement.**
+
+**Dropbox** — Spent 4 years rewriting their entire desktop sync engine in Rust. Handling hundreds of billions of files. Their words: *"Rust has been a force multiplier for our team."*
+
+**Microsoft** — Azure CTO said: *"It's time to halt starting any new projects in C or C++."* Microsoft rewrote 152,000 lines of Windows font rendering code in Rust. **5–15% performance improvement. The 70% of security vulnerabilities from memory errors went to zero.**
 
 **AWS** — Built Firecracker (the infrastructure behind serverless computing) in Rust.
 
----
-
-## The Honest Tradeoff
-
-Rust is worth learning. It is also genuinely hard at first.
-
-- Most developers say **3 to 6 months** to get comfortable with the borrow checker
-- You will write code that looks reasonable and the compiler will reject it — with a clear explanation of why
-- The mental model is different: you have to think about *who owns data* and *how long it is valid*
-
-This is not a flaw. The compiler is teaching you something true about how computers work. Fighting it upfront is better than debugging crashes later.
+**CLI tools** — ripgrep, fd, bat, exa — all written in Rust. Searching through a massive codebase in milliseconds instead of seconds. Developers are switching their entire toolchains.
 
 ---
 
-## Why It Matters for Financial Programs
+## What It Feels Like to Write Rust
 
-On Solana, your program handles real money.
+The learning curve is real. Here is what actually happens:
 
-- A memory bug is not a crashed app — it is a drained wallet
-- You cannot patch a deployed blockchain program in real time
-- The borrow checker is not an inconvenience — it is what makes your contract trustworthy
+You create a vector. You get a reference to the first element. You try to push another element. The compiler says no — you cannot modify the vector while you have a reference to its contents.
 
-You are learning Rust because you are writing programs that move funds. Safety is the feature.
+This feels wrong at first. The code seems reasonable. But the compiler is right — if the vector grows and moves in memory, your reference would point to garbage. The compiler is catching a real bug before it becomes your problem at 2am.
+
+Most people say it takes **3 to 6 months to get comfortable with the borrow checker.**
+
+One developer put it this way: *"I've seen junior devs excel at Rust with no prior training, and senior engineers struggle for weeks or give up entirely. It's not about intelligence or programming experience. It's whether your brain clicks with Rust's way of thinking."*
+
+The Rust compiler error messages actually help. They tell you what went wrong and suggest a fix. Cargo (the build tool) just works. The tooling is excellent.
+
+The trade-off: compilation times are slow. 15–20 seconds for small projects. Coming from hot-reload environments, this breaks your workflow at first.
+
+---
+
+## When Not to Use Rust
+
+Even strong Rust advocates choose other languages sometimes.
+
+**The TypeScript team** tried to port TypeScript to Rust. They gave up and used Go instead. Why? It would have taken many years. Every approach required large amounts of unsafe Rust code or custom garbage collection. Porting to Go took about a year.
+
+Their lead developer said: *"Rust succeeds wildly at its design goals. But being straightforward to port to from this particular Java codebase is very rationally not one of its design goals."*
+
+Rust is the wrong choice for:
+- Rapid prototyping where speed to market matters most
+- Teams with tight deadlines who can't absorb a 3–6 month learning curve
+- Projects with heavy legacy system integration
+
+---
+
+## Why Rust Is Worth It For This Course
+
+You are learning Rust to write programs that handle money on a blockchain.
+
+- You cannot patch a deployed Solana program the way you patch a web app
+- A memory bug in your contract is not a crashed app — it is a drained wallet
+- The borrow checker is not an obstacle — it is what makes your contract trustworthy
+
+*"I would take the borrow checker all day long over debugging crashes later."*
+
+Rust is the most admired programming language for a reason. The hype is real — and for financial programs on a public blockchain, it is exactly the right tool.
