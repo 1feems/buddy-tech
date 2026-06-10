@@ -1,0 +1,267 @@
+hello everyone and welcome back to the lesson two of the school of Solana season 6 my name is again Andre and I'm the lecturer during this course and in this lesson we are going to talk about the RAS programming language as smart contracts or Sola programs are written in Rust so that is
+
+why this programming language is important for the Solana development before we start I would like to thank you for the feedback on the lesson one and I would like to add also for those who don't know where to find all of the important information where to find all of the materials or where to
+
+find the docker image go to the school of Solana repository you can see the link down below or scan the QR code which will again lead you to the school of Solana repository there you can find do image and also materials apart from the Solana handbook materials to the lessons of the school of
+
+Solana so that's all from the introduction to this lesson and now we can jump to the rust lesson firstly I I would like to talk about the RAS playground so if you do not know how to actually start writing code in Rust uh then you can use the rust playground if
+
+you scan the QR code or if you go to the EUR law then it will lead you to the playground of of rust where I already prepared the hello world example but this playground is really helpful if you would like to just test um some some stuff so for example during this lesson I will uh show you on next slides uh
+
+what is the syntax of rust so uh you can testing uh you can test it during the lesson on the or in the rust playground I will also include short demo here for the character istics of rust rust is designed for performance and safety especially safe concurrency and memory
+
+management it also offers performance similar to C+ C or C++ for those who know C or C++ you probably know that these two programming languages provide really great performance so same goes for the rust it is strongly typ typed Ras and infer types sorry types based on the
+
+context of the code but the type system is still strict that means every value has a well def type at compilation time it ensures memory safety without needing a garbage collector preventing common issues like null pointers the referencing or buffer overflow of overflows you may also be
+
+again familiar from the c or C++ with their referencing null pointers or buff overflows and it also for example provides uh concurrency without data races so that means rust ownership and borrowing that we will talk about in this lesson allows safe concurrency
+
+eliminating data races at the compilation time it is also widely used for uh for example system level applications uh web assembly or for blockchain so for example for Solana these are character characteristics of rust if you would like to know more
+
+information about the rust uh when it started to be popular uh I don't think these information are actually really really necessary for you to understand it so that's why I did not include it here we can go straight to the syntax so we will start with the basics like variables and
+
+mutability in the code you can see a few lines the first line defines the variable called X which will equal to five the second one is really similar but it also contains the mute keyword that specifies that the variable is mutable you can see it on the third line where we assign 15 to the second
+
+variable so that's why we are talking about mutability or immutability and all of the variables are immutable by default last but not least I have specified the constant here called Max points if you define constants you need to Def also type of the constant so in
+
+this case we Define that Max points is going to be unsigned 32 bytes long integer and as the variable is constant we also need to specify the value constants as uh the name suggests are immutable by default and yeah uh I would say this is
+
+everything from the variables how to define them for example you can see that uh we defined the type for the constant uh we defined that the constant is going to be assigned 32 bytes long integer but you can Define the the type also for regular Val variables not only for constants rust can as I said INF for
+
+this from the context of the code but in this case uh the first V variable X will be by default uh signed integer 32 bytes long but you can specify that you would like to have it as unsigned 8bit uh 8 Bits long integer so similarly to the constant you can specify also type for
+
+the regular variable let's now talk about the data types and strings in Rust you can have primitive data types for example as I was talking about unsigned 32 bits long integers or unsigned 8 Bits long integers you can have sign 32 bits long integers you can
+
+have floats both 64 or 32 bits long we have also bullings and we have also characters so I I would say there are all of the primitive data types that you can think of and this is also pretty similar to different programming or to other programming languages in Rust we have also arrays
+
+and tles so for example you can specify array which will have three uh signed 32 bits long integers in it so here is the on the line eight you can see the definition but we can have also tles so the the t is actually group of uh I would say multiple variables with which does not need to necessarily
+
+contain the same type as you can see in the example on line seven we have tle of three values first one is 32 bits along integer signed integer with the with the sign and then we have float and the smaller unsigned integer then in Rust we have also strings which are grou probable and hip
+
+allocated that means the the space for the string content is stored on the on the Hep and basically the memory layout is pretty is similar to the vector so the first bites are reserved for the length of the string and then you have the string representation yeah but this is just the
+
+memory layout for you to understand it is enough if you know how to how to uh Define the or declare the string so on line 10 you can see that we declared string with the content of hello you do not need to Define what's the length of the string this will be automatically evaluated and we also
+
+Define the string as mutable so that means on the next line we can actually call a function s do push Str Str which will actually push the defined um part into the string then on the last line you can see we have specified the slice but you can see the type is slightly different the
+
+type is not string but it is a reference S Str and this St Str is actually immutable string slice so it is something like a view into the corresponding string so if you have the underlying string like defined on the line then you can create create slice which is
+
+immutable view on the underlying string so in this case we have specified that the slice will contain values from the string starting from zero uh until the value five or until the index five sorry not value index so so that means it will include 0 1 2 3 and four in this
+
+case if you if if we have a look at the hello so that means 0 1 2 3 4 so the slice will will be immutable view on the Hello uh V not not the world that's that's also appended to the string so hopefully this is clear for you and again as I was talking about the playground you can you can try this you
+
+can play with this in the in the RAS Playground now let's move to the control flow which includes if statements and Loops so if statements are really really simple in Rust and I would also compare them to the if statements in the other programming languages we have defined on the first line variable called X which
+
+is uh which equals to 10 and then you can have a pretty simple if statement if x is greater than five you will print something if X is not greater than five so if it is equal or less then it will print different message but you can also see on the line number eight that you can assign values
+
+from the if statements so in this case variable Epsilon will have value from the if statement that means if x is greater than five the Epsilon is going to be 10 if it's not greater than five the value is going to be zero so pretty simple I would say maybe just the syntax is slightly different for example from
+
+the c or C++ where uh I think you have brackets but uh yeah uh the the the main idea of the if statements is pretty similar or I would say the same then we have loops uh I would say in Loops we have Loop which will break uh when you have break statement then you can specify while and for
+
+Loops in the while uh while loop the loop will continue until the condition specify right after the while evaluates as true in this case we have defined on line scks that the variable called n is mutable so again as I was talking about the mutability and immutability we can change the value of the variable it
+
+starts as three and then while the variable is greater than zero V will Loop so that means we will print three and then one is subtracted from the N so we will Loop until n is zero and if n is zero then the while statement will break and the execution will continue to the next next
+
+lines and then you can see on the line 12 that you can also have for Loop and you can you can Loop in the range of numbers or you can Loop through the vector through the array and so on so these are maybe all right uh the for Loop syntax is uh not that similar for example to the uh C++ programming
+
+language but yeah it is also from my point of view pretty simple so you can Loop through the vectors arrays range of numbers and so on and then uh last thing I would like to mention in the control flow are the match statements uh for example to the C++ I would compare them to the uh
+
+switch statements and what match statement actually do you can see on the first line we Define variable called number which has value three and then we Define match statement and for each branch in the match statement we Define logic so if the number is equal to one we will
+
+print one if it's equal to two we will print two and so on and the last seventh line is basically wild card so this pattern matches everything else so for numbers one two three we print these three um these three strings and for all other values we print other the match statement can be
+
+used also for example for the enams we will we will talk about the enams and structure uh a bit later but yeah the match statement can be also really really helpful for example also for results uh and functions but this will be also covered later in the
+
+lesson now let's talk about the functions functions in Rust are also pretty simple you can see or okay uh the syntax starts with keyword FN which stands for function then you have the function name in this casee in the code on the screen you can see we have two functions the first one is called add
+
+the second one is called Square then we have the function parameters in this case you need to specify type for all of the parameters then we have the arrow and after the arrow you specify the return value you do not need to specify the return value if the function does not
+
+return any anything if it return returns any uh anything then you need to specify the type of the return so in this case we have a or also uh I would forget you need to also specified types for the function parameters so you can see the parameters A and B have also specified
+
+their types so in this case signed integers both 32 by uh sorry bytes uh bits long and the result of the operation that is performed within the function is also going to be sign integer 32 uh bits long the small difference that I would like to point out in the in this two uh
+
+function functions which are add and square is that in the first function you can actually explicitly tell that you want to return a + b with the semicolon at the end but you have the second option and you can specify it without the return and also without the semicolon so you can see the square
+
+function takes the X uh multiply it m sorry multiplies it by again by the X so you create the square and then this value evaluated is returned without specifying the return value return keyword and the semicolon so the idea is the same you can also return from the function this
+
+way and then on the remaining lines for example on the line 9 and 10 you can see that to the variable with the name result one we assign the result of the addition to the result to the variable called result two we assign result of square function and then we print the values in this case the value8 and five
+
+which which are correct as 5 + 3 is 8 and 5 squ squar is uh 25 I think I told you everything about the functions but uh I would like to also point out if you have any questions and if you think that I missed anything feel free to uh create feedback on the Discord or ping me into Dev help and we
+
+can discuss that all right uh we went through the primitive data types as uh integers signed unsigned also bullings we went also through the arrays um tles now I would like to have a look at uh custom data types which are structures and enams um enams are really similar to the
+
+unions or unions in the C++ structures uh we might be able to compare them to classes so let's continue to the to these two from the perspective of structure basically as I was talking it is similar to classes the structure defines custom data types to group
+
+related data so you can see on the code snippet that we have defin struct called user and this struct is going to contain free fields in this case username which is string then email which is again string and then active which is bulling you can add you can even have uh nested
+
+structures or nested structures and enams for example so you can have structure sorry structure which contains enam you can have enams which contains structures and so on but yeah uh as the definition says it groups related data so in this case if you would like to Define multiple uh
+
+multiple data about the user you can group the data into user struct uh struct and it uh tells you uh the username of the user email address and if it's active then on the line seven you can see how to actually create instance of uh user struct so we create instance which is actually the
+
+variable called user one and then we create new object so it is called user then uh we specify the username email and active so we create new instance of the struct user you can see in the definition field of uh in the definition of the struct you need to provide the types of
+
+fields that's all from the struct and now we can continue to the enams uh as I stated the enams are similar to the unions in the C++ so enam does not need to necessarily contain only simple variants such as enam 1 to three for example but the enams can also the the enam variance can
+
+also contains contain values within within each of the variant and these variant does not need to necessarily have the same length as you can see in the code on the first line we have find enam which uh which is called IP address or IP a DDR and we have three uh variants that
+
+can be or that are contained in this enam first one is V4 which inside contains four 8 Bits long unsigned integers then the V6 which contains string or we have empty Vari which contains only the information about that the IP address is actually unknown for from the line seven so S 8
+
+and nine we create on line seven we create variable called home which is IP added a DDR variant is V4 and we specify the values that are going to be included within this variant for the V6 we have the string within the variant and for the last one on line nine which is the
+
+variable is called unknown we just specify that we want this uh variant from the from the enam and then there are no any Associated data for that for that variant or there are not any additional data stored within the variant now we can uh continue to the
+
+ownership and move semantics there are few ownership rules it it starts with each value in Rust has a variable that's called its owner so in the start I was talking about the simple Declaration of variables so for example we had let x equals 5 that means the value five is
+
+owned by the variable X every value in Rust have only a single owner so that means the value five is owned only by the uh by the one uh is owned by only one owner which is the variable X we will talk about the references
+
+which are views which uh do not transfer ownership but later in in the lesson and when the owner goes out of scope you will see this on an example when the owner goes out of scope the value is dropped what that means let's have a look at this code snippet so on the first line we specify
+
+variable S3 which is string and it contains block string then we have created a block and within this block we specify new variable which is S4 and the S3 value is moved to this new S4 then we print the content of S4 I would like to mention that as the
+
+value is moved the ownership changed so currently or on the first line the line one the owner of the string was variable S3 in the block we move the owner of that string from S3 to S4 on the on the line four we Brint the content of the S4 and then as the commments
+
+suggest S4 is dropped here and the memory is freed that's because the S4 variable goes out of scope as the block ended for the for the variable where the Vari the variable S4 is declared in the block so and the block ends that means um we cannot access the variable out of the block and the last uh last
+
+line the six line and there is also the error suggestion if you would like to try to print the content of S3 you will receive error s S3 is no longer valid because as I was talking on the previous Slide the last point when the owner goes out of scope the value is dropped on the line three the owner was
+
+changed from from variable S3 to the S4 and then after the block ended on the line five the S4 went out of scope all right when the owner goes out of scope the value is dropped that means the string was dropped so we cannot print the contents of S3 that's basic idea of uh ownership and
+
+the move semantics now when we are talking about the ownership and the move semantics we should also talk about the references and borrowing I was talking about the ownership on the previous slide and as we can move value that means we can transfer ownership but we have also
+
+something called references in Rust which can be mutable and immutable on the immutable reference um that's similar to the slices so it it is just view to the value stored in the variable that means you are basically looking at the value without ability to
+
+modify it for the purpose of the references I prepare these two functions that you can see in the source code or let's say the code but uh if you copy it into the playground it will uh you can WR it but you need to also include the main function the first function is called
+
+calculate length it accepts the string but uh notice that we have the % uh before the string and it returns U size which is basically uh primitive data type it stands for the pointer sign sorry pointer sized unsigned integer type uh but it is not important uh for for this
+
+example just uh understand that we are returning number and within the within this function we have S do L which returns this is function specified for the length in the STD and this function Returns the length of the string as I was talking about uh the
+
+immutable reference it is just view or we are having a look at the value without ability to modify it so we just look at the string with the reference so uh important to mention is that the reference does not transfer ownership so uh as I was talking about the ownership let's say you have a
+
+variable called in this case the variable is called you can see on the line five the variable is called S1 and this variable has ownership over the string then on the line six we call calculate length but we do not transfer ownership of the value of the string to the new variable that is parameter of
+
+the function we just tell it that here it is you can read it but you cannot modify it and I'm still owner I mean the as one and yeah in the function we uh check what is the length of the string and we return this value or the number of
+
+characters then we can have also mutable references so we have the function online 9 which uh is called change and you can see we do not have only m% there but we have also mute keyword that means if we have a look at the line 13 the S is defined as mutable variable this variable is owner over the string with
+
+the content of hello and on the line 14 we are calling the change function and we are saying all right take the take the value which is string hello we are passing it to you as mutable reference so that means V are still owner V I mean the S variable V are still owner but you can change the content of the string
+
+within your function in this case within the change function and as you can see in the change function we take the string s and we push uh world to the to the string so it is again mutable or immutable view on the value references are used uh really
+
+really often in the or during the programming in Rust as you do not transfer ownership you can just specify that hey variable have a look at this you can read the value you can uh check what are the characteristics of the value but do not change it or you can can also specify the mutable reference V
+
+which can also change it change the value but important thing not to forget that uh references do not transfer ownership all right now let's move on to the traits uh which are particularly helpful with connection to the structures so let's continue in trades you define shared Behavior Uh similar
+
+you may know it from the different programming language languages as interfaces so again the pelo code we define trait called summary which have specified function called summarize and it takes reference to the self so that means if we uh define trait for some struct the the self means we
+
+can access fields of the struct and it returns string and then comma this is basic syntax or sorry semicolon I would like to mention for the trade that or trades that you can have specified default behavior for the trade functions in this case we do not
+
+have specified the default behavior for summarize but uh if you would like to specify the default behavior for the for some of the some of the functions defined in the trait um you just specify the the the body of the of the function all right and uh we can continue to the struct so uh we Define on line five
+
+struct called article and it has two Fields headline type of string content again type of string and then on the line 10 we specify IML for uh or in this case implement summary I will tell it in the in the common language Implement summary for art
+
+article so that means for this structure we would like to implement the summary trait which specifies or defines contains function called summ summarize if we have multiple functions in the summary trait we need to define or we need to we need to implement every function for the article struct if uh
+
+some of the functions in the summary trade have a default Behavior already specified in the summary trade that means we do not need to necessarily overwrite the behavior the body of the function but if the body of the function is not specified we need to specify it in this case what we do is that we take
+
+as you can see the reference to self and then we take content and from the content we take first 50 um values from the the string the format is just macro this is kind of uh a bit Advanced but yeah um the macro will just construct the string from the from the access from the
+
+content in this case it is uh slice so we are just reading uh first 50 uh values from the content string that was all for the traits and now let's move to the lifetimes firstly the lifetime prevent dangling references by uh specifying how long uh references should be
+
+valid so yeah that means as in the definition we have the word references that means the lifetimes are tied to the references and it is also tied to ownership so uh if you can you can see that uh in the code snippet we have again defined function in this case with the name
+
+longest then we have the a lifetime and then we have two variables or two parameters sorry not variables but parameters X and Epsilon in this case the x is Str Str reference with the lifetime a and the same goes for the Epsilon what is important is that we also return
+
+the reference with this lifetime and the type is Str Str the function performs check that if the x is longer than Epsilon we return the X um uh slice or S strr and if the Epsilon is longer then we return the Epsilon and now let's uh go to the line nine
+
+so we have here defined the string one variable which is over over the string with the content long string is long then we have variable called result we do not assign any value to this uh variable which is okay and all right and then we go into DB block on
+
+line 12 we create second string with the content short and we assign value to the result based on the on if the first string is longer or if the second string is longer what's the problem here or I would like to describe I want to describe the lifetime
+
+so if we go through out the of the block so on the line 14 we go out of the block so the string two is actually dropped because the string to went out of the scope as we were talking about the ownership and moving semantics in this case uh the lifetime specifies how long
+
+should the reference leave in the function definition on line one we have specified that the lifetime a is both for x and Epsilon that means that the reference should be active for both values uh for the same period of time that means when the x is available then Epsilon is available and If the Epsilon
+
+is available also X should be available but it is not ured on the line 15 that's why it will control and error because on the line 15 we would like to access the or print the content of variable result but the result variable went already out of scope because the return
+
+return value of the longest of the function called longest has also specified this lifetime that means after the block on the line 14 the string two which is not long or which is not longer than the string one but went out of scope on the line 14 so
+
+the Live lifetime was not ured because on the line 15 the string one still lives as it does or it did not went through the out of out of scope yet but the string to already went out of the scope as it was dropped after the block ended on line 14 so hopefully uh this was
+
+understandable I would like to describe it in more simple ways as I was talking about the references and that the reference is basically mutable and or immutable view at the value you can look at it in a similar ways that means uh with lifetime you basically specify
+
+uh that the underlying value should live uh for some period of time in this case we have specified that both of the variables should leave uh for the same period of time but it is not ured because the string tool is dropped after uh the block ended because the variable went out of
+
+scope now let's move to the uh error handling in error handling I would like to talk about the two concepts that are available in Rust and the first concept is actually called result and the second concept is called option so again we have specified function which is called divide it
+
+accepts two parameters both are flaws uh parameters are called A and B and the return value currently is is not just primitive data type for example f64 but we have specified here that we would like to return result in this case we have also two
+
+parameters for the result first one is string or sorry first one is f64 so that would be that will be the result of the division and the second one is string and what's the idea here so the idea is that if B as we are performing Division if B is equal to zero we cannot divide by zero so we can return result
+
+in this case the result is error so that's the that's the second part of the result definition on the line one so we create string division by zero and we value in case b is not equal to zero V actually can divide and we return result of this division but wed in okay as you can see on line
+
+five so basically you are telling in the function definition that you would like to again return result if some conditions are not met we will return some kind of error error message in this case we have string which specifies that or which tells us that the B is equal to zero if the conditions are at then we
+
+return the O uh okay uh with the with the result within the okay so this is the idea behind the results then the second are options options have two possible values as again also results have two possible values so the first one is actually the the resulted value the result value
+
+wrapped in okay the second one is the uh error message for the options we have uh the final value wrapped in sum or the non value or the non option you can see we have uh again specified function which takes uh character and uh reference to uh string so in this case we have slice or
+
+reference ref S strr type and then we return the option what this uh function performs is that is that it Loops through the characters of s the enumerate actually also um Returns the index on which we currently are so you can see we specify on line to that
+
+for uh e and uh character or uh um yeah character and we look through the characters of s if character is equal the C which is input parameter of the function then we return St with the with the index where the character was found and if we look through the all of the or the whole string and we do not find any
+
+value or sorry we do not find any character that is uh equal that is the same as the C then we return none you can also use uh options not just on return types of functions but if you would like to for example specify optional parameters of function you can
+
+specify this option and in case you do not want to pass anything as a parameter on input you just specify none or you can specify some with the included value written so that's all from the error handling as I was talking about two possible options which are
+
+errors and options and then uh sorry errors and options result and option and now we can move to the project structure in Project structure I would like to talk about the packages creates and the modules in order for you to better describe the folder layout of uh
+
+of rust programs so first thing is great so the crate is the smallest compilation unit in Rust and it can be either binary or Library binary crate generates an executable program like uh main. RS and Library create is reusable Library basically you can see the definition
+
+cargo new oh sorry definition how to create uh new binary so cargo new my project or cargo new my library with the specified Flex in this case by bin or lip grade can contain then multiple modules so yeah we have package we have crates and we have module crate can then create multiple or contain multiple
+
+modules that organize the code you will see the folder structure uh in a few slides as I prepared uh image for that then we can have package package contains one or more creates and it always has a cargo Tomo file that describes the packages dependencies and metadata in the in the small picture on
+
+the right hand side you can see that uh what can be the contents of caroto file so we have the first part is the definition or the metadata of package so in this case name version and addition and then we have specified dependencies which uh we would like to use in our package or in our crates in
+
+our code and that's in this case random and the version of the desired desired grade now let's continue to the modules so modules are used to organize code within a crate so you can have multipl I was talking about it during the crates you can have multiple modules specified within one
+
+crate it lets you split code into multiple files or you can even have nested for example modules you can have multiple modules in one file so it basically uh lets you to split the code into multiple modules based on the logic of code it is defined uh with the keyword mod and for example you can have
+
+public modules or private modules or you can have modules that are public only for the desired crate and so on and finally this is the structure so you can see it also start it uh starts with the package then the package can have multiple crates in this case binary or library and then in this uh in the in
+
+the crate you can have module one module 2 module X and also you can have sub modules as I was talking about about um recursive or nested modules so that means even module can have additional modules if you want to see uh this more
+
+in practice for example trient uh is uh one package that contains multiple gr grates for example CLI client and F and uh then we have also specified multiple modules and subm modules for example in the client create where we have split code based on the logic so this was just the small or
+
+quick addition to the uh project or folder layout folder folder structure for you to understand but as I said small addition again uh I wouldn't necessarily say that this is really really important for the Solana development but it might be helpful for you to better understand uh the
+
+structure of projects and now I would like to move to the really quick Hands-On example to show you how to actually start coding in the rust we we won't perform any uh we won't create any sophisticated uh programs but just the how to just the quick intro how to initialize rust programs all right
+
+you can see the let me clear the terminal you can see the vs code which comes with the Docker image I was talking about this at the start for so for those who are wondering what is uh this environment if you go to the school of salana repository or scan the QR code I think it was in the second slide of
+
+the lesson then you can find the docker image also with the instructions how to install the docker image in your computer this has the raspay install also the Sol CLI and also the anchor framework so it will be also helpful for the later license and the later tasks but now I would like to show you
+
+uh I showed you the r playground but um it is nice for playing but I would say for more sophisticated programs bigger programs it is great to write them locally or at least from my point but it is individual so I would like to show you how to actually create new Ras program new hello world and how to
+
+actually execute the program so we will start let me type the command in this case we need to specify cargo new and hello world press enter you can see that the cargo actually created new folder with the cargo. toml file which specifies that this is package and then we have the
+
+crate dedicated to the main dot or containing the main dot RS and the you can see that this source file contains one simple function called main which prints hello world you do not need to specify anything else you can just go back to the
+
+terminal navigate to the hello world or to the newly generated um package or the program and call Cargo run you can see it run the binary or the source code and print it the hello world obviously you can play with the source code so for
+
+example you can Define for example function and perform additional stuff in the function I uh won't write write currently the the function or the source code you can take the examples from the lesson and you can try it by yourself in this environment or in the r playground the second thing that I find really
+
+helpful is the rust analyzer that is also included in the docker image so for example if you would like to see the description of the for example in this case of the print line macro you can just hover over the macro and it will show you the description second thing is if you would like to if you have more or
+
+bigger code base more sophisticated so source code you can hold control and click for example on the variable and it will tell you where is it defined if you have the macro like this and click on the macro with the holding while holding the control then you can see where the macro is defined so this is really again
+
+helpful during the the process of creating new Sona programs or for example just the RAS programs so I showed you how to create new uh new Ras source code how to create new Ras program and how to run the RAS program that's all from the hands on example this was really quick hands- on
+
+example so hopefully it was helpful and now I would like to move back to this slides this was all from uh this lesson about the introduction into the RAS program in language I hope you learn something new this will be definitely helpful for the later stages of the uh
+
+Solana uh programming as uh as I said at the start rust is the main programming language on the Solana but also on the other blockchains but this so this can be helpful also during development process on other blockchains and yeah uh I hope you enjoyed the lesson I I would like to
+
+thank you for the attention I'm uh I would like to hear your feedback if you have anything that was not uh clearly described feel free to ask in the dev help if you would like to add anything feel free to uh give us the feedback on the Discord and we can improve the lessons for later
+
+students uh I also enjoyed the lesson and see you in the lesson free by

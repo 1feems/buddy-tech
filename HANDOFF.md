@@ -6,6 +6,48 @@
 
 ## START HERE NOW — Next Session
 
+**As of Session 26 (2026-06-06): rust-for-solana restructured to 15 lessons. Exercises built for Lessons 3 + 4. Transcript puller confirmed working. ✅**
+
+### What was done this session
+
+- **architecture.html** fully updated — use cases rewritten as numbered user journeys (source → intent → orchestrator routes → assets created), Design Principles section added with Sandy Bhaumik's quote + 4 principle cards. Ready to redeploy to Netlify (drag file to https://app.netlify.com/sites/cute-cheesecake-e12dad)
+- **rust-for-solana restructured from 17 → 15 lessons** — Ownership + Borrowing merged (Lesson 5), Generics + Lifetimes merged (Lesson 11), Collections moved up to Lesson 8 (before Error Handling), Concurrency removed and replaced with Testing (Lesson 14). All individual topics, none awkwardly split or merged.
+- **Lesson 3 exercise rewritten** — now a use case exercise: build the module skeleton of the subscription payment contract (plans, delegation, payment modules, public instructions, private helpers, full flow test)
+- **Lesson 4 exercise rewritten** — extends Lesson 3: add security child module, move to own file, add pub use in lib.rs, structure matches real Anchor program layout
+- **Sessions Inventory.txt created** for rust-for-solana — full 15-lesson plan with Rust book chapter references, subscription contract connection, and status per lesson
+- **AI Sources Inventory.txt updated** — reflects AI is social/video only (not an education track)
+- **README.md updated** — reflects 15-lesson plan, Lesson 15 marked as transcript pulled
+- **Transcript puller tested and confirmed working** — `node pipeline/pull-transcript.mjs <url> <output-dir>` pulls and cleans YouTube captions automatically using yt-dlp. No copy-pasting needed.
+- **Lesson 15 transcript pulled** — Josh's Anchor framework intro video saved to `pipeline/transcripts/solana/rust-for-solana/raw/lesson-15-anchor-introduction.txt`
+- **Practitioner context clarified** — rust-for-solana is the practitioner track (not rust-school). Study guide and exercise are where subscription contract context lives. User's project = on-chain payment/subscription program. Exercises use real contract patterns as examples.
+- **Solana profile note** — `docs/profiles/solana.md` already has the practitioner context. Exercise rule: every exercise connects the Rust concept to the subscription payment contract.
+
+---
+
+### Next session — pick up here
+
+**Priority 1 — User will drop YouTube URLs for Lessons 5–14 (possibly via Excel sheet)**
+
+When URLs arrive, batch pull all transcripts:
+```bash
+node pipeline/pull-transcript.mjs "<url>" "pipeline/transcripts/solana/rust-for-solana/raw"
+```
+Rename each file to `lesson-N-topic.txt`, update Sessions Inventory status, then build lesson pages.
+
+**Lesson order reminder (15 lessons):**
+1. Data Types ✅ · 2. Functions ✅ · 3. Basic Modules ✅ · 4. Full Module System ✅
+5. Ownership + Borrowing · 6. Structs · 7. Enums · 8. Collections · 9. Error Handling
+10. Traits · 11. Generics + Lifetimes · 12. Closures + Iterators · 13. Smart Pointers
+14. Testing · 15. Solana + Anchor ✅ (transcript pulled)
+
+**Priority 2 — Deploy updated architecture.html to Netlify**
+Drag `weblayout/public/architecture.html` to https://app.netlify.com/sites/cute-cheesecake-e12dad
+
+**Priority 3 — Study guide trim for rust-for-solana**
+Lessons 1–4 study guides have sections that don't serve the user's goal (Active Recall, Tiny Drills, AI Agents section, Transcript Coverage Check, Final Study Checklist). Remove those sections to make study guides slide/script ready.
+
+---
+
 **As of Session 25 (2026-06-06): System flow redesign implemented. Agent cards + topic profiles live. ✅**
 
 ### What was done this session
@@ -92,15 +134,15 @@ After pages are done: update `rust-journey/rust-school/README.md`, mark `lesson_
 
 ---
 
-**rust-for-solana:** Lessons 1–4 complete. Next: **Lesson 5 — Ownership Basics**. User will bring a transcript. No transcript = do not build.
+**rust-for-solana:** Lessons 1–4 complete, Lesson 15 transcript pulled. Waiting on YouTube URLs for Lessons 5–14 — user compiling Excel sheet. No transcript = do not build.
 
 **Rust School:** Next class transcript incoming. Follow the new pipeline above when it arrives.
 
-Lesson 5+ topic order (rust-for-solana):
-- Lesson 5: Ownership Basics
-- Lesson 6: Borrowing + References
-- Lesson 7: Structs + impl Blocks
-- Lesson 8: Enums + Pattern Matching
+Lesson order (rust-for-solana, 15 total):
+1 Data Types ✅ · 2 Functions ✅ · 3 Basic Modules ✅ · 4 Full Module System ✅
+5 Ownership + Borrowing · 6 Structs · 7 Enums · 8 Collections · 9 Error Handling
+10 Traits · 11 Generics + Lifetimes · 12 Closures + Iterators · 13 Smart Pointers
+14 Testing · 15 Solana + Anchor ✅ (transcript pulled)
 
 ---
 
@@ -118,7 +160,7 @@ Lesson 5+ topic order (rust-for-solana):
 
 **Two parallel courses:**
 - 🏫 **Rust School** — instructor-led (Sanjay), Sessions 1–6 built. `lessons/rust-school/`. Has homework. Session 7 transcript incoming.
-- 🦀 **rust-for-solana** — 17-lesson YouTube course (Trevor Sullivan + Let's Get Rusty). Lessons 1–4 built. `lessons/solana/rust-for-solana/`. No homework. Ownership transcript TBD.
+- 🦀 **rust-for-solana** — 15-lesson YouTube course (Trevor Sullivan + Let's Get Rusty + others). Lessons 1–4 built, Lesson 15 transcript pulled. `lessons/solana/rust-for-solana/`. No homework. YouTube URLs for Lessons 5–14 pending (user compiling Excel sheet).
 
 **Topic overlap between the two courses:**
 

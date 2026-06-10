@@ -1,0 +1,369 @@
+hello everyone and welcome to the school of Solana season 6 lesson one yes this is already the sixth cohort of this course and for those who don't know what this discourse about so in the school we onboard new people and also new developers to the Solana ecosystem there is plenty of lessons you
+
+can look forward to so for example you will learn to the Solana fundamentals you will learn how to create new programs in Rust and also how to create new Solana programs in Rust and we have a bunch of other lessons for example security front end and also some guest
+
+lessons as I said this is the first lesson so in this first lesson uh I will talk about the introduction to this course so you will learn where you can find various stuff for example materials tasks and so on and in the first week we will cover some Solana fundamentals and you will learn
+
+important stuff from blockchain in general my name is Andre and I'm going to be lecturer during this cohort my position at the key is auditor and I'm also sometimes developer you can see my Twitter handle but on Discord I use the same handle so feel free to reach out to
+
+me that's all for my side and I have the second person here that would like to introduce himself and tell you more about our company who we are and what we actually do and that's Joseph our CEO so yeah Joseph it's yours hi everyone uh my name is Joseph I am the co-founder and CEO of Aki Bain
+
+security and I'm very happy that you decided to join our school of Solana season 6 and I'm so excited about the season because so far uh we are hitting the all-time high in the number of applications and accepted students we have uh accepted more than
+
+1,200 students if I compare it to the university where I teach this is the whole first grade at the Czech Technical University in Prague so thank you very much for joining the school and uh I must uh ensure you that this is the best place where to learn about salana it's not going going to be very easy we are
+
+not giving uh the uh graduates their graduation nft for free you have to do some work here but uh if you catch up uh you will be one of the graduates of this uh of this of this series of curses which have gained kind of high reputation in the whole SAA ecosystem system and uh maybe you are not familiar
+
+with Aki so what we are doing we are blockchain security company we are security Auditors we are auditing on Solana and also evm chains uh but our passion is also in building open source and teaching about crypto and this all is Possible only thanks to the clients that we can work with uh so selected
+
+clients from the Sola ecosystem that we are really happy that we could be working with is Wormhole or Helio uh but we also are quite active on the evm chains where we work with Lio or Axel or safe and uh also I must highlight the uh support of Foundations we are getting so all this uh all this school would not be
+
+possible without the grant we got from Sona foundation so thank you Sona foundation for supporting the Sona school and I hope you enjoy that and see you on some of the lectures thanks Joseph for the introduction and now we can continue to the first lesson so what is this course
+
+about as I mention we have plenty of lessons for you so it will start with the introduction to the Solana and blockchain that is the first week then you will learn how to create programs in rust then in the third week we will apply the rust experience to the Solana
+
+programs as Solana uses rust for the smart contracts so we are going to have two lessons about programming that is Solana programming model one and Solana programming model two and then the remaining lessons are going to be about best development practices and debugging
+
+so how to actually debug your programs then we have lesson about the security and last but not least we have the lesson about the front end on the Sol for the Solana programs as I mentioned we are going to also have the guest lesson and we have already bunch of bonus lessons so these are only the
+
+main lessons for each of each of the week this course is about also the YouTube like lessons so we have prepared YouTube lessons you can watch the premere or you can watch them later we have also prepared programming tasks and we would like to increase number of people in the Solana
+
+Community as we like Solana so we hope that you will like the Solana too so we would like to increase the number of people new developers that are in the community developers and Auditors from our company are going to be ready to answer your questions in the dedicated Discord channels so feel free to ask
+
+anything you would like to and then we have also prepared learning materials for each of the week and we also uh prepar the Solana handbook last but not least this is maybe the most important thing you can look forward to and that's the Solana project so at the end of this
+
+cohort you will create your own Solana program also with the front end so feel free to deploy it to the devet or main net you can also deploy the front end and your application can be actually used by the other people what is this course not about and we won't teach you how to get rich in
+
+nine weeks and this is not going to be also about advanced stuff so for example about Advanced security and that's because for the advanced stuff we have for example Solana Auditors boot camp where you can find more about the
+
+security now we can move to the prerequisites there are a few nice to help things with think might be really helpful the first the first one is basic experience with CLI or command line interface so this can be really helpful during the course then at least some experience with Git so I think during
+
+the course you will need git clone git comit and G git push so if you are familiar with this free commands I would say that's enough then at least basic experience with uh different programming language than rust but obviously if you have some experience with Russ that's awesome but
+
+it is nice to have also experience with different programming language or at least one programming language it is because if you know for example C C++ Java python then even though the syntax of rust might be different still you will learn the second programming language much more
+
+faster than if you do not know any programming language and last but not least at least basic overview of what blockchain is so you do not need to have deep understanding of Bitcoin ethereum Etc but at least have the overview of of what what the blockchain is what the blockchain
+
+term means now let's move on to the tasks and materials for this course we prepared a bunch of tasks and the materials I will start with the materials so you can see the QR code this QR code if you scan it it will lead you to the school of Solana GitHub
+
+repository which is stored under the E blockchain GitHub and these materials are dedicated to the lessons so what is presented on the lesson you will find materials for that uh for that content in this GitHub repository the second thing the tasks we
+
+prepared a bunch of tasks for you to complete and the distribution of tasks tasks is as follows so not firstly not every week contains uh task this is because some tasks might be more Advan I need more more time to complete so that's why there is no uh no task for each
+
+week that's the first first important note the second important note is that the tasks are going to be shared uh through the Discord so every Wednesday when the lesson link is shared also the task link is going to be shared and if you open the task link this is actually invitation link to the GitHub
+
+classroom so if you open the task link and accept the assignment that means the GitHub classroom is going to automatically generate repository for you where you can work on your task you can commit changes here or sorry there you can push changes there and actually you can push your submission of the task
+
+there and we will evaluate it current the rules are as follows so from all of the tasks you can miss this is really important so uh from all of the tasks you can miss not more than two tasks this means if you do not pass two tasks you can you can still graduate but this rule is or
+
+cannot be applied to the Solana program as I was talking about the Solana project the the big program that you will create during the course you in order to to graduate the the course you need to finish the Solana project so but yeah you can for the smaller tasks that uh you you should uh done um or that
+
+are dedicated for the for the lessons for the week's lessons or the the week's content this rule is applicable that means you can skip two of these tasks let's now continue to the Solana handbook we at a key as Auditors and also Solana developers we are authors of the Solana
+
+handbook as we would like to also share our our knowledge that we learned during previous months and years yeah and for this purpose as I said we created the Solana handbook uh this is also learning material for I didn't want it to mention it uh as a as a as a materal in the materials
+
+part but this is also learning material for the for this course for the school of Solana actually the task one is about the Solana fundamentals so everything for task one you can read you can learn in the Solana handbook that's the first point the second point the handbook is also uh the side
+
+is publicly available but also the source code is publicly available on our GitHub of I blockchain so if you would like to contribute just feel free to create po request Mark our team as uh as reviewers we will go through the P request and then eventually you can be contributor to the Solana handbook last
+
+but not least you can see the QR code so if you scan the QR code it will lead you to the Solana handbook so I think that's everything from this from this point and now we can move to the introduction to Solana I think small recap might be
+
+actually helpful so yeah every week at Wednesday you will see the new lesson some of the weeks contain tasks but the tasks are distributed using the Discord they are going to be shared basically in parallel with the lesson links you cannot miss more than two
+
+tasks but this is not applicable to the Solana project to the big Solana program that you will create during the during the course so in order to successfully pass the course you need to complete the Solana project then uh if you would like to scan the QR code again just
+
+uh just uh move the video a few seconds or minutes to the back and you can scan scan the QR code to the main GitHub repository that contains materials for for the lessons and I was speaking about the tasks and also we created the Solana handbook that is the what again one of the learning materials for the school of
+
+Solana but also for Solana in general all hopefully you understood everything if no just feel free to ask on Discord and I would say now we can continue to the introduction to the Solana Solana was founded by Anatoli yakovenko in 2017 and actually the nice guy in the picture is
+
+anat and then the main at beta went live or was released in March 2020 So currently Solana is old 4 and a few months four years and a few months the main token is soul and uh Soul can be again or we can refer to it as also Solana but Solana is the name of of the blockchain so better is
+
+soul the small units of Soul or Solana are called lamp ports and in order to understand lamp ports I would say you already understand this from the for example Bitcoin perspective where you have Bitcoin and you have satoshis I'm not sure how many decimals Bitcoin has but Solana has nine decimals that means
+
+lamp ports or uh in order for lamp ports to form uh one Solana you need 10 to the to the power of nine Lamport PS in order to form one Solana and it is useful if you want to split Soul into for example 0.5 so so that means uh you need particular number of lamp ports so that's why you actually have
+
+decimals at the time of this presentation currently Solana has 1,379 validators I also link the source so you can check the sol. I think there are uh multiple important information in the in the source so I definitely recommend you to check in the
+
+page and the next uh thing about the validators is the Nakamoto coefficient so what the Nakamoto coefficient is for those who don't know the nakam coefficient or Nakamoto number is actually the number of biggest validators that can act collectively in order to how the network so what does
+
+that mean number of biggest validators obviously so you would need to take uh 19 uh by by stake the biggest validators on Solana and in order to be able to hold Network you will need to persuade this 19 validators to act collectively and for example to stop working in order to
+
+hold the Sol network if you open the naaf flow.io you will see Nakamoto efficients for different branches so I do not want to make any comparisons here uh some people like the Nakamoto coefficient others don't like the Nakamoto coefficient so check the
+
+source and make uh your thoughts by yourself make obviously some blockchains have bigger Nakamoto coefficients some blockchains have smaller naam coefficients so I would say 19 is at the current state of the of the blockchains is pretty all right and then uh as I was talking about
+
+the lessons on the RAS programming language so Solana actually uses rust as the main program language for the smart contracts and also for the for the blockchain these are the basic facts of the Solana and now we can move to the quick description that I created for the purpose of this lesson so I like to
+
+refer to the Solana as decentralized globally synchronized State machine this even though the words might be might be unfamiliar for you I think this is really really simple to describe as I was talking about the validators there are also some other
+
+nodes for example RPC nodes but as I was talking about the validators imagine this you take almost the 1,400 validators and you duplicate uh software on each of the validator each of the each of the note on each of
+
+the 1,400 notes as you duplicate the software the software will be the same and what Solana actually does is that if you do one change on one validator to the software to the program this change is also done to other validators that means they share globally synchronized
+
+synchronized because every validator has the same state as as I said if you make one change to the software the change to the software is also propagated to other validators so that's why they have globally synchronized State machine and decentralized so again Solana has one 1,400 validators
+
+that means this state machine is decentralized it is not stored only on one validator or in one data cent center but it is decentralized between one 1,000 and 400 validators so that's why the Solana can be referred to as decentralized globally synchronized State
+
+machine I understand that for example you may ask but wait the Solana is blockchain why do you why do we have some kind of state machine software and computer here that's true actually but in the terms of the Solana that can or that supports more sophisticated smart
+
+contracts not only simple transactions that are stored on the blockchain so Solana actually utilizes blockchain but apart from storing simple transactions or simple transfers on the blockchain for example alist and Bob 10B BC or Bob sent Yana 15 BTC you store on the blockchain more
+
+sophisticated in uh sorry transactions these transactions maybe this is already really deep technical description but these transactions are stored in the block of the in the blocks blocks form the blockchain but as I said these transactions are more sophisticated
+
+transactions and actually as I was talking about updating the software on one validator these transactions actually contains instructions that update the software on one validator but the thing is that these updates are propagated to all of the validators so each software on each validator is uh
+
+synchronized or has synchronized State because each validator executes the these instructions that are store that are in the transaction and transactions are actually stored in the blockchain so hopefully hopefully you understand it if no feel free to ask on Discord or
+
+feel free to play it again and yeah let's now continue to different basic concepts but these are more technical Solana as it as its consensus mechanism uses proof of stake and I think you may know proof of stake from the ethereum
+
+perspective or you may you may know different consensus mechanism for example proof of work which is used on the on the Bitcoin I have also important information here and that's that's the proof of history is not consensus mechanism it this mechanism you will
+
+learn this in the Sol handbook or uh if you need some clarification again you can you can ask we can discuss on the Discord but the proof of history is just the mechanism how to synchronize time on the validators or synchronize the sequences of transactions on the validators but don't be afraid
+
+definitely don't be afraid you will learn uh or you can read this in the Solana handbook where it is better described so don't be afraid about this new information then I have transactions per second so Solana has 800 true TPS what what does it mean true
+
+TPS so I would say on the Solana two types of transactions can happen and uh one one type is what transactions and second types type are non vote transactions and the non-vote transactions are actually true transactions in this in these statistics that means the vote
+
+transactions are sent by the validators to each other in order to agree on the latest block and nonr transaction oh sorry uh non-vote transactions are sent by users BS basically users of Solana so that's why that's why this metric is actually modified to display true transactions in order not to consider
+
+the vote transactions sent by the validators but if you open for example this information is taken from the sonana FM but if you open any other Solana Explorer I'm thinking about Solana uh Solana Explorer I think um you will see the the the number of the higher number of transactions per second
+
+approximately I think something like 2 and a half thousand or 3,000 and these transactions also consider vot transactions sent by validators then the block time is 400 milliseconds just uh I would like to mention here that I like bit Bitcoin okay this is not like uh I would like to
+
+compare it to the Sol or something like that just the comparison Bitcoin has 10 minutes a block time that means Bitcoin creates new blocks in the blockchain every 10 minutes Solana creates new uh blocks in the blockchain every 400 milliseconds it is approximately because it can be 400 32 for
+
+example then we have time to finality which is approximately 12 seconds and this information or this is more technical this is more technical ter term time to finality and it is because on every chain or not every chain because I do not want to say every chain because I do not know every chain but it
+
+is applicable also for example to the Bitcoin uh if new blog is created basically that does not mean that the the transactions that are in the block cannot be reverted in the in the case of Bitcoin it can happen if the fork occurs and the fork chain is actually the long the the longest one
+
+then the longest one chain is actually accepted as the as the main main chain so all of the smaller chains are reverted and um not accepted something similar can happen on on Solana and there is the time to finality of 12 seconds so after 12 seconds you can be almost 100% sure that
+
+your transaction won't be reverted then as I was talking about the validators we have actually fre networks that you can execute the smart contracts on you can look at it as free um free blockchains the main one is the main net this is where your uh hold your this is where you hold your Solana this is where
+
+you hold your m coins this is where for example you uh try to trade on p. fun for for example and that's the main it on devet you can obviously also hold Solana but the Solana there is basically worthless as you pay the Solana here only uh for the smart contract
+
+deployments and so on you cannot use for example uh the deet Solana for paying in the store and or transferring or buying nfts and so on and same goes for the test net and you may ask why do we have these two uh these two chains this is important in order if you would like to test your
+
+Solana programs before going to production before deploying to the mainnet so test net is dedicated more to the uh main it feature so if uh there is any kind of new feature uh um coming to the main net then it is firstly tested on test net and the devet is meant for the
+
+developers so uh you will basically learn this in this course you will create the Solana program this is basic this is basically the workflow uh the development workflow of the Solana programs you create the Solana program you deploy it locally you test it locally then you use the devet to test
+
+it on devet and then you deploy to the mayet which is the production last but not least uh on Solana we have two types of nodes first note is or first type are the validators and the second type are the RPC
+
+nodes the biggest difference between these two is that validators vote on the consensus on the proof of uh they need to stake some amount of uh Solana in order to vote for the for the blocks created and RPC nodes do not vote on the consensus so this is the only thing you should remember from the difference
+
+between validators and RPC nodes but yeah for example both have the latest state in most cases the latest state of the Sol blockchain as there might be some errors that occurred for example on some RPC node then it won't uh contain incl or include the latest uh state of the blockchain but yeah in in
+
+almost all of the cases they both contains the latest states of the blockchain but uh the recap RPC nodes do not vote on the consensus uh validators vote on the consensus vote on the latest blocks vote on the correctness of the latest created blocks all right so these were basics of
+
+Solana I hope you learn something new uh I would like you I would like to tell you that don't be afraid if you hear a lot of new information firstly we are here to answer your questions and to teach you how the Solana works because we like the second thing is that as we created
+
+the Solana handbook I would say all of the stuff that is described here or that was described here is also included in sonana handbook so if you do not understand anything try to read it in the son handbook and try to ask us on the Discord and we will definitely
+
+answer your questions so looking forward for your questions and now let's move to the Solas eight Core Concepts Anatoli actually introduced eight Core Concepts with the blockchain and first of all I won't commend every uh every core concept that
+
+is mentioned here again you can read it in the Solana handbook but these eight Core Concepts that were introduced by the Solana are proof of history as I was talking about the a agreement of time then Tower b f presenting for tolerance then turbine which is block
+
+propagation so uh when the when one of the validators actually execute the transactions which will modify the state then he needs to send send the block to other validators so they can vote on the Block and they then they can also process the transactions that are stor in the Block in order to create the
+
+synchronized State machine then we have Gulfstream uh this is different from other chains for example I think I uh don't want to say this definition but on ethereum for example you have uh it is referred to as mle which contains uh unprocessed transactions I think on Solana we do not
+
+have this Solution on Solana every transaction is actually signed by the user and then the transaction is uh forwarded right to the validator which is at the time selected as the leader and each of the transaction is forwarded to the leader and leader processes the transaction so there are
+
+no M Pools then we have the Sy runtime by pipelining cloudbreak and archivers once again every uh of uh these Core Concepts are described in the Solana handbook so please uh check the Solana handbook read about the Core Concepts and then come to the Discord
+
+and we can discuss stuff what I would like to focus more however in this uh in the second half of this lesson is the Solana CLI and the development or Dev environment so uh I will share you my screen and I will show you some important or interesting
+
+command line uh commands that you can utilize this during the learning process of Solana so let's jump in for the purpose of the school of Solana and also for you students and the future developers of the of Solana programs we created Docker image with already all of the install installed
+
+required uh packages dependencies CLI commands so in this case we are talking about the rust we are talking about the Solana CLI and we are talking for example about the anchor framework which you will learn later on in this course that this framework is pretty helpful and used a lot for the Solana
+
+programs as you can see in the in the screen you can see the visual studio code which is actually included in the docker image and I can type for example Sol a command and you can see the help message of the of the Solon command so there are plenty of sub
+
+commands available and then as I said we have installed anchor so will also provide help message and if I type for example rust or sorry it is rust C or rust app in this
+
+case you can see we have also installed rust so I do not or I won't go through all of the possible Solana commands and I won't uh touch maybe I will show you how to initialize new anchor project but I won't touch uh the anchor the anchor command and also the RAS command so in this lesson I will show you how you can
+
+use the Solana CLI command so let me clear the terminal and all right so uh maybe one thing I would like to mention if you decide not to use the docker image in the school of Solana repository uh I was talking about this in the tasks and materials page or slide in the school of
+
+Solana Repository and lesson one you can find the whole setup all of the dependencies all of the packages that you need to install in order to be able to do the same stuff as I do or you can download the docker desktop and you can pull our prepared Docker image and then uh you can run it or start it and stop
+
+it everything you do in the docker Docker image it will be obviously stored Lo for you so if you start the docker image then you can stop the docker image and then for example next day you can start then you can start it again and the stuff you was working on will be remain in the or or will remain in the
+
+dock image so you have actually two options one is to set up the the the environment by yourself the second option is to use the do Image First Command I would like to talk with you about is Solana config get so if you specify this command then you
+
+can see the output is RPC urly so it tells us that we communicate with the mainnet I was talking about the Clusters so we have three clusters devet mainnet and test net later on you will see we will do stuff on the devet is we can air drop Solana for example on the devet in order to practice stuff so that's the
+
+first important point and the second important point is the key pair path so as you should be familiar uh on Solana you have public Keys which is basically uh address of your wallet but the corresponding public key needs to have in most cases you will learn that there are also uh addresses called
+
+program derived addresses uh which do not have private keys but the regular key pairs actually contains uh private key and public key in this case the key pair path is path to the private key so you can for example sign transactions as you will see later I will show you for example how to transfer actually Solana
+
+so in this case we should be able to see what is our balance or or what is our address so I can specify and you can see I got error no default signer found for Solana uh for for this paff that means as this is freshly initialized environment there is no key pair yet there is no private key
+
+so we will generate one in this case you can use command which is called Solana keyen uh or key gen new and if you do not specify any other arguments this will by default generate uh key pair in the root. config then Solana and then id. Json so if you press enter you can press enter
+
+second time and right now if I use Solan address again you can see that it already showed me some random random letters this is actually my public key right now for example this is my public key and this is on mainnet so uh right now we would like to work
+
+with some Solana so first things first in order to work in development uh environment we won't work on mainnet is that would need we cannot airdrop Solana on mainnet we cannot create Solana on mainnet that would mean I would need to buy Solana actually and to send it to this bullet address so I will modify the
+
+config or I will modify the Solana CLI command to communicate with devet not Manet so let's do this so we will use SOL a command then config as you can see I was using config get but in this example or in this case we have config set and then D which stands for devet if you use M for example that
+
+stands for main net or t for test net or you can use also L for local net so let's hit enter okay you can see that RPC Ur changed and we are currently communicating with with devet and right now as I as I'm going to air drop some sold to my wallet address
+
+it is important that keeper is set to this path which is actually private key or which is actually key pair of the address that was printed here so what I can do now is specify for example Solana airdrop 5 so this command will actually call airdrop instruction and we will receive five
+
+Solana you can see the signature and you can see the output five Soul So currently if I specify Solana balance Sol on a balance you can see that I have five Soul what is may be really nice uh that you can also see on this on Explorer on
+
+Solana Explorer so just copy the signature navigate I'm using explorer. sol.com and don't forget to change or uh from domain at beta to the devet cluster and take the signature and paste it here okay and you can see basically that the transaction was successful and
+
+you can see that we received actually five Sol here this is this uh transaction inspection is really important later on for you to actually inspect for example more advanced transactions on Solana if you for example invoke your Solana program you can see that what was
+
+invoked what are the input account what are the accounts on the input and so on but for now we are just playing with it so let's go back to the to the docker image so right now we have five Solana we have we are on debet and for example we would like to transfer Solana to our friend um maybe important note to
+
+mention uh the behavior is basically similar or it is the same behavior as on mainnet even though yes we are actually on devet so that means we can practice stuff but on the main it is the same okay but on devet we can air drop soul on Main we cannot air so so that would mean we would need to actually buy the
+
+Solana so in these cases we are just practicing we can use devet but the same behavior is on mainnet so let's create new wallet address new new key pair for example for our friend called uh let's say eky so again I'm specifying Sol Solana key gen new but in this case we do not
+
+want to overwrite the default key pair but we would like to create new one so we can specify o and a key. Json which is the output file of the key pair or private key again double enter and you can see that we already have created this uh Json file which is
+
+actually byray of private key now as we want to send from our wallet we want to send Solana to this wallet we need to know what is the address of this wallet so we can do Solana key gen but not new but PP key and specify the file voila we see the sorry the public
+
+key of the wallet if I take the public key and use Explorer you will see that the account is actually empty so because we just created the the account the account does not have any balance any any so so we are going to send Solana to this
+
+account so let's do that okay so we need to specify Solana transfer then the wallet address then I want to send one soul to this wallet so I need to specify one if you want to send 10 Soul specify 10 if you want to send 100 Soul then specify 100 obviously and hit enter you will see the error
+
+message that's saying the the recipient address xilon Z in this case the I address is not funded so if you are really sure that you want to add Solana to the nonf funded um to the non-funded wallet that means to the wallet which does not have Solana yet you need to specify allow unfunded recipient so
+
+let's do that you can see it's finalizing and we have the signature so so let's take the signature and again let's use the Explorer and you can see I can increase it you can see that the transaction was successful this is the signature this is
+
+the unique signature for the transaction so later on after let's say one year you can find this transaction actually on devet as we are testing on devet and you can see bunch of important information for example time stamp that the transaction is actually finalized uh confirmations you can see
+
+the slot number and so on in this case what is important is that we funded actually this wallet address with one Solana we transferred one Solana to this wallet address and you can also see that our address subtracted or one Solana was subtracted from our address you can see these balances also
+
+from the CLI so if I go back and specify soana balance that will show balance of the currently set wallet address that means of the root config Sol ID Json so basically my wallet address which is
+
+39999 uh 9 five Soul why it is not for it is because this uh the the signer or our wallet was also paying transaction fees in order for transaction to be processed so we send one soul to the recipient but also had to pay it but also had to pay transaction fees so that's why we actually do not have four
+
+but slightly less but we can also see the balance of the Eis wallet address so let's do that we were sending to this is the AIS wallet address or once again we can do Solana keyen PP key ay in order to see the a address obviously in real world
+
+scenarios you won't have the Json file because the Json file contains private key so um if your friend has some address you w't know what is the private key of your friend's uh wallet probably uh because if you know the private key then you can steal his funds so this is again just the testing
+
+scen scenario where we actually have a private key of both addresses but in the uh real world scenario you will just know his public key or in a if he want uh if he wants you to send him Solana then he will tell you what is what is his public key but in this case in this testing scenario we have private keys of
+
+both addresses so we know both public keys so let's check the balance of the AIS wallet we can use Sola balance and specify the Eis wallet I just copied the the public key and you can see the Eis wallet has one Soul so these were the most basic
+
+commands you can use in the Solana CLI hopefully it made you understand uh Solana CLI a bit more so we went through the Solana config get and Solana config set with Solana config get or let me clear it first I have some kind of bug here oh okay it
+
+disappeared with son config get uh you can see the config so you can see what is your default key pairer and what is the RPC you are communicating to or what is the actually the cluster you are using we are currently using the devet we went through also the Solana config set so for example if I want to switch
+
+back to the mainnet I can use Solana config set minus u m stands for mayet you you could see that we used D for Deet then we also generated new key key pair so for that you can use Solana key key gen new and using using Solana keyen you can also read private keys so Solana keyen pup
+
+key or read private Keys private public key corresponds to private key so if you have generated private key then you can use that private key in order to generate uh corresponding public key and the public key is actually the wallet address this might uh look a bit technical but I think uh
+
+this uh is part of the fundamentals of blockchain and also Solana in order to you should know basically what is the difference between private key and public key but as the names suggest private key should St stay private and public key is something that corresponds to private key and is
+
+public all right so we went through the Sol keyan new and also keyan b key and you could also see Solana airdrop and also Solana transfer so we were just transferring tokens and airdropping tokens and so on there are a bunch of other commands that you can use for example or maybe I
+
+would say these are more advanced commands or uh used maybe once you are a developer so for example you can see how the Solana Works uh currently what are the Solana what are the transactions that are sent to the to the Solana in that case as we are set to the mainnet right now you can you can see it on this
+
+line we can actually see the locks of the blockchain so we can see all of the transactions that are process on the blockchain so let's let's check it let's check them out maybe don't get scared because these are are all of the transactions process on the Solana you
+
+can see it is a lot of transactions because Solana is actually pretty fast so there are a lot of transactions processed currently so I will I will stop stop this uh stop this mess and yeah so for example this might be helpful if you are testing on the or
+
+you are testing locally and you are using Loc local validator you we will learn how to do this later on and you would like to see the outputs or the process transactions uh when you are testing locally on your Solana on your Solana local
+
+validator then you can also see locks of this local validator but as I said we will discuss this later in the later stages of course these were the logs you can also check for example uh as we are in the blockchain perspective and blockchain is uh created from blocks you can also see
+
+for example the latest block so you can specify and I will redirected the output to the text file so we can have a better look okay you can see that the new file was created so let me clear let me close the terminal and this is actually or these are contents of the latest blog on the
+
+main net there is a bunch of stuff I I'm not going to go through all of the fields but you can see some maybe already familiar terms for example [Music] okay block block time or time should be familiar maybe
+
+transaction might be familiar so I was talking about that the blocks uh in the blockchain contains transactions for example on the Bitcoin this can be more simple transactions like transfers so Alice sent Bob 10 BTC but on Solana these are transactions that contain instructions which are then
+
+invoked in the Solana virtual machine or B barly bucket filter BPF for now you probably won't be familiar with the output or with the information here but you can see for example here is the instruction zero that is within the transaction and you can see it invokes program vote so this
+
+is actually voting voting instruction or voting transaction as I was talking about the true TPS we have something called um non non vote transactions and vote transactions so this is vote transaction we can scroll down and we can try to look for nonv transaction so give me a second
+
+hopefully I will I will find something that's okay there are mostly vot transactions so I don't want to spend a lot of time on this as uh this is system Pro program
+
+instruction instruction okay here maybe you can see transaction some transaction number and you can see instruction one I completely understand that uh this might be um unfamiliar to you guys but you can see instruction one plenty of accounts on inputs you will learn what
+
+the accounts are in the next lessons but what is important is this program at the start and I would say it belongs to Jupiter so there is uh someone is invoking some instruction that corresponds to the Jupiter program and you probably know that Jupiter is pretty famous decks on the Solana with really
+
+great volume so that's just the example of of of instruction that can be in the transaction maybe one important uh Point here as I was talking about that transactions can have one or multiple instruction within it so you can see that we have transaction and inside the transaction we have instruction zero
+
+instruction one and even okay that was probably all but important point is that you can have multiple instructions instructions within one transaction all right and now just quickly let's create some mem coin so this command is going to be uh pretty
+
+I would say uh not complicated but it will contain a lot of sub commands that might be not familiar to you but uh whatever we will create uh we will create new token that is that will have some kind of picture and so on we will we will see it on the Solana Explorer so so why not but please uh uh don't uh
+
+forget that we are on devet so you won't be actually able to to sell this this meme meme token so let let me close close this file and all right so we are on Main net so let me switch to the devet all right we are currently on
+
+devet uh just uh let me check my balance all right and on Solana for example or um if I compare it to the ethereum on Solana tokens work uh quite differ we have something called SPL token program that manages actually the structure of tokens so you can create you can uh come to the
+
+CLI you can call SPL token program and you can create new token uh in basically two commands so that is what we are going to do now you will learn more about the SPL token program for example in the handbook but we also have bonus lecture on the tokens and yeah you will
+
+understand this in the later St stage or you will understand this more in the later stages of the course but yeah let's continue with uh token creation so we are calling SPL token we need to specify program ID currently that's because uh currently on Solana there are I would say two uh two
+
+programs that are able to manage token first is the uh SPL token and the second one is token 2022 the token 2022 is actually extension of the SPO token and adds extensions to the to the um let's say older version of the of the SPL token so to the first version of the SPL token so in this case as we are going to
+
+create meme token I want to have a name in the meme token I want to have symbol of the token and I want to have uy of the token so I want to also include for example image that is stored somewhere off chain so let's do it I need to specify program ID uh this metad data that uh
+
+metadata that needs to be specified for the token so for example name URI and symbol are available in the token 2022 so we need to specify program ID of the token 2022 so let's continue now we need to specify the program ID of the token 2022 you have a bunch of options for
+
+example you can go to the toen 2022 docs and you can see program account address so let's copy this and paste it here now we want to create tokens so we specify and we want to enable metadata you will learn that SPL tokens
+
+the old SPL tokens can have only Supply decimal places and Alor this was solved by the metaplex for example that is also Sol a program that can add metadata to the tokens but in token 2022 this support for metadata was added let's say natively so I can create
+
+native token without metaplex using the the token 2022 program and I can enable The Meta data so in the meta dat I can then store additional information for example name URI and symbol so let's enable the metadata really simple enable
+
+metadata and press enter it was created with the nine decimal places we didn't specify the decimal places but that can be also uh optionally specified by by default it is nine and this is the address of of the of the new token so let me copy the address and we can have a look at the
+
+son Explorer you can see that again we are on the deet the current Supply is zero the decimals are nine and basically the token is empty we did not specify it the name the URI the symbol basically anything so let me add the
+
+important metadata in this case we need to again talk to the your invoke program which is SPO token or sorry call the CLI command which is sp token now uh we would like to initialize the metadata we enabled the metadata but
+
+we would like to initialize it with some particular fields or inputs that are going to be stored in the metadata that means the meme token in this case have actually the context so has the name has the symbol has the URI so let me call
+
+initialize metadata and now we need to specify on what token account or sorry uh for what token we would like to initialize the metadata so we created token at this address so we copy the address and we paste it here all
+
+right now we would like to add name to the Token so for example what should be the name um season six season six all right then we would like to at sbol so hopefully it will work for example S6 and we would like to the the last
+
+last thing we need to add is the Yuri so and in the Yuri the actually the picture is uh contained and also some kind of additional information in this case I will show you the the URI and the contents so for example let's
+
+use something funny all right but I need to check it on the main net so let me switch Explorer to the main net uh wait a second do with uh did I dog with wait a second that's
+
+strange oh here it is dog we had right uh so uh this is also we can see the this token in the Explorer and if we navigate to the metadata we can see bunch of fields but we are working for the Yuri so let me copy the URI and we can see uh I can increase it
+
+this is the offchain part so on offchain on this Yuri this is stored actually all right so the name the symbol description and the and the and the picture which is stored on the nft storage so for example let's use that why not so i c i paste it here
+
+and I would say this should be everything so no this is not everything we need to also specify the update Authority which is going to be problematic because I did not store the
+
+our public but never mind I can actually create new bash and specify all right this is our public key so we can come back and paste it here and if I press enter it should work okay it took some time to process but it worked and now we can copy the
+
+signature we can go back to the Explorer you can go to the deet and we paste signature here right this is signature of transaction okay so uh this transaction was only uh this transaction only created the metadata so in order to see the metadata we need to navigate to the
+
+second account which belongs to the token and voila you can see that we have dog with head token we have the season six symbol is S6 and this is the URI as we specified from the from the mean coin we have also mean Authority the total Supply is zero but we obviously
+
+can mean new tokens and yeah we can see for example the decimals so I was talking about the Solana having nine decimals so this is uh basically the same approach so let me clear the terminal and now again I would like to
+
+recap so firstly we went through the config and we were using subcommand get which actually get us the configured for example Solana Keir or public private Keir for example the desired cluster that we would like to communicate with it can be mainnet net for example or test net it can also be local net but
+
+local net is for local testing so that's why I also didn't include it in the slides and then we went through also the subcommand St which lets you to update these config parameters so for example you can as I said update the desired cluster so not mainnet but you can use devet as we were using for this token
+
+creation then we create cre uh new accounts with the Solana keyen or in this case we created new private Keys each private key has corresponding public key and public key is address of an account on Solana so I hopefully this is this is clear and we have the default one and we
+
+created also account for eky where we transferred One Soul then we used also airdrop but pay attention this is only available on devet where the Solana tokens are worthless and you cannot sell them to anyone or you cannot pay by these tokens anywhere then yeah we were transferring
+
+tokens and last but not least we created new uh New Meme token we used uh already created U Yuri for the one of the previously launch meme tokens that were successful but in this case we uh update the name and the symbol just to show you how you can create for example new tokens on the
+
+devet as I showed you on the on the start of this handson example there are a bunch of commands that you can use with the Solana to be honest I do not know each of the command what the command is doing so or what what can the command do so you can go through the commands
+
+you can you can try the commands by yourself but uh from my point of view the key gen the airdrop the transfers and the config set and get are the from my point of view as a developer and auditor these are the most often used commands from the Solana also I think there are are commands for deploying
+
+programs but this will be uh described later in the course so yeah uh from my point of view this is all from the Hands-On example and we can move to the to the slides again I hope you enjoyed the handson example and also you enjoyed the first
+
+lesson of this school of this course I'm looking forward uh to your next task submissions and to your progresses we would like to create uh Solana developers from you guys so I'm looking uh forward to it if you have any questions I was talking about the tasks I was talking about the materials I was
+
+talking sorry I was talking about the Solana handbook if you have any kind of questions please ask on Discord uh it would be it would be sorry it would be best if you can ask in the dedicated channels so also uh the answers sorry the questions will be
+
+answered Faster by for example your beers and also the peers can see the answers so maybe someone has the same question but it will already be answered because you asked first yes so that's everything from this lesson and see you in the lesson two bye

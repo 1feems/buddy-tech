@@ -1,0 +1,285 @@
+hello everybody and welcome to the lesson five of the school of Solana season 6 this lesson is going to be about best development and also best debugging practices for while you write your Solana programs this lesson is also going to be
+
+presented by Adam who is also lecturer during the school of Solana course and yeah this is basically everything from the introduction we hope that you are doing great with the tasks that were assigned to you during this cohort from the numbers we see that you are really great
+
+developers if you have any additional questions regarding also for example the previous lessons don't hesitate and ask in the dev help on the Discord and we will try to answer your question as best as possible once again this is everything so now Adam it's
+
+yours hello everyone and welcome to the next lecture of school of Solana and uh today we will be talking about best development practices and uh debugging so first I will give you some uh quick tips um how to keep your code maintainable and how to avoid bugs during the development process and uh at
+
+the end we will be doing some handson debugging and testing of anchor programs so yeah let's jump in and the first tip I have for you is modularize your code uh so far uh during the school uh mostly our projects were uh only in one file in the lip. RS file um but this is not actually the the best
+
+approach so it might be suitable for very small programs but uh in most cases you don't want to have you know such a big spaghetti code uh so this is an example of one file of more than uh 1,200 lines of code with 20 instructions in one file um it really starts uh quite quickly um not being very maintainable
+
+so uh the advice here is to modularize your code uh one example uh that you can find is uh in the an course repository so uh there are actually uh different examples there are some basic examples that have only this flat structure but if you will go uh in the documentations folder and
+
+programs and tict teoe uh there you can find a nice example of a structure uh that is commonly used um on Solana in uh in general and uh uh with uh anchor projects and uh I have opened the repository here so we can go uh quickly through it so uh on the left side you can see the folder
+
+structure uh which is a normal or usual anchor program and if we will open the project or the the program uh you can find here that uh as usual you have the lip. RS uh file which is the main source uh source file uh of your uh Library um and uh again as usual you
+
+have here the um anur program macro uh that basically uh enables you to insert the the instructions but the different here is that the instructions are here only as reer functions uh for the actual instructions that are in separate files and uh one important thing is here
+
+that um if you want to have uh some folder structure uh in Rust you have to use so-called modules and you have to publish these modules so um here uh the first modules uh is the errors modules uh so here uh the the modules are actually searched uh as files in uh in the given folder or uh
+
+then as uh subfolders so here errors uh it is a it is a file and we can check that in the error ER files there is nothing else than the definitions of the errors that we would like to use within our program and uh then we have instructions and state so uh in instructions folder
+
+on the left side uh you can see that you have um basically separate files for each instruction so if we will open uh one instruction for example the play uh you have here the function play that is called from the main lip. RS file um and also you have the context here and the context structure uh so the advantage
+
+here is that you can um you have everything that you need uh at one place so you can uh see the business logic of the instruction and at the same time you can uh you can check uh the constraints that are imposed by the uh by the context structure so maybe we will see it better in the other setup game uh
+
+instruction uh because you can see here that okay so you have the Anor constraints so you can directly see okay within this instruction we are initializing new account um that should be signed by player one so these are the instructions and then we have also the state folder uh
+
+again uh it's quite practical because usually the states um you have multiple States or um data accounts of your program and uh this way you have them somehow centralized in one folder so in this case there is only one um State called game which is here and also this file
+
+includes uh different methods uh that Define the actions that you can use uh on the game structure so this is is um very common way how projects on Solana and also in Anchor are structured uh it is quite practical uh even for small projects so in most
+
+cases I would recommend uh to go at least this way the next STP is that you should always visualize your program flow and data flow you will have um security lecture later on so you will again see why this is important uh but anyway it is really good practice to
+
+visualize uh your program for uh flow on the left side uh you can see uh here who can basically with some color code uh who can invoke the given instruction uh so for example you know directly that admin can involve only these instructions uh so you can also test it for example in your
+
+tests and which is also important is really the flow and uh the the sequence of the instructions uh because you can directly see here that for example uh you cannot claim tokens before a sale is closed and this is also very good for testing uh to have some visual clue because then you can um directly see
+
+that uh you should test that tokens uh cannot be claimed before the sales are closed so this is the program program flow and uh what is also very good for testing and for documentation uh for other developers or maybe even users um is the data structure so um here you can see an
+
+example uh of an Associated token account uh that basically it is a PDA uh account that is based on the owner uh owner's public key uh then the token program ID and the the public key of the mint account so you can directly see uh the structure what is saved where and uh how the PDA is calculated
+
+another tip is to use GitHub workflows and uh basically the development process tools that GitHub uh offers it's quite rare to see projects to use uh GitHub workflows but um it is um actually quite easy so here we have an example um how to set up um automatic anchor tests so um uh here you have a definition of the
+
+job that is called run anchor test uh it runs on the latest um Ubuntu uh distribution and uh first um you just uh check out your uh your repository uh then you set up uh here I have a script that you set up Solana uh with some specific version this is just um environment variable where you can set
+
+the version of Solana that you would like to use then you have to set up anchor and again with a specific version and once you have that you can just execute the anchor test uh command uh rust is already installed in the Ubuntu distribution so uh that's it what that's all what you have to do uh the only
+
+thing that is not visible here are the scripts to set up Solana and set up anchor uh these are also not very complicated um I will share um a repository after the the lecture so you can check it and um yeah also I think in the anchors repository they are using uh also um some automated testing so it's a
+
+good practice to uh you know check also in other projects how they do they do stuff so yeah so this is uh very good to you know set up uh some actions for example on uh pool requests uh that the pool request has to pass some checks one of them uh should be that the anchor tests uh
+
+pass this is one point and then of course uh peer reviews uh should be done also so of course if you are the only uh developer then uh it's not feasible but uh if you are multiple persons in your team uh then I really recommend that you use um that you set up your GitHub uh um in a way that you cannot merge before a
+
+second or independent person reviews your request and that the workflow checks or yeah pass and then another tip um on Solana the the difference is or compared to other some other blockchains is that you cannot control the data that are flowing into your programs uh and over the trans
+
+transactions that will be sent to your program so the only way uh to check it is within your program so your your program is basically public and anyone can send anything to your programs so um it is um very naive uh to say that yeah very often we uh we hear that some projects say we don't check something in
+
+our Sol a program because it is checked by our back end uh so please don't do that um every time check your input data uh within your program because anyone can call your program and if you do not check it uh within your program uh then there is a high chance that somebody will um exploit
+
+it and then I cannot emphasize it more but um you should also test test and test uh your programs you should uh aim to high test coverage so often um projects that we audit uh have either very low uh test coverage uh or in some cases uh no tests at
+
+all um and uh yeah in most cases the projects test uh socalled Happy path scenarios so they basically verify uh that um their program works as they would like to to work so for example we have here the simple Ico uh initial coins offering and some Launchpad work workflow uh so the test may be cover
+
+this workflow uh but it does not cover uh a case where uh the flow would be different so again for example that somebody would start to buy tokens before the sales are opened or maybe someone would already start to claim um uh the tokens before the the sale is closed or uh some unexpected scenarios
+
+so um actually you know the unhappy path scenarios are maybe even more important to to test and uh yeah so this is one thing uh you should really change or test the different uh program flows but you should also test um that you supply or someone supplies
+
+unexpected accounts to your to your program so uh if you can see in this diagram that for example open sales can be done only by the administrator of uh of the Ico uh then uh you should also test that it is uh really the case that only a specified admin can test it and not an unauthorized
+
+user and speaking about tests uh there are actually different options and a lot of options so um I would say that you know the anchor integration tests uh using local test validator uh this is uh really a must um that every project should have so this is uh what you had the chance to
+
+see already with uh with Andre with my colleague during the lectures and this is also how you test your assignment when you run anchor test uh so this is one option uh another uh option is uh also or like on top option is to use rust unit tests uh I will show you during the Hands-On how you can do
+
+it but rust has a very nice feature that you can um test your methods for example and uh you can write tests directly in your source code so uh um yeah it is also a very good way to test your methods for example especially if you calculate uh some or if you do some mathematical operations uh it's very
+
+good to to test it properly using the unit tests um and uh there are also um other Alternatives how to test with rust so either you can use the runtime or uh that basically it does not spin the whole local validator it's uh um I would say faster uh um to to run
+
+the tests uh but maybe some features of the blockchain uh are not available uh maybe some operations with block slots uh or uh sorry with blocks and Slots um are not working as uh in a real um validator but usually it's quite sufficient also uh or you can use a local Val validator for the integration
+
+tests uh there is uh basically a rust crate directly from Sol that you can use and uh I would say like the last level of testing uh would be fast testing uh so um not sure if everybody heard about fast tests but uh fast testing is basically an automated way uh
+
+to provide some random inputs to your to your program and uh uh the fast test is trying ready to find unexpected ways and unexpected data that will crash your your program we are uh developing rust based testing framework that helps you to write tests for anchor programs so our Tool uh basically generates a
+
+program client that helps you to invoke the uh instructions of your program and uh it also uh helps you to write fastest um because it creates some um it it provides uh CLI interface to run the fast test and it provides some templates so um I will show you uh during the hands on how you can do
+
+that and now it's time to pass to the Hands-On examples I have created a GitHub repo for you so you can follow follow along and uh first we will start with this branch uh1 um but if you would like to jump uh for example in the middle uh then uh you can
+
+just check the branches there are multiple branches and you can switch to the to the given Branch without having to resolve the uh the previous issues so uh as you can see this is U just a normal anchor program structure as usual I have a simple program here uh where there is an initialization
+
+instruction and uh there is one data account where we can save U authorities public key and some uh counter which is an unsigned 8bit integer and uh in the initialization context structure uh you can see that we have a user which is the signer and uh the the user basically signs and pays
+
+for the creation of a new data account and the instruction itself uh doesn't do anything else than just uh you know saving the authority as the user pup key and setting the counter to zero and then writing the the data to the console and also we have very basic test
+
+where we only invoke the initialization uh instruction and yeah and we actually create the user and data key pairs that are passed as accounts into our instruction and the user signs signs the transaction so now if we run the test we will see if it
+
+works and unfortunately it doesn't so now you can see the error it says error signature verification failed so uh you might say okay so I have here the user it's within the signers if we will go back uh in the program you can see also that uh here uh this is the the only signer required by the um signer
+
+data type um however um if you will find such a such a failure failure then you can be sure that something is wrong with with the signers that you uh provide so you just have to think uh if you really Supply the correct uh the correct account uh that should sign so
+
+in this case uh it is correct um but then you have to also think if you uh really um passed all the signer signers that you are expected to pass and so actually uh in this case we are creating a new account it is not a PDA account account if it would be uh a PDA account that uh the program itself can uh sign
+
+but in this case you have to also sign uh the the transction using the key pair of the data account so if we will do that uh we just have to add the data uh accounts key pair here and if we will uh run again the anchor test then we should see that uh it works and that this error is
+
+appear and uh it is the case so now actually we have different error now that we have successfully resolved the first signature failure we have another problem and uh the error set failed to send transaction transaction simulation failed so if you will see that the transaction simul
+
+ation failed uh it means that uh the transaction was even it was not sent to the uh to the validator and uh already the simulation failed and there is some error during the processing of the instruction zero so um yeah it actually says actually nothing uh so what options do we have
+
+how to debug this this problem and uh I can guarantee that you will uh have this uh errors very often so you must know how to resolve it uh one thing or the very first thing that you should do is to look um in the logs of the local validator and uh if you will use anchor uh then one way uh where to check the
+
+logs if you uh run the anchor test then automatically the logs are stored in the in the hidden aner folder under program logs and uh your program uh then has locks uh corresponding to the pup key of your program so if we'll open it uh you can find here some text streaming transaction logs but unfortunately the
+
+logs are empty so it will not really help us in this case there is a trick what you can do one of the options and uh the trick is that you can actually skip the so-called pre-flight checks uh so here is this RPC method that is uh sending the the transaction to the to the validator uh and there are
+
+some options that you can use and this is the skip pre-flight if you set it to true it will skip the pre-flight checks that are done before sending the um the transaction so if Will if we will uh execute now the the test again let's see what happens so there is still an error but the error
+
+is different and now we can uh check the logs and as you can see uh there is already something in the logs and it is very important to study carefully what is written uh here so you can see that status is error processing instruction Zero Custom program error one this is uh
+
+actually the same that has been written before but now uh you can see that uh there is an error uh within the program 111 this is the system program that failed so now you know that the the error actually originated from the uh the system program and not from your program uh um not directly from your
+
+program and also now we are lucky because it is written here that uh it happened during the transfer and there is insufficient there are insufficient lamp boards and we need actually this amount of lards and this is due to the fact that we are initializing new account and uh therefore we have to pay
+
+for the creation uh and allocation of for the rent of the new new account now that we know that uh some of our accounts does not have enough lamp boards we just have to find out which one in this case it is uh quite obvious uh if we will go to the salana program or anchor program you can see here
+
+directly that the payer for this uh for the initialization of the program is the user account uh but uh in some cases uh it might be not so obvious so what you can do for example that uh you can write uh into the lock the the balances so you can use here um the get balance um
+
+method of the given public key so in this case in this case we can run it uh for the user uh if we will run the test then it will print the balance to the to logs and uh if we scroll up yeah you can indeed see that the user balance is zero so the only thing that we have to do now is to airdrop some
+
+souls and uh I have here already a little repper function so one way to to air drop is to use the before hook function that actually executes before the the tests and uh then uh you can use the Erv uh airdrop uh function and it is very important also not to forget to await the uh the
+
+function this is one thing and I also explicitly uh Set uh the confirmation uh here that we want uh the transaction to be confirmed uh that way we are sure uh that uh the user will have some balance before invoking the next uh instruction so yeah uh this function
+
+will just uh uh air drop this amount of lamp ports and now we should pass the test so let's try it and great so user balance is there and we have passed the tests it's also another uh trick how you could uh investigate the the issue so uh
+
+let's uh just delete the the air drobe to reproduce the the error that we had and uh so what you can do is that you could just send the uh transaction uh not the anchorway but the r Solana way let's say so you could just uh Delete the RPC method here and you you can just get the uh the transaction that
+
+you would like to send and uh then uh you can use uh Solana function send and confirm transaction and um if we will execute the tests now uh you will see that uh the error will change so now it says failed to send transaction transaction simulation failed attempt to debit an account but
+
+not found uh but found no record of a prior credit so uh yeah this is another trick how you can investigate different uh issues now that we have passed our test we would like to try something else and uh let's say that we would like to uh create and initialize a new data
+
+account so what we will do now is that we will just copy the initialize instruction and uh let's uh let's invoke it once again and uh let's run the tests to see what happens and so as kind of expected there is an error again it says transactions simulation failed and the error is not
+
+really user friendly it says custom program error uh z x zero uh so we can use the same trick before uh so now it's quite obvious that the the problem is in the second instruction uh we can again use the skip pre-light to check the the logs so let's run the tests
+
+and yeah so now we can see the see the log so uh we can see that the first uh instruction the status is okay uh the first account was initialized and the program roll the the the expected data in in the logs and then there is a problem in the second invocation of the S uh same instruction the instruction
+
+initialize uh and uh yeah we can see that there is a problem during an allocation because the uh address uh this address is actually already uh in use so you cannot uh allocate uh the data account uh again and uh yeah this is um as expected because uh if we check in our program we
+
+use here the anchor constraint in it so uh it uh it shouldn't be possible to reinitialize the same account so this the the behavior is as intended uh what I would like to show you is uh in case you don't have the description of the error here in the logs it might happen uh how you can
+
+investigate the pro the the issue so uh now we can see that uh actually the our program failed because uh again the system program failed so the program one one uh and so on failed with custom 0x0 so you might ask yourself what is the z0 uh error and uh the the way how you have to investigate it is basically
+
+to go to the documentation or to the source code um first of the system program so I have here uh the documentation that is online of the Solana program uh here and I'm in the file program error and uh here we have uh a new eration of the program errors which are
+
+indexed from zero so this is the first error uh with index zero this is uh index one and so on and we can see that the uh index zero yeah is uh the custom error so it corresponds to uh our our um error message and also here you can see that uh the second number is uh the index of
+
+the error of uh the other program that uh basically or the the sorry the custom uh error that is uh thrown from some other part of the system program and uh if we will go back to our program uh it uh is obvious that the error is during the processing of instruction zero so uh it will be uh an
+
+instruction error and again uh you would need to uh search in the documentation we can go now we are in the system program so it will be the system instruction if we will uh go to the system instruction. RS file uh here again are another errors specific for the instructions and if we will check
+
+the index zero that is account already in use and this is actually uh the error that we have encountered so um yeah it's quite tedious but sometimes it happens that the description is really not obious or is not there at all uh so you have to kind of dive in in the code so uh this is the way uh how you can do
+
+it and uh so now to resolve our issue we have to go to the tests and um obviously um yeah the the the thing is that we are trying to reinitialize uh the uh the account that we have already initialized the data account so again this is a very simple example uh you can uh see that directly
+
+uh but if not then uh what you can do is that you can for example just uh uh you know uh write in the console the public keys of the accounts that you are using and then you can uh compare it with the logs because uh it says here that uh you know the this uh address uh is already in use so uh that way you can uh connect
+
+the public key to the accounts that you are using yeah so to resolve the issue here uh what we can do for example we will just uh create another let's say data account data 2 and uh we have to of course change it also uh here in the instruction and uh if we run the
+
+tests then we should pass yeah it's green so we are fine I have prepared a new example of another bug so we have exactly the same uh test code I have just introduced a small bug in the Solana program and uh if we will run the tests we will see the error message
+
+so now you can see that the error message says already anchor error caused by account data so in this case the error is uh quite uh yeah self-explanatory because it says also account did not der deserialize so in this case uh the error is not uh in the test script but it is
+
+really uh in your anchor program and uh therefore we have to go uh into our program we will find the data account and it says that um the account was not deserialized uh so uh in this case uh it means that probably the space uh is not calculated
+
+correctly uh we can check it because now we have 32 bytes that corresponds to the public key and one bite to the uh unsigned 8bit integer counter uh but as you have learned already we also need to um account for the discriminant that are 8 bytes so we need to add here eight bytes uh the error is uh ass say that
+
+the account cannot be deserialized uh which is maybe a little bit counterintuitive but uh it's actually because first anchor uh initializes and creates new account with the and allocates the given space and then uh within your instruction the account uh is deserialized and if the
+
+space is not sufficient uh then anur actually throws an error um during the the D serialization so if we run our test now we should pass the test and yeah the test is green now we will do uh some small modifications to our program uh we will actually
+
+uh tell our program that we would like to use a PDA account that uh will have seats um for example data and uh we also need to uh send the bump there so this is uh to use a PDA and uh we will slightly modify we will just delete the second
+
+initialization in our program we don't we don't need it anymore so if we will uh run our tests now let's see what happens yeah so we have an error that that says an unknown signer and uh so we could uh actually again uh write in the console the the public keys of the accounts that we are
+
+using but in this case uh the the unknown signer it is the data account and uh it makes sense because now the data account uh it should be a PDA account and PDA account does not have a private key uh so it cannot sign uh the the transaction so if we uh will create a new PDA account it is the program
+
+itself that will sign for the uh creation so we just need to remove this signer let's run the test again what happens and we have another error that says anchor error caused by account data okay so now we know that uh we are already uh in our program and that there is constraint Anor constraint that was
+
+violated and if we if we read further then we see that uh the constraint seats error occurred uh seats constraint was violated so uh it basically means that uh you are using here the uh data account uh which has address that does not correspond to the PDA derived from the data or from the seat that you have
+
+uh set in your program so it says that uh the PDA address does not correspond to this seats and bum so what we have to do is uh we need to calculate uh the correct address and uh this is used uh for this we can use uh public key
+
+function so it it's public key uh find program address sync and uh then we need to pass buffer from data so this is the seed and uh then the next uh parameter is the program ID so this is program
+
+program ID all right and uh this function already Returns the public key so you can just delete it here oh yeah just square brackets here all right so let's check if it works cool and it works the test is
+
+green to show you the last issue today we will have to modify our program slightly so um what we are going to do is that we are we will pass a new uh count parameter to our instruction and uh then U we will uh let's say do some mathematical operation so we will say for example 10 the
+
+counter will be equal to 10 minus the count per meter and uh then we can do enter enter build it will rebuild uh the program and generate the IDL so we can see that in our tests yeah so our test is already complaining so we just have to pass a
+
+parameter here so uh for now let's pass only one and check if the program runs yeah so it it works so what we will try now is uh we will increase the number that we will pass to 11 and see what happens and there is an error it say it said failed to send transaction
+
+transaction simulation simulation failed and it says program failed to complete so there is currently there is no other um error code or something like that so um definitely there is an error in our program we can use our old trick with skip pre-flight to check the logs if there is something more so let's
+
+execute the test again and open the logs and now you can see that it says program loog panicked at attempt to subtract with overflow and uh you can see that uh yeah the system program succeeded so there is no problem with uh creation of
+
+new accounts or something like that uh it is really our program that that failed and you can even see directly the file and the line where the problem is located so if we will go back it's underline 14 uh and it's obvious here that uh if we pass uh count number greater than 10 then we
+
+will have an overflow so to fix that there are different ways how to how to fix it a very common way is to use require macro so like that and uh we can check that the count is uh smaller or less or equal to 10 and uh if not then uh we should uh we will return an error uh we don't have
+
+a custom error now so uh this is something that we can uh create uh when we work with anchor programs we can use um macro called error code and uh we will just create a new enumeration let's say my error that will Define our errors uh we can also Define
+
+um messages uh that will be included uh so let's say valid count value or something like that and uh then the enumeration variant will be invalid account for
+
+example so this is the error that we will return so my error inv count okay so let's try to run the program again or the tests yeah so there is an error uh but if we will open the logs we can see in the logs directly that you
+
+know anchor error thrown in program at the given location uh and uh you can see that your error code inv valid count is in the logs also with the message invalid count value and the error number uh it's uh 6,000 actually all the custom errors from anchor are offset it by 6,000 so uh
+
+the your invalid count error has index zero so that's why it has uh also the number 6,000 during the introduction I told you that it is very important to test so that's why I would like to show you now the different ways how you can test and uh we will start with unit testing so uh
+
+rust actually supports a very nice way for unit tests where you can write your tests directly in the uh source files uh one way um how you can do that uh to test your logic is uh to um let's say wrap uh your functionality in separate functions so what I'm going
+
+to do is that I uh instead of having this inline uh calculation of our counter I will create a new function so to save time to save some time I will just copy what I already have so um it it will be a function called math function that takes as input the um
+
+count parameter and uh it does essentially the same it takes 10 unsigned 8 integer and it substracts the the count perimeter uh as you can see here we are using checked arithmetics so checked subtraction um that returns and option so uh in case uh there is uh everything
+
+is all right uh it returns some uh and some variant of the option enumeration with the result and in case of overflow um it returns uh non option and to call this uh function uh we will we just call it like that and uh as it Returns the option
+
+type uh we would either need to handle uh the the return options but in that case because in this case because we have already the require condition here uh then uh actually it will never [Music] be non option so we can just unwrap it so it's uh uh uh it's written done here
+
+but it's just for the purpose of this uh exercise so once we have this uh function we can very easily tested using um rust unit tests and uh for that um from the documentation you can easily uh copy this snippet so there is a a test configuration mcro that uh tells um that uh this part is really related
+
+to tests uh then the tests are in a separate module and um you can basically write your tests using um additional test macro and we are also importing the the main uh trade here uh the super uh sorry not the trade but the the crate uh so that we can use the functions defined in this uh in this crate or in
+
+this file um and uh to test our function you can use we can use the assert macro again so for example assert equals and we can say that for example the math function of and if we will pass two uh it should be equal to 10 minus 2 it's 8 and our function Returns the sum
+
+option and the result will be eight and and we can try to test another uh case uh where we will pass for example 11 where the overflow will happen and our function should return none and that's all what you can then do is just to uh for example here in VSCO automat code you can see directly uh
+
+this link so you can click run tests and it will run the test that you can see uh test math function it's okay and it passed and also here you can uh see the command that has been executed to run the test so if you just uh copy uh this uh and run it from the terminal that
+
+then it will execute the same test or uh also you can just uh run uh cargo test uh like that and it will automatically execute all the integration tests rust integration tests and also the unit tests so these are the unit tests and uh then now we will extend our integration
+
+tests from uh typescript client so what are we going to do that we will test Also let's say for some errors so we will just copy this uh this uh test and we will change the name and uh we will name it for example uh canot
+
+initialize within correct data account and uh in the previous issues that I have showed you uh was that if we will uh pass let's say some uh non PDA account then we will get a anchor constraint so this is something that we would like to test for
+
+example so we will create a new um account just uh generate a random one so it is uh not a PDA as expected and then now we will pass this account here and uh so now we know that uh anchor will return an error um with
+
+the error code constraint seats but we would like also to test it so what you can do you can wrap uh your uh invocation of the instruction to a try catch block something like that and then we will uh catch the error and uh Anor uh
+
+provides uh simple parser of the errors we would we can use so this parse and uh it actually parses uh the error from the logs like that and uh then uh again we can use the uh we can use assert to assert that uh we have received the
+
+expected error and also one important thing is that uh it might happen that in your program you expect to to receive an error uh but this uh try and catch uh block uh actually will uh pass correctly if there is no um error in your program and uh therefore the assert here will
+
+never get executed and if so so if there is no error in your program the test will just pass this is not what you want so um one uh one think what you can do is that just after the the RPC call you will add let's say a a fail call that uh that this this will always uh fail if it does
+
+not fail before and if it fails here then it will be catched in your block but your in the catch block but your test will will uh not pass because the fail uh the error code will not be equal to the constraint seats all right so let's try if it works it does not work but yeah it's because
+
+we skipped the pre flight and uh also uh we have here this parameter that will cause the area in our program so this is not what we want now and we will also skip the second test for now so let's try it again and yes it's working one last thing that I would like
+
+to show you is how to verify the onchain data so for that we will use our second test so we will just delete the skip here we don't need a console here anymore um and uh yeah so when you are testing it's not enough to only invoke the given instruction uh that and verify that there is no error uh you also want
+
+to in most cases uh you want to verify that the data written on chain are really the expected data and uh what you can do is fetch the uh the given account so in this case uh uh we would like to fetch the data account that we have stored our data and you can uh do it like so that
+
+you will await the promise from U program uh account then it's the my data account and then you will fetch the data and here you have to pass the public key uh which is the data up key sorry so it's the PDA so like that uh so this line will just uh fetch uh the data from this address and
+
+deserialize it based on this um account structure so here you can see uh the the structure from the IDL and once we have that we can use assert as before so assert uh if we would like to compare the um public keys for example then we can use deep equal and uh then use the data account
+
+Authority uh and the authority that was saved on chain uh should be the user POP key and and then also we would like to verify the value of the counter so again we will use assert uh then strict equal and uh now uh we will have the account uh and the counter and so now we
+
+are passing here 11 uh which would then return an error but if we will return 10 then our function in the program should return zero because it will be 10 minus 10 and it's zero so um also what might be useful sometimes is to change the uh commitment here during the uh the RPC uh
+
+call that should wait for the confirmation so here uh you can pass commitment confirmed and that way you are sure that once you await these RPC this RPC call and the the instruction or the transaction will be confirmed so if you will read the data uh later on uh the
+
+data will be already up to date so let's try to run our test and check if it passes and the test are green today we have discussed some best development practi practices and I show you showed you a way and my tips how you can deback your tests and programs and uh you can be sure that you will
+
+encounter this uh these situations quite often during the development so uh do not hesitate to go back to this lecture uh however don't worry over the time you will find yourself more comfortable uh to resolve the the common issues um we have decided not to give you a task assignment after this lecture so there
+
+will be nothing to M for the next week however my colleague Andre prepared a bonus lecture about SPL tokens where he will show you a Hands-On example how to create a simple program with SPL tokens and S tokens are also a crucial feature we would like you to watch this bonus lecture not only tokens are used in uh
+
+most Sala programs but uh it will also give you more space and more ideas to think about your final project uh where you might use tokens uh yeah so the task for the next week will be to watch this bonus lecture uh there will there will be no grades and it is voluntary but uh I can still
+
+highly recommend it so thank you for today's lecture I hope that now you will be more confident during the development and uh see you next time

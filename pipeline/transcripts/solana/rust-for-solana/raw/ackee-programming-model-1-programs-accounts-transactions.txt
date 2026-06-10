@@ -1,0 +1,507 @@
+Hello everybody and welcome to the third lesson of the School of Solana season 6. In this lesson, we are going to talk about the Solana programming model part one. And we will talk about the terms such as accounts, programs, transactions. Next week, we will talk about the Solana
+
+programming model part two. And you can look forward, for example, for cross program invocations or PDAs, program derived addresses, which are from my point of view more advanced terms from the programming model. That is all from the introduction to this lesson and now we can continue. So,
+
+firstly, I would like to talk about the overview. So, I would like to talk about how it works in general on Solana. And then, in the overview, we will talk about the terms such as transactions, programs, accounts. So, we will describe these, but
+
+firstly, I think it is important for you to understand how it actually works starting from the point where you as a user interact, for example, with Phantom app to the point where the instruction is executed on the on the Solana network.
+
+So, it starts with an app interacts with the Solana cluster by sending it transactions. Transactions can contain one or more instructions. The Solana runtime passes those instructions to programs deployed by the app developers beforehand.
+
+That means you as an app developer create Solana program, then you deploy it to the desired cluster. So, for example, devnet or if it's in production, then mainnet. And then other users can interact with your app by sending it transactions.
+
+Or actually, sorry, by sending transactions to the Solana cluster. That means to the mainnet, for example. And the transaction contains the instructions which are meant to call your program. I will talk about the deployed program
+
+later in the program section, but in order for you to have basic idea, you as a developer of Solana programs, you create a program, and then you deploy it to the cluster. That means at the end, all of the validators, as I said, the Solana is globally
+
+synchronized state machine. All of the validators have synchronized state. So, each validator software contains your Solana program when it's deployed on the desired cluster. other users can interact with your program. For example, by sending the instructions
+
+which are wrapped in transactions. But, we will see this later on in more details. What is also important is that instructions are executed sequentially and the transaction uh is um
+
+atomically evaluated. That means if transaction contains multiple instructions, that means the instructions are executed one by one, and transaction cannot have state like in the middle. It mm on one side can
+
+successfully pass or return an error due to error in one of the If any instruction in transaction fails, then all of the changes that were uh so far made by, for example, different or other instructions in the transaction, then all account changes are discarded or reverted.
+
+So, this is the basic idea. This is the overview of uh how it works on Solana. So, it starts with the app. The app creates instruction. The instruction or multiple These instructions are then inserted into the into the transaction. This transaction is, for example, signed
+
+by you as a user if it has to be authorized by you. And then the transaction is sent to the Solana network or to the one of the Solana validators. And there the execution actually be occurs. So, this is the this is the overview uh in general.
+
+Program is piece of code that is deployed or in brackets included to and runs on the node. So, I have specified validator here, but we were also discussing RPC nodes. So, that means you create a Solana program in Rust,
+
+then you compile it, and you have the binary file, and then you can deploy this binary file to the validators of the desired cluster or nodes of the desired cluster, and then other users can interact with The Solana programs are similar to regular Rust binaries. So, as you could
+
+see in the previous lesson, uh we were discussing Rust source code, and you could see that the Rust source code contains, for example, main function, which is like entry point to the program, and the behavior is similar on the Solana blockchain, but there it is not called main function, but it is
+
+called entry point. So, if you specify your Solana program in such way that it supports multiple instruction, oh sorry, instructions, you cannot directly call the instruction or the function of the of the program. You will see this in the hands-on example.
+
+But, you need to specify data and create the program in a such way that it can dispatch the data and call the desired function. So, that's why it is called entry point, because it this entry point is always invoked by the Solana runtime. So, the runtime does not invoke any particular function that you have
+
+specified in your Solana program, but it always invokes this entry point. Programs are stateless, meaning you can't store any data in them. This means that uh yes, you can have, for example variables in your uh Solana programs. But if you want to store actually data
+
+somewhere, you need to store them in accounts. So, we use accounts to store both programs code and also data. So, once again, you as a developer create Solana program, then you build it into binary file, which is the file
+
+with the name dot so, and you take this binary file and deploy it to the desired cluster. This can be really easily done by the anchor framework, as you will see. And then if it's deployed, then it does not have any state, the program I mean. So, that means the programs are
+
+stateless. So, in order for programs to store data, they store the data in accounts. And you can imagine accounts as a files. Each file have its its own address, which is unique and
+
+stores data. And if you would like to read some of the data in your program, you need to specify from which file you would like to read the data from. But you will see this in the accounts section. So, we can continue directly to the
+
+accounts section. On Solana, everything all data, all programs, all wallets are stored within accounts. So, you may already heard this, but it is always said that on Solana everything is account.
+
+And it is true, so everything is account compared for example to the everything is file. Think of it as a key value pair. So, for example, in Rust, it is called hash map, but this is just just an example. I would like I wouldn't like to straight compare it to the hash maps, but just an
+
+example. So, as hash map contains key, which is unique, and then for the for the unique key, it also contains the desired value. Same goes for the Solana. So, each account has its desired individual its desired key. This key is your public key.
+
+And each public key has its own account. you can see this as the key value pair or hash map. And this database is stored in the validator. when you try to invoke or call some of the
+
+programs that are already deployed in the cluster, as I said in the overview, you create transaction which contains instructions. These instructions have actually specified by you as a developer of the program, which accounts to expect on their
+
+inputs. So, on the off-chain side, where where you actually create the transaction, you need to specify all of the expected And then, finally, the program where when the transaction is sent to the cluster, then the program
+
+can work with these accounts. So, similarly, if you specify or if if we take the analogy with the files, it is like invoking some program in your computer computer, and the program has specified which files it has to read in order to
+
+work. So, you need to include these files on the input of the program invocation. So, and same goes for the Solana. As I was talking about the key value pair, so the address of account, so from the analogy the key
+
+is the 32-bytes-long public key. So, for example, you can if you have Solana wallet, which you probably have as you are registered to this uh School of Solana season 6 with the Solana wallet, then your Solana wallet has also public key. So, you can look at it really
+
+similarly that your account would be also stored in this database of accounts, but your account does not actually store any kind of data, for example, only balance if you have any Solana in in your wallet. But, there are also different type types
+
+of accounts that store the programs, that stores the data to programs. Now, uh you understand the key part of the key value pair. Let's now talk about the value part. So, the first we thing you can see the data. So, data is a byte array that stores data. If the account is a
+
+program, this stores executable code. So, if the if the account is program, this stores executable code. If the account is not program, then this data field stores actually the data that the program needs to store or wants to store. So, these are called data accounts.
+
+Then, you have the executable flag, which is just a boolean to indicate if the account is program or not. Next, you have Lamports field, which tells you how many lamports the accounts has. And then the owner. Owner specifies the public key program
+
+or program ID of the program that owns the account. In the next slide, this is going to be important information. So, we can just go to it. Accounts can store up to 10 MB of data, which can consist of either executable program code
+
+or program data. Accounts require a rent deposit in SOL. if you want to store data in account, you need to deposit also some amount of SOL or let's say lamports. So, you are actually paying for storing the data on chain in the in the data account.
+
+If you pay more than uh 2 years of this rent, then the account is called rent rent exempt. So, that means you you need to pay this uh this amount only once and not it is not paid paid regularly, but only once.
+
+And also the this rent exemption is refundable. That means if you initialize data account with your program, then you decide that you would like to close the close the account, then the rent is refunded to you. And regarding the owner field, every account has a program owner.
+
+Only the program that owns an account can modify its data or deduct its lamports. let's talk about the example. You have Solana program. You know, as I mentioned before, programs are stateless. That means when the program is invoked once by any
+
+user, and then, after for example, 1 week, it is invoked second times by second user, the program has reset its state between the invocations. So, it has to store the data somewhere. That's why we have the And this point is talking about that the the fact that these data accounts can be
+
+can be modified only by the program that owns the the the the account. That means, if you have the Solana program, you, as a developer, created program that has some particular logic, and you would like to store data in some data account, this data account will have its owner field set to your
+
+program. That means, this data account can be modified only by your program. What might be but or okay, what might be important here to mention is that anyone can increase the balance. So, if you decide to send lamports to the data account by whatever reasons,
+
+you can. But, you cannot deduct its lamports. I mean, you as a random user. If you would like to deduct its lamports within the Solana program that owns the data account, then you can. Then, the second part. Programs are stateless.
+
+Uh stateless sorry, stateless accounts that store executable code. So, yeah, uh already third time, but it will definitely uh help you to understand it better. Programs are stateless, so there is no such thing as stored state in program between invocations. If program wants to store the data
+
+somewhere or the state somewhere, it needs to store it in the accounts. In particular, in the data field of the You will see everything in the hands-on example or in the basically in the programming example examples. Data accounts are created by programs to
+
+store and manage program state. So, this is basically what I said just now. And then, you can have multiple types of So, let's call these programs which are created by developers, let's call them custom programs. Then, you have for the the second type, which are called native programs. And
+
+these are built-in programs, which are part of the validator implementation. So, for example, you can have system program. And this system program is actually really important because your Solana wallet is owned by the system program. And if you want to transfer
+
+Solana from your wallet to wallet of your friend, you under the hood or the the wallet app under the hood needs to create transfer instruction for the desired amount of lamports you would like to send. Then, it is inserted into the transaction, and then the transaction is
+
+signed by you, and the transaction is sent to the Solana cluster, so mainnet. But, you do not maybe know this because you are just the user of the of the wallet app, so you just click on the send, you enter the desired amount of SOL, and you just sign the transaction, and that's everything. But, under the
+
+hood, it it evokes the system program transfer instruction. Then you can have also, for example, the BPF loader program, which is the owner of all other programs on the network. in this case, as I said, we have the custom programs that are created by the developers. So, the BPF loader is owner
+
+of these custom programs. Last but not least, we have sysvar accounts and are these accounts are special accounts that stores store network cluster state. So, for example, we have clock sysvar account, which contains cluster time, synchronized cluster time. So, every validator has
+
+the same state of clock account. So, in summary, you can see in the picture from left side to the right side. It starts with the BPF loader. As I said, this is the owner
+
+of custom programs. So, BPF load loader is owner of program. This program is actually stored in the And you can see that the data of account actually consists of the program code. Then you have the executable flag, which is which is set to true as this is executable program.
+
+And you have some particular number of lamports also here. And you have specified, once again, the owner, which is BPF loader program. Then you want to store some desired data, some desired state, let's say it, but programs are stateless. So, better some desired data.
+
+So, your program is going to be owner of data account. And in this data account, you can see the owner is your program. The lamports are not exactly the same, but the idea is the same. What is different is the executable flag, which is in this case set to false. And what is also different
+
+is the data field, which is program state. So, for example, you will see this in the examples. You want to store some data, you store it in the data accounts. So, you store the state there. That was all from the from the accounts, and now I would like to move to the
+
+transaction. Transactions are sent to interact with Solana network. This one sentence, I would say, describes everything about the transactions. Yes, there are more details that you can learn about transactions. They contain some metadata
+
+and some other fields that are required in order to be processed by the Solana network. But in order to understand how actually the Solana works, it is this easy. Transactions are sent to interact with Solana network. Then the transactions contain instructions. These instructions can be
+
+executed by Solana programs. So, user or app sends transactions to Solana validator to interact with programs deployed in the validator. Just to clarify, why do I have the user or app? So, for example, if you have Phantom and you are just a normal user of the
+
+wallet, what is happening under the hood is that the Phantom actually creates the transaction, then system program transfer instruction, it adds it to the transaction, then you sign the transaction. But this is this everything happens under the hood. You as a normal user of the Phantom wallet,
+
+you just click on the send, and then you sign the transaction. Or before that, you enter the desired amount that you would like to send. Then you sign sign the transaction and the lamports are sent or the Solana is sent. But the second option here as I have specified also the user, you can do this
+
+also as a developer. You will see this in TypeScript code. It is really easy. Just I would say 10 lines of code. You can create new transaction, add the system program transfer to it and you can basically transfer funds between users. So yes, it is this simple. Transactions include one or more
+
+instructions. The execution logic for instructions is stored in programs deployed to the validators. So as I was comparing programs or Solana programs to the Rust binaries, when you have the main function in normal Rust code, this is the entry
+
+point to the program. This function is invoked at the start of the invocation of the of the Rust program. If you have Solana program, it is pretty similar. It is not called main function, but it is called entry point and again, this entry point is
+
+executed or called every every time by by the runtime. This execution Sorry, this entry point function contains some parameters and based on these parameters, you as a developer needs to create logic that each instruction that invokes your program needs to be
+
+dispatched correctly or the logic needs to be implemented correctly. It may sound like a really difficult to create such stuff as a developer, but you will see it is actually really simple with the Anchor framework. Then the execution order of instructions. So yeah, instructions are
+
+executed sequentially. So from the picture for example, you can see the right uh right the transaction contains uh three instructions. So, the execution is that the first instruction is executed, the second, and the third. If, for example, the second fails, then everything is
+
+reverted and and the no changes are made. What uh do I mean by no changes are made? As I was talking about the accounts, so for example, you have data account, and the first instruction actually modifies some data in account. Then, the second instruction fails. That means the
+
+updates that that were made to the data account in the instruction number one are reverted. Atomicity of transactions, so again, really simple concept. There are two options. The transaction, or all of the instructions in transaction, passes successfully,
+
+or one instruction returns error. That means everything that or every change that was made in the transaction, uh all the changes are reverted. Now, let's have a look at this example. So, again, from the left side to the right side, then to the middle. So, it starts. Uh this is
+
+example of the transferring lamports with the six system program transfer instruction. So, let's start with the sender wallet This account does not contain any data. It is not executable. It contains some amount of lamports, and the owner is system program.
+
+Then, the sender decides that he wants or she wants to send uh her or his friend some amount of Solana or some amount of lamports. So, the sender signs and sends the So, this is uh as from the example of the Phantom
+
+wallet, you click on the send and you sign the transaction. You can see the transaction on the on the right side containing the transfer This instruction actually invokes the This system program contains tra- transfer function. It has to correctly dispatch
+
+the the the the inputs because also system program has its own entry point. And the transfer function actually updates the lamports in the sender wallet and also in the receiver wallet. You can see this is indicated by the
+
+arrow pointing down or arrow pointing up in the lamports field of the sender or the receiver. And I was talking about the key points in the accounts, for example. So, and there was point that only the account owner can modify the account fields. So, this is great example of that. You can
+
+see the owner of the both of the accounts are system program or is system Sorry, is is system program. That means the transfer instruction can actually modify the lamports because the transfer instruction is contained in the
+
+system program or the transfer logic is contained in the system program. Then, the system program is owner. That's why there was also point about the adding lamports that it can be done by anyone, but for example, the substract- subtracting lamports cannot be done by
+
+anyone, but only by the program Yeah, program owner or in this case the owner field. That means the system I want to describe it to you as uh good as possible, but uh I understand that some concepts might be uh really difficult for you, but when you learn
+
+it, you will see that it is really really simple. And now, uh I would like to show you quick uh hands-on example before jumping to the anchor. And as I said, uh not only the Phantom wallet can create, for example, the uh system program transfers,
+
+but also you as a developer or you as a user can create such logic in TypeScript code. So, you can see in the code snippet. I will show you this in the Solana Playground. You can see the URL I to the to the playground, but you can also scan the QR code.
+
+But, let's just now stay in the in the pseudo code or sorry, this is this is actually from the uh this is actually from the code. So, let's just uh focus on the code, and then we will have the hands-on example. So, the first thing, define the amount that you would like to transfer. So, in
+
+this case, it is 0.01 SOL. Then, create the transfer instruction for transferring Solana or lamports from wallet one to wallet two, so from the sender to the receiver. So, from the line five to the line nine, you actually create the system program
+
+transfer instruction, and you specify from public key. This is again the address that we were talking uh in the account section, where you can look at it as a key-value pair. So, this is actually the key or uh similarly public key, which uh has 32 bytes. So, you specify the from pubkey, you
+
+specify to pubkey, so the receiver, and you also specify the lamports. What might be important here is that you need to convert the Solana to the lamports. you will see in the in the source code, there is available constant called lamports per sol. So, you do not need to um
+
+uh look uh on the Google for how much uh lamports one sol has, but you can take the transfer amount and multiply it by lamports per sol, which is 10 to the power of nine. So, once again, just remember the transfer instruction on its inputs contain contains lamport on its input
+
+here. Contains lamports, not sol. Then, you take the instruction and add the transfer instruction to a new transaction, which is done on the line 12. So, you create new transaction and then add the transfer instruction. And lastly,
+
+you take the transaction and you send the transaction to the network. You can see, you take the transaction, you have created the connection, which again you will see in the code. And the lastly, you specify the sender, which is the or who is the signer of the transfer. Why does the sender needs to be signer?
+
+That's pretty self-explanatory because you as a sender own the Solana. So, you need to authorize the transfer to successfully pass because if there is no authorization uh required, then anyone can send your Solana out from your wallet. So, that's why you actually need
+
+to authorize that yes, you would like to send the Solana. That's uh all from the description of the source code, and now let's move to the hands-on example in the Solana playground. All right. So, you just clicked on the link, or you opened it with the with
+
+scanning the QR code and you should probably see the same window as I do as I did not make any adjustments yet. And now, for example, you don't know how to run it or what to do. So, firstly, you can see in the down left corner that we are not connected.
+
+So, first thing that you need to do is to click on the settings and select from the endpoints. You can see that there are multiple options. So, for example, mainnet, testnet, localhost, also custom. Just choose the devnet
+
+and click somewhere else. So, make sure the devnet is selected. Now, you can see that we are still not not connected. So, click on the not connected and you can see that this window pops out.
+
+You can just ignore it. Maybe you can read it, but for testing purposes, it is all right. And click on the continue. Now, you can see we are already connected and we are connected to playground wallet to the devnet.
+
+You can see the address and you can see that we have five sol. If you do not have any sol in uh in the in the wallet, you will see zero sol here. So, from my point, uh you can go to the wallet and there are the three dots and you can see the you can see the airdrop
+
+option, so you can click on it. But, what I think is more reliable is basically or sorry, open the wallet again. Then, we should find the copy address. So, click on the copy address. This will copy the Solana address. And then go to the faucet.solana.com.
+
+Here you can request airdrop, which is more reliable option. You can also connect connect your GitHub, which I think brings some advantages to the airdropping. For example, uh you can I think request airdrop more often, but yeah, I'm not sure right now. I just know that the faucet is more
+
+reliable than just regular CLI airdrop. So, you can see I have selected the devnet. There is the wallet address uh window. So, enter the copied wallet address here. And there is the amount option. So, for example, choose five. And confirm airdrop.
+
+You can see airdrop was successful. And that's everything. If you go back to the playground, you can see that uh in my case, I already have 10 sol, but if you had zero, you will have five. Now, let's have a look at the code. So, this part
+
+selected is basically the code we seen in the presentation in the slides. For those who don't know TypeScript, I think it is out of scope currently to describe you every every line of TypeScript, but just for your info, this console. log, these are something like print
+
+print ln in Rust. And then um all of these lines are basically the declarations of variables. So, first thing that is specified here is the connection. So, we are connecting to the playground connection, which is the devnet as we um
+
+as we selected previously. Then, the center is the playground which uh is generated uh automatically. Then, the receiver is new key pair, so this will generate a new key pair for the receiver. So, just keep in mind that the Solana
+
+will be transferred to the random address, not to your friend. Also, it is performed performed on the devnet, so you are not transferring the real SOL from the mainnet, but uh we are testing it on the devnet. Then, these two lines might be pretty important also for the later stages of
+
+the cohort, but I will try to also increase the size. So, you can see that we have the await connection and get balance. So, what is what does this mean is actually uh we are taking the sender's public key, and we are obtain we are trying to obtain his balance from the devnet. So,
+
+if he does not have or she does not have any Solana in the in the wallet, it will return, for example, zero or uh if if they do not have any Solana in the wallet, yeah, it will return zero. If they have any, it will return the the number. Same goes from the same goes for the receiver public key.
+
+Yeah, but all right, uh if uh if we would like to send uh some Solana, we definitely need to have uh some balance in our uh in our wallet, so the sender public key uh sorry, the sender balance uh cannot be zero, because we would like to
+
+send uh send amount. So, yeah, and then we have the just the console log outputs, so uh you will see in the in the output what are actually the amounts in the in the wallets.
+
+Here is the logic that I was talking about in the slides. And here is basically the same. So, the difference between here and sorry, this and this So, the code on the line 45 and the code on the line 17
+
+is basically none. Difference is only that this will obtain balance before the transfer instruction or transfer transaction. And this will obtain balance after. That means we should see difference different results here as here. we
+
+we should continue with the execution. So, to in order to execute the code, just click on the run run option here. And you can see you you can see that it was really fast. You can see that the first output is sender pre balance, which is 10 sol, and the receiver zero.
+
+Then, you can see the sender post balance is 9.989995. And the post balance is 0.01 in the receiver wallet. You may ask why this plus this is not exactly 10, and it is because the
+
+sender was also paying transaction fees. And yeah, I also, I think it was in the lesson one, I showed you the explorer. So, you can again see we are looking into the devnet, and this is the basically transaction or these are the transaction contents. So, you can see
+
+the signature, timestamp when the transaction happened. You can see the transaction was successfully uh or successfully passed. That means all the instructions within the transaction passed successfully. And if we scroll down, you can see that we have instruction uh
+
+field here. So, for example, if we have multiple instructions in these transactions, you could see all of them here. But, this time, as we have only Let me close this. As we have only the transfer transfer instruction added in the transaction here,
+
+we can see that the transaction contains only this one instruction. And in this instruction, we are calling system program. Let me also increase the size here. We are calling the system program. And you can see that we call the transfer
+
+logic of the system program. The from address is um public key, so we cannot clearly see who's the uh who's the sender. Same goes for the to address. there is the amount. So, in this case, it is 0.01 one SOL.
+
+And then, you can see the program instruction logs. So, for example, if you as a developer create the Solana program, which prints uh something into the Solana logs, you could see it here. So, yeah, hopefully uh this was helpful. Um
+
+the Solana playground is really great tool. I'm not that used to do it. I like local development more, but I definitely recommend you to try it out. And maybe you will like it uh more than me, and you will choose it
+
+uh instead of local development. So, yeah, that was all from this hands-on example and now I would like to move to the Anchor example. We are back at the Docker image that was prepared for the School of Solana. Uh for those who still don't know where to find this Docker image, just navigate
+
+to the School of Solana repository and within the lesson one, there is setup section and there you can find steps how to actually initial Oh, sorry, install Docker and how to also install install this uh created Docker image by us.
+
+More details are also in the lesson two. You can scan the QR code here so or sorry, there. So, uh yeah, if you would like to have more details about the Docker image, just navigate to the School of Solana repository.
+
+But yeah, for now you can see that we have the empty workspace and I would like to show you uh the stuff that we learned during the slides. That means uh uh I would like to share with you how actually the Anchor makes the development process really easy as you
+
+will see that how simply you can actually define the logic as I was talking about the entry point. So, you do not need to specify the entry point by yourself and specify all of the dispatch logic. But you will see how it's done by Anchor and
+
+you will see that it is uh actually So, first of all, in this Docker image, the Anchor is already pre-installed, so we can create We can create a new project called Hello World or let's call it Hello Solana. And we call the anchor command with the
+
+init sub command. That means we are initializing new project. Press enter. It will take some time to initialize the project. And you can see we have created Hello Solana folder by Anchor. A lot of stuff or everything can
+
+basically is generated automatically by Anchor, but for us currently it is just enough to understand that we have this programs folder and we have this tests folder. Within the programs folder, you specify the logic of your Solana program and within the tests folder, you write
+
+tests. For now, let me close the terminal so we have more space. And let's go just straight to the lib.rs file. Which is basically and let me reset the analyzer. Stop server.
+
+Maybe restart or okay. So, let's go back to the lib.rs. This is source code that is automatically generated by Anchor. there are some important parts. First important part is this structure with the derive accounts specification.
+
+Structures like this, you can have multiple of structures like this. So, for example, I can copy this and call it initialize two, for example, or update. In these structures like this, you define what accounts
+
+the instructions within your program expect on its input. So, from the lesson as we learned on Solana, everything is account. So, programs are accounts, data data are stored in accounts. So,
+
+basically data are accounts and so on. System variables or sysvars are accounts. Native programs are stored in the accounts. So, if you would like in your program work with any kind of account from this list from all of the types, you need to specify it in the in the
+
+structures you will see in a few seconds how, but these these structures or we can call them contexts, these contains actually expected accounts. Then, we have this second part, which is Mhm. the main logic of the program.
+
+Let's say let's call it the main logic of the program. This is the module name and the most important part from my point are the functions that are defined Because actually these functions are instructions that your program supports. So, currently you can see that we have
+
+function called initialize, which expects context or the variable is called ctx, but the type is context with the initialize as the inner type. This initialize is actually this same initialize defined here, so this structure.
+
+And this means this initialize instruction that our program supports expects accounts that are defined within this context on its on the instruction input. For example, if I go
+
+and copy it, if I go and copy it and call the second function, for example, update and specify also the the second structure that we defined here and specified within the context inner type. That means our program currently supports two instructions,
+
+which are initialize and update. Let's compare it to the system program transfer. The system program is not written using the anchor framework. It is written using the native Solana or as Yeah, I think it is all right to call it native Solana, but it is
+
+also often referred as vanilla Solana. or what that means. That means these macros actually expand to source code that we can then call vanilla Solana. So, anchor is basically, apart from other logic or other stuff that it provides, it also contains these macros that uh
+
+um turns the this source code into the vanilla Solana. But, all right, I I understand that this might be uh more difficult for you to understand, so I just want to compare this functionality only to the transfer function uh or transfer instruction in the system program. So, look at it such that if
+
+this is uh what we have now is system it would be something like transfer, something like this. That means transfer is function defined within the system program and is expected basically as a as um instruction that the program supports.
+
+So, let me close the or sorry, let me delete the transfer. For those who would like to know more, you can go to the program uh select the whole macro, press control shift P, write expand. You can see rust analyzer expand macro
+
+recursively at current. Press enter. And the source code on the right side, this is the expanded source code from the program macro. This is again, as I said, for those who would like to know more. It is not like crucial for beginners to understand
+
+Solana, but if you would like to know more about how it works under the hood, it might be helpful. What might be important here for you then is that there are these lines, and you can see we have something called entry point, which I was talking about
+
+previously in the slides, which is function entry point, and it expects some kind of input. And then there is the match statement, and we call entry function. If I go to the entry function, this is more readable from my point of view.
+
+The first thing is the program ID. So, this field is actually program we are executing. Then we have accounts on the instruction or the execution input. We have accounts, which is array of account infos, and we have array of data. So, these are
+
+8-bit long unsigned integers, so we have byte array here. And if we go even deeper, and if we look what is involved during the execution, so we can see that it is invoked try entry. And if we look into the try entry function,
+
+then we check the dispatch, and we scroll down down down to the dispatch function. We can see that there is some variable initialization performed, but what might be helpful for you to understand the
+
+dispatch logic of the instructions. So, basically, we take the data on this line. Then, we take the first, you can see, first eight bytes of the of the data. And then, it is called sig hash, but there is the copy from slice function. And we
+
+perform match statement to the sig hash or the we can call it we compare the first eight bytes of the of this data field. And based on the based on the value, we dispatch the or we perform desired logic. So, this is basically the dispatch that
+
+if you do not use anchor, you should ensure in the vanilla Solana. But, anchor simplifies this, so it is everything is generated by the program attribute macro. And in this case, you can see these two branches of the match statement. So, is the
+
+first eight bytes are equal to this discriminator value, then the initialize function is called. If the discriminator, or sorry, if the first bytes, if the first eight bytes are equal to the instruction update discriminator, then the update function is called. So, this is basically how the
+
+dispatch works under the hood, but I will close it for now, because it is not that important for beginners to understand. Just keep in mind that these two functions, for example, you can have 10 functions there. These two functions are basically instructions that your program
+
+supports. All right. This is introduction to the source code generated. Let's now build So, we can or I mean the source code. So, let's perform anchor build. Uh sorry, I need to navigate to the your workspace. So,
+
+firstly, navigate to the freshly generated of workspace. And now, perform anchor build. Press enter. It will build uh for some time. So, now we wait. All right, the program is built. So, first point is that you can see that we have the target folder. This is just
+
+again uh more of informational purpose. So, if you go to the target, then deploy, then you can see we have the this dot so file. So, this is actually the binary that is then deployed to the node to the Solana node. Then this binary is included in the account with the desired address. And users can
+
+interact with this program. So, basically, when you take the binary, deploy it to the validator, then that's everything and uh users can interact with your with your program. All right, but let's forget about this for for a minute and let's close that and let's go to the head uh hello.ts.
+
+So, this is again automatically defined or sorry, generated by anchor. And this is basically the structure of test file. So, there are some mm specifications such as the describe such as dot such as the IT. This corresponds basically to the
+
+one test. I'm not a TypeScript professional, so I just know this from the from the previous testing experience of the Solana programs and from the experience of writing Solana programs. But, yeah, you can research what the what these
+
+keywords mean and and so on. But, what is important is that on this line we actually tell that we would like to load program from the types generated by the anchor. So, here is the import. You can have a look at this file which is stored again same as binary in the target, but in
+
+this time in this time in types folder. So, we tell it that use these types in order to communicate with the program. So, the communication is basically easier because we know instructions to or what instructions the program expects and so on.
+
+So, but now I would like to move to the to the test part of or to this first case where we have on line 15 basically logic how to call the instruction or how to yeah, execute program. In this case, we are calling the initialize instruction.
+
+So, we take the program, we take the methods field of the program, and then we call the initialize and this dot RPC actually tells that send the send the transaction. If you do not specify, then the transaction won't be sent.
+
+And then we have just the print statement of that will print the signature of the transaction. So, let's now perform the anchor test. This anchor test command will actually perform the logic that is specified in the anchor.toml. So, on the line 18, you
+
+can see that the anchor test will actually call this part. This means navigate to the test folder, take everything what is in the test folder. So, that's why we have the stars here. And these files will be performed or will be called as tests. So, let's call
+
+the anchor test. You can see everything went basically correctly. Uh the test passed as mentioned also here and we can see this green um sign that it it uh passed successfully and we can see also signature. What might be uh kind of unfortunate
+
+right now is that uh you cannot see the signature on devnet. However, we have other options and that would be for example navigate to uh anchor folder and call Solana test validator. You just started local validator.
+
+Take the signature. Now, go to the Solana explorer. Switch the cluster here to the custom. It will automatically set it to the local. And if we take the signature, let me
+
+zoom it in. You can see that we can actually inspect the transactions this way. So, the transaction was successful. You can see the date where the transaction was called. And then, basically,
+
+uh this is um interesting because if the as the program is unknown, then you cannot see what was called, but you can see that there is the program ID. So, if I go back to the program, you can see that the program ID is same as here. So, we invoked actually
+
+our program, and these are the uh program instruction data that were as we do not have any accounts here, that also there are no accounts in this part because the instruction did not expect any accounts. Now, I would like to have hands-on example of the
+
+data accounts. So, let's continue with the initialization of the data account. Let me make it more simple, so I will remove this part and also this part. Let me close the terminal. And just uh let's just initialize simple data account and uh store some random data in it. So, for
+
+that, first thing that we need to do is actually specify the signer. This signer will also pay the rent that will be stored in the data account. As I was discussing this in slides, in order for you to be able to store data in data accounts, you need to pay rent.
+
+the balance cannot be zero in the data For now, the account is just signer, but you will see I will use anchor constraints to tell that to tell anchor that the account is going to be initialized, the this is going to be the payer of the rent, and so on. So, now let's specify the data account that
+
+we want to use for that. This is the field called data account. As you can see, we defined signer with signer type. So, but how to actually define data data account type. For that, we need to define uh additional struct. I uh selected name
+
+data account, but it can be whatever. what whatever. Second, we want to be able to use this type to use this structure in the data field of the data account. So, we need to specify account attribute macro. So, this macro
+
+will derive required stuff. You can again control shift P expand, and you can see what it derives, but more advanced. And in this struct or in the data I I will from now I will refer it as data account. So, in the data account,
+
+we would like to store, for example, some Let's store there string, okay? All right. So, we will store actually string in the data account. Right now, we can fill this field. So, in order to tell Anchor that we are expecting data account of the whatever
+
+as specified here, of the whatever type, you need to use account type with this lifetime. But, what is more important is the is the inner type, what is whatever. That means, currently it just expects data account with this whatever inner
+
+type. You may be asking, why do we have the lifetime? Again, this is more advanced stuff. Just remember that you need to specify this lifetime, for the accounts. All right. I mentioned constraints. So, Anchor
+
+constraints, there are plenty. You can use these constraints in order to, for example, initialize data account. This data account currently, as it is not initialized yet, because we didn't call any initialize function yet or instruction, it is not initialized yet, okay? And we
+
+need to or we want to tell in our program that once we or once some user calls the initialize instruction, we want to initialize data account, for example, for him. The user will pay for it. And in this data account, we want to store the
+
+string, uh with the uh field name hello. So, to do that, using again additional macro, you can specify that you want to initialize the account. You can see if you hover over the
+
+initialize, payer must be provided when initializing an account. So, if you would like to initialize the account, as I said, someone needs to pay rent for that account, so you need to specify the payer of the rent. In this case, we want signer to pay the rent, but it again shows error, so we hover over the
+
+init, and you can see space might be provided with init. this space is the number of bytes that are going to be allocated for the data field in the account. So, let's allocate 200 bytes. Why? Why not? Lastly,
+
+a non-optional init constraint requires a non-optional system program. The logic, actually, and this goes back also to the slides, as I said, the owner of the account can modify its data. By default, the accounts the empty accounts are owned by the system So, when you would like to initialize
+
+new data account, you need to also include on this input the system program because the system program is by default owner of this data account as the account is not initialized yet. And the create account or the instruction for initialization of the account is one of the instructions that
+
+the system program supports, So, apart from from the transfer function that we were talking about, the system program also contains create account uh logic. So, you can call system program create account instruction in order to initialize account. That's why we need to also include the system
+
+program here because under the hood, the anchor will generate code that before actually the initial this does this logic is performed, the account is initialized with the system program. Again, I will I will I will mention the control shift P. You can check the how the account
+
+actually derives or generates code for the for for these constraints, but this is again from my point of view more advanced stuff. Just remember, if you would like to initialize new account as we do right now, you need to specify the system it is called system program and the type
+
+really simple, program. system And maybe, yeah, I forgot the lifetime. And lastly, the payer specified for an init constraint must be mutable. This is what I did not mention during the slides, but accounts on instruction
+
+inputs can be set as mutable and immutable. By default, the accounts are immutable, we want to decrease balance of signer as the signer is going to pay rent, so his balance is going to be decreased. So, as we would like to decrease the balance,
+
+the account needs to be mutable in order, basically in order for balance to change. So, we want to change the field, so the account needs to be mutable for that. Basically, the starting point is the same as for the data account. But, we are not going to in it or
+
+anything. We just mark it as a mute. So, this is everything from the source code of the smart contract. Uh sorry, not uh not uh everything. We only specify the expected accounts. We also would like to store some particular string that is uh chosen by the user.
+
+hopefully, you will understand this better from the test perspective, but currently what we do is that after the context, we specify the additional parameters that we expect on the on the instruction input. That means apart from these accounts
+
+that we expect on the instruction inputs, we also expect this str Sorry. We also expect this string type. And right now, I will leave this message here, but we would like to assign the hello string to the whatever or to the data account. We
+
+would like to store it in the data account. That means That means we initialize new variable called data account, which is mutable reference to the data account specified in the initialize context. Why immutable reference? This just tells
+
+look at the account. This is immutable reference, so you can update the account. And that's basically everything. Then we can do Hello. So, we access the hello field. And we take the hello from the input.
+
+And that's it. We took the account, in this case the data account. We can basically try to try to take also the signer, for example, but you can see signer does not have hello hello field, so we took the data account as a mutable
+
+reference. Then we take the data account, access the hello field, and in the hello field store the hello string input. Oh, sorry. Let me build this. Our
+
+local validator still runs. So, let me clear and anchor build. And you can see the changes are already propagated. So, from the test perspective, we said that the we also the hello string on the instruction
+
+input. That's what you define here. you can specify in this function, what do you input as a parameter to this function, these are the instruction inputs apart from or expect uh from the accounts. Oh, sorry. Except from accounts.
+
+If you want to include also accounts, you need to specify them here as additional accounts field. on call we've got signer and data account and What is nice currently is that we do not need to specify all of the accounts
+
+because some of them can anchor resolve automatically. So, for example, system But we need to specify the signer. For that case we also need to create the signer account or signer wallet. Let's call it wallet because it will be wallet with some some
+
+lamports. This is similar as your regular wallet where you hold Solana, for example. That's for the signer. So, we took anchor.web3.key.keypair.generate. So, this will generate basically completely new Solana wallet with no data, no lamports owned by the Solana
+
+The second thing we need to also create the same stuff for the data So, we need to create or sorry, let's go back. We need to create empty wallet and we are saying right now that in this empty wallet initialize the desired space. The pair is going to be signer and the
+
+initialize, so that's why we have init previously the wallet is empty, but after the this instruction, the wallet uh will actually not be empty, will contain some small amount of lamports in order to cover the rent fees, will also include the data space of uh 200 bytes and will
+
+also include the string. But right now, let's generate it in this way. now we can fill the accounts. So, signer the public key and also these two accounts. You can see we do not have errors here anymore because the
+
+system program was automatically resolved. But what we need to additionally specify is the signers field. I set that this account is going to sign the transaction because it is of type signer, it is expected as a signer of
+
+transaction. So, this account needs to sign the transaction. But there is a big catch, a small catch, sorry. This account again also needs to sign transaction in order to authorize that yes, in this account you can actually allocate space and
+
+create data. We can talk about why it is required. It is required because for example, you have your regular Solana wallet and some of your friends decide that they want to prank you, so they create data in in your in your wallet. That wouldn't be or that would be
+
+possible if no signature is required. But when the signatures are required, your friends do not have possession of the private key, so they do they cannot actually sign the transaction, so they cannot create data or store data in your regular wallet. So, that's why you need
+
+to actually authorize uh them. or you need to authorize the the the creation, the initialization. So, as I said, signer needs to sign. And also, data account needs to sign.
+
+Last thing that we need to actually perform is the airdrop. And why? On the line 11 and 12, we create new two new wallets. For data account, it is all right because signer will pay rent into this data account with the initialization
+
+during the initialization in our But, the signer also needs to have some balance in the in order to be able to pay rent. So, we need to specify the airdrop before we call the initialize function. So, we can do
+
+Uh sorry. program.provider .connection And inside it, again, provider and request airdrop. Then, we need to in the request airdrop, we need to specify how much
+
+Uh sorry. Uh the desired address where we want to airdrop, and then how much. So, for example, let's a drop him 100 There is no Like this. Okay. Lamports per SOL. Give me a second. I have something wrong in here. Program provider connection.
+
+Oh, give me a second. I have confirm transaction. All right. And then we would like to also specify the commitment. So, in this case confirmed. This only means as I was talking in the lesson one, there is something like
+
+I think it was called finalization. In this case, we would like to we accept the confirmed finalization state. It is not again that important, but in order to work correctly, we want the a drop transaction to be confirmed in order to perform the initialize. Because when we do not need we do when
+
+we do not specify this constraint, um the initialize instruction can be called when the a drop is not done yet. That would mean the signer does not have a drop funds yet. So, that's why we need to specify this
+
+option. And now let's call the anchor test. Something wrong happened. Insufficient lamp ports zero. Where do we airdrop? Signer public key.
+
+Maybe I will try to Oh, wait a second. I need to evade it. It took a bit more time because I specified the finalized, but if you specified the confirmed, it should be You can see that errors can occur, definitely. All right, it was faster this time. And
+
+yeah, you can see that there is the transaction signature. You can see that is initialized uh test name uh is marked as uh passing. And now let's uh let's investigate. So, let's copy the signature. Let's navigate to the dot anchor or
+
+okay, we are already there. And let's call the Solana test validator. One thing I would like to point out here is do not call anchor test one or when while you run the Solana test validator because probably it won't be possible. You cannot run both because the anchor test actually under the hood starts the
+
+Solana test validator. So, it will show you or show you error. So, uh run one or another, but uh do not run them parallelly. Okay, let's start it. We can see it runs. Okay, we are correctly pointing to localhost and you can see
+
+signature, which is our signature. This is the time and result of the transaction is success. And then again, there is the unknown program, but the program ID is the same. The instruction is again unknown because the cluster uh doesn't know what are the supported
+
+instructions in our program. But let's uh now have a quick look at account inputs. So, this first one is the uh transaction fee payer. You can see that the post balance is really really huge. Uh this is automatically This account is
+
+automatically inserted by the anchor. So, this account pays the transaction fees. But more importantly, you can see that there we have the data account, then we have the signer. You can see signer and writable. This uh data account was also signer and also writable or I was uh saying it as
+
+mutable, not writable. You can see that the post balance is some small amount of Solana. This is because of rent coverage. And then we have the system program specified. And the last but not least, this is the program that was called.
+
+All right. All right, we went through this. But okay, let's let's have a look. So, uh as we would say, this was the instruction input. So, the first thing was the program that we invoked or executed. The second one, this is the uh this is the address of the signer, as you can see as you can see here.
+
+It starts with H and here it is also H. And here is the data account. So, we will also inspect the data account later, but let's now continue. under the hood, this call actually include included more instructions. More precisely, it also included cross
+
+program invocations, but this will be included in the parts two, but what was done actually was that in order to initialize the data account, the anchor automatically performed the system program create account You can see that the instruction contains from address, new address,
+
+the amount that needs to be transferred, and the allocation data size. So, if I go back to the program, these are basically the um inputs that I specified here. So, we specified who's going to pay for the rent, what is the space that is going to be allocated, and we are about to
+
+initialize the account. So, that's basically it. We are about to initialize the account or create account. This is the payer. This is the account or the address of account where we would like to initialize the uh data in.
+
+This transfer amount is again automatically deducted by the anchor. this is the size. So, you can see 200 bytes. And the assign program ID, this is really important. As I was talking about the owners of pro for accounts, so this new data account has its owner set to
+
+our program. And then, what might be also really nice for you to see is that if we go back to the program, you can see that we've got this message macro printing greetings from and the program ID on the line 10. And that's what we can actually see here in the part of the program instruction
+
+logs. You can see that maybe I will increase it a bit. You can see that program logged greetings from and the program ID. So, you can also expe- uh inspect mm program logs here. All right, and lastly, let's have a look at the contents of the data account. So,
+
+again, I just clicked on the address. All right, so this is the address. The key pair was generated randomly, so completely random address. Balance is enough to cover rent exemption, that means 2 years of rent. Allocated data size, 200 bytes.
+
+And the program uh and the program uh sorry, and the account owner, which is ID of our program or our program. And you can see it is not executable. Mm. What I think it is is not possible using the this explorer is that we cannot see the data of accounts.
+
+uh never mind. Let's Let's navigate back to the test and we will be able to see it from here. So, let me copy this console log message. And also uh I said last thing, but this is this will be also important for you to Let me
+
+stop the validator. Uh this is also or this will be also important for you to be able to fetch the data from the test side. So, what we can do right now is to actually fetch the data from on-chain. Or on-chain in this case from the uh local validator. Uh sorry. Uh here needs to be
+
+fetch. So, I just declared a new variable. We are awaiting the um how it's called? future, I think. In the in the TypeScript. Uh promise, sorry. We are awaiting the promise.
+
+And we are accessing a program account. Uh account is called whatever or account type is whatever. And we perform the fetch method or function. And the argument of this function is public key of that account. So, we generated this new key pair and we take the public key of that account and
+
+we fetch it. What we can do later or right after, we can print the Uh sorry, inputs the contents. So, let me run it once again. Voilà. that data account contains this field
+
+with the contents that we specified in the initialize instruction. So, I think we are almost 1 hour in the video or in the lesson. I mean, in the I think I covered everything. Uh for those who find anything like
+
+difficult, feel free to discuss it on Discord and ask questions in the dev help. just maybe quick recap for you guys. Just remember. Using the you specify what data accounts you would like to create.
+
+In this context, or in this struct, let's call it struct, you specified you specify what accounts are expected on instruction inputs. And in the module, which is marked with the attribute macro program, you specify all supported instructions by your program.
+
+Moreover, here are the instruction inputs. So, we expect these accounts, and we expect these data inputs in the for the instruction. This was everything from this lesson. I hope that you learned something new. From my side, this is all
+
+about practice. So, you need to you can follow my steps. You can create the program by yourself, as as I do, or as I did. in order to learn better, or in order to learn more things, you need to play with it by yourself. And you also need to
+
+try to debug errors and issues, and so on. If you need help, don't hesitate and ask on the Discord. And we definitely would like to help you. So, yeah, that's everything from this hands-on example, and I would like to
+
+continue to the slides part again. All right. This was all from this lesson. Again, I understand that probably for some of you, it was really difficult and a lot of new information, but don't give up. These are actually
+
+basics, but if you learn these basics and if you understand these basics, uh you can become really great Solana developer or even you can start auditor path. So, yeah, try to understand the stuff that was described in the lesson. And what I mean by try to understand,
+
+definitely ping us on Discord if you need any help. And yeah, uh see you next week in the part two of the Solana programming model. Bye.

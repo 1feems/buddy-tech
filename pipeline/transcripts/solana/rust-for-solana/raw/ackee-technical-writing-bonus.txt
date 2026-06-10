@@ -1,0 +1,189 @@
+GM GM thank you everyone for tuning in I really appreciate it welcome to how to write good and the importance of technical writing my name is Evan but online I go by the suitum Ichigo I'm a self-taught developer interested in all things
+
+blockchain cyber security and smart contracts but I wasn't always like this for a long time I thought I'd be off at law school by now I attended the top school in my country received straight A and completed an honors Bachelor of Arts with a double major in history and criminology that's a roundabout way of
+
+me saying I'm a book nerd I like to read and write a lot and I joined helus as a developer experience engineer over a year ago making me a dinosaur in the crypto space I've become the resident blog guy authoring some of the larger more prolific articles on fire dancer Anor agave client updates stake weed
+
+quality of service and zero knowledge proofs at helius the overarching question that the developer experience team is trying to answer is how can we improve salon's developer experience it's a very simple question that can be hard to answer at times what's the current state of devx on salana what are
+
+the biggest pain points which one should we tackle first how should we tackle it why should should we prioritize this issue over another when I first joined the most pertinent issue that we found at helus was a lack of good resources resources like the salana cookbook and official documentation are nice as an
+
+initial starting point but they're lacking in some respects salana suffered from a knowledge Gap there were a lot of good beginner resources and a few excellent Niche deep dives into more advanced topics but there wasn't too much in the middle how can we expect developers to go from Hello World to
+
+creating ZK circuits moreover a lot of these resources assumed a great deal of knowledge for example I was tasked with writing a deep dive on compression I went okay but the average front-end Dev or technically interested user would have no idea what a concurrent Merkel tree is and to understand concurrent
+
+Merkel trees you need to understand cryptographic Primitives how hash functions what makes up a good hash function hash pointers hash chaining now we can finally start talking about Merkel trees and then concurrent merel trees this is a lot to assume from the average reader when we lack good
+
+educational content chewing Glass isn't conducive to salon's devx long term we need to establish baselines and address this knowledge Gap naturally the helus blog was a good starting point here we can provide provide written content on a variety of salana specific and
+
+blockchain related topics the blog's goal isn't necessarily to attract page views and investors it is to provide value to the developer Community it is meant as a Perman permanent reference the issue with apps such as crypto zombies is that they're ephemeral you're only meant to
+
+go through them once and it's very hard to go back and reference certain topics without going through entire levels we need something that people can control F be indexed by search engines or fed into AI once we establish a baseline with written content we can expand upon it with more interactive and Innovative
+
+content now we can create the crypto zombies of Solano we can create different ctfs we can start closing the knowledge Gap and onboard the next million devs with good documentation and good educational resources I've been putting a lot of emphasis on good resources written content can be
+
+extremely valuable for some and extremely boring for others the goals of this talk are twofold to explore what makes a good piece of written content as well to explore the importance of technical writing a resource should not be made for the sake of making resource you need to be intentional with your
+
+word choice and your intended audience what content are you trying to cover are you giving a highle overview or a comprehensive deep dive are you being comprehensive for the sake of being comprehensive this talk will help clear up those questions to create compelling technical
+
+blockchain content you need to possess a wealth of knowledge in a number of related areas read widely whether that be technical deep Dives economic analyses coding tutorials or even classical literature this will expand your knowledge base and provide a rich reservoir of examples and Concepts you
+
+can draw upon narrative techniques from fiction can make technical explanations more relatable or insights from economic literature for example can illuminate why certain incentives exist you need to be reading the more you read the more you'll be able to identify what makes good writing exposing yourself to
+
+diverse Styles will sharpen your own each genre will contribute to developing a flexible and engaging writing style this adaptability is necessary for technical writers who are tasked with making complex information accessible to varied audiences the importance of seeing how
+
+different authors tell stories use examples effectively and logically structure their arguments cannot be understated reading Fosters a sense of curiosity it forces you to explore unfamiliar Concepts question assumptions and seek knowledge I love reading keeping up with the latest Salon
+
+research and crypto more broadly is invaluable to me in my content for fiction whether it be Hemingway vaget Christi or Orwell I enjoy diving into a good book and speaking of George Orwell I highly recommend him thought crime double speak 2 plus 2 equal 5 Orwells 1984 is one of my favorite books as a
+
+history nerd and a blockchain maxi this cautionary Tale on the dangers of totalitarianism Mass surveillance and the importance of freedom of expression really piqued my interest after reading it I started to look more closely at Orwell's work and I came across an essay published in 1946 titled politics and
+
+the English language this asay criticized the ugly and inaccurate written language of his time and the link between impressive ideologies and the debasement of the English language politics aside his criticisms of bad writing is worth exploring he outlined six rules for good
+
+writing never use a metaphor simile or other figure of speech which you are used to seeing in print never use a long word where short one will do if it's possible to cut a word out always cut it out never use the passive where you can use the active never use a foreign phrase a scientific
+
+word or a jargon word if you can think of an everyday English equivalent break any of these rules sooner than say anything outright barbarous these aren't the only rules on good writing nor should they be taken as law however they offer a really good Baseline for us to look at content and
+
+determine whether it is Well written a figure of speech is supposed to be evocative they're supposed to make you visualize certain imagery and help with understanding specific Concepts nowadays they've become worn out divor of their original meanings phrases like fishing in Troubled Waters or ailles
+
+heel are overused they have lost their evocative power and have become lazy cop-outs for people disinterested in crafting their own phrases to accurately explain something be original in your word choice be direct write descriptively use
+
+figurative language only when necessary for example don't say someone was a pig at dinner use words such as gluttonous or greedy say they devoured their food he was a pig at the table versus gluttony consumed him he devoured his food stuffing his face with mouthful after mouthful the latter paints a more
+
+Vivid picture naturally You could argue that the the metaphor alette satisfactory still describes the man and his etiquette at dinner in fewer words there's a fine line between being descriptive and overly descriptive and of course this warrants a discussion on
+
+Simplicity while preparing for this talk I came across the linguistic stack exchange one of the questions posed was what are the minimum number of words needed to express any complex thought naturally this led to a discussion of languages and if you think about it English is bizarre it has a number of
+
+weird pronunciations and grammatical inconsistencies it draws from Latin French German and Old Norse it's constantly changing and yet it is a very simple and precise language for example you can't find a replacement for the words for giraffe salmon oscope or centimeter in technical writing where
+
+Concepts can be complex and specialized the importance of precision cannot be overstated precise language promotes Clarity it engages with the reader it reduces the need for lengthy explanations and explaining the same concept multiple times how are you describing your product in your press
+
+release can you articulate your million dooll idea to a bunch of trafi investors in in Patagonia vest will the average frontend Dev lose interest in reading your blog article are you talking about hashing or encryption blockchains or distributed Ledger Technologies in general writing needs to be accessible
+
+and understandable to the average reader without unnecessary complexity the idea here is that we are trying to simplify not to the point of oversimplification instead we want to distill them to their essence you know make these ideas accessible without compromising their
+
+integrity don't use long words when short ones will do don't use unnecessary words either shorter independent clauses are often clearer than long-winded complex sentences they're punchier and more engaging the death of clarity is insincerity speak truthfully and
+
+accurately weasel words colloquial refer to words or phrases that avoid being forthright think of a politician giving what seems to be a clear answer to a question but when you look at what they've really said there's no substance this is very prevalent in marketing think of words such is
+
+virtually fights helps or refreshes take the following sentence Listerine fights bad breath here lisine only fights bad breath it doesn't stop it however the way it's worded makes you think otherwise or the phrase researchers say what researchers link
+
+the specific article add a citation using specific words or phrases to give the impression that something meaningful has been said when you're actually making vague irrelevant or ambiguous claims is not conducive to technical writing be direct while advoca for being direct and
+
+precise in your writing we need to be careful using jargon jargon refers to specific words or phrases that are used by certain professions or groups and are hard for others to understand for example lawyers are notorious for overusing jargon Primacy means at first glance alimony means Money Paid to a
+
+dependent spouse res judicata means an issue that has been decided by the court sure these explanations are longer however you're not alienating readers and making them confused be mindful of who your target audience is we don't want to overload technical documents with jarg this raises the barrier to
+
+entry for understanding Salon specific Concepts or products the goal is to onboard people not confuse them even readers who are familiar with the content can be confused by jargon especially when used incorrectly using jargon does not make you sound smarter also don't use abbreviations
+
+without explaining them someone new to blockchain will have no idea what me is explain it briefly or link to another article that explains it in more depth this also interlinks with our previous section covering weasel words for example when giving a performance review don't say the employee is a
+
+needle mover you know clearly articulate what they've accomplished the same goes for a press release or a Blog article keep it simple and be direct to be direct is to write actively instead of passively when the active voice is subject you know performing the action Jerry knocked over the lamp
+
+sounds a lot more engaging than the lamp was knocked over by Jerry or the system displays an error versus an error message is displayed by the system this is because there's a direct connection between the subject and the action this helps with retention which is important with tactical writing as the content can
+
+traditionally be dense or challenging to navigate it also tends to be more concise brevity is very important for technical writing as efficient communication helps with sustaining interest for documentation specifically procedures and instructions need to be understood
+
+unambiguously the active voice makes it clear who is performing a certain action or process it also clearly outlines who is responsible while the active voice is preferred be mindful of situations where the passive voice is preferred for example when the doer is unknown
+
+irrelevant or extremely obvious then it's not 100% necessary to use the active voice incorporating the active active voice though in technical writing helps make content more effective and accessible emphasizing the importance of active constructions facilitates clear
+
+concise and engaging communication this is crucial for explaining complex technical content and encourages these aforementioned best practices in their writing Orwell's last rule is a powerful call to pragmatism and the Art of writing it suggests that Clarity and Humanity should Prevail over the rigid
+
+adherence to formal conventions with respect to technical writing this is particularly Salient it guides writers to prioritize the reader understanding and engagement above all sometimes effective communication transcends these rules sometimes you have to use jargon you may need those
+
+long-winded explanations sometimes the passive voice offers a clear perspective especially when when the actions recipient is more relevant than its initiator the dense nature of technical subjects might necessitate creative linguistic strategies such as metaphors
+
+or simplified explanations which although rule breaking significantly enhance comprehension sometimes employing a conversational tone or first-person narratives for tutorials or blog posts can make the material more digestible so why go through the bother of
+
+mentioning all these other rules they provide a nice Baseline for identifying good writing but to be great sometimes you need to innovate you should not deviate from these rules for the sake of it you should only break these rules when it makes sense to deliberately enhance the
+
+learning experience or humanize your content the overall goal of Orwell's writing rules is to convey ideas in a way that is both excess ible and engaging a technical writer's Allegiance isn't to the rules themselves it is to the authentic and effective communication of
+
+ideas now we're going to switch over and start analyzing some of the content I've written to see what works and what doesn't my writing style is often verbose you know I like complex sentences I come from an academic background where I'm used to introduction spanning multiple pages
+
+ages I often make very nuanced post structuralist or met theoretical arguments you know the upper echelons of nerdy writing I also like being descriptive using words regardless of whether they're common or uncommon to capture certain ideas or specific emotions this isn't always useful for
+
+technical writing and now I've started to use shorter punchier sentences these kinds of sentences are more straightforward and easier to follow for example this is the introduction for University paper I wrote on fascism fascist views ideals and actions can be seen in terms of pragmatism under
+
+the analytical lens of totalitarianism rather than in a binary of revolutionary or reactionary this binary is dangerous as its rigidity spurts Supra hisorical impulses to group fascist movements into historical trends of bonapartism imperialism or anti-Semitism devoted of the historical
+
+specifity and Novelty in which these fascist movements arose totalitarianism therefore is a useful analytical lens in so far the comparative analysis of the complexities and Nuance surrounding the overall aims of ideology and the process to achieve these aims within fascist regimes this is apparent when critically
+
+analyzing the totalitarian as aspects latent in the ideology propaganda and repression implemented in fascist Italy and Nazi Germany what a snoozefest you know I got tired rereading this and of course you can replace it with something like Scholars should
+
+analyze fascism using totalitarianism as an analytical lens this is because it allows Scholars to explore the complexities of truly fascist movements with making sweeping generalizations fascism is a complex topic of discussion and it's hard to cover and yet those two sentences are
+
+direct easy to understand and captures the essence of the first paragraph This is what is needed with technical content the fire dancer article was my magnum opus I can safely say it is one of if not the best examples of a good technical article that I've written I'm perpetually shrouded in fear
+
+that I'll never write something as good as this in the future needless to say I'm extremely happy with how it came about and how it was received it took weeks of research and took a lot of careful consideration there are a few things that really worked with this article
+
+technically my main goal while writing this article was to make it as accessible as possible fire dancer carries profound found implications for the future salana and not everyone using salana is a highly technical user even highly technical users have no idea what Numa awareness architecture is or how to
+
+optimize read Solomon coding for network communications to ensure everyone is able to read this article I aimed to provide context whenever necessary for example I added an entirely optional primer on computer hardware and networking at the very end of the article this provides the necessary
+
+background for talking about Concepts such as quick and Kevin's argument that the speed of light is too slow how can you expect anyone to understand the power of fire dancer is doing with something like fpgas when they don't understand basic computer hardware how can you expect
+
+someone to understand Numa awareness architecture or cach locality without this kind of Background by demystifying the complexities the fire dancer this article helps onboard people to salana and it's extremely important for the long-term growth and sustainability of
+
+the network it speaks to them directly avoiding the nonsensical bullish CT jargon that has little to no substance it also speaks to readers with a great deal of depth it's extremely comprehensive the article covers absolutely anything and everything you need to know about fire dancer from its
+
+modular architect texture to its security considerations an article of this scope hadn't existed before all of the information regarding fire dancer was highly fragmented across different talks blog posts GitHub repos I listened to hours of breakpoint
+
+talks read the various articles released on the jump blog and researched various technical topics to truly understand what was happening consolidating all of this information into one article was extremely important to create a point of reference for all those interested without this comprehensive resource
+
+available there wouldn't be any real in-depth conversations about fire dancer that we could have with the average person but now we can the article was therefore highly relevant it addressed the pertinent question what is fired dancer people had an idea of it but didn't really know
+
+what it was exactly a claims circulated that fire dancer would raise salon's TPS to 1 million and then other claims circulated that'd be 8 million and only people who had kept up with fire dancer would know that these numbers came from very specific tests using fpgas the article demystifies these
+
+claims and provides the necessary context for truly understanding fire dancer its capabilities and what it means for salon's future the article also highlighted ongoing Innovations and developments not only is the article designed to inform but it inherently excites users developers
+
+investors and all those interested in salana on the accessibility scalability and security of salon's future the article serves as a prime example of what we can constitute as a good resource the article deliberately avoided jargon whenever possible and when it wasn't possible it provided the
+
+necessary and relevant explanations to help readers understand better I had entire sections dedicated to networking processing fire dancers modular architecture and see processes before I even attempted to explain Numa awareness these longer explanations were necessary to set a knowledge Baseline
+
+before diving into a more Advanced technical Concept in general I would first explain A New Concept its importance and then relate it back to fire dancer I'd then build on top of it explain a more Nuance concept its importance and relate it back to fire dancer this process continued so any
+
+topic important to fire dancer could be understood by the average reader I easly could have said fire dancer employed Puma awareness architecture to improve its networking cap capabilities and then leave it at that but that wouldn't have been enough the sentences themselves are very
+
+direct and brief whenever possible for example Central to fire dancer is its modular architecture which is composed of a number of independent C processes I use the following paragraph to explain what a process is a process is an instance of a running program it is a fundamental component of
+
+modern op operating systems and represents the execution of a set of instructions each process has its own memory space and resources the operating system allocates and operates on independently of other processes a process is like an independent worker in a large Factory
+
+handling a specific task with their own tools and workspace it starts with a clear concise definition acccept to readers with varying levels of technical knowledge it uses an analogy to demystify the complexities of a process for the average reader by referencing a familiar
+
+scenario it gives a rounded explanation of what a process is as well as its role and behavior in Computing environments it provides a comprehensive definition that is very simple but not to the point of oversimplification and with all my deep Dives I don't intend for readers to start from the
+
+beginning all the way to the end yes all of my articles follow a logical flow so reader can sit there and go from start to finish however it isn't reasonable to expect every reader to do this especially when these articles can be very very long I designed all of my articles so
+
+that sections can stand alone this way complex topics are broken down down into smaller manageable sections that anyone can jump directly into and learn about not only does it make it easier to manage content it also allows users to find the exact information they need as seamlessly as
+
+possible and to get to this point I had quite a few people reviewing my article regarding content a big thank you to the fire dancer team with their revisions I ensured that the article was accurate up to-date and covered all the complexities of their client I had to constantly revise and rewrite to get to the final
+
+product it's important to note that I couldn't do this alone I didn't write this article alone and I don't want to give the false impression that I did I had the help of all my reviewers and tools such as grammarly every article I've ever written has gone through some sort of review process where multiple
+
+people look it over and I make the necessary revisions you need to be open-minded and iterate based on feedback what may be clear to you may not be clear to others so what can we take away from this sure Orwell had a bunch of rules you should andtime shouldn't follow and
+
+the fire dancer article was pretty cool but how can I apply this to my own technical writing there a few clear takeaways to improve your technical writing Embrace Clarity above all make your writing as clear as possible avoid jargon where you can and when you can't take the time to explain it the goal is
+
+to illuminate not confuse break down complex topics into smaller manageable sections that can stand alone or be part of a larger document prioritize the user in your documentation every piece of technical writing serves end user whether that's a developer trying to implement a feature
+
+or an investor trying to understand a Project's value keep this in mind constantly ask yourself can my target reader understand and use this information effectively use analogies and examples analogies like comparing a process to an can help break down complex ideas
+
+example examples provide concrete understanding so use analogies and examples liberally to enhance comprehension whenever possible get feedback peer review and collaboration are crucial for producing good technical content seek feedback from Technical and
+
+non-technical peers mentors intended readers Etc this feedback is invaluable for identifying areas that may need clarification simplification or expansion also brevity is key be as concise as possible without sacrificing Clarity and finally keep learning if you're not learning something you're
+
+probably dead read more the blockchain space constantly evolves with new technologies best practices and standards emerging regularly it often feels like Decades of innovation occur in a matter of days stay informed read every day and adapt your writing to reflect the latest
+
+developments remember that technical writing is as much an art as a science even Orwell stated break any of these rules sooner than say anything outright barbarous find a balance between detail and accessibility complexity and simplicity continuously refine your approach and
+
+embrace these principles and iterate iterate iterate technical writing is invaluable to the blockchain space we're talking about the future of social coordination we're building the future of Finance the future of governance the future of real estate the future of
+
+gaming and we are at the cusp of this technological Revolution don't make documentation or educ ational resources sound monotonous you could have a revolutionary idea but nobody will be interested if they can't understand what you're trying to say this is supposed to be exciting and fun
+
+you know technical writing is not just about documentation it's about democratizing access to knowledge fostering Innovation and building communities technical writing is a Cornerstone of community building by creating content that's accessible and engaging
+
+we invite more individuals into the conversation we need to create more good technical content to act as points of reference whether it's improving documentation writing a blog post or simply explaining a complex Concept in simple terms for a Twitter thread your efforts make a
+
+difference together we can create clear more engaging and Technical content that propels salana forward thank you

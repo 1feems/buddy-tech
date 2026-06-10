@@ -1,0 +1,469 @@
+Hello everybody and welcome to the lesson four of the School of Solana season six. This lesson is going to be dedicated into the Solana programming model part two. Just a quick recap last part or part one we were talking about the accounts,
+
+programs and transactions. And during the hands-on example, we were working on the initialization and the first steps during a development process using anchor framework. This lesson is going to be about a program derived addresses and cross
+
+program invocations and at the end we are going to have again hands-on example. So, that's everything from the introduction and let's continue to the lesson. Firstly, let's start with the program derived address or you may know it also as PDA.
+
+In order to understand the PDAs, let's adjust quickly recap the accounts. So, on Solana everything basically is an account. Everything is stored in accounts. We were talking about the structure such as hash map where you have key and value
+
+pair. In this case, you can think about it as a key is the address of the account and the value are basically the contents of the account. We were talking about lamports, data field, flag if the account is executable. For example, there was also the owner,
+
+program owner, and so on. So, this is the basic idea on the Solana that everything is an account and it is stored in the validator. So, the validator can load the accounts and use them for the execution of the program. The second part was
+
+about the address. So, the address of the account or of an account is 32-bytes long public key. This is important in order to understand the PDAs because most of the time you may know public key as term from the key pair. So, if you have public key, you should have the
+
+corresponding private key. But, in this case, program derived addresses are basically also public keys, but they are intentionally derived in such way that this public key does not have the corresponding private key. And, you may be thinking about why it is important that it is it does not have
+
+the private key, then it might be not secure, but you will actually see that it is secure and it is pretty um often used on the Solana. So, let's continue to the motivation. On the right-hand side, you can see the
+
+source code. This is actually taken from the part one of this of the Solana programming model. So, from the previous previous lesson and um more precisely from the hands-on example. I created the data account in the Solana
+
+program where I specified that we would like to store some data in the data account and on the test side or let's call it on the off-chain side, what we had to do was on line nine, we had to um create this variable called data account, which was actually key pair.
+
+So, regular key pair where it has the corresponding private key, and from this private key, the public key is derived. Then later on, where we were constructing and sending the transaction, we had to specify that the data account
+
+public key is going to be actually from the variable data account from the key pair, and we had to also sign the transaction on the line 18 with the data account private key. This required signature is actually here required because
+
+with the signature, we were telling the system program that yes, we approve the changes that are going to made to this to this account. More precisely, yes, we would like to initialize the data field here with the specified length,
+
+assign it to the to the program that we created, The motivation here for the PDAs is that imagine you have on-chain game, and for every user that plays your game, uh, you create some data account, which which contains, for example, its
+
+username, some of his stats, how many experience, for example, he has. And if you do it in the in this approach using the using the key pair, what you would need to do is that for each registered user
+
+in the game you would need to store the keeper, so public key and the private key or for example, only the public key, not also the private key. You would need to store these in order to remember all of the addresses
+
+of the data accounts for the users of your game. On the other hand, if you use PDAs program derived addresses these have the address derived deter- deterministically. That means in order to derive the PDA, you need to specify
+
+seeds, which are optional, they can be also empty. You need to specify seeds, program ID and there is something called bump, which will bump the address from the curve. But the idea is that you do not need to store the all of the all of the public keys of all of the data accounts of all
+
+of the users because the address is derived deterministically based on the seed. So, let's say in this case, in this example you can create the address such that the first seed is for example the user's wallet address, the user's wallet public
+
+key and the second seed is some static string, for example, player stats or something like that. And there are dedicated functions for this, but if you use these two seeds in order to derive the PDA, it will and
+
+also the program ID and the the bump, which are the next additional parts of the derivation, but you will see this. Then the address or the derivation process will always provide you with the same resulting address or public key without the So, in order not to actually store all
+
+of the public keys for the data accounts, you can utilize this determinism always be able to derive the address. And you will also see it is used uh in cross-program invocations. So, if the PDA account I said the PDAs do
+
+not have their corresponding private keys, but they still can be used in order to sign the cross-program invocations. Not the transactions directly from the from the off-chain or from the tests, but you will see that you can use them during the cross-program invocations.
+
+This is from the motivation part. Let's now continue about what are the differences between the key pair and the PDA. As you can see in the picture, let's consider the curve. It is basically uh the elliptic curve where all of the
+
+public addresses or uh sorry, public keys where all of all of the addresses land on. Private key is just a some random scalar number that is used in order to create the point on the curve. let's consider your regular Solana wallet where you hold the
+
+meme coins, where you hold the Solana. So, this wallet address has its corresponding private key, and this private key is used to derive the public key, and the public key then um my mouse is white, so I cannot show you, but
+
+hopefully you see it. Then the public key lands on this curve. So, you can see we have Alice's wallet, 15 SOL, and it is this point on the curve. Then you have the Bob's wallet, 27 SOL, and it is additional next next point on You can have someone else's wallet, and
+
+it will be somewhere here, and here, and here, and and so on. The idea is that though the cryptography here is that from if you know the point, which you obviously know, because the point is the public key or the address, if you know the point, it is hard to uh to find out what is the scalar or
+
+what is the private key, but this is just the security, this is just the cryptography, it is not that important. What is important is that the regular key pair and its public key always lands on this curve. On the other hand, the program derived address
+
+always intentionally is derived in a such way that the address fall off the elliptic curve. That means it does not have the corresponding private key. This is just the cryptography behind it. As I said, does not have the
+
+And what is the derivation process? So, it is derived from seeds, program ID, and bump. You will see it for the cross program invocation part that program ID is really important in order to be able to create the signatures during the cross program invocations.
+
+And also you will see why the bump is important. Yeah, and the seeds are optional. So, the field seeds can be also empty. But, let's talk about the example. this is again the elliptic curve part.
+
+And again, you can see here lands the Bob's wallet, here lands the Alice's wallet, and here lands our Solana program. Solana program has get also its corresponding private key and public key because it is stored in the account. You signed the transaction
+
+where when you deploy the program. So, it has corresponding private key and public key. But, if you would like to store data in in some account that has its address as PDA, so program derived address, you can see that the first part here seed, which is this blue one,
+
+is the static string called global state. So, that's the first and only seed used here. Then, the second part is the program ID. So, you take the program address, which is the program ID. That's the second part. Here is the function called find program
+
+address. This function actually finds the PDA. And you can see that the counter counter account has the program derived address. So, it lands somewhere away from the So, you can see here is the curve and
+
+the PDA account land lands somewhere else. And within the account, we have stored value 126. So, again, the idea is that you take the seed, you take the program ID, then there comes the bump that will be used
+
+uh add some addition to the seeds. And as a result, we have the address that is kicked from the elliptic curve. So, that means it does not have the So, and uh what is the importance of bump? So, it is really simple.
+
+Sometimes or let's show it on this example. Sometimes it may happen that you take the seed or seeds if uh there are more than one and you take the program ID. You create the PDA from that, but the PDA will land on the curve.
+
+That would mean you on the one hand side, you derive the address, it is PDA, but it landed on the curve, that means it has corresponding private key. So, for that uh for that case, you use the bump, which is just the addition. It is simple one-byte number
+
+from 0 to 255 and you use that as an addition to the seeds. So, if the resulting address actually landed on the curve, then you use the bump as an additional seed and re-derive the address second time. And you do this in a loop until you find
+
+the first address that is away from the Really simple. Just an addition to the seeds to find the address that is not on the curve. Why? Again, it is because everything on curve has its corresponding private key and PDAs do not have corresponding private keys.
+
+So, you want to create something that is away from the curve, so it does not have the private key. That's the basic idea. If you understand it until now, you just understand the PDAs, basically. Okay, and you may ask what is actually the process of creating the PDAs.
+
+So, it firstly starts with the find find program address. You have the optional seeds and you have the program ID, I'm sorry. Then, you have the bump, which is uh which starts from the 255. And you take this bump and call the second function, create
+
+program address, which uses the optional seeds with the bump and also the program ID. This create program address actually uses the seeds, uses the program ID and uses the bump and the your uh create the the address from
+
+these values. Here is the mm check if the address is valid PDA, that means if it lands on curve or not. If no, then yes, it is valid PDA. And we are basically done. If it is not valid PDA,
+
+we go to this no branch. We decrease the bump by one, so we go to the number 254. And we do it again. So, this time we have the the seeds are the same, the program ID is the same, but the bump is decreased by one. this this is done in a loop so that
+
+until we found the valid PDA, then we created the program derived address from the seeds, the program ID, and the bump. You will see more in the hands-on example how it is utilized within the anchor programs. So, what are the key points you should take from the from this part?
+
+the main idea is that the PDA is address derived deterministically using a combination of seeds, a bump, and a program ID. So, again, if you create the regular key pair, this is just the random a random private key and its random corresponding So, in order to
+
+Mhm. Store data or to create data accounts and also to keep track on all of the data accounts used within your Solana program, you would also need to store all of the public keys of the data accounts. If you use the the regular key pair. If
+
+you do not use the regular key pair, but you rather use the PDA, you know what seeds were used in order to derive the So, you can always derive the PDA again as the derivation process is deterministic because as I said, you know the program ID, you know the bump, and you know the seeds that were used in
+
+order to uh derive the PDA. It is address that does not land on the elliptic curve, so using the bump, you kick it off from the elliptic curve, and it does not have the That's the next point. And what might be important for you
+
+to know also during uh writing the Solana programs and tests, if you derive the PDA, you only derive the address. That does not mean that the account or the underlying account is automatically created uh on chain. So, if you again derive the address
+
+using the process described in the previous slide, you just derive the address, you just find the address, but the underlying account in the database is not initialized, is not created, is not anything until you obviously create it or initialize it. All right, and then lastly, I have a few
+
+examples to the Solana playground here. So, feel free and look in the Solana playground, you will see examples using the find program address, create program address. So, yeah, you can you can play with it within the within the playground, but we will have also the anchor hands-on
+
+example at the end of this lesson. That was all from the PDAs and now I would like to move to the cross program invocation. In order to talk about cross program invocations, let's just quickly recap what are programs on Solana. So, program on Solana is piece of code
+
+that is deployed to and runs on node validator, for example. But, we were discussing also RPC nodes, so you can simulate there. But, yeah, it is included to the network, so the program is actually deployed to the validators. And when you send transaction to the to
+
+the network that you would like to invoke the desired program, then it is basically called on or executed on each of the validator. Programs are similar to the regular Rust binaries, so for example, you may know it from also from the C++, you have the
+
+main function, which is entry point to the program. And on Solana, uh you do not have main function, but it is called entry point and uh every program on Solana is basically executed using this entry point and then based on the inputs of entry point,
+
+you perform the desired logic. So, there is the dispatch and based on the data, you call the specific instruction or function, which corresponds to instruction. Programs are stateless, so meaning you can't store any data in them.
+
+if you call the program or if you execute the program once and the second time, there are no there is no some some behavior that would actually uh that the program stores data in it
+
+or in some storage of the program, but everything you would like to store between the program executions, you need to store it within the accounts or more precisely data accounts. And then the uh last but not least, we use accounts to store as I said uh data and also programs called so you take the
+
+source code, you call for example anchor build or build uh or sorry, cargo build SBF. Uh this this commands these two commands create the dot SO binary and you deploy this to the Solana network. So, this is from the recap and now let's continue to the cross program
+
+invocation. as the name suggests, it is invocation which is cross program. So, one program invokes the instructions of another program. Pretty self-explanatory. Let's consider the the the image so or the picture.
+
+You have on the left-hand side wallet address, wallet account, regular key pair for example. And or okay, we have the signs. So, yeah, it is regular key pair as uh once again, it has the corresponding private key. So, yeah, uh you take the wallet
+
+account, you sign transaction and send the the to the network. This transaction contains one or more instructions and what it actually does is it executes or it invokes program A on the validator. Based on the instruction, it calls the
+
+desired functionality in the program A. But what can be also done is that the the logic specified in the program A actually calls another program, program B, and some of the instruction from the program B. So, this is the basic idea. As you would
+
+send the transaction from the off-chain part to the network in order to invoke the program A, you can do something similar within the program A to invoke logic from program B. You may, for example, ask what about the signer privileges. So, signer privileges
+
+from the initial transaction invoking A extend to the B. That means if you are signer during the or you signed the transaction, I mean, this transaction here, you sign it with your private key, this transaction is sent to the network
+
+and the instructions within actually invoke your program A. And then, within your program A, you invoke to the program B. The signature that uh signed or the private key that signed the transaction, the signature is actually extended to the program B. So, if you check in the
+
+program B if the user signed the transaction, then yes, this this flag will be true. The program B can additionally further CPI or cross program in okay can create cross program invocation to another programs up to maximum depth of four. And this is important regarding the
+
+PDAs. The program can sign on behalf of the PDAs derived from its program ID. You will see this during the next slide how it's actually done. First of all, we have invoke function. We have basically two functions used for calling the additional programs. So, we
+
+have invoke and invoke signed. The first one, invoke, is used when making a CPI that does not require the PDA signers. Don't be confused. I said yes that the PDAs do not have a private key, so why are we signing here? But you will see it is actually possible due to the one fact
+
+that also yeah PDAs can sign, but the cross program invocations not the transactions directly from the off-chain part. From the example here, you can see that the invoke function parameters are pretty simple, I would say. You just specify what instruction you would like
+
+to invoke from the from the desired program. And you specify the accounts on input. for example, you would like to read from some kind of account in the program B, then you need to include it in the account info here. And once again, signers provided to the
+
+color color program automatically extend to the coli program. So, if you check in the program A, if the user signed the transaction, this flag will be marked as true. And if you do the same in the program B, then again, this will be marked as true. It might have some security
+
+considerations because signatures add some kind of privilege to do some operations, so you need to be uh aware of this. You need to be sure that if you sign any transaction, you are aware of that in the program that you are invoking, you this program may also invoke some additional
+
+program, which can again uh use the signatures in your advantage or maybe in your disadvantage. And then, the second function, which is called invoke signed, used when making a CPI that requires PDA signers.
+
+The seeds used to derive the signer PDAs are passed into the invoke sign function as signer seeds. this is really important because as I was talking about the PDAs, in the PDA, you have the three parts, the optional or for the derivation of pre-PDA, you have three uh three parts,
+
+the optional seeds, the bump, and the program ID. It is important that there the program ID is here because when you call the invoke signed, the runtime automatically includes the currently invoking program ID to the signer seeds.
+
+That means uh you in the signer seeds, you include the seeds, you also include the bump, and the Solana runtime automatically includes the program ID of the program which is currently performing the invoke signed. That means
+
+this invoke signed to the instruction with the PDA can be called only uh uh only by only by your program. Because there is the included program ID, which is automatically included by the runtime of the program that performs the invoke signed. This
+
+actually security consideration. When the CPI is processed, the Solana runtime internally calls create program address using the signer seeds specified and the program ID of the calling program. This is the important part of the calling program.
+
+So, if your PDA is used from some seeds, uh sorry, used derived from some seeds, then from the bump, and the program ID, this is often uh or always this is the this is program ID of your program. If it if the program ID stores or sorry, if PDA corresponds to the account that
+
+stores data of your program, then this program ID is going to be program ID of your program. This means the security consideration is here that this invoke signed with the privileges of this PDA can be called only from your program
+
+because there the program ID is automatically included by the by the runtime. On the other hand, if the if everything was the same but from the different program, then that would mean the program ID
+
+is different. So, in the end, the seeds provided and the program ID or seeds, bump, and the program ID provided in the invoke signed will result in different address. That mean the address on input and this one will not match. So, you do not have or
+
+the proper the the second program does not have privileges to perform the invoke sign on behalf of the PDA. Hopefully, this is this was understandable. But, yeah, it might be I will also show you the hands-on
+
+example. So, hopefully, it will clarify it more. And yes, basically, if a valid PDA is found, so again, the runtime runtime calls the create program address using the seeds, the bump, and the If the valid PDA is found, the address is added as a valid signer.
+
+So, that means you can actually sign I do not want to say a transactions, but you can sign cross-program invocations on behalf of the program derived So, it is used uh, really often on Solana. So, for example, you have escrow program, that means
+
+Um, okay, I will I will I will give you a small example. Let's say you have Alice on one side, you have Bob on second side, and they want to transfer funds. So, for example, Alice has Solana, uh, Bob has USDC. And they want to transfer funds. They
+
+will, use escrow program, which basically Alice sends assets to the escrow. Here are the assets locked. And then, in order for Bob to claim the the the Solana from
+
+Alice, he needs to invoke some claim claim instruction of the escrow program, which will also transfer the the USDC from his account to the Alice's account. the Bob cannot scam Alice, uh, so the transfer is actually atomically performed. And the idea is that
+
+you need to store the assets in some kind of vault in the escrow program, and you can do this using the PDA. So, instead of having some kind of private key, for example, that has authority of this vault, you can have PDA as authority of this vault, that means no one actually can
+
+transfer funds out from the vault, only your program. Because your program would do um, cross-program invocation to the system program transfer function, or SPL transfer, because we are talking about the USDC, which is a SPL token. And then, uh, yeah, your program would
+
+do invoke sign cross program invocation to the system program to transfer Solana to the Bob to transfer USDC, it would also do cross program invocation to the token program. And this everything will be done behalf on the PDAs, uh
+
+or the program derived address. Because the PDA is authority over the vault and as the P as the program ID is included into the automatically included by the runtime, that means only your program can transfer funds out because every other
+
+program would result in different PDA as the program ID would be different. The important word here is the determinism. So, hopefully, this was You can again go to the Solana playground and have a look at some examples
+
+here. And now I would like to continue to the hands-on example. All right. So, let's now work on the hands-on example where I will show you the usage of PDAs or program derived addresses and also cross program we are again back in the Docker image in
+
+the Visual Studio Code and the first thing that I would like to do is to initialize new anchor project. You can see that the workspace is empty. So, let's initialize. Let me open this a bit more and let's initialize new new project.
+
+And I will call the project and the program I will call it program A as I would like to show you how to perform cross program invocation between two different programs in the workspace, which is also possible using anchor framework to create also multiple
+
+programs in the workspace. And I would like I would like to also show you how to create cross program invocation for example to the system program transfer instruction. But let's start with the with the initialization. So, this will initialize the
+
+workspace. Okay, we just navigated to the correct folder. Let me just restart the analyzer. the second thing that I would like to do is to initialize the second program. Let's call it program B. So, anchor new program B. Hopefully, it
+
+is readable. So, let me increase the font firstly. So, yeah, with the increased font, we initialize the program A and now we are adding new program to the workspace, which is going to be called program B. So, anchor new program B. Press enter. You can see it was a match faster.
+
+So, created new program. I can hide the terminal. And let me open the workspace. First of all, if you navigate to the programs folder, you can see that we have two programs in here. First one is program A, the second one is program B. Firstly, I would like to stop start
+
+start with the program B. I have already prepared the example in my mind, so this is just for playing purposes, but I prepared the example such that we will use cross program invocation in the program A in order to call program B. So, what I would like to, for
+
+example, show you is that let add new account to the context called, for example, PDA. And we expect that it is going to be signer. Right? Like that.
+
+I would also like to update update this message. So, what we can do is we can specify greetings from And let me add this character in front of the context, so Rust analyzer won't throw warnings. So, yeah, once again, we just specified that
+
+we expect the signer uh on the mm inputs of this of this instruction. The account we call it uh locally locally we call it PDA account, and we just specify that we expect it as signer, and we modify the
+
+message that is going to be printed into the Solana logs. All right, and now let's continue with the program A. So, the first thing that I would like to do here, uh let me just copy this message. And let me insert it here. Uh sorry.
+
+Like that, and program A. All right, so the first thing that I would like to do here I would like to specify the accounts that we expect here. As I said, we are going to use PDA. So, we are going to specify PDA in here. So, info
+
+and then in the context we specify PDA account. And you may ask what is the account type here. So, obviously it won't be it won't be something like program. It cannot be also signer because
+
+PDA accounts or program derived addresses cannot sign transactions as they do not have corresponding private key. But they can sign cross program invocations as you will see. So, we just use regular
+
+account info. Is there account info somewhere? Account like this. This is just a common type that does not specify any checks or does not have any checks. That means if you specify for example signer in instead of account info, that
+
+means Anchor will automatically check that the account or yeah, that the account the the or the corresponding private key of this account actually signed the transaction. If the type is Account like this with the specified
+
+type, then the Anchor checks that the owner is your program, data can be deserialized into into the structure and so on. So, that's the PDA account. For the transfer, I would like to also include receiver or call it uh let's say
+
+in this case, signer. All right. when you want to perform cross program invocations uh in your program, then you need to also specify all required addresses of the programs. So, as I said, I would like to show you how to create cross program invocation, for
+
+example, to the system program. So, we need to also include system program on the ins- on the inputs. So, we include system program, then I would like to also show you how to create cross program invocation to the program that is also defined within this workspace, aka program B. So, we need to
+
+also include program B on the instruction inputs. this is uh important part. Anchor is really great framework because it automatically defines a lot of important stuff for us, for example, also for So, what we can do right now
+
+in order to be able to specify the type in this program mm program part the type that we expect the program B, so the anchor then automatically can check that the expected address or the address entered here is the expected address of the program B. What we can do
+
+we can specify the dependency here. Like this. And then, in order to use the CPI functionality that anchor automatically creates, we can we need to specify feature that will allow to use the CPI functionality. So,
+
+features CPI This should be it. And right now in order to tell anchor that expect program B here we need to specify or we need to specify use statement, but
+
+use program B and this part. All right, this won't show us the definition, but if you expand the program B with the anchor expand, you can see the definition here. So, basically
+
+the definition just implements, I think the trait is called ID or or program ID or something like that. And you can use this program B struct within this part. So, we tell the anchor that
+
+this account provided as uh a disposition is going to be program, that's why we have account type of program. And more precisely, it is going to be program B, which we used from the locally implemented program B within the workspace.
+
+these are the This is the baseline for the accounts, but I would like to also specify that the PDA account is actually PDA because currently it is just the regular account info without any seeds, without without any additional checks. So, account info is basically
+
+general account on the Solana, so there are no checks performed. You can enter basically whatever account you want within this field. I would like to add additional constraint to tell anchor that expect for example, this account to be mutable. Mutability is a
+
+required because we are going to perform cross-program invocation transfer from this account as you will see later. So, the account has to be mutable. And also, I would like to specify seeds as the name suggests, that this account is is PDA account. So, I would like to specify some seeds that
+
+we or the anchor expects that the address is derived from. So, to do that, specify account brackets and let's start with the mutability. So, we need we want to explicitly say that this this account is expected as
+
+writable or mutable. So, use mute constraint. Then, as I was talking about the seeds, let's specify what seeds we would like the PDA to be derived from. This step is pretty simple. So, it is array of seeds.
+
+you need to specify the string as a bytes. So, let's let's say this first um seed in the seeds array is going to be some static string. For example, let's define it as PDA. Or let's use
+
+for example, a key. I would like to also include second So, for example, for you to understand it better, the second seed can be, for example, also pub key of some account in order to connect, for example, the signer to this So, what we can do is we can specify
+
+signer {dot} pub key. if we hover over the seeds, you can see bump must be provided with seeds. This actually tells us that we need to specify it like this. And I have mistake. Okay, this is not pub key, but key.
+
+something like as bytes. Is it already correct? Mhm, maybe S ref.
+
+It is all right now. Okay, so back to the to the bump. Uh This bump here actually tells Anchor or there are two options how to specify it. You can use something like this. So, you tell Anchor when you derive address for this account
+
+with these seeds always use five as a bump. In some cases the address will re- will end on the curve. In some cases, it won't end on the curve. If it ends on the curve, it is not valid PDA because it has
+
+If it lands somewhere else than on the curve it is valid PDA. But what we would rather do is do not specify constant value like five here, but we would like to specify it in this manner. And this means we are telling Anchor use
+
+canonical bump. Canonical bump is actually bump that starts from the 255 and uh address is created in a loop and it tries to fi- find the first bump that actually kicks the address from the
+
+curve. So, it uses 255. If the final address is not on the curve, then it found the valid address. If the final address is on curve, then it will decrease the bump to a to number 254 and and so on until zero. What might be important also to mention here, as you could see in the lesson,
+
+program ID is also part of the seeds and the idea is basically implemented here, but you cannot see it. But yeah, when the anchor derives the address for this account and checks that the the address is as expected based on the entered seeds and bump, it will also include automatically
+
+your program ID, so this one. All right, so you cannot see it, but it is here it is there. I would also like to include mutability And I will tell you why. We will perform transfer from the PDA account to the
+
+And transfer actually updates contents of the account. You may remember it was, I think, in the previous week where we were talking about the accounts and account has field, for example, lamports. And we want to or not not we, we want to create cross-program invocation to the system
+
+program transfer instruction. But yeah, the transfer instruction in the system program will update lamports in PDA account and also signer account. We will transfer from PDA to the signer account. So, that means both of the accounts has to be mutable in order for system program to be able
+
+to update the contents. Okay, let's now move to the function body or to the instruction body. All right, so first thing that I would like to do is system program. All right?
+
+So, in order to do that, we can perform invoke signed. Why invoke signed? We need this PDA account sign the this cross program invocation because we need to authorize that we that yes, we would
+
+like to transfer lump ports from the PDA You will see I will also show you how it behaves with just invoke instruction, but firstly, let's start with the invoke signed. All right, what are the inputs? So, first of all, we need to specify
+
+what instruction we would like to invoke. Then, we need to specify account info. So, these are basically accounts on the instruction input. And then, as you could see in the lesson, we need to specify signer seeds. These
+
+are the seeds that the PDA is derived from. You should remember that the program ID is one of the seeds. That means if you specify the signer seeds here, then the runtime will automatically include the program ID from which the CPI is performed. That means this CPI
+
+with this particular PDA can be performed only from this particular sorry, program. So, let's continue with the instruction. We would like to use system instruction. system instruction, press enter. Rust analyzer automatically included these part here these parts here so invoke
+
+signed and also system instruction. And we want to perform transfer. You can see this look pretty simple. You need to specify from which pub key or from which address you would like to transfer to which address and what is amount of lamports that you would like
+
+to transfer. So let's transfer from the PDA. Let me first obtain the PDA address. And take it and insert it here. And it expects reference so borrow. Then we would like to transfer to the signer specified on the line
+
+56. So we can do basically the same with the signer. Signer address and also borrow. And for example, we would like to transfer one SOL which is one billion or let's say one and nine zeros.
+
+So one SOL. Okay, so this is the instruction part. Then we would like to continue with the account infos. here we need to specify basically vector of or array of all of the accounts that are going to be used within the instruction.
+
+we need to specify the sender, the receiver, and also the program that we are going to call. So, the first one is the sender. Second one is the receiver.
+
+Important is the method to account info as we need to convert the signer is of type signer. So, we need to convert from this type to the And I think I need to borrow here. All right. And yeah, I forgot the system program as we we are going to invoke the system program instruction transfer,
+
+then also specify system program, which again is within the context. I do not like the formatting, so give me a second. last part are the signer seats. The definition here is quite tricky, but if you understand it
+
+once, then you can reuse it every every time. So, what is the definition? It is reference array, and then reference array again, reference Uh sorry. And then
+
+by expected by. And the contents here, I will write it and then I will comment it. Then we also expect the sender address And then also the bump. And the bump we can obtain it also from the compact.
+
+All right, I forget. Sender address, so we should be able to perform. This should be within, so I made mistake and it should be here. I will say. Steiner All right, and we have only warning here, so we need to
+
+We need to return the result from the inbox side. All right, this should be everything right now from this part. So the next thing that I would like to do in order to show you the completely the PDAs, I would like to turn this resolution to default.
+
+we can perform anchor build. In the meantime, let's navigate to the tests. And the first thing that I need to do is to create the signer key So, that's free key pair and generate.
+
+All right, then I would like to continue with specification of the instructions, so we specify accounts. What is this doing? Okay, it is almost complete. And All right, so we do not perform any cross-program
+
+invocation to the program B yet. However, we perform cross-program invocation to the system program. So, yeah, and I wanted to check the accounts. So, the first one is PDA So, if we go back it is still building, so let's give it a two uh
+
+minute. Yeah, uh you It is not um recommended to use account info as this is really unsafe, but for the example purpose it is enough. Why it is unsafe? As I said, the account info type does not perform any checks, so in general this is um
+
+not recommended behavior. You should always specify accounts with at least some types, so for example signer account and so on. So, we what we should do here specify the check and some random stuff like key. And that's only account info and this
+
+account no. So, let's build it again. You can see it passed this time and we can continue within the test. So, as it suggests, the first thing is PDA And currently, we need to derive in the test or let's say in the
+
+off-chain the PDA address. So, how we can do it? As I maybe just a reminder, as I said, if you derive the PDA, it does not mean the account is created. You just derive the address from the from the seeds, which is deterministic behavior. So, if
+
+you specify the seeds again and again, the same seeds again again and again, the address will be always the same. So, let's derive the Find program address and then we need to specify array array of seeds. It can be done with the
+
+buffer from. Here, we need to specify the string that was or that is used as the first part. So, a key. Then, the second one is signer buffer. buffer. And last but not least,
+
+we need to specify the program ID. As I said already multiple times, the program ID is also part of the seeds. So, or part of the seeds, part of the derivation process part of the inputs of the derivation process. So, we also need to specify program ID. So, we can reuse this constant program
+
+So, program {dot} And that should be it. Now, this function will create public key and number. And this number is actually bump. We do not need the bump currently. We just need the address. So, let's go let's
+
+take the PDA or let's call it PDA. address and let's take it and use it Then, as I said, we have the signer. like that. And all right. Let's consider this won't be included yet as we are not going to create CPI yet. So, we can for now
+
+forget about this program and we just need system program. I need to rebuild. And now, let's include the system program. For that, we can use web3 system All right, we are almost done here.
+
+The last thing that we need to specify are signers. So, let's go back to the program. PDA cannot sign as it does not have corresponding private key sign transaction, but it can sign the cross program invocation as specified or showed here.
+
+And the signer is of type signer, which actually can sign the transaction as it is regular key pair lending on the curve. So, we need to specify that this account signs the transaction. doesn't you sign it here. And we will obtain signature. I will I almost say that it is complete,
+
+but I see I forget to actually transfer or airdrop funds to the PDA. Why? Because we are going to perform cross program invocation to the system program or system instruction transfer. We want to transfer from the PDA address or PDA account, sorry, into the signer account one Solana, one sol.
+
+But, as I said, if you just derive the PDA, it does not necessarily mean or it uh there can be some funds if someone uh let's say transferred uh previously lamports to this account, but we expect that there are no acc- no lamports yet. So, what we
+
+need to do, we need to transfer uh sorry, airdrop lamports to the PDA account. How we can do it? I showed you the airdrop in the previous lesson. Just let me copy this from my example that I have on the second screen.
+
+And this is basically uh airdrop instruction that I reuse. So, airdrop on input, there is connection, address, and amount. By default, uh I use this huge amount. And then confirm transaction and request airdrop. I reuse this old funds, so let me call the airdrop
+
+in the in this part. So, the first thing as I said, connection. So, we can say we can obtain connection from provider and connection. Then, address and amount. Address is the PDA, and I made mistake in this to be here because uh we need to use the PDA the amount of
+
+lamports that I want to airdrop. So, in this case, let's consider something like 500 SOL. So, 500 and nine zeros. All right, that should be it. So, we have once again, we derived the PDA, then we airdrop to the uh PDA address address, and then we call the initialize instruction from our program
+
+A. Signers are correct, and we will console uh we will print the transaction signature. Let me double check here, but this should be all right. A key sign receipts, bump is also used. Uh
+
+uh sorry, sign receipts signer address. Bump is also used. Okay. Let's clear this. And let's call anchor test. All right, transaction signature. That is nice. Let me open the second bash. And uh oh, sorry.
+
+CV program. Then anchor. Then then then then Solana test. Validator. Validator Solana. Okay dash. Okay, it is starting. Let me close this. Okay, it is started. So, let's go to the
+
+explorer custom RPC. And let me insert transaction signature here. So, the first thing that should immediately pop or bump to your eyes is the success. So, the transaction actually passed successfully.
+
+And let me increase the the text. So, yeah, as I said previously already multiple times, you can see timestamp, finality, it is our confirmation status it is finalized. But, what is more important is that For example, this this part
+
+You can see that the fee payer this is this fee payer is automatically inserted by the anchor. So, not that important for us. This this account actually pays for transaction fees. What is important for us is this one. This account is actually the receiver of
+
+the one SOL. So, that means that the you can also see it here signer and account was writable. And this is the PDA, the front account. Which which has its balance decreased. So, from 500 to 499 and it was writable. Then we can see the instructions. So,
+
+this is unknown instruction as we do not have uploaded IDL. So, that means basically we can see the Fred account, which was system program. These are the instruction input data, not that important, but what is important in our instructions.
+
+And this actually defines the cross program invocations performed in the in the our program. And you can see that we uh performed the system program transfer. You can see program, which was basically system program, from address and then to address, which is the signer from is the
+
+PDA, and transfer amount in SOL, so that's why the one is here. And you can see it was successful. Greetings from program A, so that's what we entered in the message macro. What might be also important, if we open this account, you can see that this account is the signer account, which holds one
+
+SOL. All right. Let me go back. Let me stop the validator. And I was talking about the other option, which is invoke, not So, let's do the same. But to show you the difference, let's call only the invoke.
+
+It will tell us that it is not imported, so let's import it. And let's forget about the signer seeds. Let's comment out this invoke signed. invoke does not sign the cross program invocation on behalf of the PDA, so we are not approving the transfer here. So, let me see what will happen, or let us
+
+So, once again, let perform anchor test. Okay, we can see some error message Processing instruction zero cross program invocation with an authorized signer or writable account. You can see or I have a nice egg here. Let's go back to the tests.
+
+Let's create right click block. Let's copy the contents in and let's print the error message. Okay, it will show error in the
+
+in the in the second line, so All right, I like this output more. What is important here is that we've got into the greetings from program A. So, until now everything was all right. Even until this line and everything was all right.
+
+Even until this line everything was all right because you can see in the logs. Or okay, you cannot see that the system program was invoked because it would be printed in the logs after the invocation, but in this case it was in this part it was still all right.
+
+When the error actually occurred was within the system program because we did not specify, we did not use the invoke signed which would sign the cross program invocation on the PDA on the behalf of the PDA account. In this case the invoke just takes signatures from
+
+from the transaction and use the signatures or propagate the signatures into the invoke. But as I said, PDAs cannot sign the transactions because they do not have the So, that's why we received the signers privilege escalated because the transfer
+
+instruction within the system program actually expected that the PDA address sign the cross program invocation. Which is not ensured currently because we just perform invoke, not invoke signed. So, hopefully this clarifies the differences. And now, I would like to
+
+utilize also. So, let me uh let me use it as it was. And now, I would like to also show you how to perform the cross program invocation, for example, to the program B. So, I would like to remove this invoke. And let me also remove these brackets.
+
+And let me also remove this part. process of writing CPI to the system program might be not the clearest one. So, Anchor has slightly different approach and it defines uh some additional stuff. So, the calling to this
+
+second program within the workspace is I would say more clear. So, in order to call program B, let's create a new variable called CPI context, which is uh returned from CPI context. And now is the important part.
+
+I specify the signer here. So, that means the account is is to be This is similar or this is the same as for the CPI to the system program transfer instruction. But this time we have two options. We can create new CPI context or
+
+new with signer. That new with signer is basically same as the invoke signed. So you can see we have the signer seeds argument the first thing is that we need to specify the program. So let me Let me specify the program. All right.
+
+The program is actually account info of the program that we would like to call. The account info similar to this part which is here. So the first one is accounts.program B but again to account info. And then we need to specify accounts. And for that and let me let me also
+
+make it more readable. So we need to do And here. Once again. So program B accounts initialize and it is structure. If you hover over this you it will tell you that that you should fill the fields.
+
+why is only why is only the PDA account here? Because it expects only the PDA account here. So what we need to do now is to give me a second. It expects up key. So it should be Oh, sorry. It expects the account info. PDA account
+
+to account info. Yeah, basically because everything has to be has to be account. All right, what is wrong here? Uh I forgot a CPI here. So, okay. It looks nice right now. And now, we need to use this context to actually call the desired instruction
+
+from the program B. So, to do that CPI initialize a CPI context. And once again, propagate error. again, we used uh seeds to sign the cross-program invocation, but this time we were doing
+
+it slightly in a different way. We used a new with signer. That means we could use signer seeds in order to sign the cross-program invocation on behalf of the PDA uh PDA account. And then, the created context, we just reuse it in the in the CPI initialize
+
+function call. We have the program B here in the inputs, so let me double-check everything. Greetings from program B. And then, greetings from program A, so we can distinguish. This should be all right. First of all, let me
+
+build it. Maybe what you can notice is that these signer seeds here are basically the same one as here it is from my point of view it is quite uh self-explanatory because we need to sign with the with the same uh seeds that uh
+
+derive the same PDA because we use PDA account here and we use the same PDA account also in the transfer instruction. Okay, this is already done. And the last thing that I need to do, I need to also include the tests within uh or sorry, the program within the test site.
+
+So, first of all, let me clear the try catch part. that should be all right. Let me uncomment this. And yeah, as we have this import for the program A, also include the same thing for program B. And I would like to also
+
+create the same thing here for program B and sorry, program A like that. Program A, this is correct. You need to rename the stuff in the test. So, in this case, the PDA is derived from the program A program ID. Same goes here and we are calling instruction of the program A. So, again,
+
+specify program A here. And lastly B is program B {dot} So, let me test it once again. Okay, we can see that the that the test passed successfully. you open this, let me copy the
+
+signature, navigate to the second bash, and start the validator once again. It is initializing, it is started, and let's use the signature. Once again, result is successful. Basically, this is the same. You can see that the here we have program. These outputs are the same.
+
+Plus one, minus one, so you can see the instruction. This is again the same. You can see the transfer instruction. But what But what is different is that this part. As we do not have uploaded IDL, so the explorer does not actually knows what
+
+was the instruction name, so that's why we have unknown instruction here. But this is the program ID. You can see if I copy this program ID, and if I go to the program B, that's right. The program ID is the same as as this one specified here.
+
+Let me minimize this part, and back to the explorer. What might be interesting is this writable part, and that's why or that's is specified as writable in here. I mean this part. mutability is propagated also to the
+
+CPI. And yeah, that's everything from this instruction part. But what I would like to also mention is that during the program instruction logs that are also included in index explorer, you can see if I increase it more, you can see greetings from program
+
+Program invoked system program. The invocation was successful. Program invoked unknown program, so the program B. You can see the instruction name that was invoked. You can see program greetings from program B.
+
+And you can see some additional stuff. For example, uh how many compute units were consumed. Again, program returned successfully. again, how many compute units were consumed overall, not only within the uh cross program invocation.
+
+All right, and one last thing that I would like to talk about. Let me again stop the validator and go back As I showed you how it would behave for the invoke and invoke sign, I would like to also show you the same behavior, but this time not
+
+using the new with signer. Let me comment this part, but let's use just new. Without the signer seeds. So, if I open it, you can see that it expects only program accounting for and then the account specified here.
+
+We do basically the same, but we do not use new bit signer, which allows us to specify the signer seeds for in in order to sign the cross program invocation for the PDA PDA account or address. But, we use just new without the signer seeds, so the PDA won't be marked as a signer. Let's test it once again.
+
+And you can see greetings from program A, all right. Program this only once is the address of system program. So, the program was invoked, then it was the successful message was printed, so that means it was invoked successfully.
+
+But, then we receive signer's privileges escalated because cross program invocation with unauthorized signer. That's because we did not create CPI context with the signer seeds, which would mark the PDA as signer, but we use it without, so that means the PDA is not marked as a signer.
+
+Okay, this is everything that I wanted to mention within this within this hands-on example. Let me navigate back to the tests, so you can see it once again in order if you want to copy it or use it in the playground or something This is the airdrop that I use.
+
+And that's basically basically everything. So, hopefully this clarifies the PDAs and cross-program invocations more. I can show you that don't forget to also within the program A include this part with also the feature specified in order to be able to do the same stuff as I was doing
+
+So, don't forget to use this dependency And yeah, that was everything from my side. I hope you enjoyed the hands-on example and let's go back to the slides. That was everything from this lesson. I hope that you enjoyed the also the theoretical part, also the
+
+practical part where I was showing the PDAs and cross-program invocations basically in uh how to write them, how to use them. If you have anything that that is not clear yet to you, just discuss in the classroom on the Discord.
+
+Maybe there are some peers that would like to clarify to you. Or you can also ping us in the dev help channels. So, yeah, that's everything from my side. I look forward to the next lessons enjoy the rest of your days and bye, guys.

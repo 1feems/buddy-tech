@@ -1,230 +1,69 @@
 # Exercise — Lesson 4: Full Module System
 
-> **What you are practicing:** Using `use` to shorten paths, reading absolute vs relative paths, understanding `pub` requirements for modules and items, and moving a module to a separate file
+> **Use Case: Wiring the full module system of a subscription payment contract**
+> **What you are practicing:** File-backed child modules, absolute paths (`crate::`), `pub use` re-exporting, and reading a real Anchor `lib.rs`
 > **Estimated time:** 30–40 minutes
-> **Where to code:** Terminal + VS Code (this exercise uses multiple files)
+> **Where to code:** Terminal + VS Code
 
 ---
 
 ## What You Are Building
 
-You will build a small library crate called `wallet_service`. It will have a module called `accounts`, which holds a public function and a private helper. You will practice writing module paths, using `use` to shorten them, and moving the module to its own file — the same pattern Anchor uses for instruction modules.
+In Lesson 3 you built the flat module skeleton — three files, one public function each. Real Anchor programs go further: modules have child modules, `lib.rs` re-exports key functions so clients don't need to know the internal structure, and every path is written to survive refactoring.
+
+You will extend the Lesson 3 project so the `payment` module has a `security` child module — the same pattern the Solana subscription program uses to separate payment collection from its security checks. Then you will move that child module to its own file, matching how production Anchor programs are laid out.
 
 ---
 
 ## Before You Start
 
+- [ ] Completed Lesson 3 exercise — you need `subscription_contract/` from that exercise
 - [ ] Read the lesson page for Lesson 4
 - [ ] Read the study guide for Lesson 4
-- [ ] Have VS Code installed — open files in VS Code, not in the terminal
-- [ ] Have Rust installed (`rustc --version` should print a version number)
 
----
-
-## Setup: Create the Project
-
-**In your Terminal, run:**
-```text
-cargo new wallet_service --lib
-cd wallet_service
-```
-
-**Then open the project in VS Code:**
-```text
-code .
-```
-
-You will see a `src/` folder with one file: `lib.rs`.
-
-This is a **library crate** — it starts from `lib.rs`, not `main.rs`. No `fn main` here. This is exactly how Anchor programs are structured.
+Open the `subscription_contract/` project from Lesson 3 in VS Code. All steps continue from there.
 
 ---
 
 ## Steps
 
-### Step 1: Look at what Cargo gave you
+### Step 1: Confirm the Lesson 3 project still works
 
-Open `src/lib.rs` in VS Code. It contains a test module:
-
-```rust
-pub fn add(left: u64, right: u64) -> u64 {
-    left + right
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn it_works() {
-        let result = add(2, 2);
-        assert_eq!(result, 4);
-    }
-}
-```
-
-In Terminal, run:
-```text
-cargo test
-```
-
-You should see something like:
-```text
-test tests::it_works ... ok
-```
-
-**What to notice:**
-- `use super::*;` — this is `super::` in action. The `tests` module uses `super::` to reach into its parent module (`lib.rs`) and import everything. You can call `add()` inside the test because of this line.
-
-**Why this step exists:**
-Confirm the project compiles before adding complexity.
-
----
-
-### Step 2: Delete the starter code and add your own
-
-Replace everything in `lib.rs` with this:
-
-```rust
-pub mod accounts;
-```
-
-Save the file.
-
-**What this means:**
-- `pub mod accounts;` — declares a module called `accounts`. The semicolon tells Rust the body is in a file named `accounts.rs`.
-
-In Terminal, run:
-```text
-cargo build
-```
-
-You should see an error:
-```text
-error[E0583]: file not found for module `accounts`
-```
-
-**Why this step exists:**
-You declared the module but have not created the file yet. This error is exactly what Rust shows when `mod name;` has no matching file. Remember this — it is a common mistake.
-
----
-
-### Step 3: Create the `accounts.rs` file
-
-In VS Code, right-click the `src/` folder and choose **New File**. Name it `accounts.rs`.
-
-Paste this into `accounts.rs` and save:
-
-```rust
-pub fn get_balance(wallet_address: &str) -> u64 {
-    let _ = wallet_address;  // placeholder — in a real program this would do a lookup
-    1_000_000
-}
-
-fn log_lookup(address: &str) {
-    let _ = address;  // private helper — only usable inside accounts.rs
-}
-```
-
-**What this means:**
-- `pub fn get_balance` — public function. Any file that imports `accounts` can call this.
-- `fn log_lookup` — private. Only code inside `accounts.rs` can use it. This is the "private helper" pattern.
-
-In Terminal, run:
-```text
-cargo build
-```
-
-It should compile without errors.
-
-**Why this step exists:**
-You now have the module structure: `lib.rs` declares `accounts`, `accounts.rs` holds the functions. This is identical to how `lib.rs` declares `pub mod instructions;` in an Anchor program.
-
----
-
-### Step 4: Call the module function from a test
-
-Replace everything in `lib.rs` with this:
-
-```rust
-pub mod accounts;
-
-#[cfg(test)]
-mod tests {
-    use super::accounts;
-
-    #[test]
-    fn test_get_balance() {
-        let balance = accounts::get_balance("abc123");
-        println!("Balance: {}", balance);
-        assert_eq!(balance, 1_000_000);
-    }
-}
-```
-
-Save. In Terminal, run:
+In Terminal, from inside `subscription_contract/`:
 ```text
 cargo test -- --nocapture
 ```
 
-You should see:
-```text
-Balance: 1000000
-test tests::test_get_balance ... ok
-```
-
-**What this means:**
-- `use super::accounts;` — brings the `accounts` module into scope. `super::` goes up to `lib.rs` (the parent module), then finds `accounts`.
-- `accounts::get_balance("abc123")` — the full path to the function: module name, then `::`, then function name.
-
-**Why this step exists:**
-This is the exact pattern Anchor uses. In `#[program]` blocks, `use super::*;` brings the declared modules into scope. Then instructions call `instructions::transfer::handler(ctx, amount)` — module path to the function.
+All three tests should pass. If anything is broken, fix it before continuing.
 
 ---
 
-### Step 5: Try to call the private function
+### Step 2: Add a `security` child module inside `payment.rs`
 
-Inside the test in `lib.rs`, add this line inside `test_get_balance`:
-
-```rust
-accounts::log_lookup("abc123");
-```
-
-Save. Run:
-```text
-cargo build
-```
-
-**What you should see:**
-```text
-error[E0603]: function `log_lookup` is private
-```
-
-**What this means:**
-`log_lookup` is private to `accounts.rs`. Even though you can reach `accounts`, the function inside does not have `pub` so it is blocked from outside.
-
-Remove the line you added. Run `cargo build` again to confirm it works.
-
-**Why this step exists:**
-Seeing the error makes "private by default" concrete. In Anchor, private helpers inside an instruction file stay hidden from clients. Only `pub fn handler(...)` is callable.
-
----
-
-### Step 6: Use `use` to shorten the path
-
-Update the test in `lib.rs`:
+Open `src/payment.rs`. Replace the entire file with:
 
 ```rust
-#[cfg(test)]
-mod tests {
-    use super::accounts;
-    use super::accounts::get_balance;
+pub fn collect_payment(subscriber: &str, amount: u64) -> bool {
+    if !security::verify(subscriber, amount) {
+        return false;
+    }
+    println!("Payment collected: {} lamports from {}", amount, subscriber);
+    true
+}
 
-    #[test]
-    fn test_get_balance() {
-        let balance = get_balance("abc123");   // no module prefix needed
-        println!("Balance: {}", balance);
-        assert_eq!(balance, 1_000_000);
+pub mod security {
+    pub fn verify(subscriber: &str, amount: u64) -> bool {
+        if subscriber.is_empty() {
+            return false;
+        }
+        if amount == 0 {
+            return false;
+        }
+        true
+    }
+
+    fn log_check(subscriber: &str) {
+        let _ = subscriber;  // private — internal audit log only
     }
 }
 ```
@@ -235,106 +74,201 @@ cargo test -- --nocapture
 ```
 
 **What this means:**
-- `use super::accounts::get_balance;` — brings `get_balance` directly into scope. You can now call it without the `accounts::` prefix.
-
-**Idiomatic note:** The Rust convention for functions is to import the parent module (`use super::accounts;`) and keep `accounts::get_balance()` at the call site — this signals the function is not local. Importing the function directly (`get_balance`) is valid but hides where it comes from. Both compile.
+- `pub mod security { ... }` — an inline child module inside `payment.rs`. It groups all security checks in one place.
+- `security::verify(...)` — called from `collect_payment` using a relative path. No `crate::` needed because `security` is a sibling in the same file.
+- `fn log_check` — private to the `security` module. Even `collect_payment` cannot call it. This models the real program: the audit log logic is completely internal.
 
 ---
 
-### Step 7: Add a child module
+### Step 3: Call the child module from the test
 
-Open `accounts.rs` and add a child module at the bottom:
-
-```rust
-pub fn get_balance(wallet_address: &str) -> u64 {
-    let _ = wallet_address;
-    1_000_000
-}
-
-fn log_lookup(address: &str) {
-    let _ = address;
-}
-
-pub mod validation {
-    pub fn is_valid_address(address: &str) -> bool {
-        return address.len() == 44;  // Solana addresses are 44 base58 characters
-    }
-}
-```
-
-Save.
-
-Now update the test in `lib.rs`:
+Update `lib.rs` to add a second test:
 
 ```rust
+pub mod plans;
+pub mod delegation;
+pub mod payment;
+
 #[cfg(test)]
 mod tests {
-    use super::accounts;
+    use super::plans;
+    use super::delegation;
+    use super::payment;
 
     #[test]
-    fn test_get_balance() {
-        let balance = accounts::get_balance("abc123");
-        assert_eq!(balance, 1_000_000);
+    fn test_subscription_flow() {
+        let plan_ok = plans::create_plan(1_000_000, 30);
+        assert!(plan_ok);
+
+        let allowed = delegation::is_payment_allowed("subscriber_wallet_abc", 1_000_000);
+        assert!(allowed);
+
+        let collected = payment::collect_payment("subscriber_wallet_abc", 1_000_000);
+        assert!(collected);
     }
 
     #[test]
-    fn test_address_validation() {
-        let valid = accounts::validation::is_valid_address("abc123");
-        println!("Is valid: {}", valid);
-        assert_eq!(valid, false);  // "abc123" is only 6 characters, not 44
+    fn test_security_check_directly() {
+        let valid = payment::security::verify("subscriber_wallet_abc", 1_000_000);
+        assert!(valid, "Valid subscriber and amount should pass");
+
+        let empty_subscriber = payment::security::verify("", 1_000_000);
+        assert!(!empty_subscriber, "Empty subscriber should fail");
+
+        let zero_amount = payment::security::verify("subscriber_wallet_abc", 0);
+        assert!(!zero_amount, "Zero amount should fail");
     }
 }
 ```
 
-Save. Run:
-```text
-cargo test -- --nocapture
-```
-
-You should see both tests pass.
+Run `cargo test -- --nocapture`. Both tests should pass.
 
 **What this means:**
-- `pub mod validation { ... }` — an inline child module inside `accounts.rs`
-- `accounts::validation::is_valid_address(...)` — three segments: the file module, the child module, the function
+- `payment::security::verify(...)` — three segments: module (`payment`), child module (`security`), function (`verify`). This is the same shape as `instructions::transfer::handler(ctx, amount)` in Anchor.
 
-**Why this step exists:**
-This is the nested module path pattern. In Anchor, the `instructions` module might contain sub-modules for each instruction. The call path grows: `instructions::transfer::handler(ctx, amount)`.
+---
+
+### Step 4: Use an absolute path
+
+In `payment.rs`, change the call to `security::verify` to use an absolute path:
+
+```rust
+pub fn collect_payment(subscriber: &str, amount: u64) -> bool {
+    if !crate::payment::security::verify(subscriber, amount) {
+        return false;
+    }
+    println!("Payment collected: {} lamports from {}", amount, subscriber);
+    true
+}
+```
+
+Run `cargo test`. Still passes.
+
+**Why use `crate::`?** Absolute paths survive refactoring. If you move `collect_payment` to a different module, `crate::payment::security::verify` still points to the right place. A relative path would break. In Anchor `lib.rs`, instruction calls always use absolute paths: `instructions::transfer::handler(ctx, amount)` — starting from the crate root.
+
+Change it back to the relative path (`security::verify(...)`) for clarity — both are valid.
+
+---
+
+### Step 5: Move `security` to its own file
+
+The `security` child module is growing. Move it out of `payment.rs` into its own file.
+
+**In `payment.rs`**, change the child module declaration to a semicolon (file-backed):
+
+```rust
+pub fn collect_payment(subscriber: &str, amount: u64) -> bool {
+    if !security::verify(subscriber, amount) {
+        return false;
+    }
+    println!("Payment collected: {} lamports from {}", amount, subscriber);
+    true
+}
+
+pub mod security;
+```
+
+**Create the folder and file.** In VS Code, right-click `src/` → New Folder → name it `payment`. Then right-click the new `payment/` folder → New File → name it `security.rs`.
+
+Paste this into `src/payment/security.rs`:
+
+```rust
+pub fn verify(subscriber: &str, amount: u64) -> bool {
+    if subscriber.is_empty() {
+        return false;
+    }
+    if amount == 0 {
+        return false;
+    }
+    true
+}
+
+fn log_check(subscriber: &str) {
+    let _ = subscriber;
+}
+```
+
+Run `cargo test`. All tests pass. Nothing changed externally — the paths are identical. Only the file location moved.
+
+**Your folder structure now:**
+
+```
+src/
+├── lib.rs              ← pub mod plans; delegation; payment;
+├── plans.rs            ← create_plan (pub), validate_amount (private)
+├── delegation.rs       ← is_payment_allowed (pub), check_active (private)
+├── payment.rs          ← collect_payment (pub), pub mod security;
+└── payment/
+    └── security.rs     ← verify (pub), log_check (private)
+```
+
+**The rule:** a child module's file lives inside a folder named after the parent module. `payment.rs` owns `payment/security.rs`. This is identical to how Anchor programs put `instructions/transfer.rs` and `instructions/initialize.rs` inside the `instructions/` folder.
+
+---
+
+### Step 6: Re-export with `pub use`
+
+Right now a client must know the full path `payment::security::verify`. In a real program, you want the clean interface exposed from `lib.rs` — callers should not need to know the internal structure.
+
+Add a `pub use` to `lib.rs`:
+
+```rust
+pub mod plans;
+pub mod delegation;
+pub mod payment;
+
+pub use payment::collect_payment;
+pub use plans::create_plan;
+```
+
+Now add a third test that uses the re-exported names directly:
+
+```rust
+    #[test]
+    fn test_via_reexport() {
+        let plan_ok = create_plan(500_000, 7);
+        assert!(plan_ok);
+
+        let collected = collect_payment("subscriber_wallet_xyz", 500_000);
+        assert!(collected);
+    }
+```
+
+Run `cargo test`. All three tests pass.
+
+**What this means:**
+- `pub use payment::collect_payment;` — brings `collect_payment` to the crate's top level AND makes it accessible to external callers. They can call `collect_payment(...)` without knowing it lives inside the `payment` module.
+- This is exactly how Anchor exposes instruction handlers. `lib.rs` uses `pub use` so the generated client code can call handlers by name without traversing the full internal path.
 
 ---
 
 ## What Your Project Looks Like
 
-After Step 7:
-
 ```
-wallet_service/
+subscription_contract/
 ├── Cargo.toml
 └── src/
-    ├── lib.rs         ← declares pub mod accounts; + test module
-    └── accounts.rs    ← get_balance (pub), log_lookup (private), validation child module
+    ├── lib.rs              ← declares modules, pub use re-exports
+    ├── plans.rs            ← create_plan (pub), validate_amount (private)
+    ├── delegation.rs       ← is_payment_allowed (pub), check_active (private)
+    ├── payment.rs          ← collect_payment (pub), pub mod security;
+    └── payment/
+        └── security.rs     ← verify (pub), log_check (private)
 ```
 
-When Rust compiles this:
-1. Starts at `lib.rs` (the crate root)
-2. Sees `pub mod accounts;` — finds `accounts.rs`
-3. Sees `pub mod validation { ... }` inside `accounts.rs` — registers it as a child module
-4. When the test calls `accounts::validation::is_valid_address(...)`, Rust follows the path:
-   - `accounts` → the `accounts.rs` file
-   - `::validation` → the child module inside accounts.rs
-   - `::is_valid_address(...)` → the function inside validation
+Compare this to a real Anchor subscription program:
 
----
-
-## What You Should See
-
-After Step 7:
-
-```text
-running 2 tests
-Is valid: false
-test tests::test_address_validation ... ok
-test tests::test_get_balance ... ok
 ```
+src/
+├── lib.rs                      ← pub mod instructions; pub mod state; pub mod errors;
+├── instructions.rs             ← pub mod create_plan; pub mod subscribe; pub mod collect;
+└── instructions/
+    ├── create_plan.rs          ← pub fn handler(...)
+    ├── subscribe.rs            ← pub fn handler(...)
+    └── collect_payment.rs      ← pub fn handler(...)
+```
+
+The shape is identical. Your `payment/security.rs` is the same pattern as `instructions/collect_payment.rs`. Your `lib.rs` `pub use` lines are the same as Anchor's instruction re-exports.
 
 ---
 
@@ -342,54 +276,20 @@ test tests::test_get_balance ... ok
 
 | Mistake | What happens | Fix |
 |---|---|---|
-| `pub mod accounts;` declared but no `accounts.rs` | Error: "file not found for module `accounts`" | Create `src/accounts.rs` |
-| `fn get_balance` without `pub` in `accounts.rs` | Error: "function is private" | Add `pub fn get_balance` |
-| Calling `log_lookup` from outside `accounts.rs` | Error: "function is private" | Private by design — only callable inside `accounts.rs` |
-| Forgetting `pub` on the child module `validation` | Error: "module is private" | Change `mod validation` to `pub mod validation` |
-| Forgetting `pub fn` inside child module | Error: "function is private" | Add `pub` before `fn is_valid_address` |
-| `use super::accounts` missing from test module | Error: "cannot find value `accounts` in this scope" | Add `use super::accounts;` at top of test module |
+| `pub mod security;` in `payment.rs` but file in `src/security.rs` | Error: file not found | File must be in `src/payment/security.rs` — child files live in a parent-named folder |
+| `pub mod security { ... }` with curly brackets after creating the file | Rust uses the inline body, ignores the file | Use semicolon: `pub mod security;` |
+| `pub mod security;` but folder not created | Error: file not found | Create `src/payment/` folder first |
+| `pub use` without `pub` | `use` is local only — external callers can't see it | Add `pub` before `use` |
+| Calling `log_check` from `payment.rs` | Error: function is private | Private to `security` module only — by design |
 
 ---
 
 ## Stretch Challenge
 
-Optional — try when confident with the steps above.
+Add a `subscription_contract` test that simulates a failed payment:
 
-1. Move the `validation` module to its own file. Create `src/accounts/validation.rs`, put the function there, and change the declaration in `accounts.rs` to `pub mod validation;` with a semicolon. Run `cargo test` to confirm everything still works.
+1. Call `create_plan(0, 30)` — a plan with zero lamports. Assert it returns `false`.
+2. Call `collect_payment("", 1_000_000)` — empty subscriber. Assert it returns `false`.
+3. Call `payment::security::verify("valid_wallet", 0)` — zero amount. Assert it returns `false`.
 
-2. After doing that, look at your folder structure. It will be:
-   ```
-   src/
-   ├── lib.rs
-   ├── accounts.rs              ← declares pub mod validation;
-   └── accounts/
-       └── validation.rs        ← the validation module's content
-   ```
-   This is the exact same pattern as a real Anchor `src/instructions/transfer.rs`.
-
----
-
-## Solana Connection
-
-An Anchor program's `lib.rs` is almost identical to what you built:
-
-```rust
-use anchor_lang::prelude::*;    // glob import from external crate
-
-declare_id!("...");
-
-pub mod instructions;           // same as your pub mod accounts;
-pub mod state;
-pub mod errors;
-
-#[program]
-pub mod my_program {
-    use super::*;               // super:: + glob — brings everything from lib.rs into scope
-
-    pub fn initialize(ctx: Context<Initialize>, amount: u64) -> Result<()> {
-        instructions::initialize::handler(ctx, amount)   // module path call
-    }
-}
-```
-
-Your `get_balance` is like Anchor's `handler`. Your private `log_lookup` is like an Anchor internal validation helper. Your `validation` child module is like Anchor's sub-instruction structure. The only difference is scale — Anchor programs have more modules, more functions, and more files. The pattern is identical.
+Each of these exercises a different private check. You are testing that the security module blocks bad inputs — the same tests a contract auditor would write when reviewing an on-chain payment program.

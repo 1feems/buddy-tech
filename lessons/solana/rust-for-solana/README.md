@@ -1,16 +1,24 @@
 # Learning Rust for Solana
 
-A 17-lesson YouTube-based course. Each lesson targets a specific Rust concept you will need when writing Solana programs.
+A practitioner course for people who want to read, write, and deploy Solana programs. Every concept connects to a real subscription payment contract you will build and deploy on-chain.
 
 Work through them in order — each lesson builds on the last.
 
-**Page order per lesson:** Overview → Synthesis → Lesson → Study Guide → Exercise
+**End goal:** Write a subscription payment program in Rust, deploy it to Solana devnet.
 
-> Homework is Rust School only. rust-for-solana is self-directed YouTube study — no instructor assigns homework.
+**Page order per lesson:** Overview → Synthesis → Lesson → Study Guide → Exercise
 
 ---
 
-## Lesson 1 — Rust Data Types and Variables
+## Module 0 — Context
+
+Start here. Three short explainers — no exercises, no study guides. These set up the why before you learn the how.
+
+[What is Solana & Rust](module-0-intro/01-what-is-solana-and-rust.md) · [Why Rust](module-0-intro/02-why-rust.md) · [Rust and Blockchain](module-0-intro/03-rust-and-blockchain.md)
+
+---
+
+## Lesson 1 — Data Types and Variables
 
 [Overview](lesson-1-data-types/01-overview.md) · [Synthesis](lesson-1-data-types/02-synthesis.md) · [Lesson](lesson-1-data-types/03-lesson.md) · [Study Guide](lesson-1-data-types/04-study-guide.md) · [Exercise](lesson-1-data-types/05-exercise.md)
 
@@ -34,78 +42,66 @@ Work through them in order — each lesson builds on the last.
 
 ---
 
-## Lesson 5 — Ownership Basics
+## Lesson 5 — Ownership + Borrowing
 
 Pending — transcript needed.
 
 ---
 
-## Lesson 6 — Borrowing + References
+## Lesson 6 — Structs + impl Blocks
 
-Pending
-
----
-
-## Lesson 7 — Structs + impl Blocks
-
-Pending
+Pending — transcript needed.
 
 ---
 
-## Lesson 8 — Enums + Pattern Matching
+## Lesson 7 — Enums + Pattern Matching
 
-Pending
-
----
-
-## Lesson 9 — Traits
-
-Pending
+Pending — transcript needed.
 
 ---
 
-## Lesson 10 — Error Handling
+## Lesson 8 — Collections
 
-Pending
+Pending — transcript needed.
 
 ---
 
-## Lesson 11 — Generics
+## Lesson 9 — Error Handling
 
-Pending
+Pending — transcript needed.
+
+---
+
+## Lesson 10 — Traits
+
+Pending — transcript needed.
+
+---
+
+## Lesson 11 — Generics + Lifetimes
+
+Pending — transcript needed.
 
 ---
 
 ## Lesson 12 — Closures + Iterators
 
-Pending
+Pending — transcript needed.
 
 ---
 
-## Lesson 13 — Lifetimes
+## Lesson 13 — Smart Pointers
 
-Pending
-
----
-
-## Lesson 14 — Collections
-
-Pending
+Pending — transcript needed.
 
 ---
 
-## Lesson 15 — Smart Pointers
+## Lesson 14 — Testing
 
-Pending
-
----
-
-## Lesson 16 — Concurrency
-
-Pending
+Pending — transcript needed.
 
 ---
 
-## Lesson 17 — Solana + Anchor Introduction
+## Lesson 15 — Solana + Anchor: Read and Deploy
 
-Pending
+Transcript pulled — ready to build. · [YouTube](https://www.youtube.com/watch?v=CmG5_sIas1Q)

@@ -1,0 +1,175 @@
+"ust 101 for Solana Developers: A Beginner's Guide
+Ackee Blockchain Security
+Ackee Blockchain Security
+3.58k subscribers
+
+Subscribe
+
+198
+
+
+Share
+
+Ask
+
+Save
+
+5,921 views  23 Oct 2024
+School of Solana - Lesson 2 - Season 6
+
+Explore the fundamentals of Rust, a fast and reliable programming language. In this video, we’ll cover the basics you need to start coding Solana programs. Whether you're new to Rust or brushing up on your skills, this tutorial will walk you through essential concepts like syntax, ownership, and error handling, all while preparing you for Solana development in future lessons.
+
+Join School of Solana: https://ackee.xyz/school-of-solana 
+Lesson 2 Resources: https://github.com/Ackee-Blockchain/s... 
+
+Video timestamps 
+
+00:00 - Introduction
+01:27 - Rust Playground
+04:27 - Variables & Mutability
+06:57 - Data Types & Strings
+11:06 - Control Flow
+15:43 - Functions
+18:58 - Structures & Enums
+23:27 - Ownership & Move Semantics
+27:03 - References & Borrowing
+31:39 - Traits
+34:55 - Lifetimes
+40:25 - Options & Results
+44:59 - Project Structure
+49:27 - Hands-on (Hello World!)
+53:49 - Outro
+",https://www.youtube.com/watch?v=ST9qx89_pKo&list=WL&index=2&t=1352s
+"Building on Solana: Programming Model I
+Ackee Blockchain Security
+Ackee Blockchain Security
+3.58k subscribers
+
+Subscribe
+
+119
+
+
+Share
+
+Ask
+
+Save
+
+4,756 views  30 Oct 2024
+School of Solana - Lesson 3 - Season 6
+
+In this lesson, we'll dive into the core of the Solana programming model, focusing on three foundational concepts: Programs, Accounts, and Transactions. Programs are deployed on the Solana blockchain and define the logic and actions available to users. Accounts serve as Solana's storage system. Transactions, on the other hand, enable interactions across the network, connecting users and applications with the blockchain to bring it all together.
+
+Join School of Solana: https://ackee.xyz/school-of-solana 
+Lesson 3 Resources: https://github.com/Ackee-Blockchain/s... 
+
+Content
+00:00 - Introduction
+00:55 - Overview
+05:34 - Program
+09:07 - Account
+21:28 - Transaction
+32:29 - Solana Playground transfer example
+42:22 - Anchor hands-on example 
+1:31:40 - Outro
+",https://www.youtube.com/watch?v=SgpyL2coaPA&t=4870s
+"Building on Solana: Programming Model II
+Ackee Blockchain Security
+Ackee Blockchain Security
+3.58k subscribers
+
+Subscribe
+
+58
+
+
+Share
+
+Ask
+
+Save
+
+2.7k views  1 year ago
+School of Solana - Lesson 4 - Season 6
+
+Program Derived Address and Cross Program Invocation are terms you often hear in the Solana ecosystem. In this lesson, we will cover th …
+",https://www.youtube.com/watch?v=NcSj1t7_ack
+"Best dev + debug practices for Solana
+Ackee Blockchain Security
+Ackee Blockchain Security
+3.58k subscribers
+
+Subscribe
+
+46
+
+
+Share
+
+Ask
+
+Save
+
+1.4k views  1 year ago
+School of Solana - Lesson 5 - Season 6
+
+In the previous lessons, you learned how to create Solana programs. However, while implementing your program ideas, you may have enco …
+",https://www.youtube.com/watch?v=Smqs4XsK308
+"How to Write Good and The Importance of Technical Writing
+Ackee Blockchain Security
+Ackee Blockchain Security
+3.58k subscribers
+
+Subscribe
+
+57
+
+
+Share
+
+Ask
+
+Save
+
+801 views  1 year ago
+Bonus Lecture by Ichigo from Helius for School of Solana Season 6
+
+You can follow Ichigo on X @0xIchigo and special thanks to the ‪@helius_labs‬ team for making this happen! …
+",https://www.youtube.com/watch?v=LBPNuGbq144
+"Intro to Solana and Blockchain // Lesson 1 Season 6
+Ackee Blockchain Security
+Ackee Blockchain Security
+3.58k subscribers
+
+Subscribe
+
+322
+
+
+Share
+
+Ask
+
+Save
+
+9,360 views  17 Oct 2024
+School of Solana - Lesson 1 - Season 6
+
+Welcome to the School of Solana! In this first lesson, we dive into Solana’s core technology and guide you through some essential Solana CLI commands. You’ll also get hands-on experience creating your own meme token, giving you a practical start in Solana development. This session sets the foundation for building and exploring more advanced projects on the platform.
+
+Join School of Solana: https://ackee.xyz/school-of-solana
+Season 6: https://github.com/Ackee-Blockchain/s...
+
+Video timestamps 
+00:00 - Introduction
+04:02 - What is this course about?
+07:18 - Prerequisites
+08:57 - Tasks & Materials
+12:00 - Solana Handbook
+13:34 - Introduction to Solana
+31:36 - Solana’s 8 Core Concepts
+34:50 - Solana CLI and Dev Environment
+1:02:00 - Creating Devnet meme coin
+1:16:47 - Outro
+",https://www.youtube.com/watch?v=cpCPkqtzFAQ

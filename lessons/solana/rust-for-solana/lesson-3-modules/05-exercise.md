@@ -1,14 +1,21 @@
 # Exercise — Lesson 3: Basic Modules
 
-> **What you are practicing:** Moving a function into a separate file and calling it using a module path
+> **Use Case: Building the module skeleton of a subscription payment contract**
+> **What you are practicing:** Splitting a program into modules, public vs private functions, calling functions by module path
 > **Estimated time:** 25–35 minutes
-> **Where to code:** Terminal + VS Code (this lesson requires multiple files — Playground only supports one file)
+> **Where to code:** Terminal + VS Code (multiple files required)
 
 ---
 
 ## What You Are Building
 
-You will create a small Rust project with two files: `main.rs` and a helper file called `math.rs`. You will write a function in `math.rs`, declare it as a module in `main.rs`, and call it using the module path `math::add_lamports(...)`. This is the same structure Anchor uses when it declares `pub mod instructions;` in `lib.rs`.
+A real Solana subscription payment program is split into three modules:
+
+- `plans` — a merchant publishes a plan with a price and billing period
+- `delegation` — checks whether a payment transfer is allowed for a subscriber
+- `payment` — collects the payment for one billing cycle
+
+You will build the skeleton of this program. Each module gets one public function (the instruction the outside world can call) and one private helper (internal logic that stays hidden). This is the exact structure the Solana Foundation subscription program uses.
 
 ---
 
@@ -16,223 +23,238 @@ You will create a small Rust project with two files: `main.rs` and a helper file
 
 - [ ] Read the lesson page for Lesson 3
 - [ ] Read the study guide for Lesson 3
-- [ ] Have VS Code installed so you can edit files without using the terminal editor
-- [ ] Have Rust installed (`rustc --version` should print a version number)
+- [ ] Have VS Code open
+- [ ] Have Rust installed — run `rustc --version` to confirm
 
 ---
 
-## Setup: Create the Project
+## Setup
 
-You only need to do this once.
-
-**In your Terminal, run:**
+In Terminal:
 ```text
-cargo new module_practice
-cd module_practice
-```
-
-**Then open the project in VS Code:**
-```text
+cargo new subscription_contract --lib
+cd subscription_contract
 code .
 ```
 
-You should see a folder called `src` with one file inside: `main.rs`.
-
-The `src/` folder is where all your Rust code lives. You will work in this folder for every step.
+You get `src/lib.rs`. This is a **library crate** — no `fn main`, no executable. Anchor programs are built this way. The program is called by the Solana runtime, not run directly.
 
 ---
 
 ## Steps
 
-### Step 1: Look at what Cargo gave you
+### Step 1: Declare the three modules in `lib.rs`
 
-Open `src/main.rs` in VS Code. It contains:
-
-```rust
-fn main() {
-    println!("Hello, world!");
-}
-```
-
-Back in the Terminal, run:
-```text
-cargo run
-```
-
-You should see:
-```text
-Hello, world!
-```
-
-**Why this step exists:**
-Before touching the module system, confirm the project compiles and runs. If something is already broken, you will know before adding more complexity.
-
----
-
-### Step 2: Create the helper file and write a function in it
-
-In VS Code, right-click the `src/` folder and choose **New File**. Name it `math.rs`.
-
-Paste this into `math.rs` and save:
+Replace everything in `src/lib.rs` with:
 
 ```rust
-pub fn add_lamports(balance: u64, amount: u64) -> u64 {
-    return balance + amount;
-}
-```
-
-**What this means:**
-- `pub fn` — `pub` makes the function visible to other files. Without it, only code inside `math.rs` can call this function.
-- `add_lamports` — the function name. You chose this.
-- `balance: u64, amount: u64` — two parameters, both `u64` (whole numbers, no negatives).
-- `-> u64` — this function gives back a `u64` when called.
-- `return balance + amount;` — adds the two numbers and sends the result back.
-
-**Why this step exists:**
-The function needs to exist before `main.rs` can use it. Writing it first, then declaring the module in `main.rs`, follows the same order Anchor programs are built.
-
----
-
-### Step 3: Declare the module in `main.rs`
-
-Replace everything in `main.rs` with this:
-
-```rust
-pub mod math;
-
-fn main() {
-    let new_balance = math::add_lamports(1_000_000, 500_000);
-    println!("New balance: {} lamports", new_balance);
-}
-```
-
-Save the file.
-
-**What this means:**
-- `pub mod math;` — tells Rust "there is a file called `math.rs` in the same folder — include it as a module named `math`." The name after `mod` must match the filename exactly (no `.rs`).
-- `math::add_lamports(...)` — the path to the function: go into the `math` module, find `add_lamports`. The `::` reads as "inside."
-- `1_000_000` — Rust lets you use `_` in numbers to make them easier to read. This is one million.
-
-**Why this step exists:**
-Rust does not automatically find files in your project. The `pub mod math;` declaration is the explicit announcement — "this file is part of my program." Without it, `math::add_lamports` would fail to compile.
-
-In Terminal, run:
-```text
-cargo run
-```
-
-You should see:
-```text
-New balance: 1500000 lamports
-```
-
----
-
-### Step 4: See what "private by default" looks like
-
-In `math.rs`, remove the `pub` from the function — change it to just `fn`:
-
-```rust
-fn add_lamports(balance: u64, amount: u64) -> u64 {
-    return balance + amount;
-}
+pub mod plans;
+pub mod delegation;
+pub mod payment;
 ```
 
 Save. In Terminal, run:
 ```text
-cargo run
+cargo build
 ```
 
-**What you should see:**
+You will see three errors like:
 ```text
-error[E0603]: function `add_lamports` is private
+error[E0583]: file not found for module `plans`
+error[E0583]: file not found for module `delegation`
+error[E0583]: file not found for module `payment`
 ```
 
-**What this means:**
-- Functions inside a module are private to that module by default. Without `pub`, `main.rs` cannot see `add_lamports` even though the module is declared.
-- Rust is enforcing the rule: you must choose what is visible from outside.
-
-**Why this step exists:**
-Seeing the error makes the "private by default" rule concrete. In Anchor programs, every instruction handler needs `pub fn` — if you write just `fn`, clients cannot call your instruction.
-
-Now add `pub` back: `pub fn add_lamports(...)`. Run `cargo run` to confirm it works again.
+**What this means:** You declared three modules with a semicolon — telling Rust each one lives in its own file. The files don't exist yet. This is exactly the error you get in Anchor when you declare `pub mod instructions;` but haven't created `instructions.rs`.
 
 ---
 
-### Step 5: Add a child module
+### Step 2: Create `plans.rs`
 
-In `math.rs`, add a child module below the `add_lamports` function:
+In VS Code, right-click the `src/` folder → New File → name it `plans.rs`.
+
+Paste this and save:
 
 ```rust
-pub fn add_lamports(balance: u64, amount: u64) -> u64 {
-    return balance + amount;
+pub fn create_plan(amount: u64, period_days: u64) -> bool {
+    if !validate_amount(amount) {
+        return false;
+    }
+    println!("Plan created: {} lamports every {} days", amount, period_days);
+    true
 }
 
-pub mod fees {
-    pub fn compute_fee(amount: u64) -> u64 {
-        return amount / 100;  // 1% fee
+fn validate_amount(amount: u64) -> bool {
+    amount > 0
+}
+```
+
+**What this means:**
+- `pub fn create_plan` — the public instruction. External code (the Solana runtime, a client) can call this.
+- `fn validate_amount` — private helper. Only code inside `plans.rs` can use it. The outside world never sees it.
+- The merchant calls `create_plan` with a price and a billing period. The private helper checks the amount is valid before anything is stored.
+
+---
+
+### Step 3: Create `delegation.rs`
+
+New File → `delegation.rs`:
+
+```rust
+pub fn is_payment_allowed(subscriber: &str, amount: u64) -> bool {
+    if !check_active(subscriber) {
+        return false;
+    }
+    println!("Delegation check passed for {} — {} lamports", subscriber, amount);
+    true
+}
+
+fn check_active(subscriber: &str) -> bool {
+    !subscriber.is_empty()
+}
+```
+
+**What this means:**
+- `pub fn is_payment_allowed` — before any payment is pulled, the program checks the delegation PDA. This is that check.
+- `fn check_active` — private. Validates the subscriber account is active. The caller never needs to know how this works internally.
+
+---
+
+### Step 4: Create `payment.rs`
+
+New File → `payment.rs`:
+
+```rust
+pub fn collect_payment(subscriber: &str, amount: u64) -> bool {
+    if !verify_subscription(subscriber) {
+        return false;
+    }
+    println!("Payment collected: {} lamports from {}", amount, subscriber);
+    true
+}
+
+fn verify_subscription(subscriber: &str) -> bool {
+    !subscriber.is_empty()
+}
+```
+
+**What this means:**
+- `pub fn collect_payment` — the merchant calls this each billing cycle to pull payment.
+- `fn verify_subscription` — private check that the subscription is still active before transferring lamports.
+
+Run `cargo build`. It should compile with no errors.
+
+---
+
+### Step 5: Call the modules from a test
+
+Add this to the bottom of `lib.rs`:
+
+```rust
+pub mod plans;
+pub mod delegation;
+pub mod payment;
+
+#[cfg(test)]
+mod tests {
+    use super::plans;
+    use super::delegation;
+    use super::payment;
+
+    #[test]
+    fn test_subscription_flow() {
+        let plan_ok = plans::create_plan(1_000_000, 30);
+        assert!(plan_ok, "Plan should be created");
+
+        let allowed = delegation::is_payment_allowed("subscriber_wallet_abc", 1_000_000);
+        assert!(allowed, "Payment should be allowed");
+
+        let collected = payment::collect_payment("subscriber_wallet_abc", 1_000_000);
+        assert!(collected, "Payment should be collected");
     }
 }
 ```
 
-Save.
+Run:
+```text
+cargo test -- --nocapture
+```
 
-Now update `main.rs` to call the child module function:
+You should see:
+```text
+Plan created: 1000000 lamports every 30 days
+Delegation check passed for subscriber_wallet_abc — 1000000 lamports
+Payment collected: 1000000 lamports from subscriber_wallet_abc
+test tests::test_subscription_flow ... ok
+```
+
+**What this means:** You just ran the three core steps of a subscription payment on-chain: publish a plan, check the delegation, collect payment. Each step lives in its own module. The test wires them together in order.
+
+---
+
+### Step 6: Try to call a private function
+
+Inside `test_subscription_flow`, add:
 
 ```rust
-pub mod math;
+plans::validate_amount(500_000);
+```
 
-fn main() {
-    let new_balance = math::add_lamports(1_000_000, 500_000);
-    let fee = math::fees::compute_fee(1_000_000);
+Run `cargo build`. You will see:
+```text
+error[E0603]: function `validate_amount` is private
+```
 
-    println!("New balance: {} lamports", new_balance);
-    println!("Fee: {} lamports", fee);
+Remove the line and run `cargo build` again to confirm it compiles.
+
+**Why this matters:** In a real payment contract, the security checks (`validate_amount`, `verify_subscription`) must stay private. If they were public, an attacker could call them directly and manipulate the results. Private by default is a security feature, not just an organisation tool.
+
+---
+
+### Step 7: Shorten paths with `use`
+
+Update the test to import `collect_payment` directly:
+
+```rust
+#[cfg(test)]
+mod tests {
+    use super::plans;
+    use super::delegation;
+    use super::payment::collect_payment;
+
+    #[test]
+    fn test_subscription_flow() {
+        let plan_ok = plans::create_plan(1_000_000, 30);
+        assert!(plan_ok);
+
+        let allowed = delegation::is_payment_allowed("subscriber_wallet_abc", 1_000_000);
+        assert!(allowed);
+
+        let collected = collect_payment("subscriber_wallet_abc", 1_000_000);
+        assert!(collected);
+    }
 }
 ```
 
-Save. Run:
-```text
-cargo run
-```
+Run `cargo test -- --nocapture`. Same output, shorter call site.
 
-**What this means:**
-- `pub mod fees { ... }` — a child module declared inline inside `math.rs`. No extra file needed.
-- `pub fn compute_fee(...)` — the function inside the child module. Must also be `pub` to be visible.
-- `math::fees::compute_fee(1_000_000)` — three segments: `math` (the file), `fees` (the child module), `compute_fee` (the function).
-
-**Why this step exists:**
-Child modules let you group within a module. In an Anchor program, `instructions` is the parent module and each instruction (like `transfer`, `initialize`) is a child. The path grows: `instructions::transfer::handler(ctx, amount)`.
+**Note:** For functions, Rust convention is to import the module (`use super::payment;`) and keep `payment::collect_payment()` at the call site — this makes it clear the function is not defined locally. Importing the function directly is valid but hides where it comes from. In Anchor programs you will see both styles.
 
 ---
 
-## How Rust Sees Your Project
-
-After Step 5, your project looks like this:
+## What Your Project Looks Like
 
 ```
-src/
-├── main.rs        ← declares `pub mod math;`
-└── math.rs        ← the math module — contains `add_lamports` and child module `fees`
+subscription_contract/
+├── Cargo.toml
+└── src/
+    ├── lib.rs          ← declares pub mod plans; delegation; payment;
+    ├── plans.rs        ← create_plan (pub), validate_amount (private)
+    ├── delegation.rs   ← is_payment_allowed (pub), check_active (private)
+    └── payment.rs      ← collect_payment (pub), verify_subscription (private)
 ```
 
-When Rust compiles your project:
-
-1. It starts with `main.rs`
-2. It sees `pub mod math;` — goes and finds `math.rs`
-3. It sees `pub mod fees { ... }` inside `math.rs` — registers it as a child module
-4. When `main.rs` calls `math::fees::compute_fee(...)`, Rust follows the path: `math` file → `fees` child module → `compute_fee` function
-
----
-
-## What You Should See
-
-After Step 5, the output should be:
-
-```text
-New balance: 1500000 lamports
-Fee: 10000 lamports
-```
+This is the same structure as the Solana Foundation subscription program — three modules, each responsible for one part of the payment lifecycle, private helpers locked inside each module.
 
 ---
 
@@ -240,30 +262,17 @@ Fee: 10000 lamports
 
 | Mistake | What happens | Fix |
 |---|---|---|
-| `pub mod math;` declared but no `math.rs` file | Error: "file not found for module `math`" | Create `src/math.rs` — the name must match the module declaration |
-| Function written as `fn` without `pub` | Error: "function `add_lamports` is private" | Add `pub` before `fn` in `math.rs` |
-| Calling `add_lamports(...)` without `math::` prefix | Error: "cannot find function `add_lamports` in this scope" | Always use the full path: `math::add_lamports(...)` |
-| Forgetting `pub` on the child module | Error: module `fees` is private | Change `mod fees` to `pub mod fees` |
-| Function inside child module written without `pub` | Error: function is private | Add `pub fn` inside the child module body |
+| `pub mod plans;` but no `plans.rs` | Error: file not found for module | Create `src/plans.rs` — name must match exactly |
+| Function without `pub` in module file | Error: function is private | Add `pub` before `fn` |
+| Calling `validate_amount` from outside | Error: function is private | Private by design — only callable inside `plans.rs` |
+| Missing `use super::plans;` in test | Error: cannot find `plans` in scope | Add `use super::plans;` at top of test module |
 
 ---
 
 ## Stretch Challenge
 
-This is optional. Try it when you feel confident with the steps above.
+Add a fourth module: `cancel.rs`. It should have:
+- `pub fn cancel_subscription(subscriber: &str) -> bool` — marks the subscription as cancelled
+- A private helper that validates the subscriber address is not empty
 
-Add a private helper function to `math.rs` — write it without `pub`. Try to call it from `main.rs` and read the error. Then call it from inside another function in `math.rs` (within the same file). Notice that the private function works inside the same file but is blocked from outside.
-
----
-
-## Solana Connection
-
-In Anchor, `lib.rs` plays the role of `main.rs`. It declares all the program's modules with `pub mod`:
-
-```rust
-pub mod instructions;  // same as pub mod math; in this exercise
-pub mod state;
-pub mod errors;
-```
-
-Every instruction handler in `instructions/` is a `pub fn` — exactly like your `pub fn add_lamports`. Without `pub`, clients cannot invoke the instruction. The private helper functions inside instruction files (validation, fee calculation) stay private — just like a function without `pub` in your `math.rs`.
+Wire it into the test: after `collect_payment`, call `cancel_subscription`. Confirm the test still passes.

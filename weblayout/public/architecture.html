@@ -4,128 +4,182 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Buddy Tech — System Architecture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   body {
-    background: #0e0e0e;
-    color: #c8b97a;
-    font-family: "Courier New", Courier, monospace;
-    padding: 48px 24px 80px;
     min-height: 100vh;
+    padding: 48px 24px 80px;
+    font-family: "League Spartan", ui-sans-serif, system-ui, sans-serif;
+    background:
+      radial-gradient(circle at 20% 10%, rgba(255,255,255,0.6), transparent 30%),
+      radial-gradient(circle at 80% 85%, rgba(0,0,0,0.06), transparent 30%),
+      linear-gradient(135deg, #f9cfdd 0%, #e5a9bc 100%);
+    color: #4a1028;
   }
 
-  .wrap { max-width: 820px; margin: 0 auto; }
-
-  /* ── Nav ── */
-  .nav { display: flex; gap: 24px; margin-bottom: 40px; justify-content: center; }
-  .nav a { font-size: 9px; letter-spacing: 2px; color: #4a4028; text-decoration: none; text-transform: uppercase; border-bottom: 1px solid #2a2218; padding-bottom: 2px; }
-  .nav a:hover { color: #c8b97a; }
+  .wrap { max-width: 860px; margin: 0 auto; }
 
   /* ── Header ── */
-  .header { text-align: center; margin-bottom: 40px; }
-  .header h1 { font-size: 18px; letter-spacing: 4px; text-transform: uppercase; margin-bottom: 10px; }
-  .header .dot { margin-right: 10px; }
-  .header .subtitle { font-size: 10px; color: #5a5035; letter-spacing: 1px; line-height: 1.9; max-width: 560px; margin: 0 auto; }
+  .header { text-align: center; margin-bottom: 48px; }
+  .header h1 { font-size: 28px; font-weight: 700; letter-spacing: 2px; color: #4a1028; margin-bottom: 10px; }
+  .header .subtitle {
+    font-size: 13px; font-weight: 400; color: #9e5a73; line-height: 1.8;
+    max-width: 560px; margin: 0 auto;
+  }
 
-  hr { border: none; border-top: 1px solid #1e1e1e; margin: 36px 0; }
+  hr { border: none; border-top: 1px solid #ebaec2; margin: 36px 0; }
 
   /* ── Legend ── */
   .legend { margin-bottom: 36px; }
-  .legend-title { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: #4a4028; margin-bottom: 14px; }
-  .legend-items { display: flex; flex-wrap: wrap; gap: 16px; }
+  .legend-title { font-size: 10px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: #b76d87; margin-bottom: 14px; }
+  .legend-items { display: flex; flex-wrap: wrap; gap: 20px; }
   .legend-item { display: flex; align-items: center; gap: 10px; }
-  .legend-box { width: 18px; height: 18px; border: 1px solid; flex-shrink: 0; }
-  .legend-box.user     { border-color: #c8b97a; }
-  .legend-box.orch     { border-color: #c8b97a; background: #1a1608; }
-  .legend-box.spec     { border-color: #7a6e4a66; }
-  .legend-box.infra    { border-color: #3a3020; }
-  .legend-box.output   { border-color: #2a2218; }
-  .legend-label { font-size: 9px; color: #7a6e4a; letter-spacing: 0.5px; }
-  .legend-label strong { color: #c8b97a88; display: block; font-size: 8px; letter-spacing: 1px; text-transform: uppercase; }
+  .legend-dot { width: 14px; height: 14px; border-radius: 3px; flex-shrink: 0; }
+  .legend-dot.user   { background: #fff; border: 2px solid #b76d87; }
+  .legend-dot.orch   { background: #1a7a84; }
+  .legend-dot.spec   { background: #ffd6e2; border: 2px solid #ebaec2; }
+  .legend-dot.infra  { background: #ebaec2; }
+  .legend-dot.output { background: #f9cfdd; border: 2px solid #dc91aa; }
+  .legend-label { font-size: 11px; font-weight: 500; color: #9e5a73; }
+  .legend-label span { color: #b76d87; font-weight: 600; display: block; font-size: 10px; }
 
   /* ── Diagram ── */
-  .diagram { display: flex; flex-direction: column; align-items: center; gap: 0; }
+  .diagram { display: flex; flex-direction: column; align-items: center; }
 
-  /* boxes */
-  .box { border: 1px solid #c8b97a; padding: 14px 20px; text-align: center; width: 280px; }
-  .box.orch { width: 440px; background: #1a1608; }
-  .box-label { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 4px; }
-  .box-sub   { font-size: 9px; color: #7a6e4a; letter-spacing: 0.5px; line-height: 1.8; }
-  .box-example { font-size: 8px; color: #4a4028; letter-spacing: 0.5px; line-height: 1.7; margin-top: 6px; border-top: 1px solid #2a2218; padding-top: 6px; font-style: italic; }
+  /* User box */
+  .user-box {
+    background: #fff;
+    border: 2px solid #ebaec2;
+    border-radius: 12px;
+    padding: 16px 28px;
+    text-align: center;
+    width: 300px;
+    box-shadow: 0 2px 12px rgba(183,109,135,0.12);
+  }
+  .user-box .label { font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #4a1028; margin-bottom: 4px; }
+  .user-box .sub { font-size: 11px; color: #9e5a73; line-height: 1.7; }
+  .user-box .example { font-size: 10px; color: #b76d87; margin-top: 8px; font-style: italic; line-height: 1.7; border-top: 1px solid #ffd6e2; padding-top: 8px; }
 
-  /* arrow */
-  .arrow { display: flex; flex-direction: column; align-items: center; height: 32px; }
-  .arrow-line { width: 1px; flex: 1; background: #c8b97a44; }
-  .arrow-head { width: 0; height: 0; border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 7px solid #c8b97a44; }
+  /* Arrow */
+  .arrow { display: flex; flex-direction: column; align-items: center; height: 36px; }
+  .arrow-line { width: 2px; flex: 1; background: #ebaec2; }
+  .arrow-head { width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid #ebaec2; }
 
-  /* fork */
-  .fork  { width: 740px; height: 32px; }
-  .merge { width: 740px; height: 32px; }
+  /* Orchestrator */
+  .orch-box {
+    background: #1a7a84;
+    border-radius: 12px;
+    padding: 18px 32px;
+    text-align: center;
+    width: 460px;
+    box-shadow: 0 4px 20px rgba(26,122,132,0.25);
+  }
+  .orch-box .label { font-size: 14px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #fff; margin-bottom: 4px; }
+  .orch-box .sub { font-size: 11px; color: #82eef6; line-height: 1.7; }
+  .orch-box .example { font-size: 10px; color: #42bfc8; margin-top: 8px; font-style: italic; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 8px; }
+
+  /* Fork / Merge */
+  .fork, .merge { width: 760px; height: 36px; }
   .fork svg, .merge svg { width: 100%; height: 100%; }
 
-  /* specialist row */
-  .spec-row { display: flex; gap: 16px; width: 740px; }
-  .spec-box { flex: 1; border: 1px solid #7a6e4a44; padding: 14px 12px; text-align: center; }
-  .spec-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px; color: #c8b97a; }
-  .spec-outputs { font-size: 8px; color: #5a5035; letter-spacing: 0.5px; line-height: 1.9; margin-bottom: 8px; }
-  .spec-example { font-size: 8px; color: #4a4028; border-top: 1px solid #2a2218; padding-top: 6px; line-height: 1.8; font-style: italic; }
-  .spec-example strong { color: #5a5035; font-style: normal; display: block; margin-bottom: 2px; }
+  /* Specialists */
+  .spec-row { display: flex; gap: 16px; width: 760px; }
+  .spec-box {
+    flex: 1;
+    background: #fff;
+    border: 2px solid #ebaec2;
+    border-radius: 12px;
+    padding: 16px 14px;
+    text-align: center;
+    box-shadow: 0 2px 12px rgba(183,109,135,0.10);
+  }
+  .spec-box .label { font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #1a7a84; margin-bottom: 8px; }
+  .spec-box .outputs { font-size: 10px; color: #9e5a73; line-height: 1.9; margin-bottom: 10px; }
+  .spec-box .example { font-size: 10px; color: #b76d87; border-top: 1px solid #ffd6e2; padding-top: 8px; line-height: 1.8; font-style: italic; }
+  .spec-box .example strong { color: #9e5a73; font-style: normal; display: block; font-size: 9px; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 2px; font-weight: 600; }
 
-  /* infra */
-  .infra-outer { width: 740px; border: 1px solid #3a3020; padding: 16px; }
-  .infra-title { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: #4a4028; margin-bottom: 14px; text-align: center; }
+  /* Infrastructure */
+  .infra-outer {
+    width: 760px;
+    background: #ebaec2;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 12px rgba(183,109,135,0.15);
+  }
+  .infra-title { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #7a3050; margin-bottom: 14px; text-align: center; }
   .infra-row { display: flex; gap: 10px; margin-bottom: 10px; }
-  .infra-cell { flex: 1; border: 1px solid #2a2218; padding: 10px; text-align: center; }
-  .infra-cell-label { font-size: 8px; letter-spacing: 2px; text-transform: uppercase; color: #c8b97a66; margin-bottom: 4px; }
-  .infra-cell-sub { font-size: 8px; color: #3a3020; line-height: 1.8; }
-  .infra-memory { border: 1px solid #2a2218; padding: 10px 14px; }
-  .infra-memory-label { font-size: 8px; letter-spacing: 2px; text-transform: uppercase; color: #c8b97a44; margin-bottom: 4px; }
-  .infra-memory-sub { font-size: 8px; color: #3a3020; line-height: 1.8; }
+  .infra-cell { flex: 1; background: #fff; border-radius: 8px; padding: 12px 10px; text-align: center; }
+  .infra-cell .label { font-size: 9px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #1a7a84; margin-bottom: 4px; }
+  .infra-cell .sub { font-size: 9px; color: #9e5a73; line-height: 1.8; }
+  .infra-memory { background: rgba(255,255,255,0.5); border-radius: 8px; padding: 12px 16px; }
+  .infra-memory .label { font-size: 9px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #7a3050; margin-bottom: 4px; }
+  .infra-memory .sub { font-size: 9px; color: #9e5a73; line-height: 1.8; }
 
-  /* output row */
-  .output-row { display: flex; gap: 16px; width: 740px; }
-  .output-box { flex: 1; border: 1px solid #2a2218; padding: 12px; text-align: center; }
-  .output-label { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: #7a6e4a; margin-bottom: 4px; }
-  .output-sub { font-size: 8px; color: #4a4028; line-height: 1.8; }
+  /* Output */
+  .output-row { display: flex; gap: 16px; width: 760px; }
+  .output-box { flex: 1; background: #fff; border: 2px solid #dc91aa; border-radius: 12px; padding: 14px; text-align: center; }
+  .output-box .label { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #b76d87; margin-bottom: 4px; }
+  .output-box .sub { font-size: 10px; color: #9e5a73; line-height: 1.7; }
 
   /* ── Use Cases ── */
-  .section-title { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: #4a4028; margin-bottom: 20px; }
-  .cases { display: flex; flex-direction: column; gap: 24px; }
-  .case { border: 1px solid #1e1e1e; padding: 20px; }
-  .case-header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 16px; }
-  .case-name { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: #c8b97a; }
-  .case-tag { font-size: 8px; letter-spacing: 1px; color: #4a4028; border: 1px solid #2a2218; padding: 1px 6px; text-transform: uppercase; }
+  .section-title { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #b76d87; margin-bottom: 20px; }
+  .cases { display: flex; flex-direction: column; gap: 16px; }
 
-  .flow-row { display: flex; align-items: flex-start; gap: 0; }
-  .flow-cell { flex: 1; }
-  .flow-cell-label { font-size: 8px; letter-spacing: 2px; text-transform: uppercase; color: #3a3020; margin-bottom: 6px; }
-  .flow-cell-content { font-size: 9px; color: #5a5035; line-height: 1.8; }
-  .flow-cell-content em { color: #7a6e4a; font-style: normal; }
-  .flow-arrow { display: flex; align-items: center; padding: 0 12px; padding-top: 20px; color: #3a3020; font-size: 14px; }
+  .case {
+    background: #fff;
+    border: 2px solid #ebaec2;
+    border-radius: 12px;
+    padding: 20px 24px;
+    box-shadow: 0 2px 10px rgba(183,109,135,0.08);
+  }
+  .case-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+  .case-name { font-size: 14px; font-weight: 700; color: #4a1028; }
+  .case-tag { font-size: 9px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #fff; background: #1a7a84; border-radius: 4px; padding: 2px 8px; }
 
-  .case-outputs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; padding-top: 14px; border-top: 1px solid #1e1e1e; }
-  .case-output { font-size: 8px; color: #4a4028; border: 1px solid #2a2218; padding: 3px 10px; letter-spacing: 0.5px; font-family: "Courier New", monospace; }
-  .case-output.real { color: #5a5035; border-color: #2a2a1a; }
+  .journey { display: flex; flex-direction: column; gap: 0; }
+  .journey-step { display: flex; gap: 16px; align-items: flex-start; }
+  .journey-num { width: 24px; height: 24px; background: #ebaec2; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; color: #fff; flex-shrink: 0; margin-top: 1px; }
+  .journey-body { flex: 1; padding-bottom: 16px; border-left: 2px solid #ffd6e2; padding-left: 16px; margin-left: -28px; padding-left: 20px; }
+  .journey-step:last-child .journey-body { border-left: 2px solid transparent; }
+  .journey-label { font-size: 9px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #dc91aa; margin-bottom: 4px; }
+  .journey-content { font-size: 11px; color: #4a1028; font-weight: 500; margin-bottom: 4px; }
+  .journey-sub { font-size: 10px; color: #9e5a73; line-height: 1.7; }
 
-  .footer { text-align: center; font-size: 9px; color: #2a2010; letter-spacing: 2px; margin-top: 56px; text-transform: uppercase; }
+  .case-outputs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .case-output { font-size: 9px; font-weight: 500; color: #1a7a84; background: #f0fbfc; border: 1px solid #82eef6; border-radius: 20px; padding: 3px 12px; }
+
+  /* ── Principles ── */
+  .principles { margin-top: 0; }
+  .principles-title { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #b76d87; margin-bottom: 16px; }
+  .principles-grid { display: flex; gap: 16px; }
+  .principle-card { flex: 1; background: #fff; border: 2px solid #ebaec2; border-radius: 12px; padding: 16px; }
+  .principle-card .p-label { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #1a7a84; margin-bottom: 6px; }
+  .principle-card .p-body { font-size: 10px; color: #9e5a73; line-height: 1.8; }
+
+  .quote-card { background: #1a7a84; border-radius: 12px; padding: 20px 24px; margin-bottom: 16px; }
+  .quote-card p { font-size: 12px; font-weight: 500; color: #fff; line-height: 1.8; font-style: italic; }
+  .quote-card .attribution { font-size: 9px; color: #82eef6; margin-top: 8px; letter-spacing: 1px; text-transform: uppercase; font-style: normal; }
+
+  /* pattern badge */
+  .pattern-badge { display: inline-block; background: #f0fbfc; border: 2px solid #42bfc8; border-radius: 20px; padding: 4px 14px; font-size: 9px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #1a7a84; margin-bottom: 12px; }
+  .agent-rule { font-size: 10px; color: #dc91aa; text-align: center; margin-bottom: 0; font-style: italic; }
+
+  .footer { text-align: center; font-size: 10px; color: #dc91aa; margin-top: 56px; letter-spacing: 1px; }
 </style>
 </head>
 <body>
 <div class="wrap">
 
-  <div class="nav">
-    <a href="index.html">Intake</a>
-    <a href="sources.html">Sources</a>
-    <a href="architecture.html">Architecture</a>
-  </div>
-
   <!-- Header -->
   <div class="header">
-    <h1><span class="dot">•</span>Buddy Tech — System Architecture</h1>
+    <h1>Buddy Tech — System Architecture</h1>
     <p class="subtitle">
-      Buddy Tech is a multi-agent content pipeline. You drop a written asset — a class recording, a YouTube transcript, an article — state what you want, and the system routes it to the right specialist agents to produce study pages, social content, or video scripts.<br><br>
-      This diagram shows how that routing works and what each layer does.
+      A multi-agent content pipeline. Drop a written asset, state what you want,
+      and the system routes it to the right specialist agents to produce study pages,
+      social content, or video scripts.
     </p>
   </div>
 
@@ -136,24 +190,24 @@
     <div class="legend-title">Legend</div>
     <div class="legend-items">
       <div class="legend-item">
-        <div class="legend-box user"></div>
-        <div class="legend-label"><strong>User</strong>You — dropping assets and stating intent</div>
+        <div class="legend-dot user"></div>
+        <div class="legend-label"><span>User</span>You — dropping assets, stating intent</div>
       </div>
       <div class="legend-item">
-        <div class="legend-box orch"></div>
-        <div class="legend-label"><strong>Orchestrator</strong>Claude — reads context, routes to agents</div>
+        <div class="legend-dot orch"></div>
+        <div class="legend-label"><span>Orchestrator</span>Claude — reads context, routes agents</div>
       </div>
       <div class="legend-item">
-        <div class="legend-box spec"></div>
-        <div class="legend-label"><strong>Specialist Agent</strong>Focused on one output type</div>
+        <div class="legend-dot spec"></div>
+        <div class="legend-label"><span>Specialist Agent</span>Focused on one output type</div>
       </div>
       <div class="legend-item">
-        <div class="legend-box infra"></div>
-        <div class="legend-label"><strong>Infrastructure</strong>The technical layer agents run on</div>
+        <div class="legend-dot infra"></div>
+        <div class="legend-label"><span>Infrastructure</span>Technical layer agents run on</div>
       </div>
       <div class="legend-item">
-        <div class="legend-box output"></div>
-        <div class="legend-label"><strong>Output</strong>Where finished content is saved</div>
+        <div class="legend-dot output"></div>
+        <div class="legend-label"><span>Output</span>Where finished content is saved</div>
       </div>
     </div>
   </div>
@@ -163,120 +217,115 @@
   <!-- Diagram -->
   <div class="diagram">
 
-    <!-- USER -->
-    <div class="box">
-      <div class="box-label">User</div>
-      <div class="box-sub">Drop a written asset · State intent in plain English</div>
-      <div class="box-example">"Session 7 transcript — education for Rust School"<br>"This Solana article — tweet for the builder audience"</div>
+    <div class="user-box">
+      <div class="label">User</div>
+      <div class="sub">Drop a written asset · State intent in plain English</div>
+      <div class="example">"Session 7 transcript — education for Rust School"<br>"Solana article — tweet for builders"</div>
     </div>
 
     <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
 
-    <!-- ORCHESTRATOR -->
-    <div class="box orch">
-      <div class="box-label">✦ Orchestrator (Claude)</div>
-      <div class="box-sub">Reads the topic profile · Matches agent cards · Routes to one or more specialists</div>
-      <div class="box-example">One asset can trigger multiple agents in the same session</div>
+    <div style="text-align:center; margin-bottom: 8px;">
+      <span class="pattern-badge">Orchestration Pattern</span>
+    </div>
+    <div class="orch-box">
+      <div class="label">✦ Orchestrator (Claude)</div>
+      <div class="sub">Reads the topic profile · Matches agent cards · Routes to one or more specialists</div>
+      <div class="example">One asset can trigger multiple agents in the same session</div>
+    </div>
+    <div style="margin: 8px 0 0;">
+      <p class="agent-rule">Agents do not communicate with each other — all routing goes through the orchestrator</p>
     </div>
 
-    <!-- FORK -->
     <div class="fork">
-      <svg viewBox="0 0 740 32" fill="none">
-        <line x1="370" y1="0" x2="120" y2="32" stroke="#c8b97a44" stroke-width="1"/>
-        <line x1="370" y1="0" x2="370" y2="32" stroke="#c8b97a44" stroke-width="1"/>
-        <line x1="370" y1="0" x2="620" y2="32" stroke="#c8b97a44" stroke-width="1"/>
-        <polygon points="116,26 120,32 124,26" fill="#c8b97a44"/>
-        <polygon points="366,26 370,32 374,26" fill="#c8b97a44"/>
-        <polygon points="616,26 620,32 624,26" fill="#c8b97a44"/>
+      <svg viewBox="0 0 760 36" fill="none">
+        <line x1="380" y1="0" x2="122" y2="36" stroke="#ebaec2" stroke-width="2"/>
+        <line x1="380" y1="0" x2="380" y2="36" stroke="#ebaec2" stroke-width="2"/>
+        <line x1="380" y1="0" x2="638" y2="36" stroke="#ebaec2" stroke-width="2"/>
+        <polygon points="116,28 122,36 128,28" fill="#ebaec2"/>
+        <polygon points="374,28 380,36 386,28" fill="#ebaec2"/>
+        <polygon points="632,28 638,36 644,28" fill="#ebaec2"/>
       </svg>
     </div>
 
-    <!-- SPECIALISTS -->
     <div class="spec-row">
-
       <div class="spec-box">
-        <div class="spec-label">Education Agent</div>
-        <div class="spec-outputs">Overview · Lesson · Synthesis<br>Study Guide · Exercise · Homework</div>
-        <div class="spec-example">
+        <div class="label">Education Agent</div>
+        <div class="outputs">Overview · Lesson · Synthesis<br>Study Guide · Exercise · Homework</div>
+        <div class="example">
           <strong>Rust School</strong>
-          Session recording → 4 study pages pushed to rust-journey (public GitHub)
+          Session recording → 4 study pages on GitHub
           <strong style="margin-top:6px;">rust-for-solana</strong>
-          YouTube video → practitioner lesson + synthesis connecting Rust to Solana
+          YouTube video → practitioner lesson + Solana synthesis
         </div>
       </div>
-
       <div class="spec-box">
-        <div class="spec-label">Social Agent</div>
-        <div class="spec-outputs">Tweet · Thread<br>Instagram Post</div>
-        <div class="spec-example">
+        <div class="label">Social Agent</div>
+        <div class="outputs">Tweet · Thread<br>Instagram Post</div>
+        <div class="example">
           <strong>Builder audience</strong>
-          Ecosystem article → thread on what this means for agents on Solana
+          Ecosystem article → thread on what it means for Solana agents
           <strong style="margin-top:6px;">Retail audience</strong>
           Protocol update → plain English Instagram post
         </div>
       </div>
-
       <div class="spec-box">
-        <div class="spec-label">Video Agent</div>
-        <div class="spec-outputs">YouTube Script<br>Illustration Brief · Short Outline</div>
-        <div class="spec-example">
-          <strong>From a lesson</strong>
-          Finished study pages → narrated YouTube script ready to record
+        <div class="label">Video Agent</div>
+        <div class="outputs">YouTube Script<br>Illustration Brief · Short Outline</div>
+        <div class="example">
+          <strong>From finished lesson</strong>
+          Study pages → narrated YouTube script
           <strong style="margin-top:6px;">From raw asset</strong>
-          Article → illustration video brief for an animator
+          Article → illustration brief for animator
         </div>
       </div>
-
     </div>
 
-    <!-- MERGE -->
     <div class="merge">
-      <svg viewBox="0 0 740 32" fill="none">
-        <line x1="120" y1="0" x2="370" y2="32" stroke="#c8b97a44" stroke-width="1"/>
-        <line x1="370" y1="0" x2="370" y2="32" stroke="#c8b97a44" stroke-width="1"/>
-        <line x1="620" y1="0" x2="370" y2="32" stroke="#c8b97a44" stroke-width="1"/>
-        <polygon points="366,26 370,32 374,26" fill="#c8b97a44"/>
+      <svg viewBox="0 0 760 36" fill="none">
+        <line x1="122" y1="0" x2="380" y2="36" stroke="#ebaec2" stroke-width="2"/>
+        <line x1="380" y1="0" x2="380" y2="36" stroke="#ebaec2" stroke-width="2"/>
+        <line x1="638" y1="0" x2="380" y2="36" stroke="#ebaec2" stroke-width="2"/>
+        <polygon points="374,28 380,36 386,28" fill="#ebaec2"/>
       </svg>
     </div>
 
-    <!-- INFRASTRUCTURE -->
     <div class="infra-outer">
       <div class="infra-title">Infrastructure Layer</div>
       <div class="infra-row">
         <div class="infra-cell">
-          <div class="infra-cell-label">Supabase</div>
-          <div class="infra-cell-sub">Pipeline state<br>Source tracking<br>Event log</div>
+          <div class="label">Supabase</div>
+          <div class="sub">Pipeline state<br>Source tracking<br>pipeline_events log<br><em style="color:#dc91aa;font-size:8px;">append-only · never overwritten</em></div>
         </div>
         <div class="infra-cell">
-          <div class="infra-cell-label">Scripts</div>
-          <div class="infra-cell-sub">generate.mjs<br>watch.mjs<br>pull-transcript</div>
+          <div class="label">Scripts</div>
+          <div class="sub">generate.mjs<br>watch.mjs<br>pull-transcript</div>
         </div>
         <div class="infra-cell">
-          <div class="infra-cell-label">Skills</div>
-          <div class="infra-cell-sub">Claude skills<br>skills/ folder</div>
+          <div class="label">Skills</div>
+          <div class="sub">Claude skills<br>skills/ folder</div>
         </div>
       </div>
       <div class="infra-memory">
-        <div class="infra-memory-label">System Memory — persists across sessions · feeds the orchestrator</div>
-        <div class="infra-memory-sub">Topic Profiles (docs/profiles/) · Agent Cards (docs/agent-cards/) · Apply Notes (docs/applied/)</div>
+        <div class="label">System Memory — persists across sessions · feeds the orchestrator</div>
+        <div class="sub">Topic Profiles · Agent Cards · Apply Notes</div>
       </div>
     </div>
 
     <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
 
-    <!-- OUTPUT -->
     <div class="output-row">
       <div class="output-box">
-        <div class="output-label">Study Pages</div>
-        <div class="output-sub">lessons/ · rust-journey/<br>Committed to GitHub</div>
+        <div class="label">Study Pages</div>
+        <div class="sub">lessons/ · rust-journey/<br>Committed to GitHub</div>
       </div>
       <div class="output-box">
-        <div class="output-label">Content</div>
-        <div class="output-sub">content/scripts/<br>content/articles/</div>
+        <div class="label">Content</div>
+        <div class="sub">content/scripts/<br>content/articles/</div>
       </div>
       <div class="output-box">
-        <div class="output-label">Apply Notes</div>
-        <div class="output-sub">docs/applied/<br>Feeds system memory</div>
+        <div class="label">Apply Notes</div>
+        <div class="sub">docs/applied/<br>Feeds system memory</div>
       </div>
     </div>
 
@@ -288,110 +337,178 @@
   <div class="section-title">Use Cases — How Real Sources Flow Through</div>
   <div class="cases">
 
-    <!-- Rust School -->
     <div class="case">
       <div class="case-header">
         <div class="case-name">Rust School</div>
         <div class="case-tag">Education Agent</div>
       </div>
-      <div class="flow-row">
-        <div class="flow-cell">
-          <div class="flow-cell-label">Source</div>
-          <div class="flow-cell-content">Sanjay's class recording<br><em>RTF / Google Drive</em></div>
+      <div class="journey">
+        <div class="journey-step">
+          <div class="journey-num">1</div>
+          <div class="journey-body">
+            <div class="journey-label">User provides source</div>
+            <div class="journey-content">Sanjay's session recording</div>
+            <div class="journey-sub">RTF transcript from Google Drive</div>
+          </div>
         </div>
-        <div class="flow-arrow">→</div>
-        <div class="flow-cell">
-          <div class="flow-cell-label">Intent</div>
-          <div class="flow-cell-content">"Session 8 transcript —<br>education for Rust School"</div>
+        <div class="journey-step">
+          <div class="journey-num">2</div>
+          <div class="journey-body">
+            <div class="journey-label">User states intent</div>
+            <div class="journey-content">"Session 8 transcript — education for Rust School"</div>
+            <div class="journey-sub">Plain English. No commands.</div>
+          </div>
         </div>
-        <div class="flow-arrow">→</div>
-        <div class="flow-cell">
-          <div class="flow-cell-label">Profile</div>
-          <div class="flow-cell-content">Beginner learners<br>10th grade · instructor-led</div>
+        <div class="journey-step">
+          <div class="journey-num">3</div>
+          <div class="journey-body">
+            <div class="journey-label">Orchestrator routes</div>
+            <div class="journey-content">Reads Rust School profile → Education Agent</div>
+            <div class="journey-sub">Beginner learners · 10th grade English · 4 templates: OVERVIEW, LESSON-RECAP, STUDY-GUIDE, HOMEWORK</div>
+          </div>
         </div>
-        <div class="flow-arrow">→</div>
-        <div class="flow-cell">
-          <div class="flow-cell-label">Templates Used</div>
-          <div class="flow-cell-content">OVERVIEW<br>LESSON-RECAP<br>RUST-SCHOOL-STUDY-GUIDE<br>HOMEWORK</div>
+        <div class="journey-step">
+          <div class="journey-num">4</div>
+          <div class="journey-body">
+            <div class="journey-label">Assets created</div>
+            <div class="journey-content">4 study pages committed to GitHub (rust-journey)</div>
+            <div class="journey-sub">
+              <div class="case-outputs" style="margin-top:6px;">
+                <div class="case-output">session-8/01-overview.md</div>
+                <div class="case-output">session-8/02-lesson-recap.md</div>
+                <div class="case-output">session-8/03-study-guide.md</div>
+                <div class="case-output">homework/session-8/homework.md</div>
+              </div>
+            </div>
+          </div>
         </div>
-      </div>
-      <div class="case-outputs">
-        <div class="case-output real">session-8/01-overview.md</div>
-        <div class="case-output real">session-8/02-lesson-recap.md</div>
-        <div class="case-output real">session-8/03-study-guide.md</div>
-        <div class="case-output real">homework/session-8/homework.md</div>
       </div>
     </div>
 
-    <!-- rust-for-solana -->
     <div class="case">
       <div class="case-header">
         <div class="case-name">rust-for-solana</div>
         <div class="case-tag">Education Agent</div>
       </div>
-      <div class="flow-row">
-        <div class="flow-cell">
-          <div class="flow-cell-label">Source</div>
-          <div class="flow-cell-content">YouTube video<br><em>Trevor Sullivan · Let's Get Rusty</em></div>
+      <div class="journey">
+        <div class="journey-step">
+          <div class="journey-num">1</div>
+          <div class="journey-body">
+            <div class="journey-label">User provides source</div>
+            <div class="journey-content">YouTube video — Trevor Sullivan / Let's Get Rusty</div>
+            <div class="journey-sub">Transcript pulled automatically via pull-transcript script</div>
+          </div>
         </div>
-        <div class="flow-arrow">→</div>
-        <div class="flow-cell">
-          <div class="flow-cell-label">Intent</div>
-          <div class="flow-cell-content">"Lesson 1 — data types —<br>education for rust-for-solana"</div>
+        <div class="journey-step">
+          <div class="journey-num">2</div>
+          <div class="journey-body">
+            <div class="journey-label">User states intent</div>
+            <div class="journey-content">"Lesson 1 — data types — rust-for-solana"</div>
+            <div class="journey-sub">Plain English. No commands.</div>
+          </div>
         </div>
-        <div class="flow-arrow">→</div>
-        <div class="flow-cell">
-          <div class="flow-cell-label">Profile</div>
-          <div class="flow-cell-content">Solana builder<br>Rust → payable agents on-chain</div>
+        <div class="journey-step">
+          <div class="journey-num">3</div>
+          <div class="journey-body">
+            <div class="journey-label">Orchestrator routes</div>
+            <div class="journey-content">Reads Solana profile (builder track) → Education Agent</div>
+            <div class="journey-sub">Practitioner learners · Rust → on-chain agents · 5 templates: OVERVIEW, SYNTHESIS, PRACTITIONER-LESSON, STUDY-GUIDE, EXERCISE</div>
+          </div>
         </div>
-        <div class="flow-arrow">→</div>
-        <div class="flow-cell">
-          <div class="flow-cell-label">Templates Used</div>
-          <div class="flow-cell-content">OVERVIEW<br>RUST-FOR-SOLANA-SYNTHESIS<br>PRACTITIONER-LESSON<br>STUDY-GUIDE · EXERCISE</div>
+        <div class="journey-step">
+          <div class="journey-num">4</div>
+          <div class="journey-body">
+            <div class="journey-label">Assets created</div>
+            <div class="journey-content">5 study pages committed to GitHub</div>
+            <div class="journey-sub">
+              <div class="case-outputs" style="margin-top:6px;">
+                <div class="case-output">lesson-1-data-types/01-overview.md</div>
+                <div class="case-output">lesson-1-data-types/02-synthesis.md</div>
+                <div class="case-output">lesson-1-data-types/03-lesson.md</div>
+                <div class="case-output">lesson-1-data-types/04-study-guide.md</div>
+                <div class="case-output">lesson-1-data-types/05-exercise.md</div>
+              </div>
+            </div>
+          </div>
         </div>
-      </div>
-      <div class="case-outputs">
-        <div class="case-output real">lesson-1-data-types/01-overview.md</div>
-        <div class="case-output real">lesson-1-data-types/02-synthesis.md</div>
-        <div class="case-output real">lesson-1-data-types/03-lesson.md</div>
-        <div class="case-output real">lesson-1-data-types/04-study-guide.md</div>
-        <div class="case-output real">lesson-1-data-types/05-exercise.md</div>
       </div>
     </div>
 
-    <!-- Solana Ecosystem -->
     <div class="case">
       <div class="case-header">
         <div class="case-name">Solana Ecosystem</div>
         <div class="case-tag">Social Agent · Video Agent</div>
       </div>
-      <div class="flow-row">
-        <div class="flow-cell">
-          <div class="flow-cell-label">Source</div>
-          <div class="flow-cell-content">Solana Foundation article<br><em>Protocol update or launch</em></div>
+      <div class="journey">
+        <div class="journey-step">
+          <div class="journey-num">1</div>
+          <div class="journey-body">
+            <div class="journey-label">User provides source</div>
+            <div class="journey-content">Solana Foundation article</div>
+            <div class="journey-sub">Protocol update or ecosystem launch announcement</div>
+          </div>
         </div>
-        <div class="flow-arrow">→</div>
-        <div class="flow-cell">
-          <div class="flow-cell-label">Intent</div>
-          <div class="flow-cell-content">"Ecosystem article — tweet<br>for builders + YouTube script"</div>
+        <div class="journey-step">
+          <div class="journey-num">2</div>
+          <div class="journey-body">
+            <div class="journey-label">User states intent</div>
+            <div class="journey-content">"Ecosystem article — tweet for builders + YouTube script"</div>
+            <div class="journey-sub">Two agents triggered in the same session</div>
+          </div>
         </div>
-        <div class="flow-arrow">→</div>
-        <div class="flow-cell">
-          <div class="flow-cell-label">Profile</div>
-          <div class="flow-cell-content">Builder audience<br>Crypto · AI · agents intersection</div>
+        <div class="journey-step">
+          <div class="journey-num">3</div>
+          <div class="journey-body">
+            <div class="journey-label">Orchestrator routes</div>
+            <div class="journey-content">Reads Solana profile (builder audience) → Social Agent + Video Agent</div>
+            <div class="journey-sub">Builder tone · crypto/AI/agents · Templates: instagram.md, youtube-script.md</div>
+          </div>
         </div>
-        <div class="flow-arrow">→</div>
-        <div class="flow-cell">
-          <div class="flow-cell-label">Templates Used</div>
-          <div class="flow-cell-content">instagram.md<br>youtube-script.md</div>
+        <div class="journey-step">
+          <div class="journey-num">4</div>
+          <div class="journey-body">
+            <div class="journey-label">Assets created</div>
+            <div class="journey-content">2 content files saved locally</div>
+            <div class="journey-sub">
+              <div class="case-outputs" style="margin-top:6px;">
+                <div class="case-output">content/scripts/instagram/[topic]-instagram.md</div>
+                <div class="case-output">content/scripts/youtube/[topic]-script.md</div>
+              </div>
+            </div>
+          </div>
         </div>
-      </div>
-      <div class="case-outputs">
-        <div class="case-output real">content/scripts/instagram/[topic]-instagram.md</div>
-        <div class="case-output real">content/scripts/youtube/[topic]-script.md</div>
       </div>
     </div>
 
+  </div>
+
+  <hr>
+
+  <!-- Design Principles -->
+  <div class="section-title">Design Principles — Sandy Bhaumik's Multi-Agent Orchestration</div>
+  <div class="principles">
+    <div class="quote-card">
+      <p>"If you need to know exactly which agent made which call with what data — use orchestration. If you can't trace events through your system, choreography will destroy you."</p>
+      <div class="attribution">— Sandipan Bhaumik · Multi-Agent Orchestration</div>
+    </div>
+    <div class="principles-grid">
+      <div class="principle-card">
+        <div class="p-label">Orchestration</div>
+        <div class="p-body">One central controller decides all routing. Agents never call each other directly — every instruction comes from the orchestrator.</div>
+      </div>
+      <div class="principle-card">
+        <div class="p-label">Immutable State</div>
+        <div class="p-body">pipeline_events is append-only. Every status change is logged with who, what, and when. Nothing is ever overwritten.</div>
+      </div>
+      <div class="principle-card">
+        <div class="p-label">Circuit Breakers</div>
+        <div class="p-body">After 3 consecutive failures a source stops being retried and is marked failed. No infinite loops, no silent hangs.</div>
+      </div>
+      <div class="principle-card">
+        <div class="p-label">Observability</div>
+        <div class="p-body">Every agent action is traceable. You can replay the full event history for any source — who ran, what happened, in what order.</div>
+      </div>
+    </div>
   </div>
 
   <div class="footer">Buddy Tech · v1.0 · 2026-06-06</div>

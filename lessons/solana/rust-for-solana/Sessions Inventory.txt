@@ -1,0 +1,313 @@
+Sessions Inventory
+
+Course: Learning Rust for Solana
+Track: rust-for-solana
+Lesson Folder: lessons/solana/rust-for-solana
+Transcript Folder: pipeline/transcripts/solana/rust-for-solana
+
+Purpose
+-------
+A 15-lesson YouTube-based course. Each lesson targets one Rust concept
+needed to read, audit, and deploy Solana programs. The running practical
+thread across all lessons is the Solana Foundation subscription payment
+contract — every lesson connects its Rust concept to a real field,
+function, module, or pattern in that contract.
+
+End Goal: Read real Anchor contract code, write a subscription payment
+program from scratch, and deploy it on Solana devnet.
+
+Reference: The Rust Programming Language book — https://doc.rust-lang.org/book/
+
+Merged vs Separate decisions:
+- Ownership + Borrowing merged (lesson 5) — inseparable in practice
+- Generics + Lifetimes merged (lesson 11) — appear together in Anchor
+- Closures + Iterators merged (lesson 12) — Rust book teaches together
+- Everything else kept separate
+
+--------------------------------------------------------------------------------
+Lesson 1 — Data Types and Variables
+--------------------------------------------------------------------------------
+
+Status: Content Built
+
+Rust Book: Chapter 3
+Topics: integers, floats, bool, char, &str, tuples, arrays, mut, type coercion
+
+Subscription Contract Connection
+Every field in the subscription account uses a type from this lesson.
+u64 for payment amount, bool for is_active, [u8;32] for wallet address,
+i64 for expiry timestamp.
+
+Files
+lessons/solana/rust-for-solana/lesson-1-data-types/
+  01-overview.md · 02-synthesis.md · 03-lesson.md · 04-study-guide.md · 05-exercise.md
+
+--------------------------------------------------------------------------------
+Lesson 2 — Functions
+--------------------------------------------------------------------------------
+
+Status: Content Built
+
+Rust Book: Chapter 3
+Topics: fn, parameters, return types, statements vs expressions, control flow
+
+Subscription Contract Connection
+The subscription program is four instruction functions: create_plan(),
+subscribe(), collect_payment(), cancel_subscription().
+
+Files
+lessons/solana/rust-for-solana/lesson-2-functions/
+  01-overview.md · 02-synthesis.md · 03-lesson.md · 04-study-guide.md · 05-exercise.md
+
+--------------------------------------------------------------------------------
+Lesson 3 — Basic Modules
+--------------------------------------------------------------------------------
+
+Status: Content Built
+
+Rust Book: Chapter 7
+Topics: mod, pub mod, pub fn, private by default, module paths, child modules
+
+Subscription Contract Connection
+Three modules: plans, delegation, payment. Each has one public instruction
+and private helpers.
+
+Exercise: Build the subscription contract module skeleton — three files,
+one public function each, one private helper each, full flow test.
+
+Files
+lessons/solana/rust-for-solana/lesson-3-modules/
+  01-overview.md · 02-synthesis.md · 03-lesson.md · 04-study-guide.md · 05-exercise.md
+
+--------------------------------------------------------------------------------
+Lesson 4 — Full Module System
+--------------------------------------------------------------------------------
+
+Status: Content Built
+
+Rust Book: Chapter 7
+Topics: packages, crates, lib.rs, absolute paths crate::, use, pub use,
+        nested paths, glob *, file-backed child modules
+
+Subscription Contract Connection
+Every Anchor program is a library crate. pub mod instructions in lib.rs.
+pub use re-exports instruction handlers. IDL is the public interface.
+
+Exercise: Extend Lesson 3 — add security child module, move to own file,
+add pub use in lib.rs, match real Anchor program structure.
+
+Files
+lessons/solana/rust-for-solana/lesson-4-module-system/
+  01-overview.md · 02-synthesis.md · 03-lesson.md · 04-study-guide.md · 05-exercise.md
+
+--------------------------------------------------------------------------------
+Lesson 5 — Ownership + Borrowing
+--------------------------------------------------------------------------------
+
+Status: Pending — transcript needed
+
+Rust Book: Chapter 4
+Merged: Ownership and Borrowing taught together — cannot understand one
+        without the other.
+
+Topics
+- The three ownership rules
+- Move vs copy
+- Stack vs heap
+- Clone
+- Immutable references: &T
+- Mutable references: &mut T
+- The borrowing rules: one mutable OR many immutable
+- Dangling references
+- Slices
+
+Subscription Contract Connection
+Who owns the subscription authority PDA? Only one thing at a time.
+Every Anchor instruction receives accounts by reference: &ctx.accounts.
+The runtime lends account data to your function. You borrow it, use it,
+return it — you never own it outright.
+
+--------------------------------------------------------------------------------
+Lesson 6 — Structs + impl Blocks
+--------------------------------------------------------------------------------
+
+Status: Pending — transcript needed
+
+Rust Book: Chapter 5
+Topics: defining structs, field access, impl blocks, methods, new(),
+        derived traits (Debug, Clone)
+
+Subscription Contract Connection
+The subscription account IS a struct. Every field maps to a type from
+Lesson 1. impl blocks define how to create and validate accounts.
+
+struct SubscriptionAccount {
+    subscriber: [u8; 32],  // Lesson 1: array
+    amount:     u64,        // Lesson 1: unsigned integer
+    period:     u64,
+    is_active:  bool,       // Lesson 1: bool
+    expires_at: i64,        // Lesson 1: signed integer
+}
+
+--------------------------------------------------------------------------------
+Lesson 7 — Enums + Pattern Matching
+--------------------------------------------------------------------------------
+
+Status: Pending — transcript needed
+
+Rust Book: Chapter 6
+Topics: defining enums, variants with data, match, Option<T>, if let
+
+Subscription Contract Connection
+Subscription state machine: Active | Cancelled | Expired.
+Error codes: InvalidPlan | AlreadySubscribed | InsufficientFunds.
+Pattern matching drives payment logic: match subscription.status { ... }
+
+--------------------------------------------------------------------------------
+Lesson 8 — Collections
+--------------------------------------------------------------------------------
+
+Status: Pending — transcript needed
+
+Rust Book: Chapter 8
+Topics: Vec<T>, String vs &str, HashMap<K,V>, entry API
+
+Subscription Contract Connection
+Vec<Pubkey> stores a list of subscribers. HashMap tracks plan IDs to
+plan configurations. Comes before Error Handling and Traits so you can
+use collections in those exercises.
+
+--------------------------------------------------------------------------------
+Lesson 9 — Error Handling
+--------------------------------------------------------------------------------
+
+Status: Pending — transcript needed
+
+Rust Book: Chapter 9
+Topics: panic!, Result<T,E>, Ok and Err, the ? operator, custom error types
+
+Subscription Contract Connection
+Every Anchor instruction returns Result<()>. Custom error enum:
+#[error_code]
+pub enum SubscriptionError {
+    InvalidPlan,
+    NotSubscribed,
+    InsufficientFunds,
+}
+The ? operator propagates errors to the runtime.
+
+--------------------------------------------------------------------------------
+Lesson 10 — Traits
+--------------------------------------------------------------------------------
+
+Status: Pending — transcript needed
+
+Rust Book: Chapter 10
+Topics: defining traits, impl Trait for Struct, default implementations,
+        trait bounds, impl Trait vs dyn Trait
+
+Subscription Contract Connection
+Anchor's Account<'info, T> requires T to implement the Account trait.
+Serialize and Deserialize traits are how account data is read from and
+written to the blockchain. Without understanding traits you cannot read
+any Anchor account definition.
+
+--------------------------------------------------------------------------------
+Lesson 11 — Generics + Lifetimes
+--------------------------------------------------------------------------------
+
+Status: Pending — transcript needed
+
+Rust Book: Chapter 10
+Merged: Generics and Lifetimes taught together — they appear together
+        in Anchor: Account<'info, T> uses both simultaneously.
+
+Topics
+- Generic functions and structs
+- Monomorphization
+- Lifetime annotations: 'a
+- Lifetimes in functions and structs
+- The 'static lifetime
+
+Subscription Contract Connection
+Context<T> is generic: Context<CreatePlan>, Context<Subscribe>,
+Context<CollectPayment> are different types. Account<'info, T> combines
+a lifetime ('info) with a generic type (T). You will read this on line 1
+of every Anchor instruction handler.
+
+Note: You will read lifetimes far more than you write them. Keep the
+writing portion light — focus on reading and recognising the patterns.
+
+--------------------------------------------------------------------------------
+Lesson 12 — Closures + Iterators
+--------------------------------------------------------------------------------
+
+Status: Pending — transcript needed
+
+Rust Book: Chapter 13
+Merged: Rust book teaches these together. Used together in practice.
+Topics: closures, FnOnce/FnMut/Fn, Iterator trait, map/filter/collect
+
+Subscription Contract Connection
+Iterating over subscribers to find active ones. Filtering delegation
+PDAs by expiry. Mapping lamport amounts across a payment batch.
+
+--------------------------------------------------------------------------------
+Lesson 13 — Smart Pointers
+--------------------------------------------------------------------------------
+
+Status: Pending — transcript needed
+
+Rust Book: Chapter 15
+Topics: Box<T>, Rc<T>, RefCell<T>, Deref, Drop
+
+Subscription Contract Connection
+Box<T> appears in Anchor when account data is too large for the stack.
+Keep this lesson focused on Box — it is the only smart pointer you will
+regularly encounter in on-chain programs.
+
+--------------------------------------------------------------------------------
+Lesson 14 — Testing
+--------------------------------------------------------------------------------
+
+Status: Pending — transcript needed
+
+Rust Book: Chapter 11
+Replaces: Concurrency (not relevant — on-chain programs are single-threaded)
+
+Topics: #[cfg(test)], #[test], assert!/assert_eq!/assert_ne!,
+        testing failures with should_panic, unit vs integration tests
+
+Subscription Contract Connection
+Every security check in the subscription contract needs a test:
+valid payment passes, zero amount fails, cancelled subscription blocked,
+expired delegation rejected. You cannot audit or deploy a contract you
+cannot test.
+
+--------------------------------------------------------------------------------
+Lesson 15 — Solana + Anchor: Read and Deploy
+--------------------------------------------------------------------------------
+
+Status: Transcript pulled — ready to build
+
+YouTube: https://www.youtube.com/watch?v=CmG5_sIas1Q
+Instructor: Josh (Blockchain Accelerator)
+Transcript: pipeline/transcripts/solana/rust-for-solana/raw/lesson-15-anchor-introduction.txt
+
+Topics Covered in Video
+- What Anchor does: serialization/deserialization + security checks
+- The #[program] attribute and instruction functions
+- Account structs with #[derive(Accounts)]
+- Context<T> — the container holding account data per instruction
+- The init attribute — creating accounts on-chain
+- Payer and Signer — who pays rent, who authorizes
+- Space allocation for on-chain accounts
+- Anchor CLI commands: build, deploy, test
+- Reading and writing a minimal Anchor program
+
+Subscription Contract Connection
+This IS the subscription contract. Every concept from Lessons 1–14
+appears here: account structs (Lesson 6), error enums (Lesson 7),
+Result<()> (Lesson 9), Account trait (Lesson 10), Context<T> generic
+(Lesson 11), module layout (Lessons 3–4). Read the Solana Foundation
+subscription program. Write and deploy your own version.

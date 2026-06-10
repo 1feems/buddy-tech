@@ -1,9 +1,38 @@
 Sources Inventory
 
-Course: AI Tooling
+Track: AI
 Transcript Folder: pipeline/transcripts/ai
 Cleaned Transcript Folder: pipeline/transcripts/ai/cleaned
 
+Purpose
+-------
+AI content is not an education track — it produces social and video
+assets. Sources here are used to generate YouTube scripts, Instagram
+posts, and slide decks about AI topics. See docs/profiles/ai.md for
+the full profile.
+
+Output types: YouTube script, Instagram post, slide deck
+Agent: Social Agent, Video Agent
+Templates: instagram.md, youtube-script.md
+
+Note: AI practitioner education (study pages, exercises) is not
+currently a track. If added, create a separate sub-folder and
+inventory for that content.
+
 --------------------------------------------------------------------------------
-No lessons added yet.
+No sources added yet.
+
+When adding a source, use this format:
+
+Source Title
+------------
+URL:
+Type: YouTube Video / Article / Talk
+Added: YYYY-MM-DD
+Transcript file: raw/<filename>
+Cleaned file: cleaned/<filename>
+Outputs requested: YouTube script / Instagram / Slide deck
+Status: Not Pulled / Pulled / Assets Built
+Notes:
+
 --------------------------------------------------------------------------------
