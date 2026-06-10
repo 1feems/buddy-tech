@@ -28,25 +28,25 @@ Start here. Three short explainers — no exercises, no study guides. These set 
 
 ## Lesson 1 — Data Types and Variables ✅
 
-[Overview](lesson-1-data-types/01-overview.md) · [Synthesis](lesson-1-data-types/02-synthesis.md) · [Lesson](lesson-1-data-types/03-lesson.md) · [Study Guide](lesson-1-data-types/04-study-guide.md) · [Exercise](lesson-1-data-types/05-exercise.md)
+[Overview](lesson-01-data-types/01-overview.md) · [Synthesis](lesson-01-data-types/02-synthesis.md) · [Lesson](lesson-01-data-types/03-lesson.md) · [Study Guide](lesson-01-data-types/04-study-guide.md) · [Exercise](lesson-01-data-types/05-exercise.md)
 
 ---
 
 ## Lesson 2 — Functions ✅
 
-[Overview](lesson-2-functions/01-overview.md) · [Synthesis](lesson-2-functions/02-synthesis.md) · [Lesson](lesson-2-functions/03-lesson.md) · [Study Guide](lesson-2-functions/04-study-guide.md) · [Exercise](lesson-2-functions/05-exercise.md)
+[Overview](lesson-02-functions/01-overview.md) · [Synthesis](lesson-02-functions/02-synthesis.md) · [Lesson](lesson-02-functions/03-lesson.md) · [Study Guide](lesson-02-functions/04-study-guide.md) · [Exercise](lesson-02-functions/05-exercise.md)
 
 ---
 
 ## Lesson 3 — Basic Modules ✅
 
-[Overview](lesson-3-modules/01-overview.md) · [Synthesis](lesson-3-modules/02-synthesis.md) · [Lesson](lesson-3-modules/03-lesson.md) · [Study Guide](lesson-3-modules/04-study-guide.md) · [Exercise](lesson-3-modules/05-exercise.md)
+[Overview](lesson-03-modules/01-overview.md) · [Synthesis](lesson-03-modules/02-synthesis.md) · [Lesson](lesson-03-modules/03-lesson.md) · [Study Guide](lesson-03-modules/04-study-guide.md) · [Exercise](lesson-03-modules/05-exercise.md)
 
 ---
 
 ## Lesson 4 — Full Module System ✅
 
-[Overview](lesson-4-module-system/01-overview.md) · [Synthesis](lesson-4-module-system/02-synthesis.md) · [Lesson](lesson-4-module-system/03-lesson.md) · [Study Guide](lesson-4-module-system/04-study-guide.md) · [Exercise](lesson-4-module-system/05-exercise.md)
+[Overview](lesson-04-module-system/01-overview.md) · [Synthesis](lesson-04-module-system/02-synthesis.md) · [Lesson](lesson-04-module-system/03-lesson.md) · [Study Guide](lesson-04-module-system/04-study-guide.md) · [Exercise](lesson-04-module-system/05-exercise.md)
 
 ---
 
@@ -54,7 +54,7 @@ Start here. Three short explainers — no exercises, no study guides. These set 
 
 **Source:** Ackee School Lesson 2 — Rust 101
 
-[Overview](lesson-5-ownership-borrowing/01-overview.md) · [Synthesis](lesson-5-ownership-borrowing/02-synthesis.md)
+[Overview](lesson-05-ownership-borrowing/01-overview.md) · [Synthesis](lesson-05-ownership-borrowing/02-synthesis.md)
 
 ---
 
@@ -62,7 +62,7 @@ Start here. Three short explainers — no exercises, no study guides. These set 
 
 **Source:** Ackee School Lesson 2 — Rust 101
 
-[Overview](lesson-6-structs/01-overview.md) · [Synthesis](lesson-6-structs/02-synthesis.md)
+[Overview](lesson-06-structs/01-overview.md) · [Synthesis](lesson-06-structs/02-synthesis.md)
 
 ---
 
@@ -70,7 +70,7 @@ Start here. Three short explainers — no exercises, no study guides. These set 
 
 **Source:** Ackee School Lesson 2 — Rust 101
 
-[Overview](lesson-7-enums/01-overview.md) · [Synthesis](lesson-7-enums/02-synthesis.md)
+[Overview](lesson-07-enums/01-overview.md) · [Synthesis](lesson-07-enums/02-synthesis.md)
 
 ---
 
@@ -78,7 +78,7 @@ Start here. Three short explainers — no exercises, no study guides. These set 
 
 Not covered by Ackee. Pull a source only if collections are blocking your contract work.
 
-[Overview](lesson-8-collections/01-overview.md) · [Synthesis stub](lesson-8-collections/02-synthesis.md)
+[Overview](lesson-08-collections/01-overview.md) · [Synthesis stub](lesson-08-collections/02-synthesis.md)
 
 ---
 
@@ -86,7 +86,7 @@ Not covered by Ackee. Pull a source only if collections are blocking your contra
 
 **Source:** Ackee School Lesson 2 — Rust 101
 
-[Overview](lesson-9-error-handling/01-overview.md) · [Synthesis](lesson-9-error-handling/02-synthesis.md)
+[Overview](lesson-09-error-handling/01-overview.md) · [Synthesis](lesson-09-error-handling/02-synthesis.md)
 
 ---
 

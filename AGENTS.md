@@ -36,6 +36,7 @@ Agents are manually invoked and context-driven. No automatic API calls between a
 2. **Supabase** — pipeline state, what status every source is at
 3. **AGENTS.md** — who does what (this file)
 4. **SOUL.md** — shared values and non-negotiables
+5. **`docs/tasks/`** — active task files (mini-PRDs) for in-progress work; read the relevant task file before starting any named task
 
 No agent talks to another agent directly. They share state and pick up from where the last one left off.
 
@@ -79,6 +80,7 @@ No agent talks to another agent directly. They share state and pick up from wher
 - Implements specific code tasks handed to it by Claude
 - File manipulation, refactoring, mechanical code changes
 - Executes `generate.mjs`, `watch.mjs`, and other pipeline scripts
+- Builds UI components, web features, and standalone apps (e.g. flashcards, intake forms)
 
 **Triggered by:** You starting a Codex session with a specific code task
 
@@ -315,7 +317,7 @@ Before any agent touches a source, it must know which type it is. Each type has 
 - Study pages are valid if the content is worth structured learning
 - Content assets are valid if the talk would make a good YouTube script, lesson plan, or post
 
-**Transcript folder:** `pipeline/transcripts/practitioner/`
+**Transcript folder:** `pipeline/transcripts/ai/` — this is where practitioner talks (agents, AI tools, system design, conferences) actually live. `pipeline/transcripts/practitioner/` exists but is not in use.
 **Source format:** YouTube, RTF, PDF, article, podcast transcript
 **Pages built:** Ask the user — any combination of outputs is possible
 
@@ -333,7 +335,8 @@ Every source can produce any of these outputs. The source type and the user's de
 | Homework | `HOMEWORK-TEMPLATE.md` | `homework/[session]/homework.md` | Lesson Dev agent |
 | Synthesis (Rust School) | `pipeline/SYNTHESIS-TEMPLATE.md` | `lessons/rust-school/[session]/02-synthesis.md` | Lesson Dev agent |
 | Synthesis (rust-for-solana) | `templates/RUST-FOR-SOLANA-SYNTHESIS-TEMPLATE.md` | `lessons/solana/rust-for-solana/[lesson]/02-synthesis.md` | Lesson Dev agent |
-| Exercise | `EXERCISE-TEMPLATE.md` | `lessons/[course]/[lesson]/06-exercise.md` | Lesson Dev agent |
+| Synthesis (AI track) | `pipeline/SYNTHESIS-TEMPLATE.md` | `lessons/ai/[topic]/02-synthesis.md` | Lesson Dev agent |
+| Exercise | `EXERCISE-TEMPLATE.md` | `lessons/[course]/[lesson]/05-exercise.md` (rust-for-solana + AI) · `lessons/[course]/[lesson]/06-exercise.md` (Rust School — homework is 05, exercise is 06) | Lesson Dev agent |
 | Apply Note | `APPLY-TEMPLATE.md` | `docs/applied/YYYY-MM-DD-topic.md` | Any agent |
 | YouTube script | `templates/youtube-script.md` | `content/scripts/youtube/` | Hermes |
 | Instagram | `templates/instagram.md` | `content/scripts/instagram/` | Hermes |

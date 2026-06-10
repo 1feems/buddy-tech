@@ -39,7 +39,7 @@ u64 for payment amount, bool for is_active, [u8;32] for wallet address,
 i64 for expiry timestamp.
 
 Files
-lessons/solana/rust-for-solana/lesson-1-data-types/
+lessons/solana/rust-for-solana/lesson-01-data-types/
   01-overview.md · 02-synthesis.md · 03-lesson.md · 04-study-guide.md · 05-exercise.md
 
 --------------------------------------------------------------------------------
@@ -56,7 +56,7 @@ The subscription program is four instruction functions: create_plan(),
 subscribe(), collect_payment(), cancel_subscription().
 
 Files
-lessons/solana/rust-for-solana/lesson-2-functions/
+lessons/solana/rust-for-solana/lesson-02-functions/
   01-overview.md · 02-synthesis.md · 03-lesson.md · 04-study-guide.md · 05-exercise.md
 
 --------------------------------------------------------------------------------
@@ -76,7 +76,7 @@ Exercise: Build the subscription contract module skeleton — three files,
 one public function each, one private helper each, full flow test.
 
 Files
-lessons/solana/rust-for-solana/lesson-3-modules/
+lessons/solana/rust-for-solana/lesson-03-modules/
   01-overview.md · 02-synthesis.md · 03-lesson.md · 04-study-guide.md · 05-exercise.md
 
 --------------------------------------------------------------------------------
@@ -97,7 +97,7 @@ Exercise: Extend Lesson 3 — add security child module, move to own file,
 add pub use in lib.rs, match real Anchor program structure.
 
 Files
-lessons/solana/rust-for-solana/lesson-4-module-system/
+lessons/solana/rust-for-solana/lesson-04-module-system/
   01-overview.md · 02-synthesis.md · 03-lesson.md · 04-study-guide.md · 05-exercise.md
 
 --------------------------------------------------------------------------------

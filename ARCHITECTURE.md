@@ -26,10 +26,10 @@ buddy tech/
 ├── lessons/
 │   ├── solana/                 Everything Solana — the ecosystem is the subject
 │   │   ├── rust-for-solana/    Rust concepts applied to Solana. Lessons 1–4 complete. Lesson 5 next.
-│   │   │   ├── lesson-1-data-types/
-│   │   │   ├── lesson-2-functions/
-│   │   │   ├── lesson-3-modules/
-│   │   │   └── lesson-4-module-system/
+│   │   │   ├── lesson-01-data-types/
+│   │   │   ├── lesson-02-functions/
+│   │   │   ├── lesson-03-modules/
+│   │   │   └── lesson-04-module-system/
 │   │   └── [ecosystem pages]   Solana Foundation content, program walkthroughs, protocol docs
 │   ├── rust-school/            Local copy of Rust School content (source: rust-journey)
 │   │   └── session-1/ ... session-8/
