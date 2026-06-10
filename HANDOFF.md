@@ -6,45 +6,75 @@
 
 ## START HERE NOW — Next Session
 
-**As of Session 26 (2026-06-06): rust-for-solana restructured to 15 lessons. Exercises built for Lessons 3 + 4. Transcript puller confirmed working. ✅**
+**As of Session 27 (2026-06-10): Ackee School of Solana lessons built. Course structure clarified. ✅**
 
-### What was done this session
+---
 
-- **architecture.html** fully updated — use cases rewritten as numbered user journeys (source → intent → orchestrator routes → assets created), Design Principles section added with Sandy Bhaumik's quote + 4 principle cards. Ready to redeploy to Netlify (drag file to https://app.netlify.com/sites/cute-cheesecake-e12dad)
-- **rust-for-solana restructured from 17 → 15 lessons** — Ownership + Borrowing merged (Lesson 5), Generics + Lifetimes merged (Lesson 11), Collections moved up to Lesson 8 (before Error Handling), Concurrency removed and replaced with Testing (Lesson 14). All individual topics, none awkwardly split or merged.
-- **Lesson 3 exercise rewritten** — now a use case exercise: build the module skeleton of the subscription payment contract (plans, delegation, payment modules, public instructions, private helpers, full flow test)
-- **Lesson 4 exercise rewritten** — extends Lesson 3: add security child module, move to own file, add pub use in lib.rs, structure matches real Anchor program layout
-- **Sessions Inventory.txt created** for rust-for-solana — full 15-lesson plan with Rust book chapter references, subscription contract connection, and status per lesson
-- **AI Sources Inventory.txt updated** — reflects AI is social/video only (not an education track)
-- **README.md updated** — reflects 15-lesson plan, Lesson 15 marked as transcript pulled
-- **Transcript puller tested and confirmed working** — `node pipeline/pull-transcript.mjs <url> <output-dir>` pulls and cleans YouTube captions automatically using yt-dlp. No copy-pasting needed.
-- **Lesson 15 transcript pulled** — Josh's Anchor framework intro video saved to `pipeline/transcripts/solana/rust-for-solana/raw/lesson-15-anchor-introduction.txt`
-- **Practitioner context clarified** — rust-for-solana is the practitioner track (not rust-school). Study guide and exercise are where subscription contract context lives. User's project = on-chain payment/subscription program. Exercises use real contract patterns as examples.
-- **Solana profile note** — `docs/profiles/solana.md` already has the practitioner context. Exercise rule: every exercise connects the Rust concept to the subscription payment contract.
+## COURSE STRUCTURE — Read This First
+
+There are three distinct things in this repo. Do not conflate them.
+
+### 1. Module 0 — Project Reference (`lessons/solana/rust-for-solana/module-0-intro/`)
+Context pages for the user's projects — not for studying. Source material for slide decks, intro videos, and explaining the work to others. Three pages: What is Solana & Rust, Why Rust, Rust and Blockchain.
+
+### 2. Ackee School — Primary Learning Path (`lessons/solana/ackee-school/`)
+**This is the main curriculum.** Five lessons that teach Rust and Solana together, in the right order for a practitioner. Use this first, always.
+
+| Lesson | Topic | Pages |
+|---|---|---|
+| 1 | Intro to Solana and Blockchain | overview + synthesis |
+| 2 | Rust 101 for Solana Developers | full 5 pages |
+| 3 | Programming Model I — Programs, Accounts, Transactions | full 5 pages |
+| 4 | Programming Model II — PDAs and CPIs | full 5 pages |
+| 5 | Dev and Debug Practices | full 5 pages |
+| Bonus | Technical Writing | overview + synthesis |
+
+Then: Lesson 15 (Anchor + Solana) using `pipeline/transcripts/solana/rust-for-solana/raw/lesson-15-anchor-introduction.txt` — not yet built.
+
+### 3. rust-for-solana 15-lesson map — Topic Guide + Deep Reference (`lessons/solana/rust-for-solana/`)
+A topic map, not the curriculum. Shows every Rust concept needed for the subscription contract and why. Use it to find reference material when a specific concept from the Ackee course needs more depth.
+
+**What Ackee covers vs gaps:**
+
+| rust-for-solana topic | Covered by Ackee? |
+|---|---|
+| Lessons 1–2 (data types, functions) | ✅ Ackee Lesson 2 (Rust 101) |
+| Lessons 3–4 (modules) | ✅ Ackee Lesson 2 + Dev/Debug |
+| Lesson 5 (ownership + borrowing) | ✅ Ackee Lesson 2 |
+| Lessons 6–7 (structs, enums) | ✅ Ackee Lesson 2 |
+| Lesson 8 (collections) | ❌ Needs source |
+| Lesson 9 (error handling) | ✅ Ackee Lesson 2 |
+| Lessons 10–11 (traits, generics, lifetimes) | ✅ Ackee Lesson 2 |
+| Lesson 12 (closures + iterators) | ❌ Needs source |
+| Lesson 13 (smart pointers) | ❌ Needs source (low priority) |
+| Lesson 14 (testing) | ✅ Ackee Lesson 5 |
+| Lesson 15 (Anchor + Solana) | ✅ Transcript pulled, not yet built |
+
+Only pull new YouTube videos if a gap concept is actually blocking progress on the contract.
+
+---
+
+### What was done this session (Session 27)
+
+- **6 Ackee transcripts pulled** — all saved to `pipeline/transcripts/solana/rust-for-solana/raw/`
+- **Ackee School lessons built** — full 5 pages for Lessons 2–5, overview + synthesis for Lesson 1 and Bonus
+- **Module 0 built** — 3 context pages in `lessons/solana/rust-for-solana/module-0-intro/`
+- **Course structure clarified** — Ackee is primary, rust-for-solana is reference map, Module 0 is project context
+- **Why Rust transcript pulled** — `why-rust-2025-overview.txt`
 
 ---
 
 ### Next session — pick up here
 
-**Priority 1 — User will drop YouTube URLs for Lessons 5–14 (possibly via Excel sheet)**
-
-When URLs arrive, batch pull all transcripts:
-```bash
-node pipeline/pull-transcript.mjs "<url>" "pipeline/transcripts/solana/rust-for-solana/raw"
-```
-Rename each file to `lesson-N-topic.txt`, update Sessions Inventory status, then build lesson pages.
-
-**Lesson order reminder (15 lessons):**
-1. Data Types ✅ · 2. Functions ✅ · 3. Basic Modules ✅ · 4. Full Module System ✅
-5. Ownership + Borrowing · 6. Structs · 7. Enums · 8. Collections · 9. Error Handling
-10. Traits · 11. Generics + Lifetimes · 12. Closures + Iterators · 13. Smart Pointers
-14. Testing · 15. Solana + Anchor ✅ (transcript pulled)
+**Priority 1 — Build Lesson 15 (Anchor + Solana)**
+Transcript is ready: `pipeline/transcripts/solana/rust-for-solana/raw/lesson-15-anchor-introduction.txt`
+Build full 5 pages in `lessons/solana/ackee-school/` (or as a capstone lesson). This is the final step before deploying the contract.
 
 **Priority 2 — Deploy updated architecture.html to Netlify**
 Drag `weblayout/public/architecture.html` to https://app.netlify.com/sites/cute-cheesecake-e12dad
 
-**Priority 3 — Study guide trim for rust-for-solana**
-Lessons 1–4 study guides have sections that don't serve the user's goal (Active Recall, Tiny Drills, AI Agents section, Transcript Coverage Check, Final Study Checklist). Remove those sections to make study guides slide/script ready.
+**Priority 3 — Rust School: Session 7 transcript incoming**
+When transcript arrives, build 4 pages → push to both repos (buddy-tech + RustSchool-xyz).
 
 ---
 
