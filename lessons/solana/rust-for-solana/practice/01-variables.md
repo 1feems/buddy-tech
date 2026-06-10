@@ -1,19 +1,19 @@
 # Practice — Variables
 
 Work through each exercise in the [Rust Playground](https://play.rust-lang.org).  
-Paste the starter code, fix it, then move on.  
+Read the explainer, paste the starter code, fix it, then move on.  
 Check your answer only after you've tried.
 
 ---
 
-## Concepts covered
+## Quick reference
 
 | Concept | What it means |
 |---|---|
 | `let x = 5` | Declare a variable and give it a value |
 | `let mut x = 5` | Declare a variable you can change later |
-| `i32` | A whole number (can be positive or negative) |
-| `u64` | A whole number that's always positive — used for lamports |
+| `i32` | A whole number — can be positive or negative |
+| `u64` | A whole number — always positive, used for lamports |
 | Scope | A variable only exists inside the `{ }` block where it was declared |
 | Shadowing | Declaring a new variable with the same name — the new one takes over |
 | Destructuring | Unpacking a tuple into separate variables in one line |
@@ -22,9 +22,23 @@ Check your answer only after you've tried.
 
 ## Track A — Generic Rust
 
-### Exercise 1 — Initialize a variable
+---
 
-Fix this so it compiles:
+### Exercise 1 — Binding
+
+In Rust, you declare a variable with the `let` keyword. But declaring it is not the same as giving it a value.
+
+```rust
+let x: i32; // declared, but empty — no value yet
+```
+
+You can't use a variable that has no value. If you try, Rust won't even compile your code. It will tell you right away: *"you used x but never gave it a value."*
+
+The `: i32` part is a **type annotation** — it tells Rust what kind of value `x` will hold. `i32` means a signed 32-bit integer, which is just a whole number that can be positive or negative. We'll go deeper on number types in the next section. For now, think of it as: `i32` = whole number.
+
+`assert_eq!(x, 5)` is a macro that checks whether `x` equals `5`. If they're not equal, the program immediately crashes with an error. If they are equal, the program keeps going.
+
+**Fix this so it compiles:**
 
 ```rust
 fn main() {
@@ -50,9 +64,25 @@ fn main() {
 
 ---
 
-### Exercise 2 — Make a variable mutable
+### Exercise 2 — Mutability
 
-Fill in the blank so the code compiles and prints `x = 3`:
+In Rust, every variable is **locked by default**. Once you give it a value, that value can't change.
+
+```rust
+let x = 5;
+x = 10; // ❌ won't compile — x is locked
+```
+
+If you need to change a variable later, you have to say so upfront using `mut` (short for "mutable"):
+
+```rust
+let mut x = 5;
+x = 10; // ✅ fine — x is mutable
+```
+
+This might feel strange coming from other languages. But it's one of Rust's superpowers — locking variables by default helps prevent bugs where something changes when you didn't mean it to.
+
+**Fill in `___` so the code compiles and prints `x = 3`:**
 
 ```rust
 fn main() {
@@ -76,9 +106,22 @@ fn main() {
 
 ---
 
-### Exercise 3 — Fix a scope error
+### Exercise 3 — Scope
 
-This won't compile. Fix it with the least amount of changes:
+Every `{ }` block in Rust creates a **scope**. A variable declared inside a scope only exists inside that scope. Once the closing `}` is reached, the variable is gone.
+
+```rust
+fn main() {
+    {
+        let y = 5; // y lives here
+    }
+    println!("{}", y); // ❌ y is gone — this scope can't see it
+}
+```
+
+Think of scopes like rooms. A variable declared in a room only exists in that room. You can't use it from the hallway.
+
+**This won't compile. Fix it with the least amount of changes:**
 
 ```rust
 fn main() {
@@ -93,10 +136,10 @@ fn main() {
 }
 ```
 
-> **Hint:** `y` was declared inside `{ }`. It only exists there. Move it to where both `println!` calls can see it.
-
 <details>
 <summary>Answer</summary>
+
+Move `y` out of the inner block so both `println!` calls can see it:
 
 ```rust
 fn main() {
@@ -116,7 +159,21 @@ fn main() {
 
 ### Exercise 4 — Function scope
 
-This won't compile. Fix it so `define_x()` runs and prints `"hello, world!"`:
+Functions are their own scope too. A variable declared inside a function only exists inside that function.
+
+```rust
+fn say_hello() {
+    let message = "hello"; // lives inside say_hello
+}
+
+fn main() {
+    println!("{}", message); // ❌ main can't see message
+}
+```
+
+The fix isn't to move the variable — it's to **call the function** from `main`. Every Rust program starts in `main`. If you write a function but never call it, it never runs.
+
+**Fix this so `define_x()` runs and prints `"hello, world!"`:**
 
 ```rust
 fn define_x() {
@@ -125,11 +182,9 @@ fn define_x() {
 }
 
 fn main() {
-    // x is defined in define_x, not here
+    // nothing calls define_x yet
 }
 ```
-
-> **Hint:** A function doesn't run unless you call it. Add one line to `main`.
 
 <details>
 <summary>Answer</summary>
@@ -150,7 +205,26 @@ fn main() {
 
 ### Exercise 5 — Shadowing
 
-Modify only the two `assert_eq!` blanks so the program compiles and passes:
+Shadowing means declaring a **new variable with the same name**. The new one takes over — the old one is hidden.
+
+```rust
+let x = 5;
+let x = 10; // new x — shadows the old one
+println!("{}", x); // prints 10
+```
+
+This is different from mutating. When you shadow, you're creating a brand new variable. The old one still exists in memory — it's just hidden. This means you can even change the *type*:
+
+```rust
+let x = 5;       // x is a number
+let x = "five";  // x is now a string — totally fine with shadowing
+```
+
+With `mut` you can't do that — the type is locked.
+
+Shadowing also works inside inner scopes. Inside the `{ }`, the inner `x` takes over. But once you leave that block, the outer `x` is back.
+
+**Fill in the two blanks so the asserts pass:**
 
 ```rust
 fn main() {
@@ -158,15 +232,13 @@ fn main() {
 
     {
         let x = 12;
-        assert_eq!(x, ___);
+        assert_eq!(x, ___); // which x is this?
     }
 
-    assert_eq!(x, ___);
+    assert_eq!(x, ___); // which x is this?
     println!("Success!");
 }
 ```
-
-> **Hint:** Inside `{ }`, `x` is 12. Outside it, `x` is still 5. Same name, different worlds.
 
 <details>
 <summary>Answer</summary>
@@ -177,10 +249,10 @@ fn main() {
 
     {
         let x = 12;
-        assert_eq!(x, 12);
+        assert_eq!(x, 12); // inside the block — x is 12
     }
 
-    assert_eq!(x, 5);
+    assert_eq!(x, 5); // back outside — x is 5 again
     println!("Success!");
 }
 ```
@@ -190,24 +262,33 @@ fn main() {
 
 ### Exercise 6 — Shadowing + mutability
 
-Remove **one line** so this compiles:
+Here's a subtle one. When you shadow a variable, the new variable **starts fresh — immutable by default**, even if the old one was mutable.
+
+```rust
+let mut x = 1;
+x = 7;         // fine — x is mutable
+let x = x;     // shadow x — but this new x is immutable
+x += 3;        // ❌ can't mutate — new x is locked
+```
+
+You can't mutate the shadowed version unless you add `mut` again.
+
+**Remove one line so this compiles:**
 
 ```rust
 fn main() {
     let mut x: i32 = 1;
     x = 7;
-    let x = x; // shadow — x is now immutable again
-    x += 3;    // trying to mutate it
+    let x = x;
+    x += 3;
     println!("x = {}", x);
 }
 ```
 
-> **Hint:** When you shadow a variable, the new one starts fresh — immutable by default, even if the old one was mutable. You can't mutate an immutable variable, so one of these lines has to go.
-
 <details>
 <summary>Answer</summary>
 
-Remove the `x += 3` line:
+Remove `x += 3` — you can't mutate the shadowed (immutable) `x`:
 
 ```rust
 fn main() {
@@ -223,7 +304,26 @@ fn main() {
 
 ### Exercise 7 — Unused variables
 
-This compiles but throws a warning. Fix it two ways — try both:
+If you declare a variable but never use it, Rust will give you a **warning** — not an error, just a heads-up that you have dead code.
+
+```
+warning: unused variable: `x`
+```
+
+There are two ways to silence this:
+
+**Way 1 — prefix with `_`:** This tells Rust "I know this is unused, it's intentional."
+```rust
+let _x = 5; // no warning
+```
+
+**Way 2 — use an attribute:** This turns off the warning for the whole function.
+```rust
+#[allow(unused_variables)]
+fn main() { ... }
+```
+
+**This compiles but throws a warning. Fix it both ways — try each one:**
 
 ```rust
 fn main() {
@@ -231,9 +331,6 @@ fn main() {
     println!("Done.");
 }
 ```
-
-> **Way 1:** Prefix the variable name with `_`  
-> **Way 2:** Add `#[allow(unused_variables)]` above `fn main()`
 
 <details>
 <summary>Answer</summary>
@@ -260,7 +357,26 @@ fn main() {
 
 ### Exercise 8 — Destructuring
 
-Fix so the code compiles:
+**Destructuring** lets you unpack a tuple into separate variables in one line.
+
+A tuple is just a group of values packed together:
+```rust
+let point = (1, 2); // a tuple holding two numbers
+```
+
+Instead of pulling them out one at a time, you can unpack them all at once:
+```rust
+let (x, y) = (1, 2); // x = 1, y = 2
+```
+
+This is called destructuring — you're breaking the tuple apart into its pieces.
+
+The same rules apply as regular `let`. If you need to mutate one of the variables, you add `mut` to just that one:
+```rust
+let (mut x, y) = (1, 2); // x is mutable, y is not
+```
+
+**Fix so the code compiles:**
 
 ```rust
 fn main() {
@@ -271,8 +387,6 @@ fn main() {
     println!("Success!");
 }
 ```
-
-> **Hint:** Destructuring is just a `let`. If you need to mutate, you still need `mut`.
 
 <details>
 <summary>Answer</summary>
@@ -292,13 +406,21 @@ fn main() {
 
 ### Exercise 9 — Destructuring assignment
 
-Fill in the blanks so the asserts pass:
+Since Rust 1.59, you can also destructure **without `let`** — as long as the variables are already declared.
+
+```rust
+let (mut x, mut y) = (1, 2); // declare both
+(x, y) = (10, 20);           // reassign both at once — no let needed
+```
+
+This is called a **destructuring assignment**. You're not creating new variables — you're just updating the existing ones in one line instead of two.
+
+**Fill in the blanks so the asserts pass:**
 
 ```rust
 fn main() {
     let (mut x, mut y) = (1, 2);
 
-    // reassign using destructuring (Rust 1.59+)
     (x, y) = (3, 4);
 
     assert_eq!(x, ___);
@@ -306,8 +428,6 @@ fn main() {
     println!("Success!");
 }
 ```
-
-> **Note:** Since Rust 1.59 you can destructure on the left side of `=` without `let` — as long as the variables are already declared.
 
 <details>
 <summary>Answer</summary>
@@ -327,16 +447,16 @@ fn main() {
 
 ---
 
-### Round 10 — Write cold
+### Exercise 10 — Write cold
 
-Write a `main` function from scratch that:
+You've seen all the pieces. Now write it from scratch — no starter code, no hints.
+
+Write a `main` function that:
 
 - Declares a mutable variable `score` set to `10`
 - Shadows it with a new `score` set to `score + 5`
 - Asserts `score` equals `15`
 - Prints `"Final score: 15"`
-
-No hints. No starter.
 
 <details>
 <summary>Answer</summary>
@@ -357,9 +477,15 @@ fn main() {
 
 You're building a Solana subscription payment contract. Same concepts — applied to real contract logic.
 
-### Exercise 1 — Initialize a variable
+---
 
-Fix so it compiles:
+### Exercise 1 — Binding
+
+Same as Track A, but with `u64` instead of `i32`.
+
+`u64` is an **unsigned** 64-bit integer — meaning it can only hold positive numbers. In Solana, all payment amounts are measured in **lamports** (1 SOL = 1,000,000,000 lamports). Lamports are always positive and can get very large — that's why we use `u64`.
+
+**Fix so it compiles:**
 
 ```rust
 fn main() {
@@ -369,8 +495,6 @@ fn main() {
     println!("Amount set.");
 }
 ```
-
-> `u64` = a positive-only whole number. Solana payments are in lamports (1 SOL = 1,000,000,000 lamports) — always positive, can get huge.
 
 <details>
 <summary>Answer</summary>
@@ -387,9 +511,11 @@ fn main() {
 
 ---
 
-### Exercise 2 — Make a variable mutable
+### Exercise 2 — Mutability
 
-Fill in the blank. The contract needs to update a payment amount:
+The contract needs to update a payment amount after it's set.
+
+**Fill in `___` so the code compiles:**
 
 ```rust
 fn main() {
@@ -415,9 +541,11 @@ fn main() {
 
 ---
 
-### Exercise 3 — Fix a scope error
+### Exercise 3 — Scope
 
-The contract tries to print the wallet address outside the block where it was declared. Fix it:
+The contract tries to use a wallet address that was declared in an inner block. The outer scope can't see it.
+
+**Fix it:**
 
 ```rust
 fn main() {
@@ -449,7 +577,9 @@ fn main() {
 
 ### Exercise 4 — Shadowing
 
-A subscriber upgrades their plan. Use shadowing to replace `plan`:
+A subscriber upgrades their plan. Use shadowing to replace the old plan name with the new one.
+
+**Fill in `___`:**
 
 ```rust
 fn main() {
@@ -477,7 +607,9 @@ fn main() {
 
 ### Exercise 5 — Shadow to recalculate
 
-The contract applies a discount. Shadow `price` to store the discounted value:
+The contract applies a 50% discount. Shadow `price` to store the new value — same variable name, new calculation.
+
+**Fill in `___`:**
 
 ```rust
 fn main() {
@@ -505,7 +637,9 @@ fn main() {
 
 ### Exercise 6 — Unused variable
 
-The contract declares a `fee` variable but never uses it. Fix the warning two ways:
+The contract has a `fee` variable that was declared but never used. The compiler is warning you about it.
+
+**Fix the warning two ways:**
 
 ```rust
 fn main() {
@@ -517,7 +651,7 @@ fn main() {
 <details>
 <summary>Answer</summary>
 
-Way 1 — prefix with `_`:
+Way 1:
 ```rust
 fn main() {
     let _fee: u64 = 5000;
@@ -525,7 +659,7 @@ fn main() {
 }
 ```
 
-Way 2 — allow at the top:
+Way 2:
 ```rust
 #[allow(unused_variables)]
 fn main() {
@@ -539,7 +673,9 @@ fn main() {
 
 ### Exercise 7 — Destructuring
 
-The contract receives a payment split between two parties. Fix the blank:
+The contract splits a 1 SOL payment between two parties: 80% to treasury, 20% to the creator.
+
+**This already compiles — run it, read it, make sure you understand what's happening:**
 
 ```rust
 fn main() {
@@ -549,7 +685,13 @@ fn main() {
 }
 ```
 
-This one already compiles — read it, run it, make sure you understand what's happening before moving on.
+<details>
+<summary>What's happening here</summary>
+
+`(800_000u64, 200_000u64)` is a tuple holding two `u64` values.  
+`let (treasury, creator) = ...` unpacks them into two separate variables.  
+The `u64` suffix after the number just tells Rust what type it is — same as `: u64` in a type annotation.
+</details>
 
 ---
 
