@@ -234,13 +234,66 @@ fn main() {
 
 ---
 
-## Exercise 5 — Contract Build: Subscription Gate
+## Exercise 5 — bool and the OR Operator
 
-You now know the three small types that show up constantly in contracts:
+The `||` operator (OR) takes two bools and produces one. It outputs `true` when EITHER input is `true`. Both do not need to be true — just one.
+
+Compare it to AND:
+- `&&` (AND): BOTH must be true — like needing a key AND a passcode
+- `||` (OR): EITHER can be true — like a door that opens with a key OR a code
+
+The code below wants to:
+1. Check whether a user has trial access OR a paid account
+2. Print `"Access granted."` if either condition is true
+3. Right now it uses `&&` instead of `||`, so access is denied when only one condition is true
+
+**Change one operator so the check passes when either is true:**
+
+```rust
+fn main() {
+    let is_trial: bool = true;
+    let is_paid: bool = false;
+
+    if is_trial && is_paid {
+        println!("Access granted.");
+    }
+}
+```
+
+#### Expected Output
+
+```text
+Access granted.
+```
+
+<answer>
+<summary>Answer</summary>
+
+Change `&&` to `||` — access is granted when either condition is true:
+
+```rust
+fn main() {
+    let is_trial: bool = true;
+    let is_paid: bool = false;
+
+    if is_trial || is_paid {
+        println!("Access granted.");
+    }
+}
+```
+
+</answer>
+
+---
+
+## Exercise 6 — Contract Build: Subscription Gate
+
+You now know the four small types that show up constantly in contracts:
 
 - `char` for single-character codes (like a plan tier label)
 - `bool` for yes/no flags (active, approved, valid)
 - `()` for functions that act but return nothing
+- `||` and `&&` to combine bool conditions — OR for either, AND for both
 
 This exercise puts them together. The contract checks whether a subscriber can be charged before processing a payment.
 
@@ -292,3 +345,4 @@ fn main() {
 ---
 
 **End of Chars, Bools & Unit Types.**
+

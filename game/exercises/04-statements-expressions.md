@@ -251,7 +251,61 @@ fn main() {
 
 ---
 
-## Exercise 5 — Contract Build: Fee Calculation
+## Exercise 5 — `if` as an Expression
+
+In Rust, `if` is an expression — it evaluates to a value. That means you can assign the result of an `if` directly to a variable. This is different from most languages where `if` is just a control-flow statement.
+
+For this to work, every branch must return the same type, and no branch can have a semicolon on its last line — a semicolon would turn the value into `()` and the types would no longer match.
+
+The code below wants to:
+1. Check whether `score` is 90 or above
+2. Assign `"A"` or `"B"` to `grade` based on the result
+3. Print `Grade: B`
+
+Right now the `else` branch ends with `"B";` — the semicolon throws away the value and the types no longer match.
+
+**Remove one character so the `if` expression returns a value from both branches:**
+
+```rust
+fn main() {
+    let score = 85;
+    let grade = if score >= 90 {
+        "A"
+    } else {
+        "B";
+    };
+    println!("Grade: {}", grade);
+}
+```
+
+#### Expected Output
+
+```text
+Grade: B
+```
+
+<answer>
+<summary>Answer</summary>
+
+Remove the semicolon from `"B"` — both branches now return `&str` with no semicolon:
+
+```rust
+fn main() {
+    let score = 85;
+    let grade = if score >= 90 {
+        "A"
+    } else {
+        "B"
+    };
+    println!("Grade: {}", grade);
+}
+```
+
+</answer>
+
+---
+
+## Exercise 6 — Contract Build: Fee Calculation
 
 You now understand the full picture:
 
@@ -259,6 +313,7 @@ You now understand the full picture:
 - An **expression** (no `;`) produces a value and hands it to the caller
 - The last line of a block or function determines what gets returned
 - Variable assignments are statements — you must return the variable explicitly if you want its value
+- `if` is an expression — assign it to a variable when both branches return the same type
 
 In a payment contract, fee calculations must return the actual fee amount. If a semicolon sneaks onto the last line, the caller gets `()` instead of the number, and the payment math breaks.
 

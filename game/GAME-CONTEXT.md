@@ -3,7 +3,7 @@
 > Read this at the start of every session before touching anything in `game/`.
 > This is the single source of truth for the Rust Bud site.
 
-Last updated: 2026-06-26
+Last updated: 2026-06-27
 
 ---
 
@@ -44,18 +44,21 @@ game/
 ├── SITE-DESIGN.md               ← overall site spec
 ├── Creative-Cards-DESIGN.md     ← source design reference (tokens pulled into DESIGN_SYSTEM.md)
 │
-├── exercises/                   ← exercise content source (.md files)
-│   ├── 01-variables-v2.md
-│   ├── 01-functions.md
-│   ├── 02-ownership.md
-│   ├── 03-borrowing.md
-│   ├── 04-string-vs-str.md
-│   ├── 05-slices.md
-│   ├── 06-tuples.md
-│   ├── 07-structs.md
-│   ├── 08-enums.md
-│   ├── 09-option.md
-│   └── 10-flow-control.md
+├── exercises/                   ← exercise content source (.md files — 6 exercises each)
+│   ├── 01-variables.md          ← exercises 1-5 pure Rust, exercise 6 contract
+│   ├── 02-numbers.md
+│   ├── 03-chars-bools.md
+│   ├── 04-statements-expressions.md
+│   ├── 05-functions.md
+│   ├── 06-ownership.md
+│   ├── 07-borrowing.md
+│   ├── 08-string-vs-str.md
+│   ├── 09-slices.md
+│   ├── 10-tuples.md
+│   ├── 11-structs.md
+│   ├── 12-enums.md
+│   ├── 13-option.md
+│   └── 14-flow-control.md
 │
 ├── level-01-data-types-functions.html   ← built game level
 ├── [variables.html]             ← exercise page (not yet built)
@@ -94,8 +97,12 @@ Two pages to build:
 
 Exercise content comes from `game/exercises/` .md files.
 
-**Topics in order:**
-Variables · Functions · Ownership · Borrowing · String vs &str · Slices · Tuples · Structs · Enums · Option · Flow Control
+**Topics in order (matches transcript timestamps):**
+Variables · Numbers · Chars/Bools · Statements & Expressions · Functions · Ownership · Borrowing · String vs &str · Slices · Tuples · Structs · Enums · Option · Flow Control
+
+**Exercise count per .md file:** 6 total — 5 pure Rust exercises, 6th is the contract/Solana capstone.
+**Exercise count per HTML page:** 5 total — 4 pure Rust, 5th is the contract capstone (mirrors `variables.html`).
+This gives two options: the `.md` file is the full practice set; the HTML page is the game-ready version.
 
 ---
 
@@ -131,11 +138,14 @@ Note: Level 1 was built before Rust Bud / DESIGN_SYSTEM.md existed. It uses the 
 
 ---
 
-## What's Next (as of 2026-06-26)
+## What's Next (as of 2026-06-27)
 
-1. Build `game/index.html` — Rust: Exercises topic card grid (landing page with topic cards)
-2. Build `game/functions.html` — Functions exercise page (duplicate variables.html, swap content)
-3. Build remaining exercise pages (ownership through flow-control)
+1. User completes exercises in .md files first — do not convert to HTML until user says so
+2. When ready: build HTML pages using `variables.html` as template — 5 exercises per page (4 pure Rust + contract)
+   - `game/02-numbers.html` — draft exists locally, not committed
+   - `game/03-chars-bools.html` — draft exists locally, not committed
+   - `game/04-statements-expressions.html` — draft exists locally, not committed
+3. Build `game/index.html` — Rust: Exercises topic card grid
 4. Fill vocabulary gaps for Decks 1–4
 5. Build remaining game levels (2–6)
 6. Build flashcard deck once vocab is complete

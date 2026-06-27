@@ -217,14 +217,63 @@ fn main() {
 
 ---
 
-## Exercise 5 — Contract Build: Annotate a Payment
+## Exercise 5 — Floating Point Numbers
 
-You now know the four things that matter for numbers in a Solana contract:
+Rust has two floating-point types: `f32` and `f64`. A floating-point number is any number with a decimal point — like `9.99` or `3.14`. Rust defaults to `f64` when you write a decimal without a type annotation — it is the standard choice because it is more precise.
+
+The rule that matters most: **you cannot mix a float and an integer in math without converting first**. `9.99 * 3` will not compile because `f64` and `i32` are different types. You must cast the integer to a float using `as f64`.
+
+The code below wants to:
+1. Multiply a price (`f64`) by a quantity (integer)
+2. Store the result in `total`
+3. Print `Total: 29.97`
+
+Right now it fails because `quantity` is an `i32` and Rust will not multiply it by an `f64` directly.
+
+**Add one cast so the multiplication compiles:**
+
+```rust
+fn main() {
+    let price: f64 = 9.99;
+    let quantity: i32 = 3;
+    let total = price * quantity;
+    println!("Total: {}", total);
+}
+```
+
+#### Expected Output
+
+```text
+Total: 29.97
+```
+
+<answer>
+<summary>Answer</summary>
+
+Cast `quantity` to `f64` so the types match:
+
+```rust
+fn main() {
+    let price: f64 = 9.99;
+    let quantity: i32 = 3;
+    let total = price * quantity as f64;
+    println!("Total: {}", total);
+}
+```
+
+</answer>
+
+---
+
+## Exercise 6 — Contract Build: Annotate a Payment
+
+You now know the five things that matter for numbers in a Solana contract:
 
 1. Use `u64` for lamport amounts — always positive, large enough for any payment
 2. Use `i32` (or another signed type) when a value could be negative
 3. Annotate the type explicitly when the default `i32` is wrong
 4. Use `as` to convert between types when you must
+5. Use `f64` for decimal math — but cast integers before mixing them with floats
 
 This exercise puts them together. The contract below tracks a subscription payment: a base amount, a discount to subtract, and a final total.
 
@@ -269,4 +318,4 @@ fn main() {
 
 ---
 
-**End of Numbers.**
+**End of Numbers & Binary System.**
