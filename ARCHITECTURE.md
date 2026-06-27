@@ -146,58 +146,70 @@ rust-journey/
 ## System Flow — How It All Works
 
 ```
-                              USER
-              Drop a written asset · State intent in plain English
-              "Education for rust-for-solana + tweet for builders"
-                                │
-                                ▼
-                      ORCHESTRATOR (Claude)
-               Read topic profile · Match agent cards · Route
-                                │
-          ┌─────────────────────┼─────────────────────┐
-          ▼                     ▼                     ▼
-  ┌───────────────┐   ┌───────────────┐   ┌───────────────┐
-  │   EDUCATION   │   │    SOCIAL     │   │     VIDEO     │
-  │     AGENT     │   │     AGENT     │   │     AGENT     │
-  │               │   │               │   │               │
-  │ Overview      │   │ Tweet         │   │ YouTube script│
-  │ Lesson        │   │ Thread        │   │ Illustration  │
-  │ Synthesis     │   │ Instagram     │   │   brief       │
-  │ Study guide   │   │               │   │ Short outline │
-  │ Exercise      │   │               │   │               │
-  │ Homework      │   │               │   │               │
-  └───────┬───────┘   └───────┬───────┘   └───────┬───────┘
-          │                   │                   │
-          └───────────────────┴───────────────────┘
-                                │
-                                ▼
-  ┌─────────────────────────────────────────────────────────┐
-  │                  INFRASTRUCTURE LAYER                    │
-  │                                                         │
-  │  ┌───────────────┐  ┌──────────────┐  ┌─────────────┐  │
-  │  │   Supabase    │  │   Scripts    │  │   Skills    │  │
-  │  │ pipeline state│  │ generate.mjs │  │  skills/    │  │
-  │  │ source status │  │ watch.mjs    │  │  Claude     │  │
-  │  │ lesson state  │  │ pull-trans.. │  │  skills     │  │
-  │  └───────────────┘  └──────────────┘  └─────────────┘  │
-  │                                                         │
-  │  ┌───────────────────────────────────────────────────┐  │
-  │  │               System Memory                       │  │
-  │  │  Topic profiles · Agent cards · Apply Notes       │  │
-  │  │  docs/profiles/  docs/agent-cards/  docs/applied/ │  │
-  │  │  Persists across sessions · feeds orchestrator    │  │
-  │  └───────────────────────────────────────────────────┘  │
-  └─────────────────────────────────────────────────────────┘
-                                │
-                                ▼
-                            OUTPUT
-               Committed to the right folder / repo
-          Education → lessons/ or rust-journey/
-          Social + Video → content/
-          Apply Notes → docs/applied/
+                                    USER
+                    State intent · Name topic or transcript section
+                                      │
+                                      ▼
+                          PRIMARY SOURCE (always)
+                  freecodecamp-learn-rust-complete-course.txt
+                  (+ Rust School recordings · AI transcripts)
+                                      │
+                                      ▼
+                          ORCHESTRATOR (Claude)
+                   Read topic profile · Match agent cards · Route
+                                      │
+          ┌───────────────┬───────────┼───────────────┬───────────────┐
+          ▼               ▼           ▼               ▼               ▼
+  ┌─────────────┐ ┌─────────────┐ ┌──────────┐ ┌──────────┐ ┌─────────────┐
+  │  EDUCATION  │ │  RUST GAME  │ │  SOCIAL  │ │  VIDEO   │ │    APPLY    │
+  │    AGENT    │ │    AGENT    │ │  AGENT   │ │  AGENT   │ │    AGENT    │
+  │             │ │             │ │          │ │          │ │             │
+  │ Overview    │ │ Routes to ↓ │ │ Tweet    │ │ YouTube  │ │ Apply Note  │
+  │ Lesson      │ └──────┬──────┘ │ Thread   │ │ script   │ │ (AI track   │
+  │ Synthesis   │        │        │ Instagram│ │ Illus.   │ │  only)      │
+  │ Study guide │   ┌────┴────┐   │          │ │ brief    │ │             │
+  │ Homework    │   ▼         ▼   │          │ │          │ └─────────────┘
+  └──────┬──────┘ ┌──────┐ ┌──────┐└─────────┘└──────────┘
+         │        │EXER- │ │FLASH-│
+         │        │CISE  │ │CARD  │
+         │        │AGENT │ │AGENT │
+         │        │      │ │      │
+         │        │game/ │ │game/ │
+         │        │exer- │ │flash-│
+         │        │cises/│ │cards │
+         │        └──┬───┘ └──┬───┘
+         │           │        │
+         └───────────┴────────┴──────────────────────┐
+                                                      ▼
+  ┌───────────────────────────────────────────────────────────────┐
+  │                      INFRASTRUCTURE LAYER                      │
+  │                                                               │
+  │  ┌───────────────┐  ┌──────────────┐  ┌─────────────────┐    │
+  │  │   Supabase    │  │   Scripts    │  │     Skills      │    │
+  │  │ pipeline state│  │ generate.mjs │  │   skills/       │    │
+  │  │ source status │  │ watch.mjs    │  │   Claude skills │    │
+  │  │ lesson state  │  │ pull-trans.. │  │                 │    │
+  │  └───────────────┘  └──────────────┘  └─────────────────┘    │
+  │                                                               │
+  │  ┌─────────────────────────────────────────────────────────┐  │
+  │  │                    System Memory                         │  │
+  │  │  Topic profiles · Agent cards · Apply Notes              │  │
+  │  │  docs/profiles/  docs/agent-cards/  docs/applied/        │  │
+  │  │  Persists across sessions · feeds orchestrator           │  │
+  │  └─────────────────────────────────────────────────────────┘  │
+  └───────────────────────────────────────────────────────────────┘
+                                      │
+                                      ▼
+                                  OUTPUT
+                     Education   → lessons/ or rust-journey/
+                     Rust Game   → game/exercises/ and game/flashcards-*.html
+                     Social+Video→ content/
+                     Apply Notes → docs/applied/
 ```
 
 **Specialists run per intent — one asset can trigger multiple agents in the same session.**
+
+**The Rust Game Agent routes internally** — it receives a topic + timestamp range and dispatches to the Exercise Agent, the Flashcard Agent, or both.
 
 **Agent cards:** `docs/agent-cards/` — what each specialist does and produces
 **Topic profiles:** `docs/profiles/` — tone, audience, templates, output location per topic
@@ -214,13 +226,14 @@ rust-journey/
 
 ---
 
-## Three Output Tracks
+## Five Output Tracks
 
-| Track | What it produces | Status |
-|---|---|---|
-| Study track | Lesson pages pushed to GitHub | Active |
-| Content track | YouTube scripts, Instagram posts, articles | Automated — `watch.mjs` triggers on `lesson_dev_complete` |
-| Apply track | Recommendations from AI transcripts → project decisions | Template + folder exist — Apply Agent not yet built |
+| Track | What it produces | Agent | Status |
+|---|---|---|---|
+| Study track | Lesson pages pushed to GitHub | Education Agent | Active |
+| Game track | Practice exercises + flashcard decks → committed + pushed to GitHub for Vercel | Rust Game Agent → Exercise Agent / Flashcard Agent | Active |
+| Content track | YouTube scripts, Instagram posts, articles | Social Agent / Video Agent | Automated — `watch.mjs` triggers on `lesson_dev_complete` |
+| Apply track | Recommendations from AI transcripts → project decisions | Apply Agent | Template + folder exist — agent not yet built |
 
 ---
 
