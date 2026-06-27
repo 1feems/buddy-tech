@@ -322,6 +322,42 @@
       color: var(--color-ink);
     }
 
+    /* ── Overview Panel ── */
+    .overview-wrap { padding: 40px 48px; max-width: 720px; }
+    .overview-topic {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-muted);
+      margin-bottom: 10px;
+    }
+    .overview-headline {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+    .overview-desc {
+      font-size: 16px;
+      line-height: 1.65;
+      color: #3a3935;
+      margin-bottom: 36px;
+    }
+    .overview-divider {
+      height: 1px;
+      background: rgba(23,23,20,0.12);
+      margin-bottom: 28px;
+    }
+    .overview-ref-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-muted);
+      margin-bottom: 16px;
+    }
+
     /* ── Terms Panel ── */
     .terms-wrap { padding: 32px; }
     .terms-table {
@@ -368,9 +404,59 @@
   <div class="tab-container">
 
     <div class="tab-bar">
+      <button class="tab-btn" data-tab="overview">Overview</button>
       <button class="tab-btn active" data-tab="exercises">Exercises</button>
       <button class="tab-btn" data-tab="answers">Answers</button>
       <button class="tab-btn" data-tab="terms">Terms to Know</button>
+    </div>
+
+    <!-- Overview -->
+    <div class="tab-panel" id="panel-overview">
+      <div class="overview-wrap">
+        <div class="overview-topic">Topic</div>
+        <div class="overview-headline">Variables</div>
+        <div class="overview-desc">Every value has a name and a type. Rust makes you explicit about both.</div>
+        <div class="overview-divider"></div>
+        <div class="overview-ref-label">Quick Reference</div>
+        <table class="terms-table">
+          <thead>
+            <tr>
+              <th>Concept</th>
+              <th>What it means</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>let x = 5</td>
+              <td>Declare a variable and give it a value</td>
+            </tr>
+            <tr>
+              <td>let mut x = 5</td>
+              <td>Declare a variable you can change later</td>
+            </tr>
+            <tr>
+              <td>i32</td>
+              <td>A whole number — can be positive or negative</td>
+            </tr>
+            <tr>
+              <td>u64</td>
+              <td>A whole number — always positive, used for lamports</td>
+            </tr>
+            <tr>
+              <td>Scope</td>
+              <td>A variable only exists inside the { } block where it was declared</td>
+            </tr>
+            <tr>
+              <td>Shadowing</td>
+              <td>Declaring a new variable with the same name — the new one takes over</td>
+            </tr>
+            <tr>
+              <td>Destructuring</td>
+              <td>Unpacking a tuple into separate variables in one line</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
 
     <!-- Exercises -->

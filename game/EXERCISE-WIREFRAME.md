@@ -51,6 +51,9 @@ Each topic is a card. Click a card to enter that topic's exercise page.
 | Topic | One-line description |
 |---|---|
 | Variables | Every value has a name and a type. Rust makes you explicit about both. |
+| Numbers | Every number has a size and a sign. Rust makes you choose the right type for the job. |
+| Chars, Bools & Unit Types | Single characters, true/false flags, and the empty return type — the small types that appear everywhere. |
+| Statements & Expressions | A semicolon decides whether a line produces a value or throws it away. |
 | Functions | Reusable blocks of code that take inputs and return outputs. |
 | Ownership | Every value has one owner. When the owner is gone, so is the value. |
 | Borrowing | Let another part of the code use a value without giving it away. |
@@ -72,7 +75,7 @@ One page per topic. `variables.html` is the template — duplicate it for each n
 ┌─────────────────────────────────────────────────────────────────┐
 │  ← Rust Bud  /  Rust: Variables                                  │
 ├──────────────────────────────────────────────────────────────────┤
-│  [Exercises]  [Answers]  [Terms to Know]                         │
+│  [Overview]  [Exercises]  [Answers]  [Terms to Know]             │
 ├──────────────────────────────────────────────────────────────────┤
 │  [Ex 1] [Ex 2] [Ex 3] [Ex 4] [Ex 5]                             │
 ├─────────────────────────────┬────────────────────────────────────┤
@@ -123,12 +126,17 @@ One page per topic. `variables.html` is the template — duplicate it for each n
 - Do NOT include `mode=debug` — it changes the button from RUN to BUILD
 
 ### Exercise count per page
-- 5 exercises per topic page
-- Exercises 1-4: isolated concept exercises (fix/fill/write)
+- 5 exercises per HTML page
+- Exercises 1-4: isolated concept exercises (fix/fill/write) — pure Rust, no Solana
 - Exercise 5: Build exercise — applies the concept to the subscription payment contract
-- The Exercise 5 across all topics builds the same contract progressively
+- Note: the .md source files have 6 exercises (5 pure Rust + 6th contract). HTML uses exercises 1-4 + exercise 6 from the .md.
 
 ### Tab behaviour
+
+**Overview**
+- Topic name + one-line description (same text used on the index page card)
+- Quick Reference table: Concept | What it means
+- Content pulled from the top of the matching .md exercise file
 
 **Exercises (default)**
 - Sub-nav: pill buttons — Exercise 1 through Exercise 5
