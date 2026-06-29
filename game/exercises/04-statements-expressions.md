@@ -26,6 +26,8 @@ A **statement** performs an action but hands nothing back. In Rust, most lines e
 
 An **expression** evaluates to a value. `3 + 4` is an expression, it produces `7`. A block of code in `{ }` is an expression if its last line has no semicolon, the block hands back whatever that last line evaluates to.
 
+#### Your Task
+
 A block computes `x * 2` and should hand that value to `y`. Right now `y` holds the unit type `()` because the last line of the block has a semicolon.
 
 1. Run a block that computes `x * 2`
@@ -78,6 +80,8 @@ fn main() {
 The semicolon is the switch between expression and statement. Add a semicolon to the last line of a block and the value is gone, the block returns `()` instead. Remove it and the value comes through.
 
 This is not a bug in Rust. It is intentional: Rust lets you decide exactly what a block hands back just by whether or not you put a semicolon on the last line.
+
+#### Your Task
 
 A block computes `x + y` and should hand that sum to `result`. Right now the block ends with `x + y;`, the semicolon throws away the sum and `result` gets `()`.
 
@@ -149,6 +153,8 @@ A variable assignment, `let x = 5;`, is a statement. It stores a value but the a
 
 You can fix this in two ways: either return the variable itself on the next line (no semicolon), or wrap the assignment in its own block and return the variable separately.
 
+#### Your Task
+
 A block sets `x` to `1`, increments it by `2`, and should hand the final value to `v`. Right now the block ends with the assignment `x += 2;` which is a statement, it returns `()`, not the value of `x`.
 
 1. Set `x` to `1` and increment it by `2` inside a block
@@ -201,6 +207,8 @@ The same rule applies inside functions. The last expression in a function body b
 
 The instructor put it this way: "if we omit the semicolon, the result of this operation will get returned, which means the return type would be i32."
 
+#### Your Task
+
 A function adds two numbers and should return the sum to the caller. Right now `add` ends with `x + y;`, the semicolon means it returns `()`, not the sum.
 
 1. Call `add(1, 2)` and store the result in `s`
@@ -252,6 +260,8 @@ fn main() {
 In Rust, `if` is an expression, it evaluates to a value. That means you can assign the result of an `if` directly to a variable. This is different from most languages where `if` is just a control-flow statement.
 
 For this to work, every branch must return the same type, and no branch can have a semicolon on its last line, a semicolon would turn the value into `()` and the types would no longer match.
+
+#### Your Task
 
 An `if` expression should assign a grade to a variable based on a score. Right now the `else` branch ends with `"B";`, the semicolon throws away the value and the types no longer match.
 
@@ -311,6 +321,8 @@ You now understand the full picture:
 - `if` is an expression, assign it to a variable when both branches return the same type
 
 In a payment contract, fee calculations must return the actual fee amount. If a semicolon sneaks onto the last line, the caller gets `()` instead of the number, and the payment math breaks.
+
+#### Your Task
 
 A payment contract calculates a 5% fee and should return the amount to the caller. Right now `calculate_fee` has a semicolon on its last line, it returns `()` instead of the fee.
 

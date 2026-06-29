@@ -30,6 +30,8 @@ In Rust, every number has a type. The type tells Rust two things: how big the nu
 
 The default integer type in Rust is `i32`. If you don't write a type annotation, Rust picks `i32` for you.
 
+#### Your Task
+
 A payment contract needs to track a negative balance adjustment and a final payment amount. Right now it fails because `amount` is typed as `i32` but is assigned a `u64` value, and `adjustment` has no type annotation.
 
 1. Store a negative balance adjustment as `i32`
@@ -78,6 +80,8 @@ Rust infers the type of a variable from what you assign to it. If you write `let
 
 You cannot assign a variable of one type to a variable of a different type. Rust will refuse to compile. The fix is either to remove the type annotation and let Rust infer, or to cast the value using `as`.
 
+#### Your Task
+
 Three variables should share the same type so they can be assigned to each other in a chain. Right now it fails because you cannot assign an `i32` directly to a `u32` variable.
 
 1. Set `x` to `5` (Rust infers `i32`)
@@ -125,6 +129,8 @@ Sometimes you need to convert a number from one type to another, for example, tu
 
 Think of `as` like a label swap: you are telling Rust "treat this value as this other type."
 
+#### Your Task
+
 A fee starts as `i32` and needs to be converted to `u64` before printing. Right now `lamports` is missing the cast.
 
 1. Start with `fee` as an `i32`
@@ -167,6 +173,8 @@ fn main() {
 Every integer type has a maximum value it can hold. A `u8` can only go up to 255. If you try to store 259 in a `u8`, the program panics, the number overflowed.
 
 The fix is to use a bigger type. `u16` can hold up to 65,535. `u64` can hold numbers in the quintillions, more than enough for any payment amount.
+
+#### Your Task
 
 A contract adds a base amount and a fee. The result is 270, but both variables are typed as `u8`, which only holds up to 255. Right now it fails because `base` is typed as `u8` and the result overflows.
 
@@ -214,6 +222,8 @@ fn main() {
 Rust has two floating-point types: `f32` and `f64`. A floating-point number is any number with a decimal point, like `9.99` or `3.14`. Rust defaults to `f64` when you write a decimal without a type annotation, it is the standard choice because it is more precise.
 
 The rule that matters most: **you cannot mix a float and an integer in math without converting first**. `9.99 * 3` will not compile because `f64` and `i32` are different types. You must cast the integer to a float using `as f64`.
+
+#### Your Task
 
 A price (`f64`) needs to be multiplied by a quantity (integer). Right now it fails because `quantity` is an `i32` and Rust will not multiply it by an `f64` directly.
 
@@ -267,6 +277,8 @@ You now know the five things that matter for numbers in a Solana contract:
 5. Use `f64` for decimal math, but cast integers before mixing them with floats
 
 This exercise puts them together. The contract below tracks a subscription payment: a base amount, a discount to subtract, and a final total.
+
+#### Your Task
 
 A subscription payment contract tracks a base amount, a discount to subtract, and a final total. Right now all three variables are missing type annotations, and `total` is not computed.
 
