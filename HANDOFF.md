@@ -16,65 +16,74 @@
 
 ## What We Are Building — In Order
 
-**All three products live on the same site: Rust Bud** (own repo, own domain TBD, built in `game/` for now).
-Site name: **Rust Bud** (previously called "My Rust Journey" — fully renamed 2026-06-26).
-Site context doc: `game/GAME-CONTEXT.md` — read this every session before touching anything in `game/`.
-Site design system: `game/DESIGN_SYSTEM.md` — Creative Cards tokens. All UI follows this. Do not invent styles.
-Site spec: `game/SITE-DESIGN.md`
+**Rust Bud is its own product.** Read `game/GAME-HANDOFF.md` for all game state, build order, and design decisions.
+Entry point: `game/GAME-CONTEXT.md` → `game/GAME-HANDOFF.md` → `game/AGENT-ARCHITECTURE.md`
 
 ---
 
 ### 1. Flashcard Deck
 
-Collectible-style cards. One Rust term per card. Flip to see definition. Grouped into 8 decks by topic.
+Collectible-style cards. One Rust term per card. Flip to see definition.
 
-**Context doc:** `game/FLASHCARD-CONTEXT.md` — read this first every session before touching flashcard work.
-**Design system:** `game/rust-flashcards-visual-design.md` — read before touching any UI.
-**Vocabulary source:** `lessons/solana/rust-for-solana/VOCABULARY.md` — 8 decks, term counts, pending gaps.
-**Card design reference:** `game/ChatGPT Image Jun 10, 2026, 04_27_38 PM.png`
-**Proof HTML:** `docs/design/prototypes/rust-flashcards-card-proof.html`
-**Flashcard spec:** `docs/superpowers/specs/2026-06-10-rust-vocabulary-flashcards-prd.md`
+**Vocabulary source:** `lessons/solana/rust-for-solana/VOCABULARY.md` — 31 terms in Deck 1 (updated 2026-06-29)
+**Card design reference:** `game/_design/assets/ChatGPT Image Jun 10, 2026, 04_27_38 PM.png`
+**Proof HTML (working flip + correct shape):** `game/_refs/prototypes/rust-flashcards-card-proof.html`
+**Card preview (front + back, approved):** `game/_design/card-back-preview.html`
+**Rust logo SVG:** `game/_design/rust-logo.svg`
 
-**3 steps before building the full deck — do not skip:**
-1. Fill vocabulary gaps (Decks 1–4 incomplete — waiting on Kimi transcript extract)
-2. Assign icons to every term
-3. Codex builds the full HTML deck
+#### Card Design — Locked (2026-06-29)
 
-**Current status:** Step 1 unblocked. The "waiting on Kimi" note was stale — `practice/transcript-extract.md` already has Ownership (12 concepts) and Borrowing (10 concepts) fully extracted. Decks 3 and 4 can be filled from that file now.
+White card shell. Clip-path creates a stepped notch at top-left and diagonal cut at bottom-right. Uses `clip-path: path()` — not `polygon()`. Path coordinates come from `rust-flashcards-card-proof.html` and match exact panel pixel dimensions.
 
-**Flashcard gap summary (cross-referenced with Rust School study guides 2026-06-24):**
+- **Front:** white shell → lime gradient panel (clip-path) → white Rust logo (inline SVG) centered → "RUST" label in dark corner tab → term in white footer strip
+- **Back:** same shell → same clip-path, full card height → pale lime gradient → term title + Meaning / When to use it / Example sections with dividers
+- **Symbol cards:** show symbol large + name of the symbol in smaller muted text below (e.g. `()` with "unit type" underneath)
+- **Logo:** inline SVG from `rust-logo.svg` with `fill="white"` — do not use `filter:` or `mask-image:` on local files
 
-| Deck | Terms now | Gap | Source to fill from |
-|---|---|---|---|
-| 1 — Basics | 23 | ~4 (shadowing, `_`, statement vs expression, destructuring) | Session 2 has shadowing. Rest need transcript. |
-| 2 — Functions | 10 | 10–15 | Session 2 has basics. Scope, implicit return, unit return need transcript. |
-| 3 — Ownership | 5 | 15+ | `transcript-extract.md` § Ownership — ready to pull |
-| 4 — Borrowing | 4 | 15+ | `transcript-extract.md` § Borrowing — ready to pull |
-| 5 — Modules | 23 | ✅ Full | — |
-| 6 — Structs + Enums | 13 | 7–12 | Sessions 4 + 5 cover this fully |
-| 7 — Errors + Traits + Generics | 18 | 2–7 | Sessions 6 + 8 cover this fully |
-| 8 — Anchor + Solana | 22 | ✅ Full | — |
+Do not reopen card design. Build from the preview file.
 
-**Future task — New vocabulary decks (not started):**
-The new transcript extracts (sections 6–10: Tuples, Slices, Structs, Enums, Option, Flow Control) can feed new flashcard decks beyond the current 8. These don't exist in VOCABULARY.md yet. When ready: read each transcript section, extract terms in the same 3-column format (Term | What it is | When it's used), and add as new decks at the bottom of VOCABULARY.md. Target 20–25 terms per deck.
+#### Deck Structure — 13 decks (updated 2026-06-29)
 
-**Next Kimi task — Fill vocabulary gaps (completed 2026-06-24):**
-Read `VOCABULARY.md` first to see what each deck has and what's marked ⚠️ Pending. Then pull terms from the sources below and add them to the matching deck. Format must match exactly — three columns: `Term | What it is | When it's used`. Target 20–25 terms per deck.
+`game/flashcards/index.html` updated. First 4 decks collapsed into 2:
 
-| Deck | Pull from |
-|---|---|
-| 1 — Basics | Shadowing, `const`, loops, `break` from `lessons/rust-school/session-2/04-study-guide.md` § Terms To Know. Tuples, destructuring, `_` from `transcript-extract.md` § Section 6 (Tuples) and § Section 10 (Flow Control). |
-| 2 — Functions | Scope, implicit return, unit return `()`, `loop`, nested functions from `transcript-extract.md` § Section 1 (Functions). Extra terms from `lessons/rust-school/session-2/04-study-guide.md`. |
-| 3 — Ownership | All 12 concepts from `transcript-extract.md` § Section 2 (Ownership). |
-| 4 — Borrowing | All 10 concepts from `transcript-extract.md` § Section 3 (Borrowing). String vs &str terms from § Section 4. Slice terms from § Section 5. |
-| 6 — Structs + Enums | `lessons/rust-school/session-4/04-study-guide.md` § Terms To Know (Vec, HashMap, Some, None, Ok, Err). `lessons/rust-school/session-5/04-study-guide.md` § Terms To Know (Method, dot notation, &self, &mut self, associated function, #[derive(Debug)]). Also pull Struct and Enum concepts from `transcript-extract.md` § Sections 7 + 8. |
-| 7 — Errors + Traits + Generics | `lessons/rust-school/session-6/04-study-guide.md` § Terms To Know (recoverable error, unrecoverable error, error propagation, custom error enum, thiserror). `lessons/rust-school/session-8/02-synthesis.md` § Key Terms (static dispatch, dynamic dispatch, Box, V-table, impl Trait for Struct). |
+| # | Deck | Terms | File | Status |
+|---|---|---|---|---|
+| 01 | Values & Numbers | 16 | `values-numbers.html` | 🔲 Not built |
+| 02 | Types & Output | 15 | `types-output.html` | 🔲 Not built |
+| 03 | Functions | 16 | `functions.html` | 🔲 Not built |
+| 04 | Ownership | 15 | `ownership.html` | 🔲 Not built |
+| 05 | Borrowing | 17 | `borrowing.html` | 🔲 Not built |
+| 06 | String vs &str | 10 | `string-vs-str.html` | 🔲 Not built |
+| 07 | Slices | 10 | `slices.html` | 🔲 Not built |
+| 08 | Tuples | 10 | `tuples.html` | 🔲 Not built |
+| 09 | Structs | 12 | `structs.html` | 🔲 Not built |
+| 10 | Enums | 11 | `enums.html` | 🔲 Not built |
+| 11 | Option | 10 | `option.html` | 🔲 Not built |
+| 12 | Flow Control | 11 | `flow-control.html` | 🔲 Not built |
+| 13 | Anchor + Solana | 22 | `anchor-solana.html` | 🔲 Not built |
 
-Do NOT touch Decks 5 or 8 — they are already full.
+**Deck 1 term split (Values & Numbers = 16):**
+`let`, `mut`, Immutable, Variable, Shadowing, `_`, Destructuring, `const`, Integer, Signed `i`, Unsigned `u`, `u64`, `u8`, Float `f`, `f64`, `as`
 
-**Card proof HTML exists** — `docs/design/prototypes/rust-flashcards-card-proof.html` — working flip mechanic, correct silhouette, correct gradients. Needs visual review against `game/card ex.png` before moving to full deck. Session handoff: `docs/superpowers/handoffs/2026-06-10-rust-flashcards-handoff.md`.
+**Deck 2 term split (Types & Output = 15):**
+`bool`, `char`, Unit `()`, `&str`, `String`, Tuple, Array, Slice, `[u8; 32]`, `println!`, `{:?}`, Statement, Expression, `if`/`else`, Block `{}`
 
-**Do not touch flashcard code until vocabulary gaps are filled.**
+**Next step:** Build `values-numbers.html` and `types-output.html` using the locked card design from `card-back-preview.html`. Apply the new design to the existing `variables.html` at the same time. Push live once the first two decks look correct.
+
+**`game/flashcards/variables.html`** — exists but uses old card design. Needs to be rebuilt or replaced by `values-numbers.html`.
+
+#### VOCABULARY.md — current term counts
+
+| Deck | Terms | Status |
+|---|---|---|
+| 1 — The Basics | 31 | ✅ Full (updated 2026-06-29 — added Statement, Expression, if/else, Block) |
+| 2 — Functions | 16 | ✅ Full |
+| 3 — Ownership | 15 | ✅ Full |
+| 4 — Borrowing | 17 | ✅ Full |
+| 5 — Modules | 23 | ✅ Full |
+| 6 — Structs + Enums | 26 | ✅ Full |
+| 7 — Error + Traits + Generics | 23 | ✅ Full |
+| 8 — Anchor + Solana | 22 | ✅ Full |
 
 ---
 
@@ -88,12 +97,12 @@ Level map:
 
 | Level | File | Concept | Gradient |
 |---|---|---|---|
-| 1 | `game/level-01-data-types-functions.html` | Data types + Functions | `--grad-blue` |
-| 2 | `game/level-02-modules.html` | Modules | `--grad-grey` |
-| 3 | `game/level-03-module-system.html` | Module system | `--grad-lime` |
-| 4 | `game/level-04-ownership.html` | Ownership | `--grad-purple` |
-| 5 | `game/level-05-mutable-borrow.html` | Mutable borrowing | `--grad-violet` |
-| 6 | `game/level-06-reading-errors.html` | Reading compiler errors | `--grad-pink` |
+| 1 | `game/levels/level-01-data-types-functions.html` | Data types + Functions | `--grad-blue` |
+| 2 | `game/levels/level-02-modules.html` | Modules | `--grad-grey` |
+| 3 | `game/levels/level-03-module-system.html` | Module system | `--grad-lime` |
+| 4 | `game/levels/level-04-ownership.html` | Ownership | `--grad-purple` |
+| 5 | `game/levels/level-05-mutable-borrow.html` | Mutable borrowing | `--grad-violet` |
+| 6 | `game/levels/level-06-reading-errors.html` | Reading compiler errors | `--grad-pink` |
 
 Level page structure:
 - Header: level number + concept name + gradient banner
@@ -104,7 +113,7 @@ Level page structure:
 
 Progress tracking: Supabase. Table: `game_progress` (id, level int, completed bool, completed_at timestamptz).
 
-Level 1 is already built: `game/level-01-data-types-functions.html`
+Level 1 is already built: `game/levels/level-01-data-types-functions.html`
 
 **Level 1 content (for reference):**
 - Story: subscriber wants to pay, contract needs to store amount/status/wallet
@@ -124,41 +133,42 @@ Level 1 is already built: `game/level-01-data-types-functions.html`
 
 ### 3. Rust Exercise Pages — Interactive Build (new)
 
-One page per topic. SQLNoir-style layout. Three tabs: Exercises · Answers · Terms to Know.
+One page per topic. SQLNoir-style layout. Four tabs: Overview · Exercises · Answers · Terms to Know.
 
-**Full spec:** `game/EXERCISE-PAGE-DESIGN.md` — read this before building.
-**Wireframe:** `game/EXERCISE-WIREFRAME.md` — approved layout for both the index page and exercise pages.
-**Exercise content:** `game/exercises/` — one .md file per topic. All 11 files are built.
-**Terms source:** `game/KEY-TERMS.md` — aggregate doc, one heading per topic, feeds the Terms to Know tab on every exercise page.
+**Full spec:** `game/_docs/EXERCISE-PAGE-DESIGN.md` — read this before building.
+**Wireframe:** `game/_docs/EXERCISE-WIREFRAME.md` — approved layout for both the index page and exercise pages.
+**Exercise content:** `game/exercises/` — one .md file per topic. All 14 files are built.
+**Terms source:** `game/_docs/KEY-TERMS.md` — aggregate doc, one heading per topic, feeds the Terms to Know tab on every exercise page.
+
+**Canonical template:** `game/exercises/variables.html` — all new exercise pages must copy this file exactly.
 
 **Layout summary:**
-- **Exercises tab** — sub-nav (Exercise 1 · Exercise 2 · …) with static side-by-side: exercise text left, code + playground link right. Switching exercise updates both panels.
-- **Answers tab** — own full-width view. All 10 answers listed with corrected code + why explanation.
-- **Terms to Know tab** — own full-width view. Table pulled from `game/KEY-TERMS.md` matching section.
+- **Overview tab** — topic label + headline + one-sentence description + divider + Quick Reference table (2 columns: Concept / What it means)
+- **Exercises tab** — sub-nav (Exercise 1 · Exercise 2 · …) with static side-by-side: exercise text left, Rust Playground iframe right. Switching exercise updates both panels.
+- **Answers tab** — own full-width view. All answers listed with corrected code + why explanation.
+- **Terms to Know tab** — own full-width view. Table: Term / What it means / When you use it.
 
 **Content source:** `game/exercises/` — one `.md` file per topic. All 14 topics are built. Each file has 6 exercises (5 pure Rust + 6th contract). HTML pages use 5 (exercises 1-4 + exercise 6 from the .md).
 
-**Playground:** Cannot embed — Rust Playground blocks iframes. Instead: styled code block showing starter code + "Open in Rust Playground →" button that pre-loads code via `?code=URL_ENCODED` URL param.
-
-**Status (as of 2026-06-27):**
-- `game/variables.html` ✅ Built — canonical template for all exercise pages
-- `game/02-numbers.html` — draft exists locally, waiting for user to finish .md exercises
-- `game/03-chars-bools.html` — draft exists locally, waiting for user to finish .md exercises
-- `game/04-statements-expressions.html` — draft exists locally, waiting for user to finish .md exercises
-- `game/index.html` 🔲 Not built — landing page with topic card grid
-- `game/functions.html` 🔲 Not built
+**Status (as of 2026-06-29):**
+- `game/exercises/variables.html` ✅ Built and updated — canonical template
+- `game/exercises/numbers.html` ✅ Updated — Overview tab, new header, em dashes fixed, task format standardized
+- `game/exercises/chars-bools.html` ✅ Updated — same
+- `game/exercises/statements-expressions.html` ✅ Updated — same
+- `game/exercises/index.html` 🔲 Not built — topic card grid landing page
+- `game/exercises/functions.html` 🔲 Not built
 - All other topic pages 🔲 Not built
 
-**Next session — when user finishes .md exercises:**
-1. Verify/update the 3 draft HTML pages (numbers, chars-bools, statements-expressions) using exercises 1-4 + exercise 6 from each .md
-2. `game/functions.html` — duplicate `variables.html`, use exercises 1-4 + exercise 6 from `game/exercises/05-functions.md`
-3. `game/index.html` — Rust: Exercises landing page (topic card grid)
+**Next session — build remaining exercise pages:**
+1. `game/exercises/functions.html` — copy `variables.html`, use exercises 1-4 + exercise 6 from `game/exercises/05-functions.md`
+2. `game/exercises/index.html` — Rust: Exercises landing page (topic card grid)
+3. Continue building remaining topic pages
 
 **Template duplication rule (read before building any exercise page):**
 1. Copy `variables.html`, rename to topic
-2. Update `<title>` and header title to `Rust: [Topic]`
-3. Replace `exercises` JS array — use exercises 1-4 (pure Rust) + exercise 6 (contract) from the matching `.md` file. Skip exercise 5 from the .md — it stays as bonus practice in the markdown only.
-4. Replace Terms table — matching section from `game/KEY-TERMS.md`
+2. Update `<title>`, header title, Overview tab content (topic, headline, desc, Quick Reference table)
+3. Replace `exercises` JS array — use exercises 1-4 (pure Rust) + exercise 6 (contract) from the matching `.md` file. Skip exercise 5 — stays as bonus in the markdown only.
+4. Replace Terms to Know table — matching section from `game/KEY-TERMS.md`
 5. Do not touch layout, CSS, or tab/subnav JS
 
 **Exercise file format:**
@@ -166,12 +176,23 @@ One page per topic. SQLNoir-style layout. Three tabs: Exercises · Answers · Te
 - HTML pages: 5 exercises — 4 pure Rust + 5th is the contract capstone (mirrors `variables.html`)
 - This gives options: the `.md` is the full practice set; the HTML page is the condensed game version
 
+**Exercise .md format rules (apply to all four files — canonical example: `01-variables.md`):**
+- Task format: (1) scenario sentence naming the situation, (2) "Right now it fails because..." as its own paragraph, (3) numbered steps as direct imperative instructions. No "The code wants to:" or "The code below wants to:" bridge sentence.
+- Track A, Exercises 1–4: no Solana or smart-contract context. Pure Rust scenarios only. Exercise 5 + all Track B exercises may use contract context.
+- No em dashes anywhere. Use commas or rephrase.
+- Verified clean: `01-variables.md`, `02-numbers.md`, `03-chars-bools.md`, `04-statements-expressions.md` (updated 2026-06-29)
+
 **Exercise page design decisions (locked — do not re-debate):**
 - 5 exercises per HTML page: 4 concept + 1 contract build
-- Left panel: kicker + title + explainer + YOUR TASK + starter code block + fix instruction + expected output
-- Right panel: dark bar (orange dot + "Rust Playground" label) + official play.rust-lang.org iframe
-- URL: `https://play.rust-lang.org/?version=stable&edition=2021&code=<encoded>` — no `mode=debug`
+- Header: `site-header-left` (Rust Buddy / Exercises / Topic breadcrumb) + `nav-links` (Exercises | Flashcards | Resources) on the right — matches `variables.html` exactly
+- 4 tabs: Overview · Exercises · Answers · Terms to Know. Exercises tab is the default active tab.
+- Left panel: kicker + title + explainer + YOUR TASK label + task body + playground hint + starter code block + fix instruction + expected output
+- Playground hint: "Clear the Playground on the right and paste this code to begin." — appears above every starter code block in muted small text
+- Right panel: dark bar (orange dot + "Rust Playground" label) + official play.rust-lang.org iframe pre-loaded with starter code via URL encoding
+- Task format: (1) scenario context sentence — what the contract/situation is about, (2) "Right now it fails because..." as its own `<p>`, (3) `<ol>` numbered steps directly — no "The code wants to:" bridge sentence. The "Your Task" label from `renderLeft` already frames the section.
+- Terms to Know: no em dashes — use commas or rephrase
 - No em dashes anywhere in content
+- URL: `https://play.rust-lang.org/?version=stable&edition=2021&code=<encoded>` — no `mode=debug`
 
 ---
 
