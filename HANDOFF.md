@@ -25,8 +25,8 @@ Hero rewrites, lighter font weights, plain section labels pushed to Vercel. Live
 
 ## What We Are Building — In Order
 
-**Rust Bud is its own product.** Read `game/GAME-HANDOFF.md` for all game state, build order, and design decisions.
-Entry point: `game/GAME-CONTEXT.md` → `game/GAME-HANDOFF.md` → `game/AGENT-ARCHITECTURE.md`
+**Rust Bud is its own product.** Read `game/_docs/GAME-HANDOFF.md` for all game state, build order, and design decisions.
+Entry point: `game/_docs/GAME-CONTEXT.md` → `game/_docs/GAME-HANDOFF.md` → `game/_docs/AGENT-ARCHITECTURE.md`
 
 ---
 

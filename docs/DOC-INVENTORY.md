@@ -73,8 +73,8 @@ All Rust Buddy build docs live inside `game/` (the rust-bud repo). Use these for
 
 | File | What It Is | When To Use It |
 |---|---|---|
-| `game/GAME-HANDOFF.md` | Game session source of truth — build state, what's next, docs index | Start of every Rust Buddy session |
-| `game/AGENT-ARCHITECTURE.md` | Pipeline visual, agent routing, content map | Understanding how game agents operate |
+| `game/_docs/GAME-HANDOFF.md` | Game session source of truth — build state, what's next, docs index | Start of every Rust Buddy session |
+| `game/_docs/AGENT-ARCHITECTURE.md` | Pipeline visual, agent routing, content map | Understanding how game agents operate |
 | `game/_design/DESIGN_SYSTEM.md` | Full UI spec — colors, typography, layout, nav | Before building any game page |
 | `game/_design/rust-flashcards-visual-design.md` | Flashcard card anatomy, clip-path, gradients, icon rules | Before building any flashcard deck |
 | `game/_docs/COPY.md` | All page-level copy — titles, descriptions, deck colors | Source of truth for all text on the site |
@@ -118,9 +118,9 @@ If you are resuming project work, start with:
 
 If you are working on Rust Buddy (exercises or flashcards), start with:
 
-1. `game/GAME-HANDOFF.md`
+1. `game/_docs/GAME-HANDOFF.md`
 2. `game/_docs/agent-cards/rust-game-agent.md`
-3. `game/AGENT-ARCHITECTURE.md`
+3. `game/_docs/AGENT-ARCHITECTURE.md`
 
 If you are routing a source to an agent, read:
 
