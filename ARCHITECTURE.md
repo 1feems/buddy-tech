@@ -211,7 +211,8 @@ rust-journey/
 
 **The Rust Game Agent routes internally** — it receives a topic + timestamp range and dispatches to the Exercise Agent, the Flashcard Agent, or both.
 
-**Agent cards:** `docs/agent-cards/` — what each specialist does and produces
+**Agent cards (platform):** `docs/agent-cards/` — Education, Video, Social, Apply agents
+**Agent cards (Rust Buddy):** `game/_docs/agent-cards/` — self-contained in the rust-bud repo. Do not route Rust Buddy build tasks through platform agents.
 **Topic profiles:** `docs/profiles/` — tone, audience, templates, output location per topic
 
 ---

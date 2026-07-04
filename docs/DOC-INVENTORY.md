@@ -31,6 +31,76 @@ Use this when you are not sure what a file is for or whether you need to read it
 | `docs/superpowers/specs/2026-05-29-education-template-system-design.md` | Approved education template system spec | When checking the design decision for the master template system | Records that one guide governs education templates and that generated drafts are reused |
 | `docs/superpowers/plans/2026-05-29-education-template-system-implementation.md` | Implementation plan for the education template system | When applying the approved template work | Lists the exact build tasks and target files |
 
+---
+
+## Architecture
+
+| File | What It Is | When To Use It |
+|---|---|---|
+| `SYSTEM-OVERVIEW.md` | Full system overview — Buddy Tech as a studio, client model, pipeline, agent inventory, open questions | Hand to an AI engineer for review, or read to understand how Buddy Tech and Rust Buddy connect |
+| `ARCHITECTURE.md` | Repo structure, pipeline tracks, agent coordination overview | When orienting to the system or adding a new track/agent |
+| `weblayout/public/architecture.html` | Visual architecture diagram — 4 specialist agents, output tracks, use cases | When presenting or reviewing the full system at a glance |
+| `docs/AGENT-COORDINATION.md` | Full agent coordination blueprint — Supabase status flow, reuse guide | When building or debugging the pipeline |
+
+---
+
+## Agent Cards
+
+One card per specialist agent. The orchestrator reads these to know what each agent does, what it needs, and what it produces.
+
+**Platform agents** (`docs/agent-cards/`) — Buddy Tech pipeline:
+
+| File | Agent | What It Produces |
+|---|---|---|
+| `docs/agent-cards/education-agent.md` | Education Agent | Study pages — overview, lesson, synthesis, study guide, exercise, homework |
+| `docs/agent-cards/education-assets-agent.md` | Education Assets Agent | Formatted learning assets — flashcard decks, slide decks, exercise docs |
+| `docs/agent-cards/social-agent.md` | Social Agent | Tweets, threads, Instagram posts |
+| `docs/agent-cards/video-agent.md` | Video Agent | YouTube scripts, illustration briefs, short outlines |
+
+**Rust Buddy agents** (`game/_docs/agent-cards/`) — self-contained in the rust-bud repo. Do not route Rust Buddy build tasks through platform agents.
+
+| File | Agent | What It Produces |
+|---|---|---|
+| `game/_docs/agent-cards/rust-game-agent.md` | Rust Game Agent | Coordinator — routes to sub-agents |
+| `game/_docs/agent-cards/practice-exercise-agent.md` | Practice Exercise Agent | Exercise HTML pages |
+| `game/_docs/agent-cards/flashcard-agent.md` | Flashcard Agent | Flashcard deck HTML pages |
+
+---
+
+## Rust Buddy — Game Docs
+
+All Rust Buddy build docs live inside `game/` (the rust-bud repo). Use these for any game-related work.
+
+| File | What It Is | When To Use It |
+|---|---|---|
+| `game/GAME-HANDOFF.md` | Game session source of truth — build state, what's next, docs index | Start of every Rust Buddy session |
+| `game/AGENT-ARCHITECTURE.md` | Pipeline visual, agent routing, content map | Understanding how game agents operate |
+| `game/_design/DESIGN_SYSTEM.md` | Full UI spec — colors, typography, layout, nav | Before building any game page |
+| `game/_design/rust-flashcards-visual-design.md` | Flashcard card anatomy, clip-path, gradients, icon rules | Before building any flashcard deck |
+| `game/_docs/COPY.md` | All page-level copy — titles, descriptions, deck colors | Source of truth for all text on the site |
+| `game/_docs/STYLE-GUIDE.md` | Voice, tone, reading level, copy rules | Before writing any game page content |
+| `game/_docs/EXERCISE-PAGE-DESIGN.md` | Exercise page layout, tab structure, 6-exercise pattern | Before building an exercise page |
+| `lessons/solana/rust-for-solana/VOCABULARY.md` | All Rust terms — deck map, content, page descriptions | Content source for all flashcard decks |
+
+---
+
+## Transcripts
+
+Raw transcripts — source material only, never generate content from these directly. Clean and build lesson pages from them.
+
+| File | Source | What It Covers |
+|---|---|---|
+| `pipeline/transcripts/solana/rust-for-solana/raw/freecodecamp-learn-rust-complete-course.txt` | freeCodeCamp — Learn Rust Programming Complete Course (YouTube, 2023, 1.1M views) | Full Rust language from scratch — data types through advanced topics. Exercise-based teaching: explains what and why before each exercise. Potential source for rust-for-solana lessons 1–15 and ordering review. |
+| `pipeline/transcripts/solana/rust-for-solana/raw/ackee-intro-to-solana-and-blockchain.txt` | Ackee Blockchain Security YouTube | Intro to Solana and blockchain |
+| `pipeline/transcripts/solana/rust-for-solana/raw/ackee-rust-101-for-solana.txt` | Ackee Blockchain Security YouTube | Rust 101 for Solana developers |
+| `pipeline/transcripts/solana/rust-for-solana/raw/ackee-programming-model-1-programs-accounts-transactions.txt` | Ackee Blockchain Security YouTube | Programming Model I — programs, accounts, transactions |
+| `pipeline/transcripts/solana/rust-for-solana/raw/ackee-programming-model-2-pdas-and-cpis.txt` | Ackee Blockchain Security YouTube | Programming Model II — PDAs and CPIs |
+| `pipeline/transcripts/solana/rust-for-solana/raw/ackee-dev-debug-practices.txt` | Ackee Blockchain Security YouTube | Dev and debug practices |
+| `pipeline/transcripts/solana/rust-for-solana/raw/ackee-technical-writing-bonus.txt` | Ackee Blockchain Security YouTube | Technical writing bonus |
+| `pipeline/transcripts/solana/rust-for-solana/raw/lesson-15-anchor-introduction.txt` | YouTube | Anchor introduction |
+
+---
+
 ## Quick Rule
 
 If you are choosing or changing an education template, start with:
@@ -45,3 +115,14 @@ If you are resuming project work, start with:
 
 1. `HANDOFF.md`
 2. `.vibebuddy/SCOPING-LEARNINGS.md` only if estimating or tracking task time
+
+If you are working on Rust Buddy (exercises or flashcards), start with:
+
+1. `game/GAME-HANDOFF.md`
+2. `game/_docs/agent-cards/rust-game-agent.md`
+3. `game/AGENT-ARCHITECTURE.md`
+
+If you are routing a source to an agent, read:
+
+1. `docs/agent-cards/` — find the right agent card for the output type
+2. `ARCHITECTURE.md` — confirm the track and output path

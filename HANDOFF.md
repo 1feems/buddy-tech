@@ -6,11 +6,20 @@
 
 ## What This Is
 
-**Buddy Tech** is a personal learning tool for a non-technical founder learning Rust and Solana. It is also a client use case for an agent pipeline — the pipeline that builds lesson content from transcripts is the real product.
+**Buddy Tech** is an agent-orchestrated technical communications studio that helps technical teams transform complex knowledge into educational content, documentation, and product communications.
 
-**Core loop:** Drop transcript → Claude builds lesson pages → commit + push → user studies on GitHub.
+It operates a client model. **Rust School (HerDAO)** is the founding client — live Rust for Solana sessions are the source content. **Rust Buddy** is the first product built from that content, deployed at rustbuddy.vercel.app.
+
+**Core loop:** Drop transcript → agents build lesson pages + game content + communication assets → commit + push → live on GitHub and Vercel.
 
 **Find all docs:** `docs/DOC-INVENTORY.md`
+**System overview (for technical review):** `SYSTEM-OVERVIEW.md`
+
+---
+
+## UX Fixes — ✅ Done (2026-06-30)
+
+Hero rewrites, lighter font weights, plain section labels pushed to Vercel. Live at `https://rust-bud.vercel.app`.
 
 ---
 
@@ -25,52 +34,64 @@ Entry point: `game/GAME-CONTEXT.md` → `game/GAME-HANDOFF.md` → `game/AGENT-A
 
 Collectible-style cards. One Rust term per card. Flip to see definition.
 
-**Vocabulary source:** `lessons/solana/rust-for-solana/VOCABULARY.md` — 31 terms in Deck 1 (updated 2026-06-29)
-**Card design reference:** `game/_design/assets/ChatGPT Image Jun 10, 2026, 04_27_38 PM.png`
-**Proof HTML (working flip + correct shape):** `game/_refs/prototypes/rust-flashcards-card-proof.html`
-**Card preview (front + back, approved):** `game/_design/card-back-preview.html`
-**Rust logo SVG:** `game/_design/rust-logo.svg`
+**Vocabulary source:** `lessons/solana/rust-for-solana/VOCABULARY.md`
+**Canonical card preview (front + back, approved):** `game/_design/card-back-preview.html`
+**Live reference pages (use these — /tmp/ files don't survive reboot):**
+- Flashcard landing: `https://rust-bud.vercel.app/flashcards/index.html`
+- Values deck (approved design): `https://rust-bud.vercel.app/flashcards/values.html`
 
-#### Card Design — Locked (2026-06-29)
+#### Card Design — Locked (2026-06-30)
 
-White card shell. Clip-path creates a stepped notch at top-left and diagonal cut at bottom-right. Uses `clip-path: path()` — not `polygon()`. Path coordinates come from `rust-flashcards-card-proof.html` and match exact panel pixel dimensions.
+- **Shell:** `#F2F5F7`
+- **Front panel:** 232×280, lime gradient, clip-path notch shape, Rust logo centered, term only in footer (62px) — no sublabel
+- **Symbol cards only:** symbol and name on one line in footer, e.g. `_ UNDERSCORE`
+- **Back panel:** 232×332, pale lime gradient (`#DCF5A8 → #EDFCCB`), term title top-right (26px), sections flow from top (padding 42px top). Section labels: `#A8D92F`, 11px, weight 900.
+- **5th deck color:** Yellow (`#FFFD74` range) — not Gold
+- **Deck names:** single word — VALUES, TYPES, FUNCTIONS, OWNERSHIP, BORROWING
+- **Template for new decks:** `game/_design/deck-template.html` — copy this, never start blank
+- **Full spec:** `game/_design/rust-flashcards-visual-design.md`
 
-- **Front:** white shell → lime gradient panel (clip-path) → white Rust logo (inline SVG) centered → "RUST" label in dark corner tab → term in white footer strip
-- **Back:** same shell → same clip-path, full card height → pale lime gradient → term title + Meaning / When to use it / Example sections with dividers
-- **Symbol cards:** show symbol large + name of the symbol in smaller muted text below (e.g. `()` with "unit type" underneath)
-- **Logo:** inline SVG from `rust-logo.svg` with `fill="white"` — do not use `filter:` or `mask-image:` on local files
-
-Do not reopen card design. Build from the preview file.
-
-#### Deck Structure — 13 decks (updated 2026-06-29)
-
-`game/flashcards/index.html` updated. First 4 decks collapsed into 2:
+#### Deck Structure — 13 decks
 
 | # | Deck | Terms | File | Status |
 |---|---|---|---|---|
-| 01 | Values & Numbers | 16 | `values-numbers.html` | 🔲 Not built |
-| 02 | Types & Output | 15 | `types-output.html` | 🔲 Not built |
+| 01 | Values | 16 | `values.html` | ✅ Ready to push (staged this session) |
+| 02 | Types | 15 | `types.html` | 🔲 Not built |
 | 03 | Functions | 16 | `functions.html` | 🔲 Not built |
 | 04 | Ownership | 15 | `ownership.html` | 🔲 Not built |
 | 05 | Borrowing | 17 | `borrowing.html` | 🔲 Not built |
-| 06 | String vs &str | 10 | `string-vs-str.html` | 🔲 Not built |
+| 06 | Strings | 10 | `strings.html` | 🔲 Not built |
 | 07 | Slices | 10 | `slices.html` | 🔲 Not built |
 | 08 | Tuples | 10 | `tuples.html` | 🔲 Not built |
 | 09 | Structs | 12 | `structs.html` | 🔲 Not built |
 | 10 | Enums | 11 | `enums.html` | 🔲 Not built |
 | 11 | Option | 10 | `option.html` | 🔲 Not built |
-| 12 | Flow Control | 11 | `flow-control.html` | 🔲 Not built |
-| 13 | Anchor + Solana | 22 | `anchor-solana.html` | 🔲 Not built |
+| 12 | Flow | 11 | `flow.html` | 🔲 Not built |
+| 13 | Anchor | 22 | `anchor.html` | 🔲 Not built |
 
-**Deck 1 term split (Values & Numbers = 16):**
-`let`, `mut`, Immutable, Variable, Shadowing, `_`, Destructuring, `const`, Integer, Signed `i`, Unsigned `u`, `u64`, `u8`, Float `f`, `f64`, `as`
+**Deck 1 terms (Values = 16):**
+`let`, `mut`, Immutable, Variable, Shadowing, `_` (Underscore), Destructuring, `const`, Integer, Signed `i`, Unsigned `u`, `u64`, `u8`, Float `f`, `f64`, `as`
 
-**Deck 2 term split (Types & Output = 15):**
+**Deck 2 terms (Types = 15):**
 `bool`, `char`, Unit `()`, `&str`, `String`, Tuple, Array, Slice, `[u8; 32]`, `println!`, `{:?}`, Statement, Expression, `if`/`else`, Block `{}`
 
-**Next step:** Build `values-numbers.html` and `types-output.html` using the locked card design from `card-back-preview.html`. Apply the new design to the existing `variables.html` at the same time. Push live once the first two decks look correct.
+#### Ready to Commit + Push (next session start)
 
-**`game/flashcards/variables.html`** — exists but uses old card design. Needs to be rebuilt or replaced by `values-numbers.html`.
+All three files were updated 2026-06-30 and need a single commit + push to go live on Vercel:
+
+| File | What changed |
+|---|---|
+| `flashcards/values.html` | New file — Values deck with updated design (26px title, correct padding, _ UNDERSCORE card, hero description) |
+| `flashcards/index.html` | Updated to new clip-path card design, VALUES now live linking to `values.html`, Gold color removed |
+| `exercises/variables.html` | Updated — has all 6 exercises (Binding, Mutability, Scope, Shadowing, Destructuring, Contract build) |
+
+Design files also modified (commit alongside):
+- `_design/DESIGN_SYSTEM.md` — flashcard colors added
+- `_design/card-back-preview.html` — all design corrections
+- `_design/rust-flashcards-visual-design.md` — full rewrite with correct values
+- `_design/deck-template.html` — new file, locked template for all future decks
+
+**Old files to leave alone for now:** `flashcards/variables.html` (old deck, old design — not linked from index anymore), `flashcards/values-numbers.html` (replaced by `values.html`). Can archive later.
 
 #### VOCABULARY.md — current term counts
 
