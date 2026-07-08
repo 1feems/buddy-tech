@@ -3,7 +3,7 @@
 > Read this every session before touching anything in `game/`.
 > This is the game's source of truth. Root `HANDOFF.md` points here.
 
-Last updated: 2026-07-07 (session 9)
+Last updated: 2026-07-08 (session 10)
 
 ---
 
@@ -19,13 +19,7 @@ For the full picture of how Rust Buddy fits within Buddy Tech and the client mod
 
 ## What's Next
 
-### 1. Link styles.css to Every HTML Page
-
-Add `<link rel="stylesheet" href="../_design/styles.css">` to the `<head>` of every page in `exercises/`, `flashcards/`, `resources/`, and `index.html`. Until this is done the design tokens have no effect on the live site.
-
-After linking: commit and push.
-
-### 2. Flashcard Decks — Build Remaining 7
+### 1. Flashcard Decks — Build Remaining 7
 
 Build one HTML file per deck. Use `flashcards/values.html` as the template — copy exactly, swap gradient class and card content only.
 
@@ -45,18 +39,6 @@ Build one HTML file per deck. Use `flashcards/values.html` as the template — c
 | FLOW | `flashcards/flow.html` | Orange | 29 | Trim to ~16 before building |
 
 After each file is built: update `flashcards/index.html` to flip that deck card from `class="soon"` to `class="live"`, then commit and push.
-
-### 3. Build Exercise Pages 7-13 — DONE
-
-All 7 pages built and in `game/exercises/`. Session 9 also updated `variables.html` (exercises 4 and 5 rewritten) and fixed `01-variables.md` to match the live HTML.
-
-Key fixes applied in session 9:
-- `variables.html` Ex 4 (Shadowing): rewritten with `plan = "basic"` / `"premium"` analogy
-- `variables.html` Ex 5 (Destructuring): rewritten with `profile = ("Alex", 42)` / `name`, `age`
-- `slices.html` Ex 6: fixed `size_of_val(slice)` → `size_of_val(&slice)` to correctly measure the fat pointer (16 bytes, not 8)
-- `enums.html` Ex 1: added `#[derive(Debug)]` requirement and changed `{}` → `{:?}`
-- `enums.html` Ex 2: added `#[derive(Debug)]` to starter code so run-as-is works
-- `enums.html` Ex 4: reframed as fill-in-the-blank for cast type instead of misleading "fix" task
 
 ### Later
 
