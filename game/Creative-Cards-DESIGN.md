@@ -5,12 +5,12 @@ description: "Creative Cards Feature Section is designed for highlighting produc
 colors:
   primary: "#FF7657"
   secondary: "#DFFF65"
-  tertiary: "#F97316"
+  tertiary: "#84CC16"
   neutral: "#FFFFFF"
   background: "#FFFFFF"
   surface: "#FF7657"
   text-primary: "#171714"
-  text-secondary: "#77766F"
+  text-secondary: "#FFFFFF"
   border: "#171714"
   accent: "#FF7657"
 typography:
@@ -36,16 +36,16 @@ spacing:
   section-padding: "32px"
 components:
   card:
-    backgroundColor: "#1E1E1A"
-    rounded: "20px"
-    padding: "16px"
+    backgroundColor: "{colors.secondary}"
+    rounded: "31px"
+    padding: "32px"
 ---
 
 ## Overview
 
 - **Composition cues:**
   - Layout: Grid
-  - Content Width: Full Bleed
+  - Content Width: Bounded
   - Framing: Open
   - Grid: Strong
 
@@ -55,10 +55,10 @@ The color system uses dark mode with #FF7657 as the main accent and #FFFFFF as t
 
 - **Primary (#FF7657):** Main accent and emphasis color.
 - **Secondary (#DFFF65):** Supporting accent for secondary emphasis.
-- **Tertiary (#F97316):** Reserved accent for supporting contrast moments.
+- **Tertiary (#84CC16):** Reserved accent for supporting contrast moments.
 - **Neutral (#FFFFFF):** Neutral foundation for backgrounds, surfaces, and supporting chrome.
 
-- **Usage:** Background: #FFFFFF; Surface: #FF7657; Text Primary: #171714; Text Secondary: #77766F; Border: #171714; Accent: #FF7657
+- **Usage:** Background: #FFFFFF; Surface: #FF7657; Text Primary: #171714; Text Secondary: #FFFFFF; Border: #171714; Accent: #FF7657
 
 - **Gradients:** bg-gradient-to-br from-white/80 to-black/5 via-white/20, bg-gradient-to-br from-white/10 to-black/40 via-black/0, bg-gradient-to-br from-white to-black/5 via-white
 
@@ -71,12 +71,12 @@ Typography relies on Inter across display, body, and utility text.
 
 ## Layout
 
-Layout follows a grid composition with reusable spacing tokens. Preserve the grid, full bleed structural frame before changing ornament or component styling. Use 12px as the base rhythm and let larger gaps step up from that cadence instead of introducing unrelated spacing values.
+Layout follows a grid composition with reusable spacing tokens. Preserve the grid, bounded structural frame before changing ornament or component styling. Use 12px as the base rhythm and let larger gaps step up from that cadence instead of introducing unrelated spacing values.
 
-Treat the page as a grid / full bleed composition, and keep that framing stable when adding or remixing sections.
+Treat the page as a grid / bounded composition, and keep that framing stable when adding or remixing sections.
 
 - **Layout type:** Grid
-- **Content width:** Full Bleed
+- **Content width:** Bounded
 - **Base unit:** 12px
 - **Scale:** 1px, 12px, 16px, 24px, 32px, 45px, 95px, 100px
 - **Section padding:** 32px, 50px, 55px, 96px
@@ -111,6 +111,8 @@ Use the radius family intentionally: larger surfaces can open up, but controls a
 Reuse the existing card surface recipe for content blocks.
 
 ### Cards and Surfaces
+- **Card surface:** background #DFFF65, border 0px solid rgb(229, 231, 235), radius 31px, padding 32px, shadow none.
+- **Card surface:** background #141412, border 0px solid rgb(229, 231, 235), radius 31px, padding 32px, shadow none.
 - **Card surface:** background #1E1E1A, border 1px solid rgba(255, 255, 255, 0.2), radius 20px, padding 16px, shadow rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.25) 0px 25px 50px -12px.
 
 ### Iconography
@@ -134,12 +136,12 @@ Use these constraints to keep future generations aligned with the current system
 
 ## Motion
 
-Motion feels controlled and interface-led across text, layout, and section transitions. Timing clusters around 700ms and 300ms. Easing favors ease and 0.2. Scroll choreography uses GSAP ScrollTrigger for section reveals and pacing.
+Motion feels controlled and interface-led across text, layout, and section transitions. Timing clusters around 300ms and 500ms. Easing favors ease and 0.2. Scroll choreography uses GSAP ScrollTrigger for section reveals and pacing.
 
 **Motion Level:** moderate
 
-**Durations:** 700ms, 300ms, 500ms, 1000ms
+**Durations:** 300ms, 500ms, 700ms, 1000ms
 
-**Easings:** ease, 0.2, 1), cubic-bezier(0.2, 0.8, 0
+**Easings:** ease, 0.2, 1), 0, cubic-bezier(0.2, 0.8
 
 **Scroll Patterns:** gsap-scrolltrigger

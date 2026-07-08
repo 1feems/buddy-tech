@@ -3,7 +3,7 @@
 > Read this every session before touching anything in `game/`.
 > This is the game's source of truth. Root `HANDOFF.md` points here.
 
-Last updated: 2026-07-04 (session 7)
+Last updated: 2026-07-07 (session 9)
 
 ---
 
@@ -46,10 +46,21 @@ Build one HTML file per deck. Use `flashcards/values.html` as the template — c
 
 After each file is built: update `flashcards/index.html` to flip that deck card from `class="soon"` to `class="live"`, then commit and push.
 
+### 3. Build Exercise Pages 7-13 — DONE
+
+All 7 pages built and in `game/exercises/`. Session 9 also updated `variables.html` (exercises 4 and 5 rewritten) and fixed `01-variables.md` to match the live HTML.
+
+Key fixes applied in session 9:
+- `variables.html` Ex 4 (Shadowing): rewritten with `plan = "basic"` / `"premium"` analogy
+- `variables.html` Ex 5 (Destructuring): rewritten with `profile = ("Alex", 42)` / `name`, `age`
+- `slices.html` Ex 6: fixed `size_of_val(slice)` → `size_of_val(&slice)` to correctly measure the fat pointer (16 bytes, not 8)
+- `enums.html` Ex 1: added `#[derive(Debug)]` requirement and changed `{}` → `{:?}`
+- `enums.html` Ex 2: added `#[derive(Debug)]` to starter code so run-as-is works
+- `enums.html` Ex 4: reframed as fill-in-the-blank for cast type instead of misleading "fix" task
+
 ### Later
 
 - V2 flashcard study mode: single card centered, flip on click, "Know it" / "Still learning" buttons, progress bar. Build after all decks are done.
-- Exercise pages for remaining topics (Borrowing, String vs &str, Slices, Structs, Enums, etc.) — source `.md` files exist in `game/exercises/`
 - Game levels reskin (`game/levels/`) — old style, low priority
 
 ---
@@ -75,7 +86,7 @@ After each file is built: update `flashcards/index.html` to flip that deck card 
 
 ## Notes for Next Agent
 
-- Exercise page template: `exercises/variables.html` — copy exactly, change only title, exercises, and code snippets
+- Exercise page template: `exercises/ownership.html` — copy exactly, change only title, exercises, and code snippets
 - Flashcard deck template: `flashcards/values.html` — copy exactly, change gradient class and card content
 - No em dashes anywhere on the site
 - Hero titles are always one line — no `<br>` tags

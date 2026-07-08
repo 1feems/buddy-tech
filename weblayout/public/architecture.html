@@ -238,13 +238,15 @@
     </div>
 
     <div class="fork">
-      <svg viewBox="0 0 760 36" fill="none">
-        <line x1="380" y1="0" x2="122" y2="36" stroke="#ebaec2" stroke-width="2"/>
-        <line x1="380" y1="0" x2="380" y2="36" stroke="#ebaec2" stroke-width="2"/>
-        <line x1="380" y1="0" x2="638" y2="36" stroke="#ebaec2" stroke-width="2"/>
-        <polygon points="116,28 122,36 128,28" fill="#ebaec2"/>
-        <polygon points="374,28 380,36 386,28" fill="#ebaec2"/>
-        <polygon points="632,28 638,36 644,28" fill="#ebaec2"/>
+      <svg viewBox="0 0 860 36" fill="none">
+        <line x1="430" y1="0" x2="108" y2="36" stroke="#ebaec2" stroke-width="2"/>
+        <line x1="430" y1="0" x2="323" y2="36" stroke="#ebaec2" stroke-width="2"/>
+        <line x1="430" y1="0" x2="538" y2="36" stroke="#ebaec2" stroke-width="2"/>
+        <line x1="430" y1="0" x2="752" y2="36" stroke="#ebaec2" stroke-width="2"/>
+        <polygon points="102,28 108,36 114,28" fill="#ebaec2"/>
+        <polygon points="317,28 323,36 329,28" fill="#ebaec2"/>
+        <polygon points="532,28 538,36 544,28" fill="#ebaec2"/>
+        <polygon points="746,28 752,36 758,28" fill="#ebaec2"/>
       </svg>
     </div>
 
@@ -257,6 +259,16 @@
           Session recording → 4 study pages on GitHub
           <strong style="margin-top:6px;">rust-for-solana</strong>
           YouTube video → practitioner lesson + Solana synthesis
+        </div>
+      </div>
+      <div class="spec-box">
+        <div class="label">Education Assets Agent</div>
+        <div class="outputs">Flashcard Deck · Slide Deck<br>Exercise Doc</div>
+        <div class="example">
+          <strong>From vocab list</strong>
+          VOCABULARY.md → HTML flashcard deck
+          <strong style="margin-top:6px;">From lesson or study guide</strong>
+          Lesson plan → slide deck · Study guide → exercise doc
         </div>
       </div>
       <div class="spec-box">
@@ -282,11 +294,12 @@
     </div>
 
     <div class="merge">
-      <svg viewBox="0 0 760 36" fill="none">
-        <line x1="122" y1="0" x2="380" y2="36" stroke="#ebaec2" stroke-width="2"/>
-        <line x1="380" y1="0" x2="380" y2="36" stroke="#ebaec2" stroke-width="2"/>
-        <line x1="638" y1="0" x2="380" y2="36" stroke="#ebaec2" stroke-width="2"/>
-        <polygon points="374,28 380,36 386,28" fill="#ebaec2"/>
+      <svg viewBox="0 0 860 36" fill="none">
+        <line x1="108" y1="0" x2="430" y2="36" stroke="#ebaec2" stroke-width="2"/>
+        <line x1="323" y1="0" x2="430" y2="36" stroke="#ebaec2" stroke-width="2"/>
+        <line x1="538" y1="0" x2="430" y2="36" stroke="#ebaec2" stroke-width="2"/>
+        <line x1="752" y1="0" x2="430" y2="36" stroke="#ebaec2" stroke-width="2"/>
+        <polygon points="424,28 430,36 436,28" fill="#ebaec2"/>
       </svg>
     </div>
 
@@ -318,6 +331,10 @@
       <div class="output-box">
         <div class="label">Study Pages</div>
         <div class="sub">lessons/ · rust-journey/<br>Committed to GitHub</div>
+      </div>
+      <div class="output-box">
+        <div class="label">Education Assets</div>
+        <div class="sub">game/ · lessons/<br>Flashcards · Slides · Exercises</div>
       </div>
       <div class="output-box">
         <div class="label">Content</div>
@@ -427,6 +444,51 @@
                 <div class="case-output">lesson-1-data-types/03-lesson.md</div>
                 <div class="case-output">lesson-1-data-types/04-study-guide.md</div>
                 <div class="case-output">lesson-1-data-types/05-exercise.md</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="case">
+      <div class="case-header">
+        <div class="case-name">Rust Flashcard Deck</div>
+        <div class="case-tag">Education Assets Agent</div>
+      </div>
+      <div class="journey">
+        <div class="journey-step">
+          <div class="journey-num">1</div>
+          <div class="journey-body">
+            <div class="journey-label">User provides source</div>
+            <div class="journey-content">VOCABULARY.md — 129 terms across 6 decks</div>
+            <div class="journey-sub">Or any vocab list in Term · What it is · When it's used format</div>
+          </div>
+        </div>
+        <div class="journey-step">
+          <div class="journey-num">2</div>
+          <div class="journey-body">
+            <div class="journey-label">User states intent</div>
+            <div class="journey-content">"Flashcard deck — Lessons 1–5"</div>
+            <div class="journey-sub">Plain English. No commands.</div>
+          </div>
+        </div>
+        <div class="journey-step">
+          <div class="journey-num">3</div>
+          <div class="journey-body">
+            <div class="journey-label">Orchestrator routes</div>
+            <div class="journey-content">Reads vocab source → Education Assets Agent</div>
+            <div class="journey-sub">Agent reads design system · assigns icons · applies deck gradients · generates HTML from locked template</div>
+          </div>
+        </div>
+        <div class="journey-step">
+          <div class="journey-num">4</div>
+          <div class="journey-body">
+            <div class="journey-label">Asset created</div>
+            <div class="journey-content">HTML flashcard deck saved to game/</div>
+            <div class="journey-sub">
+              <div class="case-outputs" style="margin-top:6px;">
+                <div class="case-output">game/flashcards-lessons-1-5.html</div>
               </div>
             </div>
           </div>

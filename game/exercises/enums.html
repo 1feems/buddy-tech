@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rust: Enums - Rust Bud</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../_design/styles.css">
+  <style>
+    :root {
+      --color-bg:        #FFFFFF;
+      --color-surface:   #1E1E1A;
+      --color-primary:   #FF7657;
+      --color-secondary: #DFFF65;
+      --color-ink:       #171714;
+      --color-muted:     #77766F;
+      --color-border:    #171714;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', system-ui, sans-serif; background: var(--color-bg); color: var(--color-ink); min-height: 100vh; }
+    .site-header { display: flex; align-items: center; justify-content: space-between; padding: 16px 32px; border-bottom: 1px solid var(--color-border); }
+    .site-header-left { display: flex; align-items: center; gap: 10px; }
+    .site-name { font-size: 15px; font-weight: 700; letter-spacing: -0.02em; text-decoration: none; color: var(--color-ink); }
+    .back-link { font-size: 14px; color: var(--color-muted); text-decoration: none; transition: color 200ms ease; }
+    .back-link:hover { color: var(--color-ink); }
+    .header-sep { color: var(--color-muted); font-size: 14px; }
+    .header-title { font-size: 14px; font-weight: 500; color: var(--color-muted); }
+    .nav-links { display: flex; gap: 24px; }
+    .nav-link { font-size: 13px; font-weight: 600; color: var(--color-muted); text-decoration: none; letter-spacing: 0.02em; text-transform: uppercase; }
+    .nav-link:hover { color: var(--color-ink); }
+    .nav-link.active { color: var(--color-primary); }
+    .main { padding: 32px; max-width: 1400px; margin: 0 auto; }
+    .tab-container { border: 1px solid var(--color-border); border-radius: 20px; overflow: hidden; }
+    .tab-bar { display: flex; border-bottom: 1px solid var(--color-border); }
+    .tab-btn { padding: 14px 28px; font-family: inherit; font-size: 14px; font-weight: 600; border: none; border-right: 1px solid var(--color-border); background: transparent; color: var(--color-muted); cursor: pointer; transition: background 200ms ease, color 200ms ease; }
+    .tab-btn:last-child { border-right: none; }
+    .tab-btn.active { background: var(--color-primary); color: #fff; }
+    .tab-btn:not(.active):hover { background: #f7f6f3; color: var(--color-ink); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .exercise-subnav { display: flex; gap: 8px; flex-wrap: wrap; padding: 16px 24px; border-bottom: 1px solid var(--color-border); }
+    .ex-btn { padding: 7px 16px; font-family: inherit; font-size: 13px; font-weight: 500; border: none; border-radius: 9999px; cursor: pointer; background: var(--color-surface); color: var(--color-muted); transition: background 200ms ease, color 200ms ease; }
+    .ex-btn.active { background: var(--color-primary); color: #fff; }
+    .ex-btn:not(.active):hover { background: #2a2a26; color: #c0bfbb; }
+    .exercise-split { display: grid; grid-template-columns: 1fr 1fr; height: 100vh; max-height: 900px; }
+    .exercise-left { padding: 32px; border-right: 1px solid var(--color-border); overflow-y: auto; }
+    .ex-kicker { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-muted); margin-bottom: 8px; }
+    .ex-title { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 16px; }
+    .ex-explainer { font-size: 14px; line-height: 1.65; color: #3a3935; margin-bottom: 24px; }
+    .ex-explainer p { margin-bottom: 10px; }
+    .ex-explainer p:last-child { margin-bottom: 0; }
+    .task-rule { height: 1px; background: rgba(23,23,20,0.12); margin-bottom: 20px; }
+    .task-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-muted); margin-bottom: 12px; }
+    .task-body { font-size: 14px; line-height: 1.65; color: #3a3935; margin-bottom: 20px; }
+    .task-body p { margin-bottom: 10px; }
+    .task-body ol { padding-left: 20px; margin: 8px 0 10px; }
+    .task-body li { margin-bottom: 4px; }
+    .ex-explainer code, .task-body code, .task-instruction code { font-family: "SF Mono", "Fira Code", monospace; font-size: 12px; background: #f0efeb; padding: 1px 5px; border-radius: 4px; color: var(--color-ink); }
+    .starter-block { background: var(--color-surface); border-radius: 12px; padding: 18px 20px; margin-bottom: 16px; overflow-x: auto; }
+    .starter-block pre { font-family: "SF Mono", "Fira Code", "Menlo", monospace; font-size: 13px; line-height: 1.7; color: #c9d1e3; white-space: pre; margin: 0; }
+    .task-instruction { font-size: 14px; font-weight: 600; color: var(--color-ink); margin-bottom: 20px; }
+    .expected-output-wrap { border-top: 1px solid rgba(23,23,20,0.12); padding-top: 16px; }
+    .expected-output-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-muted); margin-bottom: 8px; }
+    .expected-output-text { font-family: "SF Mono", "Fira Code", monospace; font-size: 13px; line-height: 1.6; color: var(--color-ink); background: #f0efeb; border-radius: 8px; padding: 12px 16px; white-space: pre; }
+    .exercise-right { display: flex; flex-direction: column; overflow: hidden; }
+    .playground-bar { background: var(--color-surface); padding: 10px 20px; display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .playground-bar-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--color-primary); }
+    .playground-bar-label { font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.6); letter-spacing: 0.04em; }
+    .exercise-right iframe { flex: 1; width: 100%; border: none; display: block; }
+    .answers-list { padding: 32px; display: flex; flex-direction: column; gap: 20px; }
+    .answer-card { border: 1px solid var(--color-border); border-radius: 20px; overflow: hidden; }
+    .answer-card-head { padding: 14px 24px; border-bottom: 1px solid var(--color-border); font-size: 15px; font-weight: 600; }
+    .answer-card-body { padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+    .answer-code { background: var(--color-surface); border-radius: 12px; padding: 20px; overflow-x: auto; }
+    .answer-code pre { font-family: "SF Mono", "Fira Code", monospace; font-size: 13px; line-height: 1.7; color: #c9d1e3; margin: 0; }
+    .answer-why-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-muted); margin-bottom: 4px; }
+    .answer-why { font-size: 14px; line-height: 1.6; color: #3a3935; }
+    .answer-why code { font-family: "SF Mono", "Fira Code", monospace; font-size: 12px; background: #f0efeb; padding: 1px 5px; border-radius: 4px; color: var(--color-ink); }
+    .starter-hint { font-size: 12px; color: var(--color-muted); margin-bottom: 8px; }
+    .overview-wrap { padding: 40px 48px; max-width: 720px; }
+    .overview-topic { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-muted); margin-bottom: 10px; }
+    .overview-headline { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 12px; }
+    .overview-desc { font-size: 16px; line-height: 1.65; color: #3a3935; margin-bottom: 36px; }
+    .overview-divider { height: 1px; background: rgba(23,23,20,0.12); margin-bottom: 28px; }
+    .overview-ref-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-muted); margin-bottom: 16px; }
+    .terms-wrap { padding: 32px; }
+    .terms-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .terms-table th { text-align: left; padding: 10px 16px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-muted); border-bottom: 1px solid var(--color-border); }
+    .terms-table td { padding: 14px 16px; border-bottom: 1px solid rgba(23,23,20,0.12); vertical-align: top; line-height: 1.55; }
+    .terms-table tr:last-child td { border-bottom: none; }
+    .terms-table td:first-child { font-family: "SF Mono", "Fira Code", monospace; font-size: 13px; font-weight: 600; white-space: nowrap; width: 160px; }
+    .terms-table td:last-child { color: var(--color-muted); }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header-left">
+    <a href="../index.html" class="site-name">Rust Buddy</a>
+    <span class="header-sep">/</span>
+    <a href="index.html" class="back-link">Exercises</a>
+    <span class="header-sep">/</span>
+    <span class="header-title">Enums</span>
+  </div>
+  <nav class="nav-links">
+    <a href="index.html" class="nav-link active">Exercises</a>
+    <a href="../flashcards/index.html" class="nav-link">Flashcards</a>
+    <a href="../resources/index.html" class="nav-link">Resources</a>
+  </nav>
+</header>
+
+<main class="main">
+  <div class="tab-container">
+    <div class="tab-bar">
+      <button class="tab-btn" data-tab="overview">Overview</button>
+      <button class="tab-btn active" data-tab="exercises">Exercises</button>
+      <button class="tab-btn" data-tab="answers">Answers</button>
+      <button class="tab-btn" data-tab="terms">Terms to Know</button>
+    </div>
+
+    <div class="tab-panel" id="panel-overview">
+      <div class="overview-wrap">
+        <div class="overview-topic">Topic</div>
+        <div class="overview-headline">Enums</div>
+        <div class="overview-desc">An enum defines a type that can be exactly one of a fixed set of values. Each option is called a variant. Variants can hold no data, tuple-like data, or struct-like named fields - all in the same enum. This makes enums more powerful than simple flags. You use match to run different code depending on which variant is active.</div>
+        <div class="overview-divider"></div>
+        <div class="overview-ref-label">Quick Reference</div>
+        <table class="terms-table">
+          <thead>
+            <tr><th>Concept</th><th>What it means</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>enum</td><td>A custom type where only ONE value is active at a time.</td></tr>
+            <tr><td>Variant</td><td>One of the possible values inside an enum.</td></tr>
+            <tr><td>EnumName::Variant</td><td>Two colons (<code>::</code>) connect the enum name to the variant you picked.</td></tr>
+            <tr><td>Discriminator</td><td>A number Rust assigns to each variant (starting at 0). You can set your own.</td></tr>
+            <tr><td>match</td><td>A way to say "if this variant, do this; if that variant, do that."</td></tr>
+            <tr><td>_ catch-all</td><td>An underscore arm in <code>match</code> that handles every variant not named explicitly.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="tab-panel active" id="panel-exercises">
+      <div class="exercise-subnav" id="subnav"></div>
+      <div class="exercise-split">
+        <div class="exercise-left" id="ex-left"></div>
+        <div class="exercise-right" id="ex-right"></div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="panel-answers">
+      <div class="answers-list" id="answers-list"></div>
+    </div>
+
+    <div class="tab-panel" id="panel-terms">
+      <div class="terms-wrap">
+        <table class="terms-table">
+          <thead>
+            <tr><th>Term</th><th>What it means</th><th>When you use it</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>enum</td><td>A custom type where only ONE value is active at a time</td><td>When a value can only be one of a fixed set of states</td></tr>
+            <tr><td>Variant</td><td>One of the possible values inside an enum</td><td>The specific state an enum instance holds right now</td></tr>
+            <tr><td>EnumName::Variant</td><td>Two colons (<code>::</code>) connect the enum name to the variant you picked</td><td>Every time you create or match against an enum value</td></tr>
+            <tr><td>Discriminator</td><td>A number Rust assigns to each variant, starting at 0</td><td>When storing an enum value as a number, like saving state on-chain</td></tr>
+            <tr><td>match</td><td>A way to run different code for each variant</td><td>When your code must respond differently depending on which variant is active</td></tr>
+            <tr><td>_ catch-all</td><td>An underscore arm that handles every variant not named explicitly</td><td>When you only care about a few variants and want to ignore the rest</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+  const EMBED = 'https://play.rust-lang.org/?version=stable&edition=2021&code=';
+
+  const exercises = [
+    {
+      num: 1,
+      title: "Declaring an Enum",
+      explainer: "<p>An <code>enum</code> is a list of possible values where only one can be active at a time. Each value is called a variant. Variants can hold extra data using tuple-like parentheses.</p><p>To print an enum with <code>{:?}</code>, you need to add <code>#[derive(Debug)]</code> above the definition. This tells Rust how to format it for display.</p>",
+      task: "<p>A program models an IP address as either version 4 or version 6. Right now the enum definition is missing and the code does not compile.</p><p>Define the <code>IpAddr</code> enum above <code>main</code> so it has two variants: <code>V4</code> holding four <code>u8</code> values, and <code>V6</code> holding one <code>String</code>. Add <code>#[derive(Debug)]</code> so the <code>{:?}</code> format works.</p>",
+      starterCode: "fn main() {\n    let home = IpAddr::V4(127, 0, 0, 1);\n    let loopback = IpAddr::V6(String::from(\"::1\"));\n    println!(\"{:?}, {:?}\", home, loopback);\n}",
+      instruction: "Define the <code>IpAddr</code> enum with <code>#[derive(Debug)]</code> above <code>main</code>",
+      expectedOutput: "V4(127, 0, 0, 1), V6(\"::1\")",
+      answerCode: "#[derive(Debug)]\nenum IpAddr {\n    V4(u8, u8, u8, u8),\n    V6(String),\n}\n\nfn main() {\n    let home = IpAddr::V4(127, 0, 0, 1);\n    let loopback = IpAddr::V6(String::from(\"::1\"));\n    println!(\"{:?}, {:?}\", home, loopback);\n}",
+      why: "The enum has two variants: <code>V4</code> holds four <code>u8</code> values, <code>V6</code> holds one <code>String</code>. <code>#[derive(Debug)]</code> is required for <code>{:?}</code> to work - without it, Rust does not know how to format the enum."
+    },
+    {
+      num: 2,
+      title: "Only One Variant at a Time",
+      explainer: "<p>In an enum, you pick ONE variant when you create the instance. That is the only value the instance holds. You cannot have two variants active at the same time.</p><p>Think of it like picking a lane on a highway: you can only be in one lane at a time.</p>",
+      task: "<p>Run this code as-is and observe the output. Then change <code>North</code> to <code>South</code> and run again. Notice that only one variant is ever active at a time.</p>",
+      starterCode: "#[derive(Debug)]\nenum Direction {\n    North,\n    South,\n    East,\n    West,\n}\n\nfn main() {\n    let way = Direction::North;\n    println!(\"{:?}\", way);\n}",
+      instruction: "",
+      expectedOutput: "North",
+      answerCode: "#[derive(Debug)]\nenum Direction {\n    North,\n    South,\n    East,\n    West,\n}\n\nfn main() {\n    let way = Direction::South;\n    println!(\"{:?}\", way);\n}",
+      why: "An enum instance stores exactly one variant. Changing from <code>North</code> to <code>South</code> replaces the entire value. This is why enums are great for states that are mutually exclusive."
+    },
+    {
+      num: 3,
+      title: "C-like Enums with Discriminators",
+      explainer: "<p>Discriminators are numbers Rust gives each variant. By default they start at 0. You can set a custom number on any variant - the rest auto-increment from there.</p><p>You can cast a variant to its discriminator number with <code>as u8</code>.</p>",
+      task: "<p>An enum needs explicit discriminators so <code>Basic</code> equals 5 and the rest follow automatically. Right now the variants have no numbers assigned, so <code>Basic</code> defaults to 1.</p><p>Add explicit discriminators so <code>Basic</code> equals 5 and <code>Premium</code> equals 6. Confirm the output changes.</p>",
+      starterCode: "enum Plan {\n    Free,\n    Basic,\n    Premium,\n}\n\nfn main() {\n    println!(\"Basic is {}\", Plan::Basic as u8);\n}",
+      instruction: "Add explicit discriminators so Basic equals 5",
+      expectedOutput: "Basic is 5",
+      answerCode: "enum Plan {\n    Free,\n    Basic = 5,\n    Premium,\n}\n\nfn main() {\n    println!(\"Basic is {}\", Plan::Basic as u8);\n    println!(\"Premium is {}\", Plan::Premium as u8);\n}",
+      why: "Setting <code>Basic = 5</code> makes <code>Premium</code> automatically 6. <code>Free</code> stays 0 because it comes before the custom start. The <code>as u8</code> cast reads the discriminator as a number."
+    },
+    {
+      num: 4,
+      title: "Converting a Variant to an Integer",
+      explainer: "<p>The <code>as</code> keyword casts an enum variant to its discriminator number. You write the full variant path first, then <code>as</code>, then the number type you want.</p><p>Discriminators start at 0 by default: the first variant is 0, the second is 1, and so on.</p>",
+      task: "<p>A program converts an enum variant to its number. Right now the cast type is missing.</p><p>Fill in the blank with the correct type to cast <code>Message::Move</code> to its discriminator number.</p>",
+      starterCode: "enum Message {\n    Quit,\n    Move,\n    Write,\n}\n\nfn main() {\n    let n = Message::Move as ___;\n    println!(\"{}\", n);\n}",
+      instruction: "Fill in the blank with the type to cast to",
+      expectedOutput: "1",
+      answerCode: "enum Message {\n    Quit,\n    Move,\n    Write,\n}\n\nfn main() {\n    let n = Message::Move as u8;\n    println!(\"{}\", n);\n}",
+      why: "<code>Message::Move as u8</code> casts the variant to its discriminator. <code>Quit</code> is 0, <code>Move</code> is 1, <code>Write</code> is 2 - discriminators start at 0 by default."
+    },
+    {
+      num: 5,
+      title: "Variants That Hold Different Data Shapes",
+      explainer: "<p>An enum variant can hold data in different formats: no data at all, named fields like a struct (with curly braces), or unnamed values like a tuple (with parentheses).</p><p>The shape of the data you use when creating the variant must match the shape defined in the enum.</p>",
+      task: "<p>A program creates a <code>Move</code> variant with named <code>x</code> and <code>y</code> values. Right now it uses tuple syntax (<code>Action::Move(1, 2)</code>) but <code>Move</code> is defined with named fields.</p><p>Fix the line that creates <code>msg</code> so it uses struct-like syntax with field names <code>x</code> and <code>y</code>.</p>",
+      starterCode: "#[derive(Debug)]\nenum Action {\n    Quit,\n    Move { x: i32, y: i32 },\n    Write(String),\n    ChangeColor(i32, i32, i32),\n}\n\nfn main() {\n    let msg = Action::Move(1, 2);\n    println!(\"{:?}\", msg);\n}",
+      instruction: "Fix the creation of <code>msg</code> to use struct-like syntax",
+      expectedOutput: "Move { x: 1, y: 2 }",
+      answerCode: "#[derive(Debug)]\nenum Action {\n    Quit,\n    Move { x: i32, y: i32 },\n    Write(String),\n    ChangeColor(i32, i32, i32),\n}\n\nfn main() {\n    let msg = Action::Move { x: 1, y: 2 };\n    println!(\"{:?}\", msg);\n}",
+      why: "<code>Move</code> uses curly braces because it's defined with named fields. <code>Write</code> uses parentheses because it's defined with a tuple. The shape of the data must match the shape defined in the enum."
+    },
+    {
+      num: 6,
+      title: "Array of Enum Instances",
+      explainer: "<p>Array type annotations look like <code>[Type; count]</code>. Since every variant of an enum belongs to the same type, you can mix different variants in one array - they all share the same enum type.</p>",
+      task: "<p>An array holds three <code>Message</code> instances. Right now the array type annotation is missing and the compiler cannot verify the types.</p><p>Add the type annotation so <code>msgs</code> is declared as an array of exactly three <code>Message</code> values.</p>",
+      starterCode: "enum Message {\n    Quit,\n    Move { x: i32, y: i32 },\n    Write(String),\n}\n\nfn main() {\n    let msgs = [\n        Message::Quit,\n        Message::Move { x: 1, y: 2 },\n        Message::Write(String::from(\"hello\")),\n    ];\n\n    println!(\"Length: {}\", msgs.len());\n}",
+      instruction: "Add the type annotation <code>[Message; 3]</code> to the <code>msgs</code> declaration",
+      expectedOutput: "Length: 3",
+      answerCode: "enum Message {\n    Quit,\n    Move { x: i32, y: i32 },\n    Write(String),\n}\n\nfn main() {\n    let msgs: [Message; 3] = [\n        Message::Quit,\n        Message::Move { x: 1, y: 2 },\n        Message::Write(String::from(\"hello\")),\n    ];\n\n    println!(\"Length: {}\", msgs.len());\n}",
+      why: "<code>[Message; 3]</code> tells Rust: this is an array of 3 elements, and every element is a <code>Message</code>. Different variants are fine because they all share the same <code>Message</code> type."
+    }
+  ];
+
+  let currentEx = 0;
+
+  function buildSubnav() {
+    const subnav = document.getElementById('subnav');
+    subnav.innerHTML = '';
+    exercises.forEach((ex, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'ex-btn' + (i === currentEx ? ' active' : '');
+      btn.textContent = 'Exercise ' + ex.num;
+      btn.addEventListener('click', () => selectExercise(i));
+      subnav.appendChild(btn);
+    });
+  }
+
+  function renderLeft(ex) {
+    const left = document.getElementById('ex-left');
+    left.innerHTML =
+      '<div class="ex-kicker">Exercise ' + ex.num + ' of ' + exercises.length + '</div>' +
+      '<div class="ex-title">' + ex.title + '</div>' +
+      '<div class="ex-explainer">' + ex.explainer + '</div>' +
+      '<div class="task-rule"></div>' +
+      '<div class="task-label">Your Task</div>' +
+      '<div class="task-body">' + ex.task + '</div>';
+    const hint = document.createElement('p');
+    hint.className = 'starter-hint';
+    hint.textContent = 'Clear the Playground on the right and paste this code to begin.';
+    left.appendChild(hint);
+
+    const starterWrap = document.createElement('div');
+    starterWrap.className = 'starter-block';
+    const starterPre = document.createElement('pre');
+    starterPre.textContent = ex.starterCode;
+    starterWrap.appendChild(starterPre);
+    left.appendChild(starterWrap);
+    const instr = document.createElement('p');
+    instr.className = 'task-instruction';
+    instr.innerHTML = ex.instruction;
+    left.appendChild(instr);
+    const outputWrap = document.createElement('div');
+    outputWrap.className = 'expected-output-wrap';
+    const outputLabel = document.createElement('div');
+    outputLabel.className = 'expected-output-label';
+    outputLabel.textContent = 'Expected Output';
+    const outputText = document.createElement('div');
+    outputText.className = 'expected-output-text';
+    outputText.textContent = ex.expectedOutput;
+    outputWrap.appendChild(outputLabel);
+    outputWrap.appendChild(outputText);
+    left.appendChild(outputWrap);
+  }
+
+  let iframeEl = null;
+
+  function renderRight(ex) {
+    const right = document.getElementById('ex-right');
+    if (!iframeEl) {
+      right.innerHTML =
+        '<div class="playground-bar">' +
+          '<div class="playground-bar-dot"></div>' +
+          '<span class="playground-bar-label">Rust Playground</span>' +
+        '</div>';
+      iframeEl = document.createElement('iframe');
+      right.appendChild(iframeEl);
+    }
+    iframeEl.src = EMBED + encodeURIComponent(ex.starterCode);
+  }
+
+  function selectExercise(i) {
+    currentEx = i;
+    buildSubnav();
+    renderLeft(exercises[i]);
+    renderRight(exercises[i]);
+  }
+
+  function buildAnswers() {
+    const list = document.getElementById('answers-list');
+    if (list.children.length > 0) return;
+    exercises.forEach(ex => {
+      const card = document.createElement('div');
+      card.className = 'answer-card';
+      const head = document.createElement('div');
+      head.className = 'answer-card-head';
+      head.textContent = 'Exercise ' + ex.num + ' - ' + ex.title;
+      const body = document.createElement('div');
+      body.className = 'answer-card-body';
+      const codeWrap = document.createElement('div');
+      codeWrap.className = 'answer-code';
+      const pre = document.createElement('pre');
+      pre.textContent = ex.answerCode;
+      codeWrap.appendChild(pre);
+      const whyLabel = document.createElement('div');
+      whyLabel.className = 'answer-why-label';
+      whyLabel.textContent = 'Why';
+      const whyText = document.createElement('div');
+      whyText.className = 'answer-why';
+      whyText.innerHTML = ex.why;
+      body.appendChild(codeWrap);
+      body.appendChild(whyLabel);
+      body.appendChild(whyText);
+      card.appendChild(head);
+      card.appendChild(body);
+      list.appendChild(card);
+    });
+  }
+
+  function switchTab(tabId) {
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.tab === tabId);
+    });
+    document.querySelectorAll('.tab-panel').forEach(panel => {
+      panel.classList.toggle('active', panel.id === 'panel-' + tabId);
+    });
+    if (tabId === 'answers') buildAnswers();
+  }
+
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+  });
+
+  buildSubnav();
+  renderLeft(exercises[0]);
+  renderRight(exercises[0]);
+</script>
+</body>
+</html>

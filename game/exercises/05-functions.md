@@ -29,23 +29,19 @@ Check your answer only after you've tried.
 
 ### Exercise 1 - Return Type Annotation
 
-A function is a named block of reusable code. It can take inputs, do something with them, and hand a value back to whoever called it. In Rust, if your function hands back a value, you must declare what type it returns — written as `-> type` after the parentheses.
+A function is a named block of reusable code. It can take inputs, do something with them, and hand a value back to whoever called it. In Rust, if your function hands back a value, you must declare what type it returns, written as `-> type` after the parentheses.
 
-The instructor said it directly: "functions always have to annotate types for their arguments." The return type is the same idea — you are telling Rust what is coming back.
+The last line of the function body becomes the return value, but only if there is no semicolon. Add a semicolon and the value disappears.
 
-In a payment contract, a helper like `add` must declare its return type so the caller knows what value it will receive.
+#### Your Task
 
-The code below wants to:
+A function adds two numbers and should return the sum. Right now it fails because the function has no return type annotation and the last line has a semicolon.
 
-1. Add two numbers using `add(3, 4)`
-2. Store the result in `result`
+1. Add the return type annotation `-> i32` to `add`
+2. Remove the semicolon so `x + y` becomes an expression
 3. Print `Result: 7`
 
-Right now it fails because the function has no return type and the last line has a semicolon — which means no value gets returned.
-
-**Fix this in two ways:**
-1. Add the return type annotation `-> i32`
-2. Remove the semicolon so `x + y` is an expression (not a statement)
+**Fix both issues so the function compiles and returns the correct value:**
 
 ```rust
 fn add(x: i32, y: i32) {
@@ -86,20 +82,16 @@ fn main() {
 
 You practiced this in the Statements & Expressions exercises. Now it shows up inside a function.
 
-The last line of a function body is what the function hands back to the caller — but only if there is no semicolon. The semicolon throws the value away. The function then returns `()` (nothing) even though you declared a return type of `i32`. Rust will refuse to compile because you promised a number but handed back nothing.
+The last line of a function body is what the function hands back to the caller, but only if there is no semicolon. The semicolon throws the value away. The function then returns `()` (nothing) even though you declared a return type of `i32`. Rust will refuse to compile because you promised a number but handed back nothing.
 
 The instructor explained it this way: "if we omit the semicolon, the result of this operation will get returned."
 
-In a payment contract, a fee calculation must end with an expression. A semicolon on the last line means the caller gets `()` instead of the fee.
-
 #### Your Task
 
-The code below wants to:
+A function should return the sum of two numbers. Right now it returns `()` because the last line has a semicolon.
 
-1. Return `7` from `add(3, 4)`
-2. Print `Result: 7`
-
-Right now it returns `()` because the last line has a semicolon.
+1. Remove the semicolon from `x + y` inside `add`
+2. Confirm the function returns the sum to the caller
 
 **Remove one character so this compiles and prints `7`:**
 
@@ -140,20 +132,16 @@ fn main() {
 
 ### Exercise 3 - Diverging Function
 
-A **diverging function** is a function that never returns to the caller. Instead of handing back a value, it stops the program entirely. The return type `-> !` — an exclamation mark — is how you tell Rust this function will never hand control back.
+A **diverging function** is a function that never returns to the caller. Instead of handing back a value, it stops the program entirely. The return type `-> !`, an exclamation mark, is how you tell Rust this function will never hand control back.
 
 The instructor described the causes: "panicking, looping forever, or quitting the program." The most common tool is `panic!()`, which stops the program immediately with an error.
 
-In a payment contract, a validation function that detects an invalid plan should abort immediately. There is no safe value to return — the right move is to stop.
-
 #### Your Task
 
-The code below wants to:
+A function is declared with return type `-> !` but currently prints and exits normally. Right now the `println!` in `main` runs because the function never diverges.
 
 1. Call `never_return()`
-2. Never reach the `println!` in `main`
-
-Right now the function prints and exits normally — it does not diverge, so execution continues into `main`.
+2. Ensure the `println!` in `main` never runs
 
 **Solve this in two ways so the `println!` in `main` never runs:**
 
@@ -211,24 +199,20 @@ fn main() {
 ### Exercise 4 - unimplemented! Macro
 
 The instructor named three macros that all create diverging functions:
-- `panic!()` — stops the program because something went wrong
-- `todo!()` — stops the program because you haven't written this yet
-- `unimplemented!()` — stops the program because this case is not supported yet
+- `panic!()`, stops the program because something went wrong
+- `todo!()`, stops the program because you haven't written this yet
+- `unimplemented!()`, stops the program because this case is not supported yet
 
 `unimplemented!()` is especially useful inside a `match` statement when you are building out a function tier by tier. It lets the code compile while signaling "I haven't written this arm yet." If the program hits that arm at runtime, it stops.
 
-In a payment contract, a `match` on plan tiers might have `"basic"` ready and `"premium"` still pending. `unimplemented!()` holds the place.
-
 #### Your Task
 
-The code below wants to:
+A match statement returns prices for plan tiers, but the `"premium"` arm is empty. Right now the code won't compile because the match arm has no value.
 
 1. Match on a `tier` string
 2. Return `500_000` for `"basic"`
 3. Mark `"premium"` as not yet implemented
 4. Print `Price: 500000`
-
-Right now the `"premium"` arm is empty and the code won't compile.
 
 **Fill in the blank so the compiler knows the premium tier is not implemented yet:**
 
@@ -273,11 +257,11 @@ fn main() {
 
 ### Exercise 5 - Match Fill-in-the-Blank
 
-`match` checks a value against a list of patterns and runs the first one that matches — like a multi-way switch. Every arm of a `match` must produce the same type. That is why `panic!()` is allowed inside a `match` that returns `i32`: `panic!()` has return type `!`, which Rust allows to stand in for any type because it never actually returns anything.
+`match` checks a value against a list of patterns and runs the first one that matches, like a multi-way switch. Every arm of a `match` must produce the same type. That is why `panic!()` is allowed inside a `match` that returns `i32`: `panic!()` has return type `!`, which Rust allows to stand in for any type because it never actually returns anything.
 
-The instructor showed this exact pattern: a bool matched against `true` (returns a value) and `false` (prints something and panics). The `false` arm never produces an `i32` — but `panic!()` satisfies Rust's type checker anyway.
+The instructor showed this exact pattern: a bool matched against `true` (returns a value) and `false` (prints something and panics). The `false` arm never produces an `i32`, but `panic!()` satisfies Rust's type checker anyway.
 
-In a payment contract, a subscription check might return a fee if the subscription is active — and abort entirely if it is not.
+In a payment contract, a subscription check might return a fee if the subscription is active, and abort entirely if it is not.
 
 #### Your Task
 
@@ -335,12 +319,12 @@ fn main() {
 
 You have now practiced every part of a function:
 
-- `fn name(arg: type) -> return_type` — the signature: name, inputs with types, output type
-- The body in `{ }` — where the work happens
-- The last expression without a semicolon — what gets returned to the caller
-- `-> !` — for functions that never return
-- `panic!()`, `todo!()`, `unimplemented!()` — for diverging functions and placeholders
-- `match` — for choosing what to do based on a value
+- `fn name(arg: type) -> return_type`, the signature: name, inputs with types, output type
+- The body in `{ }`, where the work happens
+- The last expression without a semicolon, what gets returned to the caller
+- `-> !`, for functions that never return
+- `panic!()`, `todo!()`, `unimplemented!()`, for diverging functions and placeholders
+- `match`, for choosing what to do based on a value
 
 Write a function from scratch using all of these rules.
 

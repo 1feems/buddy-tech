@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rust: Option - Rust Bud</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../_design/styles.css">
+  <style>
+    :root {
+      --color-bg:        #FFFFFF;
+      --color-surface:   #1E1E1A;
+      --color-primary:   #FF7657;
+      --color-secondary: #DFFF65;
+      --color-ink:       #171714;
+      --color-muted:     #77766F;
+      --color-border:    #171714;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', system-ui, sans-serif; background: var(--color-bg); color: var(--color-ink); min-height: 100vh; }
+    .site-header { display: flex; align-items: center; justify-content: space-between; padding: 16px 32px; border-bottom: 1px solid var(--color-border); }
+    .site-header-left { display: flex; align-items: center; gap: 10px; }
+    .site-name { font-size: 15px; font-weight: 700; letter-spacing: -0.02em; text-decoration: none; color: var(--color-ink); }
+    .back-link { font-size: 14px; color: var(--color-muted); text-decoration: none; transition: color 200ms ease; }
+    .back-link:hover { color: var(--color-ink); }
+    .header-sep { color: var(--color-muted); font-size: 14px; }
+    .header-title { font-size: 14px; font-weight: 500; color: var(--color-muted); }
+    .nav-links { display: flex; gap: 24px; }
+    .nav-link { font-size: 13px; font-weight: 600; color: var(--color-muted); text-decoration: none; letter-spacing: 0.02em; text-transform: uppercase; }
+    .nav-link:hover { color: var(--color-ink); }
+    .nav-link.active { color: var(--color-primary); }
+    .main { padding: 32px; max-width: 1400px; margin: 0 auto; }
+    .tab-container { border: 1px solid var(--color-border); border-radius: 20px; overflow: hidden; }
+    .tab-bar { display: flex; border-bottom: 1px solid var(--color-border); }
+    .tab-btn { padding: 14px 28px; font-family: inherit; font-size: 14px; font-weight: 600; border: none; border-right: 1px solid var(--color-border); background: transparent; color: var(--color-muted); cursor: pointer; transition: background 200ms ease, color 200ms ease; }
+    .tab-btn:last-child { border-right: none; }
+    .tab-btn.active { background: var(--color-primary); color: #fff; }
+    .tab-btn:not(.active):hover { background: #f7f6f3; color: var(--color-ink); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .exercise-subnav { display: flex; gap: 8px; flex-wrap: wrap; padding: 16px 24px; border-bottom: 1px solid var(--color-border); }
+    .ex-btn { padding: 7px 16px; font-family: inherit; font-size: 13px; font-weight: 500; border: none; border-radius: 9999px; cursor: pointer; background: var(--color-surface); color: var(--color-muted); transition: background 200ms ease, color 200ms ease; }
+    .ex-btn.active { background: var(--color-primary); color: #fff; }
+    .ex-btn:not(.active):hover { background: #2a2a26; color: #c0bfbb; }
+    .exercise-split { display: grid; grid-template-columns: 1fr 1fr; height: 100vh; max-height: 900px; }
+    .exercise-left { padding: 32px; border-right: 1px solid var(--color-border); overflow-y: auto; }
+    .ex-kicker { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-muted); margin-bottom: 8px; }
+    .ex-title { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 16px; }
+    .ex-explainer { font-size: 14px; line-height: 1.65; color: #3a3935; margin-bottom: 24px; }
+    .ex-explainer p { margin-bottom: 10px; }
+    .ex-explainer p:last-child { margin-bottom: 0; }
+    .task-rule { height: 1px; background: rgba(23,23,20,0.12); margin-bottom: 20px; }
+    .task-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-muted); margin-bottom: 12px; }
+    .task-body { font-size: 14px; line-height: 1.65; color: #3a3935; margin-bottom: 20px; }
+    .task-body p { margin-bottom: 10px; }
+    .task-body ol { padding-left: 20px; margin: 8px 0 10px; }
+    .task-body li { margin-bottom: 4px; }
+    .ex-explainer code, .task-body code, .task-instruction code { font-family: "SF Mono", "Fira Code", monospace; font-size: 12px; background: #f0efeb; padding: 1px 5px; border-radius: 4px; color: var(--color-ink); }
+    .starter-block { background: var(--color-surface); border-radius: 12px; padding: 18px 20px; margin-bottom: 16px; overflow-x: auto; }
+    .starter-block pre { font-family: "SF Mono", "Fira Code", "Menlo", monospace; font-size: 13px; line-height: 1.7; color: #c9d1e3; white-space: pre; margin: 0; }
+    .task-instruction { font-size: 14px; font-weight: 600; color: var(--color-ink); margin-bottom: 20px; }
+    .expected-output-wrap { border-top: 1px solid rgba(23,23,20,0.12); padding-top: 16px; }
+    .expected-output-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-muted); margin-bottom: 8px; }
+    .expected-output-text { font-family: "SF Mono", "Fira Code", monospace; font-size: 13px; line-height: 1.6; color: var(--color-ink); background: #f0efeb; border-radius: 8px; padding: 12px 16px; white-space: pre; }
+    .exercise-right { display: flex; flex-direction: column; overflow: hidden; }
+    .playground-bar { background: var(--color-surface); padding: 10px 20px; display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .playground-bar-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--color-primary); }
+    .playground-bar-label { font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.6); letter-spacing: 0.04em; }
+    .exercise-right iframe { flex: 1; width: 100%; border: none; display: block; }
+    .answers-list { padding: 32px; display: flex; flex-direction: column; gap: 20px; }
+    .answer-card { border: 1px solid var(--color-border); border-radius: 20px; overflow: hidden; }
+    .answer-card-head { padding: 14px 24px; border-bottom: 1px solid var(--color-border); font-size: 15px; font-weight: 600; }
+    .answer-card-body { padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+    .answer-code { background: var(--color-surface); border-radius: 12px; padding: 20px; overflow-x: auto; }
+    .answer-code pre { font-family: "SF Mono", "Fira Code", monospace; font-size: 13px; line-height: 1.7; color: #c9d1e3; margin: 0; }
+    .answer-why-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-muted); margin-bottom: 4px; }
+    .answer-why { font-size: 14px; line-height: 1.6; color: #3a3935; }
+    .answer-why code { font-family: "SF Mono", "Fira Code", monospace; font-size: 12px; background: #f0efeb; padding: 1px 5px; border-radius: 4px; color: var(--color-ink); }
+    .starter-hint { font-size: 12px; color: var(--color-muted); margin-bottom: 8px; }
+    .overview-wrap { padding: 40px 48px; max-width: 720px; }
+    .overview-topic { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-muted); margin-bottom: 10px; }
+    .overview-headline { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 12px; }
+    .overview-desc { font-size: 16px; line-height: 1.65; color: #3a3935; margin-bottom: 36px; }
+    .overview-divider { height: 1px; background: rgba(23,23,20,0.12); margin-bottom: 28px; }
+    .overview-ref-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-muted); margin-bottom: 16px; }
+    .terms-wrap { padding: 32px; }
+    .terms-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .terms-table th { text-align: left; padding: 10px 16px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-muted); border-bottom: 1px solid var(--color-border); }
+    .terms-table td { padding: 14px 16px; border-bottom: 1px solid rgba(23,23,20,0.12); vertical-align: top; line-height: 1.55; }
+    .terms-table tr:last-child td { border-bottom: none; }
+    .terms-table td:first-child { font-family: "SF Mono", "Fira Code", monospace; font-size: 13px; font-weight: 600; white-space: nowrap; width: 160px; }
+    .terms-table td:last-child { color: var(--color-muted); }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header-left">
+    <a href="../index.html" class="site-name">Rust Buddy</a>
+    <span class="header-sep">/</span>
+    <a href="index.html" class="back-link">Exercises</a>
+    <span class="header-sep">/</span>
+    <span class="header-title">Option</span>
+  </div>
+  <nav class="nav-links">
+    <a href="index.html" class="nav-link active">Exercises</a>
+    <a href="../flashcards/index.html" class="nav-link">Flashcards</a>
+    <a href="../resources/index.html" class="nav-link">Resources</a>
+  </nav>
+</header>
+
+<main class="main">
+  <div class="tab-container">
+    <div class="tab-bar">
+      <button class="tab-btn" data-tab="overview">Overview</button>
+      <button class="tab-btn active" data-tab="exercises">Exercises</button>
+      <button class="tab-btn" data-tab="answers">Answers</button>
+      <button class="tab-btn" data-tab="terms">Terms to Know</button>
+    </div>
+
+    <div class="tab-panel" id="panel-overview">
+      <div class="overview-wrap">
+        <div class="overview-topic">Topic</div>
+        <div class="overview-headline">Option</div>
+        <div class="overview-desc">Option is a built-in Rust enum that replaces null. Instead of letting a missing value crash your program, Option forces you to handle both possibilities: Some(value) when data exists, None when it doesn't. Every function that might not find what it's looking for returns Option, and match or if let makes it safe to unwrap.</div>
+        <div class="overview-divider"></div>
+        <div class="overview-ref-label">Quick Reference</div>
+        <table class="terms-table">
+          <thead>
+            <tr><th>Concept</th><th>What it means</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Option</td><td>A built-in enum that replaces "null" in Rust. It says "this might have a value, or it might not."</td></tr>
+            <tr><td>Some(T)</td><td>One variant of <code>Option</code> that wraps an actual value. <code>Some(5)</code> means "there is a value, and it's 5."</td></tr>
+            <tr><td>None</td><td>The other variant of <code>Option</code>. <code>None</code> means "there is no value."</td></tr>
+            <tr><td>match on Option</td><td>The standard way to handle both possibilities - check for Some and None.</td></tr>
+            <tr><td>if let</td><td>A shorter way to unwrap Some when you only care about the value-carrying case.</td></tr>
+            <tr><td>Prelude</td><td>Rust's built-in types (like Option) that you can use without importing anything.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="tab-panel active" id="panel-exercises">
+      <div class="exercise-subnav" id="subnav"></div>
+      <div class="exercise-split">
+        <div class="exercise-left" id="ex-left"></div>
+        <div class="exercise-right" id="ex-right"></div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="panel-answers">
+      <div class="answers-list" id="answers-list"></div>
+    </div>
+
+    <div class="tab-panel" id="panel-terms">
+      <div class="terms-wrap">
+        <table class="terms-table">
+          <thead>
+            <tr><th>Term</th><th>What it means</th><th>When you use it</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Option</td><td>A built-in enum that replaces null in Rust</td><td>When a value might or might not exist</td></tr>
+            <tr><td>Some(T)</td><td>The variant that wraps an actual value</td><td>When you have a value and want to signal it exists</td></tr>
+            <tr><td>None</td><td>The variant that means there is no value</td><td>When indicating the absence of a value</td></tr>
+            <tr><td>match on Option</td><td>The standard way to handle both Some and None cases</td><td>When you need to handle both the present and absent cases explicitly</td></tr>
+            <tr><td>if let</td><td>A shorter way to unwrap Some when you only care about the value case</td><td>When you only need to act if a value is present</td></tr>
+            <tr><td>Prelude</td><td>Rust built-in types available without any import statement</td><td>Option, String, Vec - always available, no <code>use</code> needed</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+  const EMBED = 'https://play.rust-lang.org/?version=stable&edition=2021&code=';
+
+  const exercises = [
+    {
+      num: 1,
+      title: "Wrapping a Value in Some",
+      explainer: "<p><code>Option</code> is an enum with two variants: <code>Some(value)</code> and <code>None</code>. <code>Some(value)</code> wraps an actual value so you can pass it around as a single type. <code>None</code> says nothing is here.</p><p>Think of it like a package notification: either the package is at your door (<code>Some</code>) or there was no delivery today (<code>None</code>).</p>",
+      task: "<p>A variable holds the number 5 as a plain integer. Right now it has the type <code>i32</code>, not <code>Option&lt;i32&gt;</code>.</p><p>Wrap the value <code>5</code> inside <code>Some()</code> so <code>five</code> has the type <code>Option&lt;i32&gt;</code>.</p>",
+      starterCode: "fn main() {\n    let five = 5;\n    println!(\"{:?}\", five);\n}",
+      instruction: "Wrap the value in <code>Some()</code>",
+      expectedOutput: "Some(5)",
+      answerCode: "fn main() {\n    let five = Some(5);\n    println!(\"{:?}\", five);\n}",
+      why: "<code>Some(5)</code> wraps the number 5 inside the <code>Option&lt;i32&gt;</code> type. The compiler infers <code>i32</code> from the literal. <code>Option</code> is in the prelude so no import is needed."
+    },
+    {
+      num: 2,
+      title: "Handling None",
+      explainer: "<p>When you <code>match</code> on an <code>Option</code>, you must handle both <code>Some(value)</code> and <code>None</code>. If you leave one out, the compiler complains.</p><p>Think of it like a checkbox on a form: the program forces you to say what happens if the box is checked AND what happens if it isn't.</p>",
+      task: "<p>A <code>match</code> handles the case where a value is present but is missing the case where no value exists. Right now it does not compile.</p><p>Add a <code>None</code> arm to the <code>match</code> so it handles both cases. For <code>None</code>, print <code>Nothing here</code>.</p>",
+      starterCode: "fn main() {\n    let maybe = Some(10);\n\n    match maybe {\n        Some(n) => println!(\"Got: {}\", n),\n    }\n}",
+      instruction: "Add a <code>None</code> arm to the match",
+      expectedOutput: "Got: 10",
+      answerCode: "fn main() {\n    let maybe = Some(10);\n\n    match maybe {\n        Some(n) => println!(\"Got: {}\", n),\n        None => println!(\"Nothing here\"),\n    }\n}",
+      why: "Every <code>match</code> on <code>Option</code> must be exhaustive - all variants must have an arm. The <code>None =&gt;</code> arm handles the absence case. Without it, the compiler will not let the code compile."
+    },
+    {
+      num: 3,
+      title: "The plus_one Pattern",
+      explainer: "<p>A function that takes <code>Option</code> and returns <code>Option</code> follows a simple rule: <code>None</code> in means <code>None</code> out. For <code>Some(i)</code>, unwrap the value, do the work, then wrap the result back in <code>Some</code>.</p><p>This pattern is common for safe transforms - it passes nothing through unchanged.</p>",
+      task: "<p>A function increments an <code>Option&lt;i32&gt;</code> by one. Right now the <code>match</code> only handles <code>Some</code> and does not compile.</p><p>Add the <code>None</code> case to the <code>match</code> so the function compiles. When <code>x</code> is <code>None</code>, return <code>None</code>.</p>",
+      starterCode: "fn plus_one(x: Option<i32>) -> Option<i32> {\n    match x {\n        Some(i) => Some(i + 1),\n    }\n}\n\nfn main() {\n    println!(\"{:?}\", plus_one(Some(5)));\n    println!(\"{:?}\", plus_one(None));\n}",
+      instruction: "Add the <code>None</code> arm that returns <code>None</code>",
+      expectedOutput: "Some(6)\nNone",
+      answerCode: "fn plus_one(x: Option<i32>) -> Option<i32> {\n    match x {\n        None => None,\n        Some(i) => Some(i + 1),\n    }\n}\n\nfn main() {\n    println!(\"{:?}\", plus_one(Some(5)));\n    println!(\"{:?}\", plus_one(None));\n}",
+      why: "<code>None =&gt; None</code> is the identity path: if there's no value, there's nothing to increment, so return no value. This lets the function safely handle both cases without crashing."
+    },
+    {
+      num: 4,
+      title: "Unwrapping with if let",
+      explainer: "<p><code>if let Some(n) = value</code> is a shorter way to say: if <code>value</code> is <code>Some</code>, grab the inner value as <code>n</code> and run this block. It skips the block entirely if the value is <code>None</code>.</p><p>Think of it like a conditional mailbox check: if a package is there, open it; if not, move on.</p>",
+      task: "<p>A program prints the value inside an <code>Option</code> only if it is <code>Some</code>. Right now it works for <code>Some(6)</code> but has no <code>else</code> case.</p><p>Change <code>six</code> to <code>None</code> and add an <code>else</code> block that prints <code>No value</code>. Run both versions and compare.</p>",
+      starterCode: "fn main() {\n    let six = Some(6);\n\n    if let Some(n) = six {\n        println!(\"{}\", n);\n    }\n}",
+      instruction: "Change <code>six</code> to <code>None</code> and add an <code>else</code> block",
+      expectedOutput: "No value",
+      answerCode: "fn main() {\n    let six = None;\n\n    if let Some(n) = six {\n        println!(\"{}\", n);\n    } else {\n        println!(\"No value\");\n    }\n}",
+      why: "<code>if let Some(n)</code> destructures the <code>Option</code>: <code>n</code> holds the inner value if it exists. When <code>six</code> is <code>None</code>, the <code>if</code> block is skipped and the <code>else</code> block runs."
+    },
+    {
+      num: 5,
+      title: "Type Inference on Option",
+      explainer: "<p><code>Option</code> is in Rust's prelude - the compiler already knows what it is. In many cases, you can omit the type annotation and let Rust figure it out from how you use the value.</p>",
+      task: "<p>A variable has an explicit type annotation <code>Option&lt;i32&gt;</code>. The function signature already gives the compiler enough information to infer it.</p><p>Remove the <code>: Option&lt;i32&gt;</code> type annotation from <code>bonus</code> and confirm the code still compiles and produces the same output.</p>",
+      starterCode: "fn reward(x: Option<i32>) -> Option<i32> {\n    match x {\n        None => None,\n        Some(i) => Some(i * 2),\n    }\n}\n\nfn main() {\n    let bonus: Option<i32> = Some(5);\n    println!(\"{:?}\", reward(bonus));\n}",
+      instruction: "Remove the type annotation from <code>bonus</code> and confirm it still works",
+      expectedOutput: "Some(10)",
+      answerCode: "fn reward(x: Option<i32>) -> Option<i32> {\n    match x {\n        None => None,\n        Some(i) => Some(i * 2),\n    }\n}\n\nfn main() {\n    let bonus = Some(5);\n    println!(\"{:?}\", reward(bonus));\n}",
+      why: "The compiler infers <code>Option&lt;i32&gt;</code> from the function signature <code>reward(x: Option&lt;i32&gt;)</code>. Explicit annotations are optional when the compiler has enough context from how the value is used."
+    },
+    {
+      num: 6,
+      title: "Safe Array Access",
+      explainer: "<p>Direct indexing with <code>[index]</code> panics when the index is too large. The <code>get()</code> method returns <code>Option</code> instead: <code>Some(value)</code> if the index exists, <code>None</code> if it doesn't. The caller then matches on the <code>Option</code> to handle both cases gracefully.</p>",
+      task: "<p>A program reads an element that might be out of range. Right now it uses direct indexing, which will panic because index 3 does not exist in a 3-element array.</p><p>Replace the direct index with <code>get()</code> and add a <code>match</code> to handle both <code>Some</code> and <code>None</code>. For <code>None</code>, print <code>No such name</code>.</p>",
+      starterCode: "fn main() {\n    let names = [\"alice\", \"bob\", \"carol\"];\n    let third = names[3];\n    println!(\"{}\", third);\n}",
+      instruction: "Replace direct indexing with <code>get()</code> and handle both cases",
+      expectedOutput: "No such name",
+      answerCode: "fn main() {\n    let names = [\"alice\", \"bob\", \"carol\"];\n\n    match names.get(3) {\n        Some(name) => println!(\"{}\", name),\n        None => println!(\"No such name\"),\n    }\n}",
+      why: "<code>names.get(3)</code> returns <code>None</code> because the array has only 3 elements (indices 0, 1, 2). The program prints <code>No such name</code> instead of crashing. This pattern is important any time you're reading from a position that might not exist."
+    }
+  ];
+
+  let currentEx = 0;
+
+  function buildSubnav() {
+    const subnav = document.getElementById('subnav');
+    subnav.innerHTML = '';
+    exercises.forEach((ex, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'ex-btn' + (i === currentEx ? ' active' : '');
+      btn.textContent = 'Exercise ' + ex.num;
+      btn.addEventListener('click', () => selectExercise(i));
+      subnav.appendChild(btn);
+    });
+  }
+
+  function renderLeft(ex) {
+    const left = document.getElementById('ex-left');
+    left.innerHTML =
+      '<div class="ex-kicker">Exercise ' + ex.num + ' of ' + exercises.length + '</div>' +
+      '<div class="ex-title">' + ex.title + '</div>' +
+      '<div class="ex-explainer">' + ex.explainer + '</div>' +
+      '<div class="task-rule"></div>' +
+      '<div class="task-label">Your Task</div>' +
+      '<div class="task-body">' + ex.task + '</div>';
+    const hint = document.createElement('p');
+    hint.className = 'starter-hint';
+    hint.textContent = 'Clear the Playground on the right and paste this code to begin.';
+    left.appendChild(hint);
+
+    const starterWrap = document.createElement('div');
+    starterWrap.className = 'starter-block';
+    const starterPre = document.createElement('pre');
+    starterPre.textContent = ex.starterCode;
+    starterWrap.appendChild(starterPre);
+    left.appendChild(starterWrap);
+    const instr = document.createElement('p');
+    instr.className = 'task-instruction';
+    instr.innerHTML = ex.instruction;
+    left.appendChild(instr);
+    const outputWrap = document.createElement('div');
+    outputWrap.className = 'expected-output-wrap';
+    const outputLabel = document.createElement('div');
+    outputLabel.className = 'expected-output-label';
+    outputLabel.textContent = 'Expected Output';
+    const outputText = document.createElement('div');
+    outputText.className = 'expected-output-text';
+    outputText.textContent = ex.expectedOutput;
+    outputWrap.appendChild(outputLabel);
+    outputWrap.appendChild(outputText);
+    left.appendChild(outputWrap);
+  }
+
+  let iframeEl = null;
+
+  function renderRight(ex) {
+    const right = document.getElementById('ex-right');
+    if (!iframeEl) {
+      right.innerHTML =
+        '<div class="playground-bar">' +
+          '<div class="playground-bar-dot"></div>' +
+          '<span class="playground-bar-label">Rust Playground</span>' +
+        '</div>';
+      iframeEl = document.createElement('iframe');
+      right.appendChild(iframeEl);
+    }
+    iframeEl.src = EMBED + encodeURIComponent(ex.starterCode);
+  }
+
+  function selectExercise(i) {
+    currentEx = i;
+    buildSubnav();
+    renderLeft(exercises[i]);
+    renderRight(exercises[i]);
+  }
+
+  function buildAnswers() {
+    const list = document.getElementById('answers-list');
+    if (list.children.length > 0) return;
+    exercises.forEach(ex => {
+      const card = document.createElement('div');
+      card.className = 'answer-card';
+      const head = document.createElement('div');
+      head.className = 'answer-card-head';
+      head.textContent = 'Exercise ' + ex.num + ' - ' + ex.title;
+      const body = document.createElement('div');
+      body.className = 'answer-card-body';
+      const codeWrap = document.createElement('div');
+      codeWrap.className = 'answer-code';
+      const pre = document.createElement('pre');
+      pre.textContent = ex.answerCode;
+      codeWrap.appendChild(pre);
+      const whyLabel = document.createElement('div');
+      whyLabel.className = 'answer-why-label';
+      whyLabel.textContent = 'Why';
+      const whyText = document.createElement('div');
+      whyText.className = 'answer-why';
+      whyText.innerHTML = ex.why;
+      body.appendChild(codeWrap);
+      body.appendChild(whyLabel);
+      body.appendChild(whyText);
+      card.appendChild(head);
+      card.appendChild(body);
+      list.appendChild(card);
+    });
+  }
+
+  function switchTab(tabId) {
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.tab === tabId);
+    });
+    document.querySelectorAll('.tab-panel').forEach(panel => {
+      panel.classList.toggle('active', panel.id === 'panel-' + tabId);
+    });
+    if (tabId === 'answers') buildAnswers();
+  }
+
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+  });
+
+  buildSubnav();
+  renderLeft(exercises[0]);
+  renderRight(exercises[0]);
+</script>
+</body>
+</html>

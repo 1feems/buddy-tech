@@ -49,6 +49,19 @@ When the user asks for a new feature, product idea, workflow change, or meaningf
 
 Before changing files, state the task, approach, and where the output belongs. Do not put raw brainstorm ideas directly into `HANDOFF.md`.
 
+## Practice Session Rule
+
+During any practice exercise session:
+
+1. After explaining any error or concept, immediately log it to `lessons/solana/rust-for-solana/practice/qa-log.md` using this format:
+   - **Q:** the question or error they hit
+   - **Context:** which exercise, what they were trying to do
+   - **A:** the explanation given
+   - **Core insight:** one sentence — the thing that actually unstuck them
+2. Update `learning-log.md` progress tracker + mistakes log in the same folder after each exercise.
+
+**Why:** Q&A log feeds a future error-explanation extension. Learning log feeds game level design. Both are useless if not updated in the moment.
+
 ## AI Development Governance
 
 Rules that apply every session — no exceptions:
