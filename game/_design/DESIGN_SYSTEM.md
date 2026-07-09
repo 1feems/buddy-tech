@@ -129,6 +129,17 @@ All pages must remain usable from 320px wide screens through large desktop displ
 
 All Rust Buddy pages must be fully responsive across mobile, tablet, laptop, and desktop. New pages and components must follow these rules without exception.
 
+**Implementation file:** `_design/responsive.css` — the single CSS file that owns all mobile overrides. Every page links to it AFTER its inline `<style>` block. Never add `@media` blocks to individual page `<style>` tags.
+
+```html
+<!-- Correct link order in every page <head> -->
+<link rel="stylesheet" href="../_design/styles.css">
+<style>
+  /* desktop-only page styles here */
+</style>
+<link rel="stylesheet" href="../_design/responsive.css">
+```
+
 #### General rules
 
 - Never allow horizontal scrolling.
